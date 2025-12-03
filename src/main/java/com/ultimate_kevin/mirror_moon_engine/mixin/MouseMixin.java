@@ -39,6 +39,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+import com.ultimate_kevin.mirror_moon_engine.api.HotbarClickHandler;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 
@@ -499,5 +500,53 @@ public class MouseMixin implements MouseAccessor {
     @Override
     public void setRightClick(boolean bool) {
         rightButtonClicked = bool;
+    }
+
+    // ========== Hotbar Click Handling ==========
+    
+    /**
+     * Update the hovered slot during mouse movement
+     */
+    @Inject(
+            method = "onCursorPos",
+            at = @At("TAIL")
+    )
+    private void onCursorPosXIV(long window, double x, double y, CallbackInfo ci) {
+        HotbarClickHandler.updateHoveredSlot(this.x, this.y);
+    }
+    
+    /**
+     * Intercept mouse button events to handle hotbar clicks.
+     * When clicking on hotbar, switch to that slot and cancel world interaction.
+     */
+    @Inject(
+            method = "onMouseButton",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void onMouseButtonXIV(long window, int button, int action, int mods, CallbackInfo ci) {
+        // Only handle when mod is enabled, hotbar click is enabled, and in game
+        if (!Mod.enabled || !Config.GSON.instance().hotbarClick || client.player == null || client.currentScreen != null) {
+            HotbarClickHandler.setLastClickWasHotbar(false);
+            return;
+        }
+        
+        // Only handle left click (button 0) press (action 1)
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && action == GLFW.GLFW_PRESS) {
+            int hoveredSlot = HotbarClickHandler.calculateHoveredSlot(x, y);
+            
+            if (hoveredSlot >= 0 && hoveredSlot <= 8) {
+                // Switch to the clicked hotbar slot
+                client.player.getInventory().selectedSlot = hoveredSlot;
+                HotbarClickHandler.setLastClickWasHotbar(true);
+                
+                // Cancel the event to prevent world interaction
+                ci.cancel();
+                return;
+            }
+        }
+        
+        // Reset flag for non-hotbar clicks
+        HotbarClickHandler.setLastClickWasHotbar(false);
     }
 }

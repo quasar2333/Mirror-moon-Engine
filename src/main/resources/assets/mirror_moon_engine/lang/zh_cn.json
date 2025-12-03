@@ -46,5 +46,7 @@
   "mirror_moon_engine.config.rollTowardsCursor.name": "（翻滚兼容）朝光标翻滚",
   "mirror_moon_engine.config.rollTowardsCursor.description": "与Combat Roll模组兼容，开启后翻滚方向朝向光标。",
   "mirror_moon_engine.config.ortho.name": "正交投影模式",
-  "mirror_moon_engine.config.ortho.description": "开启正交投影模式，提供无透视变形的视角。不建议在地下使用。"
+  "mirror_moon_engine.config.ortho.description": "开启正交投影模式，提供无透视变形的视角。不建议在地下使用。",
+  "mirror_moon_engine.config.hotbarClick.name": "点击物品栏切换物品",
+  "mirror_moon_engine.config.hotbarClick.description": "点击快捷栏物品槽可切换物品，不会触发对世界的互动。"
 }

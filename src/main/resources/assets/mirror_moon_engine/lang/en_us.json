@@ -46,6 +46,8 @@
   "mirror_moon_engine.config.rollTowardsCursor.name": "(Combat Roll Compat) Roll Towards Cursor",
   "mirror_moon_engine.config.rollTowardsCursor.description":"When enabled, you will roll towards the cursor rather than in the direction you're moving.",
   "mirror_moon_engine.config.ortho.name": "Orthogonal Mode (NOT ADVISED FOR UNDERGROUND)",
-  "mirror_moon_engine.config.ortho.description":"When enabled, you will roll towards the cursor rather than in the direction you're moving."
+  "mirror_moon_engine.config.ortho.description":"When enabled, you will roll towards the cursor rather than in the direction you're moving.",
+  "mirror_moon_engine.config.hotbarClick.name": "Click Hotbar to Switch Items",
+  "mirror_moon_engine.config.hotbarClick.description": "Click on hotbar slots to switch items without triggering world interactions."
 
 }

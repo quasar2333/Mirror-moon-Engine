@@ -93,6 +93,18 @@ public class Gui implements ModMenuApi {
                                             .build())
                                     .option(Option
                                             .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.hotbarClick.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.hotbarClick.description")))
+                                            .binding(
+                                                    defaults.hotbarClick,
+                                                    () -> config.hotbarClick,
+                                                    (value) -> config.hotbarClick = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
                                             .name(Text.translatable("mirror_moon_engine.config.click_to_move.name"))
                                             .description(OptionDescription.of(Text.translatable(
                                                     "mirror_moon_engine.config.click_to_move.description")))

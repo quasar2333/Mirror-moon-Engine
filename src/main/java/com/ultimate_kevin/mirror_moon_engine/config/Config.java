@@ -46,4 +46,7 @@ public class Config {
     public boolean clickToMove = false;
     @SerialEntry
     public boolean ortho = false;
+    
+    @SerialEntry
+    public boolean hotbarClick = true;  // Enable clicking on hotbar to switch items
 }
