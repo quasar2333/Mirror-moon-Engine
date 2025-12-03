@@ -48,6 +48,28 @@
   "mirror_moon_engine.config.ortho.name": "Orthogonal Mode (NOT ADVISED FOR UNDERGROUND)",
   "mirror_moon_engine.config.ortho.description":"When enabled, you will roll towards the cursor rather than in the direction you're moving.",
   "mirror_moon_engine.config.hotbarClick.name": "Click Hotbar to Switch Items",
-  "mirror_moon_engine.config.hotbarClick.description": "Click on hotbar slots to switch items without triggering world interactions."
+  "mirror_moon_engine.config.hotbarClick.description": "Click on hotbar slots to switch items without triggering world interactions.",
+
+  "mirror_moon_engine.binds.editMode": "Toggle Button Edit Mode",
+  "mirror_moon_engine.binds.addButton": "Add New Button",
+
+  "mirror_moon_engine.button.editMode.enabled": "Button Edit Mode Enabled",
+  "mirror_moon_engine.button.editMode.disabled": "Button Edit Mode Disabled",
+  "mirror_moon_engine.button.editMode.title": "§e[Edit Mode]",
+  "mirror_moon_engine.button.editMode.hint.add": "§7Press B to add new button",
+  "mirror_moon_engine.button.editMode.hint.drag": "§7Left-click and drag to move",
+  "mirror_moon_engine.button.editMode.hint.resize": "§7Scroll wheel to resize",
+  "mirror_moon_engine.button.editMode.hint.config": "§7Right-click to configure",
+  "mirror_moon_engine.button.editMode.hint.delete": "§7Delete key to remove selected",
+  "mirror_moon_engine.button.editMode.hint.exit": "§7Press F6 to exit",
+
+  "mirror_moon_engine.button.config.title": "Configure Button",
+  "mirror_moon_engine.button.config.name": "Name:",
+  "mirror_moon_engine.button.config.command": "Command:",
+  "mirror_moon_engine.button.config.cooldown": "Cooldown (ticks):",
+  "mirror_moon_engine.button.config.cooldown.label": "Cooldown (ticks, 20=1s):",
+  "mirror_moon_engine.button.config.save": "Save",
+  "mirror_moon_engine.button.config.cancel": "Cancel",
+  "mirror_moon_engine.button.config.delete": "§cDelete"
 
 }

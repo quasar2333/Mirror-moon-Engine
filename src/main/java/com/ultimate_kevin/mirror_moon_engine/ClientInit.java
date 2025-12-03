@@ -24,6 +24,8 @@ public class ClientInit implements ClientModInitializer {
     public static KeyBinding moveCameraBinding;  // 鼠标中键 - 拖动视角
     public static KeyBinding lockOn;             // V - 锁定目标
     public static KeyBinding cancelLock;         // Z - 取消锁定
+    public static KeyBinding editModeBinding;    // F6 - 切换按钮编辑模式
+    public static KeyBinding addButtonBinding;   // B - 添加新按钮 (编辑模式下)
 
 
     public static boolean isConnectedToServer() {
@@ -69,6 +71,25 @@ public class ClientInit implements ClientModInitializer {
                 GLFW.GLFW_KEY_Z,
                 "mirror_moon_engine.binds.category"
         ));
+
+        // F6键 - 切换按钮编辑模式
+        KeyBindingHelper.registerKeyBinding(editModeBinding = new KeyBinding(
+                "mirror_moon_engine.binds.editMode",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F6,
+                "mirror_moon_engine.binds.category"
+        ));
+
+        // B键 - 添加新按钮 (编辑模式下)
+        KeyBindingHelper.registerKeyBinding(addButtonBinding = new KeyBinding(
+                "mirror_moon_engine.binds.addButton",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_B,
+                "mirror_moon_engine.binds.category"
+        ));
+
+        // Load custom button config
+        com.ultimate_kevin.mirror_moon_engine.button.CustomButtonConfig.load();
 
         // Client side stuff
 

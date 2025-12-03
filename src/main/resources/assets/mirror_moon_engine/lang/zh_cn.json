@@ -48,5 +48,27 @@
   "mirror_moon_engine.config.ortho.name": "正交投影模式",
   "mirror_moon_engine.config.ortho.description": "开启正交投影模式，提供无透视变形的视角。不建议在地下使用。",
   "mirror_moon_engine.config.hotbarClick.name": "点击物品栏切换物品",
-  "mirror_moon_engine.config.hotbarClick.description": "点击快捷栏物品槽可切换物品，不会触发对世界的互动。"
+  "mirror_moon_engine.config.hotbarClick.description": "点击快捷栏物品槽可切换物品，不会触发对世界的互动。",
+
+  "mirror_moon_engine.binds.editMode": "切换按钮编辑模式",
+  "mirror_moon_engine.binds.addButton": "添加新按钮",
+
+  "mirror_moon_engine.button.editMode.enabled": "按钮编辑模式已开启",
+  "mirror_moon_engine.button.editMode.disabled": "按钮编辑模式已关闭",
+  "mirror_moon_engine.button.editMode.title": "§e[编辑模式]",
+  "mirror_moon_engine.button.editMode.hint.add": "§7按 B 添加新按钮",
+  "mirror_moon_engine.button.editMode.hint.drag": "§7左键拖动移动按钮",
+  "mirror_moon_engine.button.editMode.hint.resize": "§7滚轮调整大小",
+  "mirror_moon_engine.button.editMode.hint.config": "§7右键配置按钮",
+  "mirror_moon_engine.button.editMode.hint.delete": "§7Delete键删除选中按钮",
+  "mirror_moon_engine.button.editMode.hint.exit": "§7按 F6 退出编辑模式",
+
+  "mirror_moon_engine.button.config.title": "配置按钮",
+  "mirror_moon_engine.button.config.name": "名称：",
+  "mirror_moon_engine.button.config.command": "指令：",
+  "mirror_moon_engine.button.config.cooldown": "冷却时间（游戏刻）：",
+  "mirror_moon_engine.button.config.cooldown.label": "冷却时间（刻，20=1秒）：",
+  "mirror_moon_engine.button.config.save": "保存",
+  "mirror_moon_engine.button.config.cancel": "取消",
+  "mirror_moon_engine.button.config.delete": "§c删除"
 }

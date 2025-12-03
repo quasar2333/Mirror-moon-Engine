@@ -52,6 +52,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
 import com.ultimate_kevin.mirror_moon_engine.compat.SpellEngineCompat;
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 import com.ultimate_kevin.mirror_moon_engine.util.Util;
@@ -460,6 +461,25 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
         }
 
         // 缩放功能通过鼠标滚轮实现（在MouseMixin中处理）
+
+        // F6 - 切换按钮编辑模式
+        if (ClientInit.editModeBinding != null && ClientInit.editModeBinding.wasPressed()) {
+            CustomButtonManager.toggleEditMode();
+        }
+        
+        // B - 添加新按钮 (仅在编辑模式下)
+        if (ClientInit.addButtonBinding != null && ClientInit.addButtonBinding.wasPressed()) {
+            if (CustomButtonManager.isEditMode()) {
+                CustomButtonManager.addNewButton();
+            }
+        }
+        
+        // Delete键 - 删除选中的按钮 (仅在编辑模式下)
+        if (CustomButtonManager.isEditMode() && CustomButtonManager.getSelectedButton() != null) {
+            if (InputUtil.isKeyPressed(client.getWindow().getHandle(), GLFW.GLFW_KEY_DELETE)) {
+                CustomButtonManager.deleteSelectedButton();
+            }
+        }
 
         if (Mod.lockOnTarget != null && !Mod.lockOnTarget.isAlive()) {
             Mod.lockOnTarget = null;

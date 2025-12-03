@@ -40,6 +40,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.ultimate_kevin.mirror_moon_engine.ClientInit;
 import com.ultimate_kevin.mirror_moon_engine.api.HotbarClickHandler;
+import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 
@@ -505,7 +506,7 @@ public class MouseMixin implements MouseAccessor {
     // ========== Hotbar Click Handling ==========
     
     /**
-     * Update the hovered slot during mouse movement
+     * Update the hovered slot and custom button hover state during mouse movement
      */
     @Inject(
             method = "onCursorPos",
@@ -513,10 +514,12 @@ public class MouseMixin implements MouseAccessor {
     )
     private void onCursorPosXIV(long window, double x, double y, CallbackInfo ci) {
         HotbarClickHandler.updateHoveredSlot(this.x, this.y);
+        // Update custom button hover/drag state
+        CustomButtonManager.onMouseMove(this.x, this.y);
     }
     
     /**
-     * Intercept mouse button events to handle hotbar clicks.
+     * Intercept mouse button events to handle hotbar clicks and custom buttons.
      * When clicking on hotbar, switch to that slot and cancel world interaction.
      */
     @Inject(
@@ -525,7 +528,23 @@ public class MouseMixin implements MouseAccessor {
             cancellable = true
     )
     private void onMouseButtonXIV(long window, int button, int action, int mods, CallbackInfo ci) {
-        // Only handle when mod is enabled, hotbar click is enabled, and in game
+        // Handle custom button interactions first (works regardless of mod enabled state)
+        if (client.currentScreen == null && action == GLFW.GLFW_PRESS) {
+            if (CustomButtonManager.onMousePress(button, x, y)) {
+                ci.cancel();
+                return;
+            }
+        }
+        
+        // Handle mouse release for button dragging
+        if (action == GLFW.GLFW_RELEASE) {
+            if (CustomButtonManager.onMouseRelease(button, x, y)) {
+                ci.cancel();
+                return;
+            }
+        }
+        
+        // Only handle hotbar click when mod is enabled, hotbar click is enabled, and in game
         if (!Mod.enabled || !Config.GSON.instance().hotbarClick || client.player == null || client.currentScreen != null) {
             HotbarClickHandler.setLastClickWasHotbar(false);
             return;
@@ -548,5 +567,23 @@ public class MouseMixin implements MouseAccessor {
         
         // Reset flag for non-hotbar clicks
         HotbarClickHandler.setLastClickWasHotbar(false);
+    }
+    
+    /**
+     * Handle scroll wheel for custom button resizing in edit mode
+     */
+    @Inject(
+            method = "onMouseScroll",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void onMouseScrollXIV(long window, double horizontal, double vertical, CallbackInfo ci) {
+        // Handle custom button resize in edit mode
+        if (client.currentScreen == null && CustomButtonManager.isEditMode()) {
+            if (CustomButtonManager.onScroll(vertical, x, y)) {
+                ci.cancel();
+                return;
+            }
+        }
     }
 }

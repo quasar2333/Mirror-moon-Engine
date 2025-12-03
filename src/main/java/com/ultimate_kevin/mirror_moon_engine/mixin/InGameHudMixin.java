@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.ultimate_kevin.mirror_moon_engine.api.HotbarClickHandler;
+import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 
@@ -63,5 +64,15 @@ public class InGameHudMixin {
         }
     }
 
-
+    /**
+     * Render custom buttons on the HUD
+     */
+    @Inject(
+            method = "render",
+            at = @At("TAIL")
+    )
+    private void renderCustomButtonsXIV(DrawContext context, float tickDelta, CallbackInfo ci) {
+        // Render custom buttons (works in both normal and edit mode)
+        CustomButtonManager.render(context);
+    }
 }
