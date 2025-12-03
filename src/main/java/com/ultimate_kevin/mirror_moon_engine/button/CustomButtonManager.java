@@ -1,9 +1,11 @@
 package com.ultimate_kevin.mirror_moon_engine.button;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.Window;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 /**
  * Manages custom button state and interactions.
@@ -261,8 +263,14 @@ public class CustomButtonManager {
             return; // Don't render buttons when in menus (except button config)
         }
         
+        // First pass: render all buttons
         for (CustomButton button : CustomButtonConfig.getInstance().buttons) {
             renderButton(context, button);
+        }
+        
+        // Second pass: render tooltip for hovered button (so it appears on top)
+        if (hoveredButton != null) {
+            renderButtonTooltip(context, hoveredButton);
         }
         
         // Render edit mode UI hints
@@ -272,55 +280,118 @@ public class CustomButtonManager {
     }
     
     /**
-     * Render a single button
+     * Render a single button with image support and MOBA-style cooldown
      */
     private static void renderButton(DrawContext context, CustomButton button) {
-        int color;
+        MinecraftClient client = MinecraftClient.getInstance();
+        int x = button.x;
+        int y = button.y;
+        int size = button.size;
         
-        if (button.isOnCooldown()) {
-            color = button.cooldownColor;
-        } else if (button == hoveredButton || button == selectedButton) {
-            color = button.hoverColor;
+        // Determine base color
+        int baseColor;
+        if (button == hoveredButton || button == selectedButton) {
+            baseColor = button.hoverColor;
         } else {
-            color = button.color;
+            baseColor = button.color;
         }
         
         // Draw button background
-        context.fill(button.x, button.y, button.x + button.size, button.y + button.size, color);
+        context.fill(x, y, x + size, y + size, baseColor);
+        
+        // Draw image if available
+        if (button.hasImage()) {
+            Identifier textureId = ButtonTextureManager.getTexture(button.imagePath);
+            if (textureId != null) {
+                RenderSystem.setShaderTexture(0, textureId);
+                RenderSystem.enableBlend();
+                context.drawTexture(textureId, x, y, 0, 0, size, size, size, size);
+                RenderSystem.disableBlend();
+            }
+        }
         
         // Draw border
-        int borderColor = (button == selectedButton && editMode) ? 0xFFFFFF00 : 0xFF000000;
-        context.drawBorder(button.x, button.y, button.size, button.size, borderColor);
+        int borderColor;
+        if (button == selectedButton && editMode) {
+            borderColor = 0xFFFFFF00; // Yellow for selected in edit mode
+        } else if (button == hoveredButton) {
+            borderColor = 0xFFFFFFFF; // White for hovered
+        } else {
+            borderColor = 0xFF000000; // Black default
+        }
+        context.drawBorder(x, y, size, size, borderColor);
         
-        // Draw cooldown overlay
+        // Draw MOBA-style cooldown overlay with number
         if (button.isOnCooldown()) {
             float progress = button.getCooldownProgress();
-            int cooldownHeight = (int)(button.size * progress);
-            context.fill(button.x, button.y + button.size - cooldownHeight, 
-                        button.x + button.size, button.y + button.size, 0x80000000);
-        }
-        
-        // Draw button name (centered, scaled to fit)
-        MinecraftClient client = MinecraftClient.getInstance();
-        String name = button.displayName;
-        if (name != null && !name.isEmpty()) {
-            int textWidth = client.textRenderer.getWidth(name);
-            int maxWidth = button.size - 4;
+            float remainingSeconds = button.getRemainingCooldownSeconds();
             
-            // Truncate if too long
-            if (textWidth > maxWidth && name.length() > 3) {
-                while (textWidth > maxWidth && name.length() > 3) {
-                    name = name.substring(0, name.length() - 1);
-                    textWidth = client.textRenderer.getWidth(name + "...");
-                }
-                name = name + "...";
-                textWidth = client.textRenderer.getWidth(name);
+            // Draw semi-transparent black overlay from top (progress goes down as cooldown progresses)
+            int overlayHeight = (int)(size * progress);
+            context.fill(x, y, x + size, y + overlayHeight, 0xC0000000);
+            
+            // Draw cooldown number in center
+            String cooldownText;
+            if (remainingSeconds >= 1.0f) {
+                cooldownText = String.valueOf((int)Math.ceil(remainingSeconds));
+            } else {
+                cooldownText = String.format("%.1f", remainingSeconds);
             }
             
-            int textX = button.x + (button.size - textWidth) / 2;
-            int textY = button.y + (button.size - 8) / 2;
-            context.drawText(client.textRenderer, name, textX, textY, 0xFFFFFFFF, true);
+            int textWidth = client.textRenderer.getWidth(cooldownText);
+            int textX = x + (size - textWidth) / 2;
+            int textY = y + (size - 8) / 2;
+            
+            // Draw text with shadow for visibility
+            context.drawText(client.textRenderer, cooldownText, textX, textY, 0xFFFFFFFF, true);
         }
+    }
+    
+    /**
+     * Render tooltip for a button (like item tooltips)
+     */
+    private static void renderButtonTooltip(DrawContext context, CustomButton button) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        Window window = client.getWindow();
+        
+        String name = button.displayName;
+        if (name == null || name.isEmpty()) {
+            name = "Button";
+        }
+        
+        int textWidth = client.textRenderer.getWidth(name);
+        int padding = 4;
+        int tooltipWidth = textWidth + padding * 2;
+        int tooltipHeight = 12 + padding;
+        
+        // Position tooltip above the button, centered
+        int tooltipX = button.x + (button.size - tooltipWidth) / 2;
+        int tooltipY = button.y - tooltipHeight - 2;
+        
+        // Clamp to screen bounds
+        if (tooltipX < 2) tooltipX = 2;
+        if (tooltipX + tooltipWidth > window.getScaledWidth() - 2) {
+            tooltipX = window.getScaledWidth() - tooltipWidth - 2;
+        }
+        if (tooltipY < 2) {
+            // If not enough space above, show below
+            tooltipY = button.y + button.size + 2;
+        }
+        
+        // Draw tooltip background
+        context.fill(tooltipX - 1, tooltipY - 1, tooltipX + tooltipWidth + 1, tooltipY + tooltipHeight + 1, 0xFF000000);
+        context.fill(tooltipX, tooltipY, tooltipX + tooltipWidth, tooltipY + tooltipHeight, 0xF0100010);
+        
+        // Draw tooltip border (purple gradient like vanilla)
+        int borderColor1 = 0xFF5000FF;
+        int borderColor2 = 0xFF28007F;
+        context.fill(tooltipX, tooltipY, tooltipX + 1, tooltipY + tooltipHeight, borderColor1);
+        context.fill(tooltipX + tooltipWidth - 1, tooltipY, tooltipX + tooltipWidth, tooltipY + tooltipHeight, borderColor1);
+        context.fill(tooltipX, tooltipY, tooltipX + tooltipWidth, tooltipY + 1, borderColor1);
+        context.fill(tooltipX, tooltipY + tooltipHeight - 1, tooltipX + tooltipWidth, tooltipY + tooltipHeight, borderColor2);
+        
+        // Draw tooltip text
+        context.drawText(client.textRenderer, name, tooltipX + padding, tooltipY + padding - 1, 0xFFFFFFFF, false);
     }
     
     /**

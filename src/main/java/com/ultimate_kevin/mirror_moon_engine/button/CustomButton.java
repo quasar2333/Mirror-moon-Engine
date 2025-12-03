@@ -38,6 +38,9 @@ public class CustomButton {
     @SerialEntry
     public int cooldownColor = 0x80FF0000;  // Button color when on cooldown
     
+    @SerialEntry
+    public String imagePath = "";  // Path to button image (relative to .minecraft or absolute)
+    
     // Runtime state (not serialized)
     private transient long lastUsedTime = 0;
     private transient boolean isDragging = false;
@@ -86,6 +89,18 @@ public class CustomButton {
     }
     
     /**
+     * Get remaining cooldown time in seconds (for display)
+     */
+    public float getRemainingCooldownSeconds() {
+        if (cooldownTicks <= 0) return 0;
+        long currentTime = System.currentTimeMillis();
+        long cooldownMs = cooldownTicks * 50L;
+        long elapsed = currentTime - lastUsedTime;
+        if (elapsed >= cooldownMs) return 0;
+        return (cooldownMs - elapsed) / 1000.0f;
+    }
+    
+    /**
      * Mark the button as used (start cooldown)
      */
     public void markUsed() {
@@ -122,6 +137,14 @@ public class CustomButton {
         copy.color = this.color;
         copy.hoverColor = this.hoverColor;
         copy.cooldownColor = this.cooldownColor;
+        copy.imagePath = this.imagePath;
         return copy;
+    }
+    
+    /**
+     * Check if this button has a valid image path set
+     */
+    public boolean hasImage() {
+        return imagePath != null && !imagePath.isEmpty();
     }
 }

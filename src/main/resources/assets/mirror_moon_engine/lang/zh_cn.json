@@ -68,6 +68,10 @@
   "mirror_moon_engine.button.config.command": "指令：",
   "mirror_moon_engine.button.config.cooldown": "冷却时间（游戏刻）：",
   "mirror_moon_engine.button.config.cooldown.label": "冷却时间（刻，20=1秒）：",
+  "mirror_moon_engine.button.config.image": "图片：",
+  "mirror_moon_engine.button.config.browse": "...",
+  "mirror_moon_engine.button.config.clearImage": "清除图片",
+  "mirror_moon_engine.button.config.selectImage": "选择按钮图片",
   "mirror_moon_engine.button.config.save": "保存",
   "mirror_moon_engine.button.config.cancel": "取消",
   "mirror_moon_engine.button.config.delete": "§c删除"

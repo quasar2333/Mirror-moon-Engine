@@ -68,6 +68,10 @@
   "mirror_moon_engine.button.config.command": "Command:",
   "mirror_moon_engine.button.config.cooldown": "Cooldown (ticks):",
   "mirror_moon_engine.button.config.cooldown.label": "Cooldown (ticks, 20=1s):",
+  "mirror_moon_engine.button.config.image": "Image:",
+  "mirror_moon_engine.button.config.browse": "...",
+  "mirror_moon_engine.button.config.clearImage": "Clear Image",
+  "mirror_moon_engine.button.config.selectImage": "Select Button Image",
   "mirror_moon_engine.button.config.save": "Save",
   "mirror_moon_engine.button.config.cancel": "Cancel",
   "mirror_moon_engine.button.config.delete": "§cDelete"
