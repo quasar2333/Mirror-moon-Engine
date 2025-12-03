@@ -39,50 +39,7 @@ public abstract class KeyboardInputMixin extends Input {
             float tickDelta = client.getTickDelta();
 
             float yaw = client.gameRenderer.getCamera().getYaw() - client.player.getYaw(tickDelta);
-            if(Config.GSON.instance().clickToMove &&  ((MinecraftClientAccessor)client).getOriginalLocation() != null  && ((MinecraftClientAccessor)client).getLocation() != null &&((MinecraftClientAccessor)client).getLocation().getPos() != null
-                    && client.player.squaredDistanceTo(((MinecraftClientAccessor)client).getOriginalLocation()) < (((MinecraftClientAccessor)client).getOriginalLocation()).squaredDistanceTo(((MinecraftClientAccessor)client).getLocation().getPos())-1) {
-                   if(((MinecraftClientAccessor)client).getLocation() instanceof EntityHitResult && ((MinecraftClientAccessor)client).getLocation().getPos().subtract(0,((MinecraftClientAccessor)client).getLocation().getPos().getY()-(client.player.getPos()).getY(),0)
-                           .squaredDistanceTo(client.player.getPos()) < (4.5 * 4.5/4)){
-                       return;
-                   }
-                if(((MinecraftClientAccessor)client).getLocation() instanceof BlockHitResult result && Mod.isInteractable(result)){
-                    Hand[] var1 = Hand.values();
-                    for (Hand hand : var1) {
-                        var interact = client.interactionManager.interactBlock(client.player,Hand.MAIN_HAND, result);
-
-                        if (interact.isAccepted()) {
-                            if (interact.shouldSwingHand()) {
-                                client.player.swingHand(hand);
-                            }
-
-                            Mod.crosshairTarget = null;
-                            ((MinecraftClientAccessor)client).setLocation(null);
-
-                            ((MinecraftClientAccessor)client).setOriginalLocation(null);
-                            ClientInit.clickToMove.setPressed(false);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                    movement = new Vector2f(1.0F, 0F);
-                   yaw = getAngle(new Vec3d(0, 0, 0), ((MinecraftClientAccessor)client).getLocation().getPos().subtract(client.player.getPos()).subtract(0, ((MinecraftClientAccessor)client).getLocation().getPos().subtract(client.player.getPos()).getY(), 0));
-
-                   movement.mul(new Matrix2f().rotate((float) Math.toRadians(yaw)));
-                   movement.mul(new Matrix2f().rotate((float) Math.toRadians(+client.player.getYaw(tickDelta))));
-
-                   this.movementForward = movement.x;
-                   this.movementSideways = movement.y;
-                   if(slowDown){
-                       this.movementForward *= slowDownFactor;
-                       this.movementSideways *= slowDownFactor;
-
-                   }
-
-                return;
-
-            }
-            // Don't zero out movement! Just apply camera-relative transformation
+            // 点击移动功能已移除，仅保留相机相对移动
             if(Config.GSON.instance().cameraRelative) {
                 movement.mul(new Matrix2f().rotate((float) Math.toRadians(-yaw)));
             }

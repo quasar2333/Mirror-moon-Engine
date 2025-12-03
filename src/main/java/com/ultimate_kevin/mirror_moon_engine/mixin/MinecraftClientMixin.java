@@ -178,57 +178,7 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
 
 
 
-            if(  ClientInit.clickToMove.isPressed() && Config.GSON.instance().clickToMove) {
-
-                if (  (Mod.crosshairTarget instanceof BlockHitResult hit &&  isInteractable(hit))){
-                    Hand[] var1 = Hand.values();
-                    for (Hand hand : var1) {
-                        var interact = client.interactionManager.interactBlock(player, hand, hit);
-                        if (interact.isAccepted()) {
-
-                            ((MinecraftClientAccessor) client).setLocation(null);
-                            ((MinecraftClientAccessor) client).setOriginalLocation(null);
-                            if (interact.shouldSwingHand()) {
-                                itemUseCooldown = 4;
-
-                                this.player.swingHand(hand);
-                                return;
-
-                            }
-                        }
-                    }
-
-                }
-                else if (   (Mod.crosshairTarget instanceof EntityHitResult hit && hit.getPos().distanceTo(player.getEyePos()) <= 4.5/2) ){
-                    Hand[] var1 = Hand.values();
-                    for (Hand hand : var1) {
-                        var interact = client.interactionManager.interactEntity(player, hit.getEntity(), hand);
-
-                        if (interact.isAccepted()) {
-
-                            ((MinecraftClientAccessor) client).setLocation(null);
-                            ((MinecraftClientAccessor) client).setOriginalLocation(null);
-                            if (interact.shouldSwingHand()) {
-                                itemUseCooldown = 4;
-
-                                this.player.swingHand(hand);
-                                return;
-
-                            }
-                        }
-                    }
-                    Mod.using = true;
-
-                }
-                else
-                if(  Mod.crosshairTarget != null && !(Mod.crosshairTarget instanceof BlockHitResult hit &&  isInteractable(hit))) {
-
-                    ((MinecraftClientAccessor) client).setLocation(Mod.crosshairTarget);
-                    ((MinecraftClientAccessor) client).setOriginalLocation(client.player.getPos());
-                }
-
-                return;
-            }
+            // 点击移动功能已移除
             Mod.using = false;
 
 
@@ -509,17 +459,7 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
 
         }
 
-        if (ClientInit.zoomInBinding.wasPressed()) {
-            if (Mod.enabled) {
-                Mod.zoom = MathHelper.clamp(Mod.zoom - 0.2f, 0.5F/MathHelper.clamp(Config.GSON.instance().zoomFactor,1F,1.5F),8);
-            }
-        }
-
-        if (ClientInit.zoomOutBinding.wasPressed()) {
-            if (Mod.enabled) {
-                Mod.zoom = MathHelper.clamp(Mod.zoom + 0.2f,0.5F/MathHelper.clamp(Config.GSON.instance().zoomFactor,1F,1.5F), 8.0F);
-            }
-        }
+        // 缩放功能通过鼠标滚轮实现（在MouseMixin中处理）
 
         if (Mod.lockOnTarget != null && !Mod.lockOnTarget.isAlive()) {
             Mod.lockOnTarget = null;
@@ -532,14 +472,14 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
         }
 
         if(client.player != null && Mod.enabled) {
-            // Auto-lock on cursor entity when autoLock is pressed
-            if (ClientInit.autoLock != null && ClientInit.autoLock.wasPressed()) {
+            // V键锁定当前光标下的目标
+            if (ClientInit.lockOn != null && ClientInit.lockOn.wasPressed()) {
                 if (Mod.crosshairTarget instanceof EntityHitResult ehr) {
                     Mod.lockOnTarget = ehr.getEntity();
                 }
             }
-            // Clear lock when user holds the existing lock-off key
-            if (ClientInit.lockOn != null && ClientInit.lockOn.isPressed()) {
+            // Z键取消锁定
+            if (ClientInit.cancelLock != null && ClientInit.cancelLock.wasPressed()) {
                 Mod.lockOnTarget = null;
             }
             if (this.options.attackKey.wasPressed()) {
@@ -644,9 +584,9 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
                 cir.setReturnValue(true);
                 return;
             }
-            // Otherwise outline the current hovered entity (unless the unlock key is held)
+            // 高亮当前光标下的实体
             if (Mod.crosshairTarget instanceof EntityHitResult hitResult) {
-                if (entity.equals(hitResult.getEntity()) && (ClientInit.lockOn == null || !ClientInit.lockOn.isPressed())) {
+                if (entity.equals(hitResult.getEntity())) {
                     cir.setReturnValue(true);
                     return;
                 }

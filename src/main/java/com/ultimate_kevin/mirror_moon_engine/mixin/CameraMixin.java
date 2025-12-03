@@ -94,23 +94,9 @@ public abstract class CameraMixin implements CameraAccessor {
     )
     public void b(Args args) {
         if (Mod.enabled) {
-            if(ClientInit.isoBinding.wasPressed()){
-                this.setRotation((float) (Math.ceil(Mod.yaw / 90) * 90 - 45),45);
-
-                Mod.yaw = this.yaw;
-                Mod.pitch = this.pitch;
-            }else {
-                if(ClientInit.rotateClockwase.wasPressed()) {
-                    this.setRotation(Mod.yaw+5, Mod.pitch);
-                }
-                if(ClientInit.rotateCounterClockwise.wasPressed()){
-                    this.setRotation(Mod.yaw-5, Mod.pitch);
-
-                }
-
-            }
+            // 视角旋转功能已简化，通过鼠标中键拖动实现
             Mod.zoomMetric = args.get(0);
-                args.set(0, (double) args.get(0) * MathHelper.clamp(Config.GSON.instance().zoomFactor,1F,1.5F)*Mod.zoom);
+            args.set(0, (double) args.get(0) * MathHelper.clamp(Config.GSON.instance().zoomFactor,1F,1.5F)*Mod.zoom);
         }
     }
     @Inject(

@@ -331,15 +331,7 @@ public class MouseMixin implements MouseAccessor {
                         }
 
                     }
-                    if(ClientInit.verticalBinding.wasPressed()){
-                        Mod.verticalMode = !Mod.verticalMode;
-                        Mod.horizontalTarget = Mod.verticalMode ? scanDown : null;
-                        Mod.lastVertical = Mod.verticalMode ? scanDown : null;
-
-                        if(Mod.verticalMode){
-                            client.player.sendMessage(Text.translatable("Vertical look mode activated (Default Keybind: RIGHT ALT)"), true);
-                        }
-                    }
+                    // 垂直视角切换功能已移除
 
 
 
