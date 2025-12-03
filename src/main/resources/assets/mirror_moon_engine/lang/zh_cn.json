@@ -72,6 +72,10 @@
   "mirror_moon_engine.button.config.browse": "...",
   "mirror_moon_engine.button.config.clearImage": "清除图片",
   "mirror_moon_engine.button.config.selectImage": "选择按钮图片",
+  "mirror_moon_engine.button.config.keybind": "快捷键：",
+  "mirror_moon_engine.button.config.noKeybind": "[未绑定]",
+  "mirror_moon_engine.button.config.pressKey": "> 按下按键 <",
+  "mirror_moon_engine.button.config.clearKeybind": "X",
   "mirror_moon_engine.button.config.save": "保存",
   "mirror_moon_engine.button.config.cancel": "取消",
   "mirror_moon_engine.button.config.delete": "§c删除"

@@ -247,6 +247,30 @@ public class CustomButtonManager {
     }
     
     /**
+     * Handle keyboard key press for button keybinds
+     * @return true if a button was triggered
+     */
+    public static boolean onKeyPress(int keyCode) {
+        // Don't handle keys in edit mode or when in a screen
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (editMode || client.currentScreen != null) {
+            return false;
+        }
+        
+        // Check all buttons for matching keybind
+        for (CustomButton button : CustomButtonConfig.getInstance().buttons) {
+            if (button.hasKeybind() && button.keyCode == keyCode) {
+                if (!button.isOnCooldown()) {
+                    executeButtonCommand(button);
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+    
+    /**
      * Open the button configuration screen
      */
     private static void openButtonConfigScreen(CustomButton button) {
@@ -344,6 +368,22 @@ public class CustomButtonManager {
             
             // Draw text with shadow for visibility
             context.drawText(client.textRenderer, cooldownText, textX, textY, 0xFFFFFFFF, true);
+        }
+        
+        // Draw keybind name in bottom-right corner (smaller text)
+        if (button.hasKeybind()) {
+            String keyName = button.getKeyName();
+            int keyTextWidth = client.textRenderer.getWidth(keyName);
+            
+            // Position in bottom-right corner with small padding
+            int keyX = x + size - keyTextWidth - 2;
+            int keyY = y + size - 9;
+            
+            // Draw small background for visibility
+            context.fill(keyX - 1, keyY - 1, keyX + keyTextWidth + 1, keyY + 9, 0x80000000);
+            
+            // Draw key name text (slightly smaller appearance using scale would be ideal, but simple text works)
+            context.drawText(client.textRenderer, keyName, keyX, keyY, 0xFFFFFF00, true);
         }
     }
     

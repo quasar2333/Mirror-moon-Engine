@@ -1,6 +1,7 @@
 package com.ultimate_kevin.mirror_moon_engine.button;
 
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Represents a custom button that can be placed on the HUD.
@@ -40,6 +41,9 @@ public class CustomButton {
     
     @SerialEntry
     public String imagePath = "";  // Path to button image (relative to .minecraft or absolute)
+    
+    @SerialEntry
+    public int keyCode = GLFW.GLFW_KEY_UNKNOWN;  // Bound key code (-1 = none)
     
     // Runtime state (not serialized)
     private transient long lastUsedTime = 0;
@@ -138,6 +142,7 @@ public class CustomButton {
         copy.hoverColor = this.hoverColor;
         copy.cooldownColor = this.cooldownColor;
         copy.imagePath = this.imagePath;
+        copy.keyCode = GLFW.GLFW_KEY_UNKNOWN; // Don't copy keybind to avoid conflicts
         return copy;
     }
     
@@ -146,5 +151,103 @@ public class CustomButton {
      */
     public boolean hasImage() {
         return imagePath != null && !imagePath.isEmpty();
+    }
+    
+    /**
+     * Check if this button has a keybind set
+     */
+    public boolean hasKeybind() {
+        return keyCode != GLFW.GLFW_KEY_UNKNOWN && keyCode != -1;
+    }
+    
+    /**
+     * Get the display name of the bound key
+     */
+    public String getKeyName() {
+        if (!hasKeybind()) {
+            return "";
+        }
+        
+        // Handle mouse buttons
+        if (keyCode >= 0 && keyCode <= 7) {
+            switch (keyCode) {
+                case GLFW.GLFW_MOUSE_BUTTON_LEFT: return "LMB";
+                case GLFW.GLFW_MOUSE_BUTTON_RIGHT: return "RMB";
+                case GLFW.GLFW_MOUSE_BUTTON_MIDDLE: return "MMB";
+                default: return "M" + (keyCode + 1);
+            }
+        }
+        
+        // Get key name from GLFW
+        String keyName = GLFW.glfwGetKeyName(keyCode, 0);
+        if (keyName != null) {
+            return keyName.toUpperCase();
+        }
+        
+        // Handle special keys
+        return getSpecialKeyName(keyCode);
+    }
+    
+    /**
+     * Get display name for special keys
+     */
+    private String getSpecialKeyName(int code) {
+        switch (code) {
+            case GLFW.GLFW_KEY_SPACE: return "SPACE";
+            case GLFW.GLFW_KEY_ESCAPE: return "ESC";
+            case GLFW.GLFW_KEY_ENTER: return "ENTER";
+            case GLFW.GLFW_KEY_TAB: return "TAB";
+            case GLFW.GLFW_KEY_BACKSPACE: return "BACK";
+            case GLFW.GLFW_KEY_INSERT: return "INS";
+            case GLFW.GLFW_KEY_DELETE: return "DEL";
+            case GLFW.GLFW_KEY_RIGHT: return "RIGHT";
+            case GLFW.GLFW_KEY_LEFT: return "LEFT";
+            case GLFW.GLFW_KEY_DOWN: return "DOWN";
+            case GLFW.GLFW_KEY_UP: return "UP";
+            case GLFW.GLFW_KEY_PAGE_UP: return "PGUP";
+            case GLFW.GLFW_KEY_PAGE_DOWN: return "PGDN";
+            case GLFW.GLFW_KEY_HOME: return "HOME";
+            case GLFW.GLFW_KEY_END: return "END";
+            case GLFW.GLFW_KEY_CAPS_LOCK: return "CAPS";
+            case GLFW.GLFW_KEY_SCROLL_LOCK: return "SCRL";
+            case GLFW.GLFW_KEY_NUM_LOCK: return "NUM";
+            case GLFW.GLFW_KEY_PRINT_SCREEN: return "PRNT";
+            case GLFW.GLFW_KEY_PAUSE: return "PAUSE";
+            case GLFW.GLFW_KEY_F1: return "F1";
+            case GLFW.GLFW_KEY_F2: return "F2";
+            case GLFW.GLFW_KEY_F3: return "F3";
+            case GLFW.GLFW_KEY_F4: return "F4";
+            case GLFW.GLFW_KEY_F5: return "F5";
+            case GLFW.GLFW_KEY_F6: return "F6";
+            case GLFW.GLFW_KEY_F7: return "F7";
+            case GLFW.GLFW_KEY_F8: return "F8";
+            case GLFW.GLFW_KEY_F9: return "F9";
+            case GLFW.GLFW_KEY_F10: return "F10";
+            case GLFW.GLFW_KEY_F11: return "F11";
+            case GLFW.GLFW_KEY_F12: return "F12";
+            case GLFW.GLFW_KEY_KP_0: return "NP0";
+            case GLFW.GLFW_KEY_KP_1: return "NP1";
+            case GLFW.GLFW_KEY_KP_2: return "NP2";
+            case GLFW.GLFW_KEY_KP_3: return "NP3";
+            case GLFW.GLFW_KEY_KP_4: return "NP4";
+            case GLFW.GLFW_KEY_KP_5: return "NP5";
+            case GLFW.GLFW_KEY_KP_6: return "NP6";
+            case GLFW.GLFW_KEY_KP_7: return "NP7";
+            case GLFW.GLFW_KEY_KP_8: return "NP8";
+            case GLFW.GLFW_KEY_KP_9: return "NP9";
+            case GLFW.GLFW_KEY_KP_DECIMAL: return "NP.";
+            case GLFW.GLFW_KEY_KP_DIVIDE: return "NP/";
+            case GLFW.GLFW_KEY_KP_MULTIPLY: return "NP*";
+            case GLFW.GLFW_KEY_KP_SUBTRACT: return "NP-";
+            case GLFW.GLFW_KEY_KP_ADD: return "NP+";
+            case GLFW.GLFW_KEY_KP_ENTER: return "NPENT";
+            case GLFW.GLFW_KEY_LEFT_SHIFT: return "LSHIFT";
+            case GLFW.GLFW_KEY_LEFT_CONTROL: return "LCTRL";
+            case GLFW.GLFW_KEY_LEFT_ALT: return "LALT";
+            case GLFW.GLFW_KEY_RIGHT_SHIFT: return "RSHIFT";
+            case GLFW.GLFW_KEY_RIGHT_CONTROL: return "RCTRL";
+            case GLFW.GLFW_KEY_RIGHT_ALT: return "RALT";
+            default: return "KEY" + code;
+        }
     }
 }

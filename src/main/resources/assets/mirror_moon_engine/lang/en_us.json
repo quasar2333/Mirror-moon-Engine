@@ -72,6 +72,10 @@
   "mirror_moon_engine.button.config.browse": "...",
   "mirror_moon_engine.button.config.clearImage": "Clear Image",
   "mirror_moon_engine.button.config.selectImage": "Select Button Image",
+  "mirror_moon_engine.button.config.keybind": "Keybind:",
+  "mirror_moon_engine.button.config.noKeybind": "[Not Bound]",
+  "mirror_moon_engine.button.config.pressKey": "> Press a key <",
+  "mirror_moon_engine.button.config.clearKeybind": "X",
   "mirror_moon_engine.button.config.save": "Save",
   "mirror_moon_engine.button.config.cancel": "Cancel",
   "mirror_moon_engine.button.config.delete": "§cDelete"
