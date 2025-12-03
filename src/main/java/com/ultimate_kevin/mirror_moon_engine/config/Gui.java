@@ -1,0 +1,202 @@
+package com.ultimate_kevin.mirror_moon_engine.config;
+
+import com.terraformersmc.modmenu.api.ConfigScreenFactory;
+import com.terraformersmc.modmenu.api.ModMenuApi;
+import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
+import dev.isxander.yacl3.api.controller.FloatFieldControllerBuilder;
+import dev.isxander.yacl3.gui.YACLScreen;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
+
+public class Gui implements ModMenuApi {
+
+
+    @Override
+    public ConfigScreenFactory<?> getModConfigScreenFactory() {
+        return (parent) -> {
+            AtomicReference<Option<Boolean>> targetFromCameraOption = new AtomicReference<>();
+            AtomicReference<Option<Boolean>> unlimitedReachOption = new AtomicReference<>();
+
+            YACLScreen screen = (YACLScreen) YetAnotherConfigLib.create(
+                    Config.GSON,
+                    (defaults, config, builder) -> builder
+                            .title(Text.translatable("mirror_moon_engine.config.title"))
+                            .category(ConfigCategory
+                                    .createBuilder()
+                                    .name(Text.translatable("mirror_moon_engine.config.category.options"))
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.force.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.force.description")))
+                                            .binding(
+                                                    defaults.force,
+                                                    () -> config.force,
+                                                    (value) -> config.force = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.forceAutoJump.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.forceAutoJump.description")))
+                                            .binding(
+                                                    defaults.forceAutoJump,
+                                                    () -> config.forceAutoJump,
+                                                    (value) -> config.forceAutoJump = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.rollTowardsCursor.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.rollTowardsCursor.description")))
+                                            .binding(
+                                                    defaults.rollTowardsCursor,
+                                                    () -> config.rollTowardsCursor,
+                                                    (value) -> config.rollTowardsCursor = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.onStartup.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.onStartup.description")))
+                                            .binding(
+                                                    defaults.onStartup,
+                                                    () -> config.onStartup,
+                                                    (value) -> config.onStartup = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.scrollWheelZoom.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.scrollWheelZoom.description")))
+                                            .binding(
+                                                    defaults.scrollWheelZoom,
+                                                    () -> config.scrollWheelZoom,
+                                                    (value) -> config.scrollWheelZoom = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.click_to_move.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.click_to_move.description")))
+                                            .binding(
+                                                    defaults.clickToMove,
+                                                    () -> config.clickToMove,
+                                                    (value) -> config.clickToMove = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.dynamic_camera.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.dynamic_camera.description")))
+                                            .binding(
+                                                    defaults.dynamicCamera,
+                                                    () -> config.dynamicCamera,
+                                                    (value) -> config.dynamicCamera = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Float>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.movefactor.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.movefactor.description")))
+                                            .binding(
+                                                    defaults.moveFactor_v3,
+                                                    () -> config.moveFactor_v3,
+                                                    (value) -> config.moveFactor_v3 = value
+                                            )
+                                            .controller(FloatFieldControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.force_no_defer.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.force_no_defer.description")))
+                                            .binding(
+                                                    defaults.forceNoDefer,
+                                                    () -> config.forceNoDefer,
+                                                    (value) -> config.forceNoDefer = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.cameraRelative.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.cameraRelative.description")))
+                                            .binding(
+                                                    defaults.cameraRelative,
+                                                    () -> config.cameraRelative,
+                                                    (value) -> config.cameraRelative = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.turn_to_mouse.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.turn_to_mouse.description")))
+                                            .binding(
+                                                    defaults.turnToMouse,
+                                                    () -> config.turnToMouse,
+                                                    (value) -> config.turnToMouse = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Float>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.zoomFactor.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.zoomFactor.description")))
+                                            .binding(
+                                                    defaults.zoomFactor,
+                                                    () -> config.zoomFactor,
+                                                    (value) -> config.zoomFactor = value
+                                            )
+                                            .controller(FloatFieldControllerBuilder::create)
+                                            .build())
+                                    .option(Option
+                                            .<Boolean>createBuilder()
+                                            .name(Text.translatable("mirror_moon_engine.config.ortho.name"))
+                                            .description(OptionDescription.of(Text.translatable(
+                                                    "mirror_moon_engine.config.ortho.description")))
+                                            .binding(
+                                                    defaults.ortho,
+                                                    () -> config.ortho,
+                                                    (value) -> config.ortho = value
+                                            )
+                                            .controller(BooleanControllerBuilder::create)
+                                            .build())
+
+
+
+                                    .build())
+
+
+            ).generateScreen(parent);
+
+
+            return screen;
+        };
+    }
+}
