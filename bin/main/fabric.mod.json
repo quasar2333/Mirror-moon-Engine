@@ -1,34 +1,35 @@
 {
   "schemaVersion": 1,
-  "id": "dungeons_iso",
+  "id": "mirror_moon_engine",
   "version": "${version}",
-  "name": "Freer Perspective",
-  "description": "Changes Minecraft's perspective to be more like Minecraft Dungeons.",
+  "name": "Mirror Moon Engine",
+  "description": "一个强大的视角引擎模组，为Minecraft带来类似地下城的俯视角体验。\nA powerful perspective engine mod that brings dungeon-crawler style top-down view to Minecraft.",
   "authors": [
-    "cleannrooster/Forg"
+    "Mirror Moon Production Team",
+    "究极凯文"
   ],
   "contact": {
-    "email": ""
+    "homepage": "https://github.com/ultimate-kevin/mirror-moon-engine"
   },
   "license": "MIT",
-  "icon": "assets/dungeons_iso/icon.png",
+  "icon": "assets/mirror_moon_engine/icon.png",
   "environment": "*",
   "entrypoints": {
     "client": [
-      "com.cleannrooster.dungeons_iso.ClientInit"
+      "com.ultimate_kevin.mirror_moon_engine.ClientInit"
     ],
     "server": [
-      "com.cleannrooster.dungeons_iso.ServerInit"
+      "com.ultimate_kevin.mirror_moon_engine.ServerInit"
     ],
     "modmenu": [
-      "com.cleannrooster.dungeons_iso.config.Gui"
+      "com.ultimate_kevin.mirror_moon_engine.config.Gui"
     ],
     "mixinsquared-adjuster": [
-      "com.cleannrooster.dungeons_iso.mixin.CleannMixinAdjuster"
+      "com.ultimate_kevin.mirror_moon_engine.mixin.CleannMixinAdjuster"
     ]
   },
   "mixins": [
-    "dungeons_iso.mixins.json"
+    "mirror_moon_engine.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.14.14",
