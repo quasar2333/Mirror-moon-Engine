@@ -17,6 +17,9 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * 服务端→客户端：完整技能状态快照同步
+ */
 public final class SkillStateSyncS2CPacket {
 
     public static final Identifier ID = new Identifier("mirror_moon_engine", "skill_state_sync");
@@ -25,9 +28,7 @@ public final class SkillStateSyncS2CPacket {
     }
 
     public static void send(ServerPlayerEntity player, SkillPlayerData data, long currentTick) {
-        if (player == null || data == null) {
-            return;
-        }
+        if (player == null || data == null) return;
         ServerPlayNetworking.send(player, ID, create(data.createRuntimeSnapshot(currentTick)));
     }
 
@@ -61,6 +62,10 @@ public final class SkillStateSyncS2CPacket {
             buf.writeVarInt(entry.getValue().remainingTicks());
             buf.writeVarInt(entry.getValue().totalTicks());
         }
+
+        // 蓝量同步
+        buf.writeFloat(safeSnapshot.currentMana());
+        buf.writeFloat(safeSnapshot.maxMana());
     }
 
     public static SkillRuntimeSnapshot read(PacketByteBuf buf) {
@@ -87,7 +92,12 @@ public final class SkillStateSyncS2CPacket {
             skillCooldowns.put(skillId, new SkillRuntimeSnapshot.SkillCooldown(buf.readVarInt(), buf.readVarInt()));
         }
 
-        return new SkillRuntimeSnapshot(activeCharacterId, unlockedSkills, equippedSkillSlots, gcdRemainingTicks, skillCooldowns);
+        // 蓝量
+        float currentMana = buf.readFloat();
+        float maxMana = buf.readFloat();
+
+        return new SkillRuntimeSnapshot(activeCharacterId, unlockedSkills, equippedSkillSlots,
+                gcdRemainingTicks, skillCooldowns, currentMana, maxMana);
     }
 
     @Environment(EnvType.CLIENT)

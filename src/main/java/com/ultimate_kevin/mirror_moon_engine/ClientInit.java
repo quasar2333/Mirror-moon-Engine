@@ -4,7 +4,9 @@ package com.ultimate_kevin.mirror_moon_engine;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientSkillData;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillButtonBridge;
+import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.CastResultS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
+import com.ultimate_kevin.mirror_moon_engine.skill.targeting.TargetingContext;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -39,7 +41,10 @@ public class ClientInit implements ClientModInitializer {
     public void onInitializeClient() {
         instance = this;
         Config.GSON.load();
+
+        // 注册网络包接收器
         SkillStateSyncS2CPacket.registerClientReceiver();
+        CastResultS2CPacket.registerClientReceiver();
 
         // F4 - 切换俯视角模式
         KeyBindingHelper.registerKeyBinding(toggleBinding = new KeyBinding(
@@ -92,23 +97,19 @@ public class ClientInit implements ClientModInitializer {
         // Load custom button config
         com.ultimate_kevin.mirror_moon_engine.button.CustomButtonConfig.load();
 
+        // 断开连接时清理
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ClientSkillData.getInstance().clear();
             SkillButtonBridge.reset();
+            TargetingContext.getInstance().reset();
         });
+
+        // 客户端 tick
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ClientSkillData.getInstance().tick();
+            TargetingContext.getInstance().update();
             SkillButtonBridge.syncAll();
         });
-
-
-
-       /* WorldRenderEvents.BLOCK_OUTLINE.register(((worldRenderContext, blockOutlineContext) -> {
-            if(Mod.enabled && Mod.crosshairTarget  instanceof BlockHitResult && blockOutlineContext.blockPos().equals(((BlockHitResult) Mod.crosshairTarget).getBlockPos())){
-                drawCuboidShapeOutline(worldRenderContext.matrixStack(),worldRenderContext.consumers().getBuffer(RenderLayer.getSolid()), VoxelShapes.cuboid(new Box(blockOutlineContext.blockPos()).expand(0.7)), (double)blockOutlineContext.blockPos().getX() - worldRenderContext.camera().getPos().getX(), (double)blockOutlineContext.blockPos().getY() - worldRenderContext.camera().getPos().getY(), (double)blockOutlineContext.blockPos().getZ() - worldRenderContext.camera().getPos().getZ(), 0.0F, 0.0F, 0.0F, 0.4F);
-            }
-            return true;
-        }));*/
     }
 
 }

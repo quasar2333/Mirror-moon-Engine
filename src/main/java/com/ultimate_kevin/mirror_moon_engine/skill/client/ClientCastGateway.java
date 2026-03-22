@@ -1,6 +1,8 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.client;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.network.c2s.CastSkillC2SPacket;
+import com.ultimate_kevin.mirror_moon_engine.skill.targeting.TargetSnapshot;
+import com.ultimate_kevin.mirror_moon_engine.skill.targeting.TargetingContext;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -22,31 +24,32 @@ public class ClientCastGateway {
      * @param skillId 技能完整ID
      */
     public static void requestCast(String skillId) {
+        requestCast(skillId, -1);
+    }
+
+    /**
+     * 请求施放技能（携带槽位号）
+     * @param skillId 技能完整ID
+     * @param slotId  技能槽位号（-1 表示未指定）
+     */
+    public static void requestCast(String skillId, int slotId) {
         if (skillId == null || skillId.isEmpty()) return;
 
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.player.networkHandler == null) return;
 
-        // 客户端预检查（减少无效请求）
+        // 客户端预检查
         ClientSkillData data = ClientSkillData.getInstance();
         if (!data.hasCharacter()) {
             LOGGER.debug("[MirrorMoon] 客户端拒绝施法：未选择角色");
             return;
         }
 
-        // 发送C2S施法包
-        ClientPlayNetworking.send(CastSkillC2SPacket.ID, CastSkillC2SPacket.create(skillId));
-    }
+        // 从 TargetingContext 采集目标快照
+        TargetSnapshot snapshot = TargetingContext.getInstance().captureSnapshot();
 
-    /**
-     * 执行通用命令（非技能按钮的命令执行）
-     * @param command 命令字符串（不含前导/）
-     */
-    public static void executeCommand(String command) {
-        if (command == null || command.isEmpty()) return;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player != null && client.player.networkHandler != null) {
-            client.player.networkHandler.sendChatCommand(command);
-        }
+        // 发送C2S施法包
+        ClientPlayNetworking.send(CastSkillC2SPacket.ID,
+                CastSkillC2SPacket.create(skillId, slotId, snapshot));
     }
 }

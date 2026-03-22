@@ -8,6 +8,9 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * 客户端技能数据单例 — 维护从服务端同步来的技能运行时状态
+ */
 public final class ClientSkillData {
 
     private static final ClientSkillData INSTANCE = new ClientSkillData();
@@ -19,12 +22,18 @@ public final class ClientSkillData {
     private String characterId = "";
     private int gcdRemainingTicks = 0;
 
+    // 蓝量
+    private float currentMana = 0f;
+    private float maxMana = 0f;
+
     private ClientSkillData() {
     }
 
     public static ClientSkillData getInstance() {
         return INSTANCE;
     }
+
+    // ——— 角色 ———
 
     public synchronized boolean hasCharacter() {
         return characterId != null && !characterId.isBlank();
@@ -38,20 +47,22 @@ public final class ClientSkillData {
         this.characterId = characterId == null ? "" : characterId;
     }
 
+    // ——— 技能解锁 ———
+
     public synchronized Set<String> getUnlockedSkills() {
         return Set.copyOf(unlockedSkills);
     }
 
     public synchronized void setUnlockedSkills(Collection<String> skills) {
         unlockedSkills.clear();
-        if (skills != null) {
-            unlockedSkills.addAll(skills);
-        }
+        if (skills != null) unlockedSkills.addAll(skills);
     }
 
     public synchronized boolean isSkillUnlocked(String skillId) {
         return skillId != null && unlockedSkills.contains(skillId);
     }
+
+    // ——— 技能槽位 ———
 
     public synchronized void setSkillInSlot(int slot, String skillId) {
         if (skillId == null || skillId.isBlank()) {
@@ -65,6 +76,8 @@ public final class ClientSkillData {
         return equippedSkillSlots.getOrDefault(slot, "");
     }
 
+    // ——— GCD ———
+
     public synchronized boolean isGcdReady() {
         return gcdRemainingTicks <= 0;
     }
@@ -77,10 +90,10 @@ public final class ClientSkillData {
         return gcdRemainingTicks;
     }
 
+    // ——— 技能 CD ———
+
     public synchronized void setSkillCooldown(String skillId, int remainingTicks, int totalTicks) {
-        if (skillId == null || skillId.isBlank()) {
-            return;
-        }
+        if (skillId == null || skillId.isBlank()) return;
         skillCooldowns.put(skillId, new SkillCooldownSnapshot(Math.max(0, remainingTicks), Math.max(0, totalTicks)));
     }
 
@@ -96,37 +109,49 @@ public final class ClientSkillData {
         return getSkillCdRemaining(skillId) > 0;
     }
 
+    // ——— 蓝量 ———
+
+    public synchronized float getCurrentMana() {
+        return currentMana;
+    }
+
+    public synchronized float getMaxMana() {
+        return maxMana;
+    }
+
+    public synchronized float getManaPercent() {
+        return maxMana > 0 ? currentMana / maxMana : 0f;
+    }
+
+    // ——— Tick / 同步 ———
+
     public synchronized void tick() {
         if (gcdRemainingTicks > 0) {
             gcdRemainingTicks--;
         }
 
-        if (skillCooldowns.isEmpty()) {
-            return;
-        }
-
+        if (skillCooldowns.isEmpty()) return;
         for (Map.Entry<String, SkillCooldownSnapshot> entry : skillCooldowns.entrySet()) {
             SkillCooldownSnapshot current = entry.getValue();
-            if (current.remainingTicks() <= 0) {
-                continue;
-            }
+            if (current.remainingTicks() <= 0) continue;
             entry.setValue(new SkillCooldownSnapshot(current.remainingTicks() - 1, current.totalTicks()));
         }
     }
 
     public synchronized void applySnapshot(SkillRuntimeSnapshot snapshot) {
         clear();
-        if (snapshot == null) {
-            return;
-        }
+        if (snapshot == null) return;
 
         characterId = snapshot.activeCharacterId();
         gcdRemainingTicks = snapshot.gcdRemainingTicks();
         unlockedSkills.addAll(snapshot.unlockedSkills());
         equippedSkillSlots.putAll(snapshot.equippedSkillSlots());
         for (Map.Entry<String, SkillRuntimeSnapshot.SkillCooldown> entry : snapshot.skillCooldowns().entrySet()) {
-            skillCooldowns.put(entry.getKey(), new SkillCooldownSnapshot(entry.getValue().remainingTicks(), entry.getValue().totalTicks()));
+            skillCooldowns.put(entry.getKey(),
+                    new SkillCooldownSnapshot(entry.getValue().remainingTicks(), entry.getValue().totalTicks()));
         }
+        currentMana = snapshot.currentMana();
+        maxMana = snapshot.maxMana();
     }
 
     public synchronized void clear() {
@@ -135,6 +160,8 @@ public final class ClientSkillData {
         unlockedSkills.clear();
         equippedSkillSlots.clear();
         skillCooldowns.clear();
+        currentMana = 0f;
+        maxMana = 0f;
     }
 
     private record SkillCooldownSnapshot(int remainingTicks, int totalTicks) {

@@ -127,6 +127,12 @@ public class SkillButtonBridge {
         }
     }
 
+    /** 重置缓存状态（断开连接时调用） */
+    public static void reset() {
+        lastCharacterId = "";
+        lastUnlockedCount = 0;
+    }
+
     private static String getShortName(String skillId) {
         if (skillId == null || skillId.isEmpty()) return "Skill";
         int slash = skillId.lastIndexOf('/');
