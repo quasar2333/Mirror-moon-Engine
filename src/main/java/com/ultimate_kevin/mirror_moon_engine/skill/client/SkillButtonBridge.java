@@ -7,136 +7,129 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.util.Window;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * 技能按钮桥接器
+ * 1) 角色切换时自动为已解锁技能创建CustomButton
+ * 2) 每帧同步ClientSkillData的技能状态到CustomButton
+ */
 @Environment(EnvType.CLIENT)
-public final class SkillButtonBridge {
+public class SkillButtonBridge {
 
+    // 缓存上次同步时的角色ID和解锁技能数，避免每帧重复创建
     private static String lastCharacterId = "";
     private static int lastUnlockedCount = 0;
-    private static String lastSlotSignature = "";
 
-    private SkillButtonBridge() {
-    }
-
-    public static void reset() {
-        lastCharacterId = "";
-        lastUnlockedCount = -1;
-        lastSlotSignature = "";
-    }
-
+    /**
+     * 每帧调用，同步所有技能按钮的运行时状态
+     */
     public static void syncAll() {
         ClientSkillData data = ClientSkillData.getInstance();
-        if (!data.hasCharacter()) {
-            reset();
-            return;
-        }
+        if (!data.hasCharacter()) return;
 
-        String characterId = data.getCharacterId();
+        // 检测角色切换或解锁变化 → 自动创建/更新按钮
+        String charId = data.getCharacterId();
         int unlockedCount = data.getUnlockedSkills().size();
-        String slotSignature = buildSlotSignature(data);
-        if (!characterId.equals(lastCharacterId) || unlockedCount != lastUnlockedCount || !slotSignature.equals(lastSlotSignature)) {
-            lastCharacterId = characterId;
+        if (!charId.equals(lastCharacterId) || unlockedCount != lastUnlockedCount) {
+            lastCharacterId = charId;
             lastUnlockedCount = unlockedCount;
-            lastSlotSignature = slotSignature;
             ensureSkillButtons(data);
         }
 
-        for (CustomButton button : CustomButtonConfig.getInstance().buttons) {
-            if (!button.isSkillButton()) {
-                continue;
-            }
-            syncButton(button, data);
+        // 同步运行时状态
+        for (CustomButton btn : CustomButtonConfig.getInstance().buttons) {
+            if (!btn.isSkillButton()) continue;
+            syncButton(btn, data);
         }
     }
 
+    /**
+     * 确保每个技能槽位中的技能都有对应的CustomButton
+     */
     private static void ensureSkillButtons(ClientSkillData data) {
         List<CustomButton> buttons = CustomButtonConfig.getInstance().buttons;
         MinecraftClient client = MinecraftClient.getInstance();
         Window window = client.getWindow();
-        int screenWidth = window != null ? window.getScaledWidth() : 400;
-        int screenHeight = window != null ? window.getScaledHeight() : 300;
+        int screenW = window != null ? window.getScaledWidth() : 400;
+        int screenH = window != null ? window.getScaledHeight() : 300;
 
-        Set<String> existingSkillIds = new HashSet<>();
-        for (CustomButton button : buttons) {
-            if (button.isSkillButton()) {
-                existingSkillIds.add(button.skillId);
-            }
+        boolean changed = false;
+        int btnSize = 32;
+        int gap = 4;
+
+        // 收集所有已存在的技能按钮skillId
+        Set<String> existingSkillIds = new java.util.HashSet<>();
+        for (CustomButton btn : buttons) {
+            if (btn.isSkillButton()) existingSkillIds.add(btn.skillId);
         }
 
-        List<String> newSkillIds = new java.util.ArrayList<>();
+        // 遍历12个技能槽位，为没有按钮的技能创建按钮
+        java.util.List<String> newSkillIds = new java.util.ArrayList<>();
         for (int slot = 0; slot < 12; slot++) {
             String skillId = data.getSkillInSlot(slot);
-            if (skillId.isEmpty() || existingSkillIds.contains(skillId)) {
-                continue;
-            }
+            if (skillId.isEmpty()) continue;
+            if (existingSkillIds.contains(skillId)) continue;
             newSkillIds.add(skillId);
         }
 
-        if (newSkillIds.isEmpty()) {
-            return;
-        }
+        if (newSkillIds.isEmpty()) return;
 
-        int buttonSize = 32;
-        int gap = 4;
+        // 计算起始位置（屏幕底部居中排列）
+        // 统计当前已有技能按钮数
         int existingCount = (int) buttons.stream().filter(CustomButton::isSkillButton).count();
         int totalCount = existingCount + newSkillIds.size();
-        int totalWidth = totalCount * (buttonSize + gap) - gap;
-        int startX = (screenWidth - totalWidth) / 2;
-        int startY = screenHeight - buttonSize - 20;
+        int totalW = totalCount * (btnSize + gap) - gap;
+        int startX = (screenW - totalW) / 2;
+        int startY = screenH - btnSize - 20;
 
-        int index = existingCount;
+        int idx = existingCount;
         for (String skillId : newSkillIds) {
-            CustomButton button = new CustomButton();
-            button.skillId = skillId;
-            button.displayName = getShortName(skillId);
-            button.x = startX + index * (buttonSize + gap);
-            button.y = startY;
-            button.size = buttonSize;
-            button.command = "";
-            button.color = 0xAA1A1A2E;
-            button.hoverColor = 0xCC2A2A4E;
-            buttons.add(button);
-            index++;
+            CustomButton btn = new CustomButton();
+            btn.skillId = skillId;
+            btn.displayName = getShortName(skillId);
+            btn.x = startX + idx * (btnSize + gap);
+            btn.y = startY;
+            btn.size = btnSize;
+            btn.color = 0xAA1a1a2e;
+            btn.hoverColor = 0xCC2a2a4e;
+            buttons.add(btn);
+            idx++;
+            changed = true;
         }
 
-        CustomButtonConfig.save();
+        if (changed) {
+            CustomButtonConfig.save();
+        }
     }
 
-    private static void syncButton(CustomButton button, ClientSkillData data) {
-        String skillId = button.skillId;
+    private static void syncButton(CustomButton btn, ClientSkillData data) {
+        String skillId = btn.skillId;
 
-        button.setSkillUnlocked(data.isSkillUnlocked(skillId));
-        button.setSkillGcdReady(data.isGcdReady());
+        // 解锁状态
+        btn.setSkillUnlocked(data.isSkillUnlocked(skillId));
 
-        int remainingTicks = data.getSkillCdRemaining(skillId);
-        int totalTicks = data.getSkillCdTotal(skillId);
-        boolean onCooldown = remainingTicks > 0;
-        button.setSkillOnCooldown(onCooldown);
-        if (onCooldown && totalTicks > 0) {
-            button.setSkillCooldownProgress((float) remainingTicks / totalTicks);
-            button.setSkillCooldownSeconds(remainingTicks / 20.0f);
+        // GCD状态
+        btn.setSkillGcdReady(data.isGcdReady());
+
+        // 技能独立CD
+        int cdRemaining = data.getSkillCdRemaining(skillId);
+        int cdTotal = data.getSkillCdTotal(skillId);
+        boolean onCd = cdRemaining > 0;
+        btn.setSkillOnCooldown(onCd);
+        if (onCd && cdTotal > 0) {
+            btn.setSkillCooldownProgress((float) cdRemaining / cdTotal);
+            btn.setSkillCooldownSeconds(cdRemaining / 20.0f);
         } else {
-            button.setSkillCooldownProgress(0.0f);
-            button.setSkillCooldownSeconds(0.0f);
+            btn.setSkillCooldownProgress(0f);
+            btn.setSkillCooldownSeconds(0f);
         }
     }
 
     private static String getShortName(String skillId) {
-        if (skillId == null || skillId.isBlank()) {
-            return "Skill";
-        }
-        int separator = Math.max(skillId.lastIndexOf('/'), skillId.lastIndexOf(':'));
-        return separator >= 0 ? skillId.substring(separator + 1) : skillId;
-    }
-
-    private static String buildSlotSignature(ClientSkillData data) {
-        StringBuilder builder = new StringBuilder();
-        for (int slot = 0; slot < 12; slot++) {
-            builder.append(slot).append('=').append(data.getSkillInSlot(slot)).append(';');
-        }
-        return builder.toString();
+        if (skillId == null || skillId.isEmpty()) return "Skill";
+        int slash = skillId.lastIndexOf('/');
+        return slash >= 0 ? skillId.substring(slash + 1) : skillId;
     }
 }
