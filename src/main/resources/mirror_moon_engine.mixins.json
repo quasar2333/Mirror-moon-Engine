@@ -34,7 +34,7 @@
 
   ],
   "server": [
-    "server.PlayerEntityMixin"
+    "server.ServerPlayerEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
