@@ -1,9 +1,10 @@
-# Mirror Moon Skill Engine — 技能系统设计规格书 v3
+# Mirror Moon Skill Engine — 技能系统设计规格书 v3.1
 
-> **状态**: 基础设施先行版
+> **状态**: 基础设施先行版 + 子系统数据协议补完
 > **创建日期**: 2026-03-22
 > **最后更新**: 2026-03-23
 > **目标**: 将当前项目正式定义为“技能战斗底座”，以现有俯视角、输入接管、自由按钮 HUD、索敌/锁定能力为基础，落地一套服务于技能系统的完整工程规格。
+> **v3.1 新增**: 4.30-4.39 补充了 MELEE_SLASH 原型字段、Buff 完整数据协议、角色成长曲线协议、资源条协议、加速值阈值段协议、韧性与控制计算、技能树画布交互规格、角色编辑流程图、视觉载体自定义规格、原版属性映射细则。
 
 ---
 
@@ -971,6 +972,640 @@ final_damage =
 - `COMMAND_SKILL` 只使用白名单变量
 - 原型专属字段与 `base_archetype` 一致
 - 资源消耗、射程、命中数等字段在合法范围
+
+### 4.30 `MELEE_SLASH` 原型字段规范
+
+`MELEE_SLASH` 用于近战斩击、扇形挥砍、前方多段斩、横扫、回旋斩等近战物理攻击技能。
+
+最少字段建议：
+
+| 字段 | 作用 |
+|------|------|
+| `shape` | `ARC / CONE / LINE / CIRCLE` |
+| `arc_angle` | 扇形角度（`ARC` / `CONE` 时生效） |
+| `sweep_range` | 挥砍范围（水平距离） |
+| `vertical_range` | 垂直命中范围 |
+| `hit_timing_ticks` | 命中判定发生的 tick 时机 |
+| `multi_hit_count` | 多段斩击数（默认 1） |
+| `multi_hit_interval` | 多段之间的间隔 |
+| `max_hit_targets` | 命中上限 |
+| `knockback_strength` | 默认击退强度 |
+| `carrier` | 视觉载体定义（挥砍拖尾、武器残影等） |
+
+建议结构：
+
+```json
+{
+  "base_archetype": "MELEE_SLASH",
+  "melee_payload": {
+    "shape": "ARC",
+    "arc_angle": 120,
+    "sweep_range": 3.5,
+    "vertical_range": 2.0,
+    "hit_timing_ticks": 4,
+    "multi_hit_count": 1,
+    "multi_hit_interval": 0,
+    "max_hit_targets": 5,
+    "knockback_strength": 0.4,
+    "carrier": {
+      "carrier_type": "SWING_TRAIL",
+      "trail_texture": "mm:melee/sword_sweep_a",
+      "trail_color": "#FFD700",
+      "trail_lifetime_ticks": 6
+    }
+  }
+}
+```
+
+### 4.31 Buff 系统完整数据协议
+
+Buff 系统是技能效果、状态控制、连招触发和被动能力的核心载体。每个 Buff 都必须有统一的定义格式，以支持编辑器配置、运行时结算和网络同步。
+
+#### 4.31.1 Buff 定义协议
+
+每个 Buff 至少包含以下字段：
+
+| 字段 | 作用 |
+|------|------|
+| `id` | Buff 稳定标识 |
+| `name` | 显示名 |
+| `description` | 文本说明 |
+| `icon` | 图标资源 |
+| `category` | `BUFF / DEBUFF / HIDDEN / SYSTEM` |
+| `duration_ticks` | 默认持续时间（-1 为永久） |
+| `max_stacks` | 最大堆叠层数 |
+| `stack_rule` | 堆叠规则 |
+| `tick_interval` | DOT/HOT 结算间隔 |
+| `dispel_tags` | 可被哪些驱散标签移除 |
+| `exclusion_group` | 互斥组标识 |
+| `effects` | 生效效果列表 |
+| `visible` | 是否在 HUD 显示 |
+| `priority` | 同互斥组内的优先级 |
+
+#### 4.31.2 堆叠规则
+
+`stack_rule` 定义 Buff 重复施加时的行为：
+
+| 堆叠规则 | 说明 |
+|----------|------|
+| `REFRESH_DURATION` | 刷新持续时间，层数不变 |
+| `ADD_STACK` | 增加一层，持续时间刷新 |
+| `ADD_STACK_INDEPENDENT` | 增加一层，每层独立计时 |
+| `REPLACE` | 覆盖替换 |
+| `IGNORE` | 已存在则不叠加 |
+| `EXTEND_DURATION` | 延长现有持续时间 |
+
+#### 4.31.3 Buff 效果类型
+
+每个 Buff 可包含一个或多个效果模块：
+
+| 效果 | 说明 |
+|------|------|
+| `modify_attribute` | 修改属性值（百分比或固定值） |
+| `dot` | 持续伤害，受加速影响跳频 |
+| `hot` | 持续治疗，受加速影响跳频 |
+| `control` | 眩晕 / 沉默 / 缴械 / 定身 / 减速 等 |
+| `immunity` | 免疫指定控制类型或伤害类型 |
+| `grant_combo_tag` | 添加连招标记 |
+| `modify_cooldown` | 减少或重置某技能 CD |
+| `on_hit_trigger` | 受击时触发额外效果 |
+| `on_cast_trigger` | 施法时触发额外效果 |
+| `damage_shield` | 吸收伤害 |
+
+#### 4.31.4 驱散与互斥规则
+
+- 每个 Buff 可携带零个或多个 `dispel_tags`（如 `magic`, `poison`, `curse`）
+- 驱散技能通过标签匹配来决定能移除哪些 Buff
+- `exclusion_group` 用于定义互斥：同一互斥组内只保留优先级最高的 Buff
+- 若优先级相同，后施加的覆盖先施加的
+
+建议结构：
+
+```json
+{
+  "id": "mm:burning",
+  "name": "燃烧",
+  "category": "DEBUFF",
+  "duration_ticks": 100,
+  "max_stacks": 3,
+  "stack_rule": "ADD_STACK",
+  "tick_interval": 20,
+  "dispel_tags": ["magic", "fire"],
+  "exclusion_group": null,
+  "visible": true,
+  "priority": 0,
+  "effects": [
+    {
+      "type": "dot",
+      "damage_type": "SPELL",
+      "base_value": 5,
+      "spell_coeff": 0.1,
+      "affected_by_haste": true,
+      "per_stack": true
+    }
+  ]
+}
+```
+
+#### 4.31.5 DOT / HOT 与加速的交互
+
+- 当 Buff 的 `tick_interval` 标记为 `affected_by_haste: true` 时，该 Buff 的跳频受施法者加速值影响
+- 加速通过阈值减少 `tick_interval`，但不低于设定下限（默认 10 tick）
+- 跳频加快时总持续时间不变，意味着总跳数增加
+- 跳频加快的计算方式应与 GCD 减少共用同一套阈值表
+
+### 4.32 角色成长曲线数据协议
+
+角色属性、生命值、蓝量、速度等数值要支持随等级自定义成长，成长曲线必须有统一的数据协议。
+
+#### 4.32.1 成长曲线类型
+
+| 类型 | 说明 |
+|------|------|
+| `LINEAR` | 线性增长：`base + per_level * level` |
+| `EXPONENTIAL` | 指数增长：`base * (1 + growth_rate) ^ level` |
+| `PIECEWISE_LINEAR` | 分段线性：在指定等级区间使用不同斜率 |
+| `CUSTOM_TABLE` | 自定义点表：直接指定每级精确值 |
+| `POLYNOMIAL` | 多项式：`a * level^2 + b * level + c` |
+
+#### 4.32.2 成长曲线定义结构
+
+```json
+{
+  "curve_type": "PIECEWISE_LINEAR",
+  "base_value": 100,
+  "segments": [
+    { "from_level": 1, "to_level": 20, "per_level": 10 },
+    { "from_level": 21, "to_level": 50, "per_level": 15 },
+    { "from_level": 51, "to_level": 80, "per_level": 8 }
+  ]
+}
+```
+
+或自定义点表：
+
+```json
+{
+  "curve_type": "CUSTOM_TABLE",
+  "values": {
+    "1": 100,
+    "10": 250,
+    "20": 500,
+    "30": 800,
+    "50": 1500
+  },
+  "interpolation": "LINEAR"
+}
+```
+
+#### 4.32.3 角色定义中的成长配置
+
+每个 `RoleDefinition` 中的成长字段建议结构为：
+
+```json
+{
+  "growth": {
+    "max_health": { "curve_type": "LINEAR", "base_value": 200, "per_level": 15 },
+    "max_mana": { "curve_type": "LINEAR", "base_value": 100, "per_level": 8 },
+    "move_speed": { "curve_type": "LINEAR", "base_value": 0.1, "per_level": 0.001 },
+    "constitution": { "curve_type": "PIECEWISE_LINEAR", "base_value": 10, "segments": [] },
+    "strength": { "curve_type": "LINEAR", "base_value": 5, "per_level": 2 },
+    "agility": { "curve_type": "LINEAR", "base_value": 5, "per_level": 1 },
+    "intelligence": { "curve_type": "LINEAR", "base_value": 5, "per_level": 2 },
+    "spirit": { "curve_type": "LINEAR", "base_value": 5, "per_level": 1 },
+    "health_regen": { "curve_type": "LINEAR", "base_value": 1.0, "per_level": 0.2 },
+    "mana_regen": { "curve_type": "LINEAR", "base_value": 2.0, "per_level": 0.3 }
+  }
+}
+```
+
+#### 4.32.4 属性从一级到二级的派生公式协议
+
+一级属性到二级战斗属性的派生映射也应可自定义。建议结构：
+
+```json
+{
+  "attribute_derivation": {
+    "attack_power": {
+      "sources": [
+        { "from": "strength", "ratio": 1.5 }
+      ],
+      "flat_bonus": 0
+    },
+    "spell_power": {
+      "sources": [
+        { "from": "intelligence", "ratio": 1.8 }
+      ],
+      "flat_bonus": 0
+    },
+    "critical_rate": {
+      "sources": [
+        { "from": "agility", "ratio": 0.15 },
+        { "from": "spirit", "ratio": 0.1 }
+      ],
+      "flat_bonus": 5.0,
+      "cap": 100.0
+    },
+    "defense_break": {
+      "sources": [
+        { "from": "strength", "ratio": 0.5 },
+        { "from": "intelligence", "ratio": 0.5 }
+      ],
+      "flat_bonus": 0
+    }
+  }
+}
+```
+
+### 4.33 能量与资源条完整数据协议
+
+每个角色可拥有一条主资源和零到一条副资源。资源条需要统一的定义格式以支持 HUD 显示、消耗结算和编辑器配置。
+
+#### 4.33.1 资源定义结构
+
+```json
+{
+  "resources": [
+    {
+      "resource_id": "mana",
+      "name": "灵力",
+      "category": "PRIMARY",
+      "max_value": 100,
+      "initial_value": 100,
+      "regen_mode": "TICK",
+      "regen_rate": 2.0,
+      "regen_interval_ticks": 20,
+      "regen_in_combat": true,
+      "decay_mode": "NONE",
+      "hud": {
+        "bar_color": "#3399FF",
+        "bar_bg_color": "#1A1A2E",
+        "bar_border_color": "#5577CC",
+        "position": "BELOW_HEALTH",
+        "show_number": true,
+        "show_max": true
+      }
+    },
+    {
+      "resource_id": "sword_intent",
+      "name": "剑意",
+      "category": "SECONDARY",
+      "max_value": 5,
+      "initial_value": 0,
+      "regen_mode": "NONE",
+      "decay_mode": "TIMEOUT",
+      "decay_timeout_ticks": 200,
+      "decay_rate": 1,
+      "hud": {
+        "bar_color": "#FFD700",
+        "bar_bg_color": "#2A2A1A",
+        "bar_border_color": "#AA8800",
+        "position": "BELOW_MANA",
+        "show_number": true,
+        "show_max": true,
+        "display_style": "SEGMENTED"
+      }
+    }
+  ]
+}
+```
+
+#### 4.33.2 资源恢复模式
+
+| 模式 | 说明 |
+|------|------|
+| `TICK` | 按固定间隔恢复固定值 |
+| `PERCENT` | 按固定间隔恢复百分比上限 |
+| `ON_HIT` | 命中敌方时恢复 |
+| `ON_KILL` | 击杀时恢复 |
+| `ON_CAST` | 施法时由技能效果恢复 |
+| `NONE` | 不自动恢复，完全由技能和效果驱动 |
+
+#### 4.33.3 资源衰减模式
+
+| 模式 | 说明 |
+|------|------|
+| `NONE` | 不衰减 |
+| `TIMEOUT` | 超过指定时间未获取则逐步衰减 |
+| `CONSTANT` | 持续线性衰减 |
+| `OUT_OF_COMBAT` | 脱战后衰减至初始值 |
+
+#### 4.33.4 HUD 显示样式
+
+| 样式 | 说明 |
+|------|------|
+| `CONTINUOUS` | 连续条（适合蓝量等大上限资源） |
+| `SEGMENTED` | 分段格（适合 5 格、10 格等小上限资源） |
+| `STACKED_ICONS` | 图标堆叠（适合特殊资源如符印） |
+
+### 4.34 加速值阈值段数据协议
+
+加速值通过阈值分档控制 GCD 和 DOT/HOT 跳频，而不是线性无限压缩。
+
+#### 4.34.1 阈值段定义
+
+```json
+{
+  "haste_thresholds": [
+    {
+      "threshold_value": 0,
+      "gcd_reduction_ticks": 0,
+      "dot_interval_reduction_ticks": 0,
+      "label": "无加速"
+    },
+    {
+      "threshold_value": 250,
+      "gcd_reduction_ticks": 1,
+      "dot_interval_reduction_ticks": 1,
+      "label": "一段加速"
+    },
+    {
+      "threshold_value": 500,
+      "gcd_reduction_ticks": 2,
+      "dot_interval_reduction_ticks": 2,
+      "label": "二段加速"
+    },
+    {
+      "threshold_value": 875,
+      "gcd_reduction_ticks": 3,
+      "dot_interval_reduction_ticks": 3,
+      "label": "三段加速"
+    },
+    {
+      "threshold_value": 1400,
+      "gcd_reduction_ticks": 4,
+      "dot_interval_reduction_ticks": 4,
+      "label": "四段加速"
+    }
+  ],
+  "base_gcd_ticks": 30,
+  "min_gcd_ticks": 20,
+  "lightfoot_gcd_affected": false,
+  "cast_time_affected": false,
+  "cast_time_affected_configurable": true
+}
+```
+
+#### 4.34.2 加速的作用域
+
+| 作用对象 | 默认是否受加速影响 | 可配置 |
+|----------|-------------------|--------|
+| 普通 GCD | ✅ 是 | 否（固定受影响） |
+| 轻功 GCD | ❌ 否 | 否（固定不受影响） |
+| DOT tick_interval | ✅ 是（需标记 `affected_by_haste`） | 是 |
+| HOT tick_interval | ✅ 是（需标记 `affected_by_haste`） | 是 |
+| 通道技能 tick_interval | ✅ 是 | 是 |
+| 正读条施法时间 | ❌ 否（默认） | 是（可在技能定义中开启） |
+
+#### 4.34.3 运行时计算
+
+实际 GCD = `max(base_gcd_ticks - 当前阈值段对应的 gcd_reduction_ticks, min_gcd_ticks)`
+
+实际 DOT interval = `max(base_tick_interval - 当前阈值段对应的 dot_interval_reduction_ticks, min_tick_interval)`
+
+### 4.35 韧性与控制时长计算协议
+
+韧性用于减少减速、眩晕等控制效果的持续时间。需要一套明确的计算结构。
+
+#### 4.35.1 控制效果分类
+
+| 控制类型 | 是否受韧性减免 | 说明 |
+|----------|---------------|------|
+| `STUN` | ✅ 是 | 眩晕 |
+| `SLOW` | ✅ 是 | 减速 |
+| `ROOT` | ✅ 是 | 定身 |
+| `SILENCE` | ✅ 是 | 沉默 |
+| `DISARM` | ✅ 是 | 缴械 |
+| `KNOCKBACK` | ❌ 否 | 击退（位移型控制） |
+| `KNOCKDOWN` | ❌ 否 | 击倒（位移型控制） |
+| `FEAR` | ✅ 是 | 恐惧 |
+| `CHARM` | ✅ 是 | 魅惑 |
+
+#### 4.35.2 韧性减免公式
+
+建议公式结构：
+
+```text
+effective_control_duration =
+  base_duration * max(1.0 - tenacity_reduction_rate, min_duration_rate)
+
+tenacity_reduction_rate =
+  tenacity_value / (tenacity_value + tenacity_constant)
+```
+
+其中：
+
+- `tenacity_value`：玩家当前韧性值
+- `tenacity_constant`：阻尼常数（决定韧性收益递减速度，建议默认 1000）
+- `min_duration_rate`：控制效果最短持续比例（建议默认 0.3，即最多减免 70%）
+
+#### 4.35.3 击倒/击退的特殊处理
+
+击倒和击退属于位移型控制，不受韧性减免持续时间。其规则为：
+
+- 击退距离和击倒持续时间固定，不受韧性影响
+- 可被免疫控制类 Buff 抵消（如免疫所有控制）
+- 可被特定免疫击退/击倒的 Buff 单独抵消
+
+### 4.36 技能树画布交互规格
+
+技能树编辑器的画布是整个角色自定义流程中最关键的交互界面之一。本节给出画布的具体交互规格。
+
+#### 4.36.1 画布基础操作
+
+| 操作 | 触发方式 | 说明 |
+|------|----------|------|
+| 平移画布 | 鼠标中键拖拽 / 空格+左键拖拽 | 移动视口位置 |
+| 缩放画布 | 滚轮 | 支持 50%~200% 缩放范围 |
+| 创建节点 | 右键菜单 → 新建节点 | 在鼠标位置创建空节点 |
+| 选中节点 | 左键点击节点 | 选中后右侧面板显示属性 |
+| 移动节点 | 左键拖拽节点 | 自由摆放位置 |
+| 创建连线 | 从节点输出端口拖向另一节点 | 定义前置关系 |
+| 删除节点 | 选中后按 Delete / 右键菜单 | 同时清除相关连线 |
+| 删除连线 | 选中连线后按 Delete / 右键菜单 | 仅删除连线 |
+| 框选多个节点 | 左键拖拽空白区域 | 批量选中 |
+| 批量移动 | 拖拽框选区域 | 保持相对位置 |
+
+#### 4.36.2 节点状态显示
+
+画布上的节点应显示以下状态：
+
+| 状态 | 视觉表现 |
+|------|----------|
+| 空节点（未绑定技能） | 灰色虚线框 |
+| 已绑定技能 | 显示技能图标和名称 |
+| 根节点（无前置） | 特殊边框标记 |
+| 存在校验错误 | 红色边框 + 警告图标 |
+| 被选中 | 高亮边框 + 属性面板同步 |
+
+#### 4.36.3 连线语义
+
+- 连线方向代表解锁顺序：A → B 意味着解锁 B 需要先解锁 A
+- 一个节点可以有多个前置（AND 逻辑，需要全部前置已解锁）
+- 支持 OR 逻辑的前置分组（需要在节点属性面板中配置）
+- 连线显示箭头方向
+- 不允许循环依赖（保存时校验）
+
+#### 4.36.4 右侧属性面板
+
+选中节点后，右侧面板至少显示：
+
+- 节点名称（可编辑）
+- 节点位置坐标
+- 绑定技能选择器（从技能库选取）
+- 前置节点列表（自动填充，显示连线来源）
+- 解锁条件编辑：
+  - 最低等级
+  - 所需经验
+  - 所需技能点
+  - 自定义条件（条件模块列表）
+- 跳转到技能编辑器（直接编辑该角色对此技能的覆写版本）
+
+### 4.37 角色编辑完整流程图
+
+```mermaid
+stateDiagram-v2
+    [*] --> RoleList: 打开模组主UI
+
+    RoleList --> CreateRole: 点击"创建角色"
+    RoleList --> EditRole: 选中已有角色
+    RoleList --> DeleteRole: 删除角色
+    RoleList --> DuplicateRole: 复制角色
+
+    CreateRole --> BasicInfo: 进入基础信息页
+
+    state EditRole {
+        BasicInfo --> AttributeGrowth: 切换到属性与成长页
+        AttributeGrowth --> ResourceConfig: 切换到资源与HUD页
+        ResourceConfig --> SkillTreeCanvas: 切换到技能树画布
+        SkillTreeCanvas --> SkillEditor: 点击节点 → 跳转技能编辑
+        SkillEditor --> SkillTreeCanvas: 返回画布
+
+        BasicInfo --> BasicInfo: 编辑名称/描述/图标
+        AttributeGrowth --> AttributeGrowth: 编辑成长曲线
+        ResourceConfig --> ResourceConfig: 编辑蓝条/副资源
+    }
+
+    state SkillTreeCanvas {
+        [*] --> CanvasIdle
+        CanvasIdle --> CreateNode: 右键新建节点
+        CanvasIdle --> SelectNode: 左键点击节点
+        CreateNode --> CanvasIdle: 节点创建完成
+        SelectNode --> EditNodeProps: 右侧面板编辑
+        SelectNode --> DragNode: 拖拽移动节点
+        SelectNode --> DrawConnection: 从端口拖出连线
+        EditNodeProps --> BindSkill: 从技能库选取技能
+        BindSkill --> EditNodeProps: 绑定完成
+        DrawConnection --> CanvasIdle: 连线完成
+        DragNode --> CanvasIdle: 释放鼠标
+    }
+
+    EditRole --> SaveRole: 保存角色定义
+    SaveRole --> ValidationCheck: 校验
+    ValidationCheck --> RoleList: 校验通过，返回列表
+    ValidationCheck --> EditRole: 校验失败，显示错误
+```
+
+### 4.38 视觉载体自定义规格
+
+你提到的"远程攻击实体的模型可以自定义导入"、"激光就是一根柱子"这些想法，本质上是要求视觉载体层支持完整的自定义流程。
+
+#### 4.38.1 视觉载体类型枚举
+
+| 载体类型 | 适用场景 | 说明 |
+|----------|----------|------|
+| `PARTICLE_ONLY` | 简单粒子效果 | 仅使用粒子系统表现，不创建实体 |
+| `BUILTIN_MODEL` | 内置预制模型 | 使用模组提供的预制模型库 |
+| `CUSTOM_MODEL` | 自定义模型 | 引用外部模型资源 |
+| `SWING_TRAIL` | 挥砍拖尾 | 近战斩击的弧形拖尾 |
+| `BEAM_VOLUME` | 光柱/射线体积 | 激光类技能的柱状渲染 |
+| `GROUND_DECAL` | 地面法阵/圈 | 贴地纹理投影 |
+| `ANIMATED_ENTITY` | 带动画的实体 | 需要 GeckoLib 或类似系统 |
+
+#### 4.38.2 载体行为参数
+
+不论载体类型，都可附加以下通用行为参数：
+
+```json
+{
+  "carrier": {
+    "carrier_type": "CUSTOM_MODEL",
+    "model_id": "mm:projectile/dragon_breath",
+    "animation_profile": "spiral_expand",
+    "scale_curve": {
+      "type": "distance_based",
+      "start_scale": 0.5,
+      "end_scale": 2.0,
+      "distance_for_full_scale": 15
+    },
+    "rotation_curve": {
+      "type": "constant_spin",
+      "degrees_per_tick": 15
+    },
+    "color_curve": {
+      "type": "gradient",
+      "start_color": "#FF6600",
+      "end_color": "#FF0000",
+      "transition_ticks": 20
+    },
+    "trail_effect": "mm:vfx/fire_trail",
+    "impact_effect": "mm:vfx/explosion_small",
+    "sound_on_launch": "mm:sounds/fire_cast",
+    "sound_on_impact": "mm:sounds/fire_hit"
+  }
+}
+```
+
+#### 4.38.3 飞行物体积随距离变化
+
+你特别提到"随着飞行距离增加体积逐渐变大"这个需求。`scale_curve` 字段正是为此服务的：
+
+| 缩放曲线类型 | 说明 |
+|-------------|------|
+| `CONSTANT` | 固定大小 |
+| `DISTANCE_LINEAR` | 随飞行距离线性增大 |
+| `DISTANCE_EASE_IN` | 缓入增大 |
+| `DISTANCE_EASE_OUT` | 缓出增大 |
+| `TIME_BASED` | 按存在时间变化 |
+| `CUSTOM_KEYFRAMES` | 自定义关键帧 |
+
+#### 4.38.4 V1 与后续的分界
+
+- V1 支持 `PARTICLE_ONLY`、`BUILTIN_MODEL`、`SWING_TRAIL`、`BEAM_VOLUME`、`GROUND_DECAL`
+- `CUSTOM_MODEL` 和 `ANIMATED_ENTITY` 需要模型加载管线和资源包机制，标记为 V2 方向
+- 当引入 GeckoLib 或其他动画系统后，通过适配层挂接到载体协议，无需改动技能定义结构
+
+### 4.39 原版属性映射细则
+
+角色属性与 Minecraft 原版属性之间的映射必须精确定义，否则会出现"角色面板显示一个数值、实际战斗表现是另一个数值"的不一致问题。
+
+#### 4.39.1 映射表
+
+| 角色属性 | 原版属性 | 映射方式 |
+|----------|----------|----------|
+| `max_health` | `minecraft:generic.max_health` | 直接写入，角色切换时同步 |
+| `move_speed` | `minecraft:generic.movement_speed` | 通过 AttributeModifier 叠加 |
+| `attack_power` | `minecraft:generic.attack_damage` | 仅作为 HUD 显示参考，不用于技能伤害计算 |
+| `defense` | `minecraft:generic.armor` | 可选映射，技能系统有独立防御计算 |
+| `knockback_resistance` | `minecraft:generic.knockback_resistance` | 通过韧性部分映射 |
+
+#### 4.39.2 映射规则
+
+- 角色系统通过 `AttributeModifier` 管理原版属性，而不是直接 `setBaseValue`
+- 使用固定的 modifier UUID 标识技能系统的修改，防止与其他模组冲突
+- 角色切换时，先清除旧角色的所有 modifier，再应用新角色的
+- 蓝量、副资源等非原版属性走独立系统，不映射到原版属性槽
+- 原版盔甲、药水、附魔对属性的影响仍然有效，与角色属性叠加计算
+
+#### 4.39.3 生命值同步策略
+
+原版生命值和角色生命值的关系需要明确：
+
+- `max_health` 通过原版属性系统正式设置
+- `current_health` 等于原版 `getHealth()`
+- 技能伤害走自定义伤害计算后，通过正式 `DamageSource` 链路作用于实体
+- 治疗走 `heal()` 或自定义恢复逻辑
+- HUD 生命条可以同时显示角色层面的数值和原版生命值，两者应保持一致
 
 ---
 
