@@ -2,20 +2,20 @@ package com.ultimate_kevin.mirror_moon_engine;
 
 
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientSkillData;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillButtonBridge;
+import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
-
-import java.util.ArrayList;
-import java.util.function.Consumer;
 
 @Environment(EnvType.CLIENT)
 public class ClientInit implements ClientModInitializer {
@@ -39,6 +39,7 @@ public class ClientInit implements ClientModInitializer {
     public void onInitializeClient() {
         instance = this;
         Config.GSON.load();
+        SkillStateSyncS2CPacket.registerClientReceiver();
 
         // F4 - 切换俯视角模式
         KeyBindingHelper.registerKeyBinding(toggleBinding = new KeyBinding(
@@ -91,7 +92,11 @@ public class ClientInit implements ClientModInitializer {
         // Load custom button config
         com.ultimate_kevin.mirror_moon_engine.button.CustomButtonConfig.load();
 
-        // Client side stuff
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            ClientSkillData.getInstance().clear();
+            SkillButtonBridge.reset();
+        });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> SkillButtonBridge.syncAll());
 
 
 

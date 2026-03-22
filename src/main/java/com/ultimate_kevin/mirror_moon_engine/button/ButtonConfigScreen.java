@@ -61,6 +61,7 @@ public class ButtonConfigScreen extends Screen {
         );
         this.commandField.setMaxLength(256);
         this.commandField.setText(button.command);
+        this.commandField.setEditable(!button.isSkillButton());
         this.addDrawableChild(this.commandField);
         
         // Cooldown field
@@ -207,6 +208,10 @@ public class ButtonConfigScreen extends Screen {
         
         // Title
         context.drawCenteredTextWithShadow(this.textRenderer, this.title, centerX, 15, 0xFFFFFF);
+        Text modeText = button.isSkillButton()
+                ? Text.literal("Mode: Skill (" + button.skillId + ")")
+                : Text.literal("Mode: Command");
+        context.drawCenteredTextWithShadow(this.textRenderer, modeText, centerX, 27, button.isSkillButton() ? 0xFF80FFD0 : 0xFFAAAAAA);
         
         // Field labels (drawn above fields)
         context.drawTextWithShadow(this.textRenderer, 
@@ -214,7 +219,7 @@ public class ButtonConfigScreen extends Screen {
             centerX - 100, startY - 11, 0xAAAAAA);
         
         context.drawTextWithShadow(this.textRenderer, 
-            Text.translatable("mirror_moon_engine.button.config.command"), 
+            button.isSkillButton() ? Text.literal("Command (ignored for skill button)") : Text.translatable("mirror_moon_engine.button.config.command"),
             centerX - 100, startY + rowHeight - 11, 0xAAAAAA);
         
         context.drawTextWithShadow(this.textRenderer, 

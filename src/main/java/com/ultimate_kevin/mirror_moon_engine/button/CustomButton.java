@@ -26,6 +26,9 @@ public class CustomButton {
     
     @SerialEntry
     public String command = "/say Hello";  // Command to execute (without leading /)
+
+    @SerialEntry
+    public String skillId = "";  // Skill binding for skill-mode buttons
     
     @SerialEntry
     public int cooldownTicks = 20;  // Cooldown in game ticks (20 = 1 second)
@@ -48,6 +51,11 @@ public class CustomButton {
     // Runtime state (not serialized)
     private transient long lastUsedTime = 0;
     private transient boolean isDragging = false;
+    private transient boolean skillUnlocked = true;
+    private transient boolean skillGcdReady = true;
+    private transient boolean skillOnCooldown = false;
+    private transient float skillCooldownProgress = 0.0f;
+    private transient float skillCooldownSeconds = 0.0f;
     
     public CustomButton() {
         this.id = generateId();
@@ -74,6 +82,9 @@ public class CustomButton {
      * Check if the button is on cooldown
      */
     public boolean isOnCooldown() {
+        if (isSkillButton()) {
+            return skillOnCooldown;
+        }
         if (cooldownTicks <= 0) return false;
         long currentTime = System.currentTimeMillis();
         long cooldownMs = cooldownTicks * 50L; // 50ms per tick
@@ -84,6 +95,9 @@ public class CustomButton {
      * Get remaining cooldown progress (0.0 to 1.0)
      */
     public float getCooldownProgress() {
+        if (isSkillButton()) {
+            return skillOnCooldown ? skillCooldownProgress : 0.0f;
+        }
         if (cooldownTicks <= 0) return 0;
         long currentTime = System.currentTimeMillis();
         long cooldownMs = cooldownTicks * 50L;
@@ -96,6 +110,9 @@ public class CustomButton {
      * Get remaining cooldown time in seconds (for display)
      */
     public float getRemainingCooldownSeconds() {
+        if (isSkillButton()) {
+            return skillOnCooldown ? skillCooldownSeconds : 0.0f;
+        }
         if (cooldownTicks <= 0) return 0;
         long currentTime = System.currentTimeMillis();
         long cooldownMs = cooldownTicks * 50L;
@@ -108,6 +125,9 @@ public class CustomButton {
      * Mark the button as used (start cooldown)
      */
     public void markUsed() {
+        if (isSkillButton()) {
+            return;
+        }
         lastUsedTime = System.currentTimeMillis();
     }
     
@@ -115,8 +135,43 @@ public class CustomButton {
      * Get the command to execute (removes leading / if present)
      */
     public String getExecutableCommand() {
+        if (isSkillButton()) {
+            return null;
+        }
         if (command == null || command.isEmpty()) return null;
         return command.startsWith("/") ? command.substring(1) : command;
+    }
+
+    public boolean isSkillButton() {
+        return skillId != null && !skillId.isBlank();
+    }
+
+    public boolean isSkillUnlocked() {
+        return skillUnlocked;
+    }
+
+    public void setSkillUnlocked(boolean skillUnlocked) {
+        this.skillUnlocked = skillUnlocked;
+    }
+
+    public boolean isSkillGcdReady() {
+        return skillGcdReady;
+    }
+
+    public void setSkillGcdReady(boolean skillGcdReady) {
+        this.skillGcdReady = skillGcdReady;
+    }
+
+    public void setSkillOnCooldown(boolean skillOnCooldown) {
+        this.skillOnCooldown = skillOnCooldown;
+    }
+
+    public void setSkillCooldownProgress(float skillCooldownProgress) {
+        this.skillCooldownProgress = Math.max(0.0f, Math.min(skillCooldownProgress, 1.0f));
+    }
+
+    public void setSkillCooldownSeconds(float skillCooldownSeconds) {
+        this.skillCooldownSeconds = Math.max(0.0f, skillCooldownSeconds);
     }
     
     public boolean isDragging() {
@@ -137,6 +192,7 @@ public class CustomButton {
         copy.y = this.y + 20;
         copy.size = this.size;
         copy.command = this.command;
+        copy.skillId = this.skillId;
         copy.cooldownTicks = this.cooldownTicks;
         copy.color = this.color;
         copy.hoverColor = this.hoverColor;

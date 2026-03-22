@@ -15,11 +15,11 @@
   "icon": "assets/mirror_moon_engine/icon.png",
   "environment": "*",
   "entrypoints": {
+    "main": [
+      "com.ultimate_kevin.mirror_moon_engine.ServerInit"
+    ],
     "client": [
       "com.ultimate_kevin.mirror_moon_engine.ClientInit"
-    ],
-    "server": [
-      "com.ultimate_kevin.mirror_moon_engine.ServerInit"
     ],
     "modmenu": [
       "com.ultimate_kevin.mirror_moon_engine.config.Gui"

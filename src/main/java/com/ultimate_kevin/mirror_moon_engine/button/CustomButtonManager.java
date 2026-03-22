@@ -1,6 +1,7 @@
 package com.ultimate_kevin.mirror_moon_engine.button;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientCastGateway;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.util.Window;
@@ -233,6 +234,14 @@ public class CustomButtonManager {
     private static void executeButtonCommand(CustomButton button) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null) return;
+
+        if (button.isSkillButton()) {
+            if (!button.isSkillUnlocked() || !button.isSkillGcdReady() || button.isOnCooldown()) {
+                return;
+            }
+            ClientCastGateway.requestCast(button.skillId);
+            return;
+        }
         
         String cmd = button.getExecutableCommand();
         if (cmd == null || cmd.isEmpty()) return;
