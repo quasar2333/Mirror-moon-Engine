@@ -96,7 +96,10 @@ public class ClientInit implements ClientModInitializer {
             ClientSkillData.getInstance().clear();
             SkillButtonBridge.reset();
         });
-        ClientTickEvents.END_CLIENT_TICK.register(client -> SkillButtonBridge.syncAll());
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            ClientSkillData.getInstance().tick();
+            SkillButtonBridge.syncAll();
+        });
 
 
 

@@ -92,6 +92,28 @@ public final class ClientSkillData {
         return skillCooldowns.getOrDefault(skillId, SkillCooldownSnapshot.EMPTY).totalTicks();
     }
 
+    public synchronized boolean isOnCooldown(String skillId) {
+        return getSkillCdRemaining(skillId) > 0;
+    }
+
+    public synchronized void tick() {
+        if (gcdRemainingTicks > 0) {
+            gcdRemainingTicks--;
+        }
+
+        if (skillCooldowns.isEmpty()) {
+            return;
+        }
+
+        for (Map.Entry<String, SkillCooldownSnapshot> entry : skillCooldowns.entrySet()) {
+            SkillCooldownSnapshot current = entry.getValue();
+            if (current.remainingTicks() <= 0) {
+                continue;
+            }
+            entry.setValue(new SkillCooldownSnapshot(current.remainingTicks() - 1, current.totalTicks()));
+        }
+    }
+
     public synchronized void applySnapshot(SkillRuntimeSnapshot snapshot) {
         clear();
         if (snapshot == null) {

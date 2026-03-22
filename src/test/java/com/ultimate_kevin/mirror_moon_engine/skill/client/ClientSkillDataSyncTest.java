@@ -8,6 +8,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ClientSkillDataSyncTest {
 
@@ -37,5 +38,36 @@ class ClientSkillDataSyncTest {
         assertEquals("", data.getSkillInSlot(0));
         assertEquals(0, data.getSkillCdRemaining("mm:fire_slash"));
         assertEquals(0, data.getGcdRemainingTicks());
+    }
+
+    @Test
+    void tickDecrementsSnapshotDrivenCooldownsAndGcd() {
+        ClientSkillData data = ClientSkillData.getInstance();
+        data.clear();
+
+        data.applySnapshot(new SkillRuntimeSnapshot(
+                "demo_character",
+                Set.of("mm:fire_slash"),
+                Map.of(0, "mm:fire_slash"),
+                3,
+                Map.of("mm:fire_slash", new SkillRuntimeSnapshot.SkillCooldown(5, 5))
+        ));
+
+        data.tick();
+        data.tick();
+
+        assertEquals(1, data.getGcdRemainingTicks());
+        assertEquals(3, data.getSkillCdRemaining("mm:fire_slash"));
+        assertEquals(5, data.getSkillCdTotal("mm:fire_slash"));
+
+        data.tick();
+        data.tick();
+        data.tick();
+
+        assertEquals(0, data.getGcdRemainingTicks());
+        assertEquals(0, data.getSkillCdRemaining("mm:fire_slash"));
+        assertEquals(5, data.getSkillCdTotal("mm:fire_slash"));
+        assertFalse(data.isOnCooldown("mm:fire_slash"));
+        assertTrue(data.isGcdReady());
     }
 }
