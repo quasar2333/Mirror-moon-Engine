@@ -48,6 +48,11 @@ public class ClientCastGateway {
         // 从 TargetingContext 采集目标快照
         TargetSnapshot snapshot = TargetingContext.getInstance().captureSnapshot();
 
+        // 触发施法转身动画（有锁定目标时）
+        if (snapshot.hasEntityTarget()) {
+            CastTurnAnimator.getInstance().triggerCastTurn(snapshot.entityId());
+        }
+
         // 发送C2S施法包
         ClientPlayNetworking.send(CastSkillC2SPacket.ID,
                 CastSkillC2SPacket.create(skillId, slotId, snapshot));

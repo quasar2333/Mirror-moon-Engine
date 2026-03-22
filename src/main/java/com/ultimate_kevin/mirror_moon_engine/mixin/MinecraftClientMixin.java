@@ -55,6 +55,7 @@ import com.ultimate_kevin.mirror_moon_engine.ClientInit;
 import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
 import com.ultimate_kevin.mirror_moon_engine.compat.SpellEngineCompat;
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.CastTurnAnimator;
 import com.ultimate_kevin.mirror_moon_engine.util.Util;
 
 import java.util.ArrayList;
@@ -530,10 +531,12 @@ public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
                 }
             }
 
-            // Handle lock-on target first (highest priority)
-            if (Mod.lockOnTarget != null && !player.isFallFlying()) {
-                lookAt(client.player, EntityAnchorArgumentType.EntityAnchor.EYES, Mod.lockOnTarget.getEyePos(), true);
+            // 施法转身动画优先（最高优先级）
+            if (CastTurnAnimator.getInstance().isAnimating()) {
+                CastTurnAnimator.getInstance().tick();
             }
+            // 锁定状态下不再强制视角注视目标，玩家可自由操控
+            // 施法时通过 CastTurnAnimator 平滑转身
             // Handle mouse click rotation (second priority)
             else if (mouseCooldown > 0 && Mod.crosshairTarget != null) {
                 GameRenderer renderer = client.gameRenderer;

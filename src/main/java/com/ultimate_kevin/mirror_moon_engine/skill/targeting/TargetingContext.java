@@ -145,17 +145,12 @@ public final class TargetingContext {
         groundPreview = null;
     }
 
-    /** 采集施法目标快照 */
+    /** 采集施法目标快照 — 仅硬锁定目标可作为 TARGETED 技能的攻击对象 */
     public TargetSnapshot captureSnapshot() {
-        // 优先硬锁定
         if (hardLockState == HardLockState.ACTIVE && hardLockEntityId >= 0) {
             return TargetSnapshot.fromHardLock(hardLockEntityId);
         }
-        // 其次软索敌
-        if (softCandidateEntityId >= 0) {
-            return TargetSnapshot.fromSoftAim(softCandidateEntityId);
-        }
-        // 无目标
+        // 软索敌不作为 TARGETED 技能的目标，必须先锁定
         return TargetSnapshot.EMPTY;
     }
 

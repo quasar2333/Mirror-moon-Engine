@@ -2,7 +2,9 @@ package com.ultimate_kevin.mirror_moon_engine;
 
 
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.CastTurnAnimator;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientSkillData;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.ManaBarRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillButtonBridge;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.CastResultS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
@@ -102,12 +104,15 @@ public class ClientInit implements ClientModInitializer {
             ClientSkillData.getInstance().clear();
             SkillButtonBridge.reset();
             TargetingContext.getInstance().reset();
+            CastTurnAnimator.getInstance().reset();
+            ManaBarRenderer.reset();
         });
 
         // 客户端 tick
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             ClientSkillData.getInstance().tick();
             TargetingContext.getInstance().update();
+            ManaBarRenderer.tick();
             SkillButtonBridge.syncAll();
         });
     }
