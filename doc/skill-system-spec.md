@@ -1,10 +1,11 @@
-# Mirror Moon Skill Engine — 技能系统设计规格书 v3.1
+# Mirror Moon Skill Engine — 技能系统设计规格书 v3.2
 
-> **状态**: 基础设施先行版 + 子系统数据协议补完
+> **状态**: 基础设施先行版 + 子系统数据协议补完 + 关键决策确认
 > **创建日期**: 2026-03-22
 > **最后更新**: 2026-03-23
 > **目标**: 将当前项目正式定义为“技能战斗底座”，以现有俯视角、输入接管、自由按钮 HUD、索敌/锁定能力为基础，落地一套服务于技能系统的完整工程规格。
 > **v3.1 新增**: 4.30-4.39 补充了 MELEE_SLASH 原型字段、Buff 完整数据协议、角色成长曲线协议、资源条协议、加速值阈值段协议、韧性与控制计算、技能树画布交互规格、角色编辑流程图、视觉载体自定义规格、原版属性映射细则。
+> **v3.2 确认**: 技能树前置支持 AND/OR 分组逻辑；GeckoLib 从 V2 提升为 V1 正式依赖；编辑器仅限 OP 操作（10.10.5）。
 
 ---
 
@@ -1438,13 +1439,46 @@ tenacity_reduction_rate =
 | 存在校验错误 | 红色边框 + 警告图标 |
 | 被选中 | 高亮边框 + 属性面板同步 |
 
-#### 4.36.3 连线语义
+#### 4.36.3 连线语义与前置分组
 
-- 连线方向代表解锁顺序：A → B 意味着解锁 B 需要先解锁 A
-- 一个节点可以有多个前置（AND 逻辑，需要全部前置已解锁）
-- 支持 OR 逻辑的前置分组（需要在节点属性面板中配置）
+- 连线方向代表解锁顺序：A -> B 意味着解锁 B 需要先解锁 A
 - 连线显示箭头方向
 - 不允许循环依赖（保存时校验）
+
+前置逻辑支持自定义的 AND / OR 分组：
+
+- **默认行为**：一个节点的所有前置连线为 AND 逻辑（需全部解锁）
+- **OR 分组**：可在节点属性面板中将前置连线分成若干组，组与组之间为 OR 关系（满足任意一组即可解锁），同一组内为 AND 关系
+- **混合示例**：节点 D 需要 (A AND B) OR (C)，则将 A、B 放入第一组，C 放入第二组
+
+前置分组数据结构建议：
+
+```json
+{
+  "node_id": "node_d",
+  "prerequisite_logic": "OR_GROUPS",
+  "prerequisite_groups": [
+    {
+      "group_id": 1,
+      "logic": "AND",
+      "nodes": ["node_a", "node_b"]
+    },
+    {
+      "group_id": 2,
+      "logic": "AND",
+      "nodes": ["node_c"]
+    }
+  ]
+}
+```
+
+当 `prerequisite_logic` 为 `ALL`（默认）时，等价于所有前置为一个 AND 组；当为 `OR_GROUPS` 时，使用分组逻辑。
+
+画布上的视觉表现建议：
+
+- AND 组内的连线用实线箭头
+- 不同 OR 组的连线用不同颜色或虚线与实线区分
+- 选中节点时，右侧面板显示当前分组配置，并允许拖拽连线调整组归属
 
 #### 4.36.4 右侧属性面板
 
@@ -1569,11 +1603,27 @@ stateDiagram-v2
 | `TIME_BASED` | 按存在时间变化 |
 | `CUSTOM_KEYFRAMES` | 自定义关键帧 |
 
-#### 4.38.4 V1 与后续的分界
+#### 4.38.4 V1 载体支持范围与 GeckoLib 集成
 
-- V1 支持 `PARTICLE_ONLY`、`BUILTIN_MODEL`、`SWING_TRAIL`、`BEAM_VOLUME`、`GROUND_DECAL`
-- `CUSTOM_MODEL` 和 `ANIMATED_ENTITY` 需要模型加载管线和资源包机制，标记为 V2 方向
-- 当引入 GeckoLib 或其他动画系统后，通过适配层挂接到载体协议，无需改动技能定义结构
+V1 正式支持以下全部载体类型：
+
+- `PARTICLE_ONLY`、`BUILTIN_MODEL`、`SWING_TRAIL`、`BEAM_VOLUME`、`GROUND_DECAL`
+- `CUSTOM_MODEL` 和 `ANIMATED_ENTITY` — 通过引入 GeckoLib 依赖正式支持
+
+GeckoLib 集成方案：
+
+- V1 正式引入 GeckoLib 作为动画实体依赖
+- `ANIMATED_ENTITY` 类型的载体通过 GeckoLib 的 `GeoEntity` + `GeoRenderer` 体系实现
+- 技能定义中的 `model_id` 和 `animation_profile` 映射到 GeckoLib 的 `.geo.json` 模型和 `.animation.json` 动画
+- 视觉载体协议（`carrier` 字段结构）保持不变，GeckoLib 作为 `ANIMATED_ENTITY` 和 `CUSTOM_MODEL` 的底层渲染实现
+- 若未来需要迁移到其他动画系统，只需替换渲染适配层，技能定义 JSON 无需变更
+
+资源组织建议：
+
+- GeckoLib 模型文件放置在 `assets/mirror_moon_engine/geo/` 下
+- GeckoLib 动画文件放置在 `assets/mirror_moon_engine/animations/` 下
+- GeckoLib 纹理文件放置在 `assets/mirror_moon_engine/textures/entity/skill/` 下
+- 内容包导出时一并打包模型、动画和纹理资源
 
 ### 4.39 原版属性映射细则
 
@@ -1817,7 +1867,8 @@ V1 默认支持：
 - shader 不参与命中判定
 - shader 不决定施法成功与否
 - shader 不替代服务端逻辑
-- 因当前工程未声明 GeckoLib、也无现成 shader 资源，V1 目标显示必须按 **Fabric 原生渲染 / 自定义 shader 管线** 设计，而不是假设第三方动画体系
+- V1 目标 3D 显示按 **Fabric 原生渲染 / 自定义 shader 管线** 设计
+- 技能视觉载体中的 `ANIMATED_ENTITY` 和 `CUSTOM_MODEL` 使用 GeckoLib 渲染，与目标显示 shader 管线互不干扰
 
 ---
 
@@ -2108,6 +2159,25 @@ config/mirror_moon_engine/packs/<pack_id>/
 - 若客户端缺少某些视觉资源，应提供降级显示，而不是破坏战斗逻辑
 - 若服务器检测到关键定义版本不兼容，应阻止进入正式战斗内容
 
+### 10.10.5 编辑器权限控制
+
+角色、技能、技能树和内容包的创建与编辑属于内容生产行为，不是普通玩家的日常操作。因此编辑器必须有明确的权限控制。
+
+权限规则：
+
+- **编辑器访问权限**：仅 OP（permission level >= 2）可以打开角色编辑器、技能编辑器和技能树编辑器
+- **内容保存权限**：仅 OP 可以保存、导出和导入内容包
+- **运行时使用权限**：所有玩家均可在运行时选择角色、使用已发布的技能、推进技能树进度
+- **数据查看权限**：玩家可以查看自己的角色属性、技能树进度和技能详情，但不可编辑定义
+
+实施要求：
+
+- 编辑器相关的 UI 入口需要在打开前检查权限
+- 编辑器发送的保存/修改请求在服务端需二次校验 OP 权限
+- 客户端无权限时隐藏编辑入口，不是禁用
+- 单人世界中默认拥有 OP 权限
+- 多人服中由服务器配置决定权限
+
 ### 10.11 版本迁移与兼容策略
 
 这是离完整方案最近、也最容易被遗漏的一层。
@@ -2239,11 +2309,12 @@ config/mirror_moon_engine/packs/<pack_id>/
 - 所有复杂技能数据统一走 Mojang `Codec`
 - 服务端权威不可破坏
 
-### 13.3 视觉与资源红线
+### 13.3 视觉与资源基线
 
-- 当前工程未声明 GeckoLib，也无现成 shader 资源
-- 因此 V1 目标 3D 显示按 Fabric 原生渲染 / 自定义 shader 管线设计
-- 不得假设项目已有第三方模型动画系统
+- V1 正式引入 GeckoLib 作为技能视觉载体的动画实体依赖
+- V1 目标 3D 显示（脚环、立柱、脉冲等）仍按 Fabric 原生渲染 / 自定义 shader 管线设计，不依赖 GeckoLib
+- GeckoLib 仅服务于技能飞行物、近战特效实体、激光载体等 `ANIMATED_ENTITY` / `CUSTOM_MODEL` 类型的视觉载体
+- 目标显示与技能载体的渲染职责严格分开
 
 ### 13.4 实施顺序
 
