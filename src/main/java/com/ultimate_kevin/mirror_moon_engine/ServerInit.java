@@ -5,6 +5,7 @@ import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffTickEngine;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.BuffDefinitionLoader;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.DataLoadResult;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.SkillTemplateLoader;
+import com.ultimate_kevin.mirror_moon_engine.skill.command.MirrorMoonCommand;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.c2s.CastSkillC2SPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder;
@@ -13,6 +14,7 @@ import com.ultimate_kevin.mirror_moon_engine.skill.player.SkillPlayerData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -35,6 +37,9 @@ public class ServerInit implements ModInitializer {
         loadJsonData();
 
         CastSkillC2SPacket.registerServerReceiver();
+
+        // 注册 /mm 管理命令
+        CommandRegistrationCallback.EVENT.register(MirrorMoonCommand::register);
 
         // 服务端 tick：蓝量回复 + Buff tick + 定期同步 + 频率限制清理
         ServerTickEvents.END_SERVER_TICK.register(server -> {

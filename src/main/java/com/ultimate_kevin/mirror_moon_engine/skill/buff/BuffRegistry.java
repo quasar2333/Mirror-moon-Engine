@@ -41,6 +41,11 @@ public final class BuffRegistry {
         return Collections.unmodifiableMap(DEFINITIONS);
     }
 
+    /** 获取所有已注册 Buff ID */
+    public static java.util.Collection<String> getAllIds() {
+        return DEFINITIONS.keySet();
+    }
+
     /** 清空并重新注册（用于 reload） */
     public static void clear() {
         DEFINITIONS.clear();

@@ -55,6 +55,11 @@ public class BuffContainer {
         dirty = false;
     }
 
+    /** 获取所有活跃的 Buff ID */
+    public Set<String> getActiveBuffIds() {
+        return Collections.unmodifiableSet(activeBuffs.keySet());
+    }
+
     // ——— 添加 Buff ———
 
     /**

@@ -37,6 +37,10 @@ public final class SkillTemplateRegistry {
         return Map.copyOf(TEMPLATES);
     }
 
+    public static java.util.Collection<String> getAllIds() {
+        return TEMPLATES.keySet();
+    }
+
     /** 清空并重新注册（用于 reload） */
     public static void clear() {
         TEMPLATES.clear();
