@@ -33,7 +33,7 @@
     "compat.sodium.RenderSectionManagerMixin"
 
   ],
-  "server": [
+  "mixins": [
     "server.ServerPlayerEntityMixin"
   ],
   "injectors": {
