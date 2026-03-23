@@ -50,8 +50,8 @@ public final class SkillTemplateRegistry {
                 List.of(new DamageEffect(
                         DamageEffect.DamageCategory.PHYSICAL,
                         5.0f,  // baseValue
-                        0.0f,  // attackCoeff（Phase 2 接入）
-                        0.0f   // spellCoeff（Phase 2 接入）
+                        1.0f,  // attackCoeff（接入属性系数）
+                        0.0f   // spellCoeff
                 ))
         ));
     }

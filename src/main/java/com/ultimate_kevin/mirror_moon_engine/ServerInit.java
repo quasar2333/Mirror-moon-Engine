@@ -1,5 +1,7 @@
 package com.ultimate_kevin.mirror_moon_engine;
 
+import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffRegistry;
+import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffTickEngine;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.c2s.CastSkillC2SPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder;
@@ -19,9 +21,12 @@ public class ServerInit implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        // 注册 Buff 定义
+        BuffRegistry.registerDefaults();
+
         CastSkillC2SPacket.registerServerReceiver();
 
-        // 服务端 tick：蓝量回复 + 定期同步 + 频率限制清理
+        // 服务端 tick：蓝量回复 + Buff tick + 定期同步 + 频率限制清理
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             tickCounter++;
             CastSkillC2SPacket.cleanupRateLimit();
@@ -33,7 +38,14 @@ public class ServerInit implements ModInitializer {
                 SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
                 data.tick(); // 蓝量回复
 
-                if (shouldSync) {
+                // Buff 生命周期驱动
+                BuffTickEngine.tick(player, data.getBuffContainer());
+
+                // Buff 变更时立即同步
+                if (data.getBuffContainer().isDirty()) {
+                    SkillStateSyncS2CPacket.send(player, data, currentTick);
+                    data.getBuffContainer().clearDirty();
+                } else if (shouldSync) {
                     SkillStateSyncS2CPacket.send(player, data, currentTick);
                 }
             }

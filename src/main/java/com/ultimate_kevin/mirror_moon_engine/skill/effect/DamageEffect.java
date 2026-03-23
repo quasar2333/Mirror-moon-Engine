@@ -2,16 +2,24 @@ package com.ultimate_kevin.mirror_moon_engine.skill.effect;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.CombatAttributes;
+import com.ultimate_kevin.mirror_moon_engine.skill.combat.DamageCalculator;
+import com.ultimate_kevin.mirror_moon_engine.skill.combat.DamageResult;
+import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder;
+import com.ultimate_kevin.mirror_moon_engine.skill.player.SkillPlayerData;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageType;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * 伤害效果模块 — 对目标造成伤害
+ * Phase 2: 接入 DamageCalculator 分层伤害公式
  */
 public record DamageEffect(
         DamageCategory damageCategory,
@@ -83,11 +91,24 @@ public record DamageEffect(
             return;
         }
 
-        // 计算最终伤害值（Phase 1 暂不接入属性系数，直接使用 baseValue）
-        float finalDamage = baseValue;
-        // TODO Phase 2: finalDamage += attackPower * attackCoeff + spellPower * spellCoeff
+        // 获取施法者属性
+        CombatAttributes casterAttrs = getCasterAttributes(context.caster());
 
-        if (finalDamage <= 0) {
+        // 获取目标属性（如果目标也是玩家）
+        CombatAttributes targetAttrs = getTargetAttributes(context.target());
+
+        // 通过 DamageCalculator 计算伤害
+        DamageResult result;
+        if (damageCategory == DamageCategory.FIXED) {
+            result = DamageCalculator.calculateFixed(baseValue, targetAttrs, damageCategory.serializedName());
+        } else {
+            result = DamageCalculator.calculateScaling(
+                    baseValue, attackCoeff, spellCoeff,
+                    casterAttrs, targetAttrs, damageCategory.serializedName()
+            );
+        }
+
+        if (result.finalDamage() <= 0) {
             LOGGER.debug("[MirrorMoon] DamageEffect 跳过：最终伤害 <= 0");
             return;
         }
@@ -100,10 +121,26 @@ public record DamageEffect(
         };
 
         DamageSource source = context.world().getDamageSources().create(damageTypeKey, context.caster());
-        boolean dealt = context.target().damage(source, finalDamage);
+        boolean dealt = context.target().damage(source, result.finalDamage());
 
-        LOGGER.debug("[MirrorMoon] DamageEffect: target={}, category={}, damage={}, dealt={}",
-                context.target().getName().getString(), damageCategory, finalDamage, dealt);
+        LOGGER.debug("[MirrorMoon] DamageEffect: target={}, category={}, raw={}, final={}, crit={}, dealt={}",
+                context.target().getName().getString(), damageCategory,
+                result.rawDamage(), result.finalDamage(), result.wasCritical(), dealt);
+    }
+
+    /** 获取施法者战斗属性 */
+    private static CombatAttributes getCasterAttributes(ServerPlayerEntity caster) {
+        SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(caster);
+        return data.getCombatAttributes();
+    }
+
+    /** 获取目标战斗属性（仅玩家），非玩家返回 null */
+    private static CombatAttributes getTargetAttributes(LivingEntity target) {
+        if (target instanceof ServerPlayerEntity serverPlayer) {
+            SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(serverPlayer);
+            return data.getCombatAttributes();
+        }
+        return null; // 非玩家目标暂无自定义属性
     }
 
     /** 类加载触发器 */

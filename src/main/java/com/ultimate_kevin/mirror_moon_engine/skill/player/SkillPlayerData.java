@@ -1,6 +1,7 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.player;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.attribute.CombatAttributes;
+import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffContainer;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.PlayerCharacterState;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.PlayerSkillState;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.SkillGcdPolicy;
@@ -26,6 +27,7 @@ public class SkillPlayerData {
     private final Map<String, PlayerCharacterState> characterStates = new LinkedHashMap<>();
     private final Map<String, PlayerSkillState> skillStates = new LinkedHashMap<>();
     private final CombatAttributes combatAttributes = new CombatAttributes();
+    private final BuffContainer buffContainer = new BuffContainer();
 
     private String activeCharacterId = "";
     private long gcdEndsAtTick = 0L;
@@ -128,9 +130,16 @@ public class SkillPlayerData {
         return combatAttributes;
     }
 
-    /** 每 tick 调用，处理蓝量自然恢复 */
+    // ——— Buff 系统 ———
+
+    public BuffContainer getBuffContainer() {
+        return buffContainer;
+    }
+
+    /** 每 tick 调用，处理蓝量自然恢复 + Buff tick */
     public void tick() {
         combatAttributes.tickManaRegen();
+        // Buff tick 由 ServerInit 中的 BuffTickEngine 驱动
     }
 
     // ——— 快照生成 ———
@@ -152,6 +161,21 @@ public class SkillPlayerData {
             );
         }
 
+        // 构建 Buff 快照列表
+        java.util.List<SkillRuntimeSnapshot.BuffSnapshot> buffSnapshots = new java.util.ArrayList<>();
+        for (com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffInstance bi : buffContainer.getAllBuffs()) {
+            if (!bi.getDefinition().isVisibleOnHud()) continue;
+            buffSnapshots.add(new SkillRuntimeSnapshot.BuffSnapshot(
+                    bi.getBuffId(),
+                    bi.getDefinition().name(),
+                    bi.getCategory().name(),
+                    bi.getRemainingTicks(),
+                    bi.getDefinition().durationTicks(),
+                    bi.getCurrentStacks(),
+                    bi.getDefinition().maxStacks()
+            ));
+        }
+
         return new SkillRuntimeSnapshot(
                 activeCharacterId,
                 getUnlockedSkills(),
@@ -159,7 +183,8 @@ public class SkillPlayerData {
                 getGlobalCooldownRemaining(currentTick),
                 cooldowns,
                 combatAttributes.getCurrentMana(),
-                combatAttributes.getMaxMana()
+                combatAttributes.getMaxMana(),
+                buffSnapshots
         );
     }
 
@@ -174,6 +199,7 @@ public class SkillPlayerData {
         activeCharacterId = other.activeCharacterId;
         gcdEndsAtTick = other.gcdEndsAtTick;
         combatAttributes.copyFrom(other.combatAttributes);
+        buffContainer.copyFrom(other.buffContainer);
     }
 
     // ——— NBT 持久化 ———
@@ -199,6 +225,9 @@ public class SkillPlayerData {
 
         // 属性
         nbt.put("combatAttributes", combatAttributes.toNbt());
+
+        // Buff
+        nbt.put("buffContainer", buffContainer.toNbt());
 
         return nbt;
     }
@@ -230,6 +259,11 @@ public class SkillPlayerData {
         // 属性
         if (nbt.contains("combatAttributes", NbtElement.COMPOUND_TYPE)) {
             combatAttributes.readFromNbt(nbt.getCompound("combatAttributes"));
+        }
+
+        // Buff
+        if (nbt.contains("buffContainer", NbtElement.COMPOUND_TYPE)) {
+            buffContainer.readFromNbt(nbt.getCompound("buffContainer"));
         }
     }
 

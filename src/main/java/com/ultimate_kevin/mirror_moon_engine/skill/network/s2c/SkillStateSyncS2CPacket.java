@@ -12,13 +12,15 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * 服务端→客户端：完整技能状态快照同步
+ * 服务端→客户端：完整技能状态快照同步（含 Buff 列表）
  */
 public final class SkillStateSyncS2CPacket {
 
@@ -66,6 +68,19 @@ public final class SkillStateSyncS2CPacket {
         // 蓝量同步
         buf.writeFloat(safeSnapshot.currentMana());
         buf.writeFloat(safeSnapshot.maxMana());
+
+        // Buff 同步
+        List<SkillRuntimeSnapshot.BuffSnapshot> buffs = safeSnapshot.activeBuffs();
+        buf.writeVarInt(buffs.size());
+        for (SkillRuntimeSnapshot.BuffSnapshot bs : buffs) {
+            buf.writeString(bs.buffId(), 256);
+            buf.writeString(bs.name(), 256);
+            buf.writeString(bs.categoryName(), 64);
+            buf.writeVarInt(bs.remainingTicks());
+            buf.writeVarInt(bs.durationTicks());
+            buf.writeVarInt(bs.currentStacks());
+            buf.writeVarInt(bs.maxStacks());
+        }
     }
 
     public static SkillRuntimeSnapshot read(PacketByteBuf buf) {
@@ -96,8 +111,23 @@ public final class SkillStateSyncS2CPacket {
         float currentMana = buf.readFloat();
         float maxMana = buf.readFloat();
 
+        // Buff
+        int buffCount = buf.readVarInt();
+        List<SkillRuntimeSnapshot.BuffSnapshot> activeBuffs = new ArrayList<>();
+        for (int i = 0; i < buffCount; i++) {
+            activeBuffs.add(new SkillRuntimeSnapshot.BuffSnapshot(
+                    buf.readString(256),  // buffId
+                    buf.readString(256),  // name
+                    buf.readString(64),   // categoryName
+                    buf.readVarInt(),     // remainingTicks
+                    buf.readVarInt(),     // durationTicks
+                    buf.readVarInt(),     // currentStacks
+                    buf.readVarInt()      // maxStacks
+            ));
+        }
+
         return new SkillRuntimeSnapshot(activeCharacterId, unlockedSkills, equippedSkillSlots,
-                gcdRemainingTicks, skillCooldowns, currentMana, maxMana);
+                gcdRemainingTicks, skillCooldowns, currentMana, maxMana, activeBuffs);
     }
 
     @Environment(EnvType.CLIENT)
