@@ -7,40 +7,55 @@ import net.minecraft.nbt.NbtCompound;
  */
 public class CombatAttributes {
 
-    // 攻击属性
+    // 攻击属性（当前值 = 基础值 + 修改器）
     private float attackPower = 10.0f;
     private float spellPower = 10.0f;
     private float defense = 0.0f;
 
-    // 暴击属性
-    private float criticalRate = 0.1f;        // 暴击率（0.0 ~ 1.0）
-    private float criticalDamage = 0.5f;      // 爆伤倍率（暴击时额外倍率）
-    private float criticalDamageResist = 0f;  // 爆伤抵抗（目标属性）
+    // 基础值（存档持久化，修改器不影响）
+    private float baseAttackPower = 10.0f;
+    private float baseSpellPower = 10.0f;
+    private float baseDefense = 0.0f;
+    private float baseCriticalRate = 0.1f;
+    private float baseCriticalDamage = 0.5f;
 
-    // 生命值（使用 MC 原版血量，此处仅做参考缓存）
+    // 暴击属性
+    private float criticalRate = 0.1f;
+    private float criticalDamage = 0.5f;
+    private float criticalDamageResist = 0f;
+
+    // 生命值
     private float maxHealth = 20.0f;
 
     // 蓝量
     private float maxMana = 100.0f;
     private float currentMana = 100.0f;
-    private float manaRegen = 2.0f; // 每秒回蓝量
+    private float manaRegen = 2.0f;
 
     // ——— Getter/Setter ———
 
     public float getAttackPower() { return attackPower; }
     public void setAttackPower(float attackPower) { this.attackPower = Math.max(0, attackPower); }
+    public float getBaseAttackPower() { return baseAttackPower; }
+    public void setBaseAttackPower(float v) { this.baseAttackPower = Math.max(0, v); this.attackPower = v; }
 
     public float getSpellPower() { return spellPower; }
     public void setSpellPower(float spellPower) { this.spellPower = Math.max(0, spellPower); }
+    public float getBaseSpellPower() { return baseSpellPower; }
+    public void setBaseSpellPower(float v) { this.baseSpellPower = Math.max(0, v); this.spellPower = v; }
 
     public float getDefense() { return defense; }
     public void setDefense(float defense) { this.defense = Math.max(0, defense); }
+    public float getBaseDefense() { return baseDefense; }
+    public void setBaseDefense(float v) { this.baseDefense = Math.max(0, v); this.defense = v; }
 
     public float getCriticalRate() { return criticalRate; }
     public void setCriticalRate(float criticalRate) { this.criticalRate = Math.max(0, Math.min(1.0f, criticalRate)); }
+    public float getBaseCriticalRate() { return baseCriticalRate; }
 
     public float getCriticalDamage() { return criticalDamage; }
     public void setCriticalDamage(float criticalDamage) { this.criticalDamage = Math.max(0, criticalDamage); }
+    public float getBaseCriticalDamage() { return baseCriticalDamage; }
 
     public float getCriticalDamageResist() { return criticalDamageResist; }
     public void setCriticalDamageResist(float criticalDamageResist) { this.criticalDamageResist = Math.max(0, criticalDamageResist); }

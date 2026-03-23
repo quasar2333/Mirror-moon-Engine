@@ -3,6 +3,7 @@ package com.ultimate_kevin.mirror_moon_engine;
 
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.CastTurnAnimator;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.BuffBarRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientSkillData;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ManaBarRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillButtonBridge;
@@ -15,6 +16,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.option.KeyBinding;
@@ -98,6 +100,9 @@ public class ClientInit implements ClientModInitializer {
 
         // Load custom button config
         com.ultimate_kevin.mirror_moon_engine.button.CustomButtonConfig.load();
+
+        // Buff 图标条 HUD 渲染
+        HudRenderCallback.EVENT.register(BuffBarRenderer::render);
 
         // 断开连接时清理
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {

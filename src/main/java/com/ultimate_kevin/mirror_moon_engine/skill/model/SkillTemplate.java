@@ -2,13 +2,14 @@ package com.ultimate_kevin.mirror_moon_engine.skill.model;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.SkillCondition;
 import com.ultimate_kevin.mirror_moon_engine.skill.effect.SkillEffect;
 
 import java.util.List;
 import java.util.Map;
 
 /**
- * 技能模板 — 定义一个技能的完整静态数据
+ * 技能模板 — 定义一个技能的完整静态数据（含条件模块）
  */
 public record SkillTemplate(
         String id,
@@ -20,6 +21,7 @@ public record SkillTemplate(
         double range,
         int charges,
         Map<String, Integer> resourceCosts,
+        List<SkillCondition> conditions,
         List<SkillEffect> effects
 ) {
     public static final Codec<SkillTemplate> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -33,6 +35,8 @@ public record SkillTemplate(
             Codec.INT.optionalFieldOf("charges", 1).forGetter(SkillTemplate::charges),
             Codec.unboundedMap(Codec.STRING, Codec.INT)
                     .optionalFieldOf("resource_costs", Map.of()).forGetter(SkillTemplate::resourceCosts),
+            SkillCondition.CODEC.listOf()
+                    .optionalFieldOf("conditions", List.of()).forGetter(SkillTemplate::conditions),
             SkillEffect.CODEC.listOf()
                     .optionalFieldOf("effects", List.of()).forGetter(SkillTemplate::effects)
     ).apply(instance, SkillTemplate::new));
@@ -42,10 +46,11 @@ public record SkillTemplate(
         range = Math.max(0, range);
         charges = Math.max(1, charges);
         resourceCosts = Map.copyOf(resourceCosts);
+        conditions = List.copyOf(conditions);
         effects = List.copyOf(effects);
     }
 
-    /** 获取蓝量消耗（快捷方法） */
+    /** 获取蓝量消耗 */
     public int manaCost() {
         return resourceCosts.getOrDefault("mana", 0);
     }

@@ -1,6 +1,9 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.runtime;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.attribute.CombatAttributes;
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.ConditionResult;
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.SkillCondition;
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.SkillConditionContext;
 import com.ultimate_kevin.mirror_moon_engine.skill.effect.SkillEffectExecutor;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.SkillTemplate;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.PlayerSkillState;
@@ -17,18 +20,14 @@ import org.slf4j.LoggerFactory;
 
 /**
  * 施法判定器 — 服务端施法的核心入口
- * 完整流程：角色检查 → 解锁检查 → GCD → CD → 资源 → 目标 → 扣资源 → 标记施法 → 执行效果
+ * 完整流程：角色检查 → 解锁检查 → GCD → CD → 资源 → 条件模块 → 目标 → 扣资源 → 标记施法 → 执行效果
  */
 public final class SkillCaster {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("MirrorMoon");
 
-    private SkillCaster() {
-    }
+    private SkillCaster() {}
 
-    /**
-     * 服务端顶层施法入口
-     */
     public static CastAttemptResult tryCast(ServerPlayerEntity player, String skillId, TargetSnapshot targetSnapshot) {
         if (player == null || skillId == null || skillId.isBlank()) {
             return CastAttemptResult.INVALID_REQUEST;
@@ -55,10 +54,23 @@ public final class SkillCaster {
             return CastAttemptResult.INSUFFICIENT_RESOURCE;
         }
 
-        // 目标解析与校验
+        // 条件模块检查
         TargetSnapshot snapshot = targetSnapshot != null ? targetSnapshot : TargetSnapshot.EMPTY;
-        LivingEntity targetEntity = null;
+        if (!template.conditions().isEmpty()) {
+            SkillConditionContext condCtx = SkillConditionContext.create(player, playerData, snapshot, currentTick);
+            for (SkillCondition condition : template.conditions()) {
+                ConditionResult condResult = condition.test(condCtx);
+                if (!condResult.passed()) {
+                    SkillStateSyncS2CPacket.send(player, playerData, currentTick);
+                    LOGGER.debug("[MirrorMoon] 条件失败: skill={}, code={}, msg={}",
+                            skillId, condResult.failureCode(), condResult.failureMessage());
+                    return CastAttemptResult.CONDITION_FAILED;
+                }
+            }
+        }
 
+        // 目标解析与校验
+        LivingEntity targetEntity = null;
         if (template.requiresTarget()) {
             targetEntity = resolveTarget(player, snapshot);
             if (targetEntity == null) {
@@ -67,7 +79,6 @@ public final class SkillCaster {
                 return CastAttemptResult.INVALID_TARGET;
             }
 
-            // 距离校验
             double dist = player.distanceTo(targetEntity);
             if (dist > template.range()) {
                 SkillStateSyncS2CPacket.send(player, playerData, currentTick);
@@ -78,18 +89,12 @@ public final class SkillCaster {
 
         // === 施法成功 ===
 
-        // 扣除蓝量
         if (manaCost > 0) {
             attrs.consumeMana(manaCost);
         }
 
-        // 标记 GCD / CD
         playerData.markCast(skillId, currentTick, template.gcdPolicy(), template.cooldownTicks());
-
-        // 执行效果
         SkillEffectExecutor.executeAll(player, targetEntity, template);
-
-        // 同步状态
         SkillStateSyncS2CPacket.send(player, playerData, currentTick);
 
         LOGGER.info("[MirrorMoon] 施法成功: player={}, skill={}, mana={}/{}",
@@ -99,7 +104,6 @@ public final class SkillCaster {
         return CastAttemptResult.SUCCESS;
     }
 
-    /** 基础判定（角色/解锁/GCD/CD） */
     private static CastAttemptResult validateBasic(SkillPlayerData playerData, SkillTemplate template, long currentTick) {
         if (playerData == null || template == null) {
             return template == null ? CastAttemptResult.UNKNOWN_SKILL : CastAttemptResult.INVALID_REQUEST;
@@ -120,13 +124,10 @@ public final class SkillCaster {
         return CastAttemptResult.SUCCESS;
     }
 
-    /** 从 TargetSnapshot 解析服务端目标实体 */
     private static LivingEntity resolveTarget(ServerPlayerEntity player, TargetSnapshot snapshot) {
         if (!snapshot.hasEntityTarget()) return null;
-
         ServerWorld world = player.getServerWorld();
         Entity entity = world.getEntityById(snapshot.entityId());
-
         if (entity instanceof LivingEntity living && living.isAlive()) {
             return living;
         }
@@ -149,6 +150,7 @@ public final class SkillCaster {
         SKILL_ON_COOLDOWN,
         INSUFFICIENT_RESOURCE,
         INVALID_TARGET,
-        TARGET_OUT_OF_RANGE
+        TARGET_OUT_OF_RANGE,
+        CONDITION_FAILED
     }
 }

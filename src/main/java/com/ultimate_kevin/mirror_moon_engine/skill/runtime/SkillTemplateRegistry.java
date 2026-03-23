@@ -1,5 +1,7 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.runtime;
 
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.SkillConditionType;
+import com.ultimate_kevin.mirror_moon_engine.skill.effect.ApplyBuffEffect;
 import com.ultimate_kevin.mirror_moon_engine.skill.effect.DamageEffect;
 import com.ultimate_kevin.mirror_moon_engine.skill.effect.SkillEffectType;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.SkillCastMode;
@@ -21,11 +23,11 @@ public final class SkillTemplateRegistry {
 
     static {
         SkillEffectType.bootstrap();
+        SkillConditionType.bootstrap();
         registerDefaults();
     }
 
-    private SkillTemplateRegistry() {
-    }
+    private SkillTemplateRegistry() {}
 
     public static SkillTemplate get(String skillId) {
         return TEMPLATES.get(skillId);
@@ -35,31 +37,36 @@ public final class SkillTemplateRegistry {
         return Map.copyOf(TEMPLATES);
     }
 
+    /** 清空并重新注册（用于 reload） */
+    public static void clear() {
+        TEMPLATES.clear();
+    }
+
+    public static void register(SkillTemplate template) {
+        if (template == null || template.id() == null || template.id().isBlank()) return;
+        TEMPLATES.put(template.id(), template);
+    }
+
     private static void registerDefaults() {
-        // 「斩焰」— 近战物理技能，消耗 15 蓝量，造成 5 点物理伤害
+        // 「斩焰」— 伤害 + 施加燃烧 DOT Buff
         register(new SkillTemplate(
                 SkillDemoDataBootstrap.DEMO_SKILL_ID,
                 "斩焰",
                 SkillCastMode.INSTANT,
                 SkillTargetMode.TARGETED,
                 SkillGcdPolicy.NORMAL_GCD,
-                40,    // cooldownTicks
-                5.0,   // range
-                1,     // charges
+                40,     // cooldownTicks
+                5.0,    // range
+                1,      // charges
                 Map.of("mana", 15),
-                List.of(new DamageEffect(
-                        DamageEffect.DamageCategory.PHYSICAL,
-                        5.0f,  // baseValue
-                        1.0f,  // attackCoeff（接入属性系数）
-                        0.0f   // spellCoeff
-                ))
+                List.of(), // conditions
+                List.of(
+                        new DamageEffect(
+                                DamageEffect.DamageCategory.PHYSICAL,
+                                5.0f, 1.0f, 0.0f
+                        ),
+                        new ApplyBuffEffect("mm:burning", 1, false)
+                )
         ));
-    }
-
-    private static void register(SkillTemplate template) {
-        if (template == null || template.id() == null || template.id().isBlank()) {
-            return;
-        }
-        TEMPLATES.put(template.id(), template);
     }
 }

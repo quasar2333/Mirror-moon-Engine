@@ -37,5 +37,11 @@ public record SkillEffectType<T extends SkillEffect>(String id, Codec<T> codec) 
     /** 触发内置效果类型的类加载 */
     public static void bootstrap() {
         DamageEffect.init();
+        HealEffect.init();
+        ShieldEffect.init();
+        ApplyBuffEffect.init();
+        RemoveBuffEffect.init();
+        GrantResourceEffect.init();
+        ConsumeResourceEffect.init();
     }
 }
