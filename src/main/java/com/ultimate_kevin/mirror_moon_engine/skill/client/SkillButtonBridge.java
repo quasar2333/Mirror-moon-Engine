@@ -18,9 +18,10 @@ import java.util.Set;
 @Environment(EnvType.CLIENT)
 public class SkillButtonBridge {
 
-    // 缓存上次同步时的角色ID和解锁技能数，避免每帧重复创建
+    // 缓存上次同步时的状态，避免每帧重复创建
     private static String lastCharacterId = "";
     private static int lastUnlockedCount = 0;
+    private static int lastEquippedCount = 0;
 
     /**
      * 每帧调用，同步所有技能按钮的运行时状态
@@ -29,12 +30,15 @@ public class SkillButtonBridge {
         ClientSkillData data = ClientSkillData.getInstance();
         if (!data.hasCharacter()) return;
 
-        // 检测角色切换或解锁变化 → 自动创建/更新按钮
+        // 检测角色切换、解锁变化、装备变化 → 自动创建/更新按钮
         String charId = data.getCharacterId();
         int unlockedCount = data.getUnlockedSkills().size();
-        if (!charId.equals(lastCharacterId) || unlockedCount != lastUnlockedCount) {
+        int equippedCount = countEquippedSlots(data);
+        if (!charId.equals(lastCharacterId) || unlockedCount != lastUnlockedCount
+                || equippedCount != lastEquippedCount) {
             lastCharacterId = charId;
             lastUnlockedCount = unlockedCount;
+            lastEquippedCount = equippedCount;
             ensureSkillButtons(data);
         }
 
@@ -131,6 +135,16 @@ public class SkillButtonBridge {
     public static void reset() {
         lastCharacterId = "";
         lastUnlockedCount = 0;
+        lastEquippedCount = 0;
+    }
+
+    /** 统计当前装备槽位中有技能的数量 */
+    private static int countEquippedSlots(ClientSkillData data) {
+        int count = 0;
+        for (int slot = 0; slot < 12; slot++) {
+            if (!data.getSkillInSlot(slot).isEmpty()) count++;
+        }
+        return count;
     }
 
     private static String getShortName(String skillId) {
