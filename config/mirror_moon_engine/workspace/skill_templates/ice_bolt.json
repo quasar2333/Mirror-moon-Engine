@@ -13,17 +13,17 @@
   "cast_time_ticks": 30,
   "effects": [
     {
-      "type": "DAMAGE",
-      "category": "MAGICAL",
-      "flatDamage": 8.0,
-      "spellPowerRatio": 1.2,
-      "attackPowerRatio": 0.0
+      "type": "damage",
+      "damage_category": "SPELL",
+      "base_value": 8.0,
+      "spell_coeff": 1.2,
+      "attack_coeff": 0.0
     },
     {
-      "type": "APPLY_BUFF",
-      "buffId": "mm:frost_slow",
+      "type": "apply_buff",
+      "buff_id": "mm:frost_slow",
       "stacks": 1,
-      "forceApply": false
+      "apply_to_self": false
     }
   ]
 }

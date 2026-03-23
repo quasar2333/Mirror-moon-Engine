@@ -15,17 +15,16 @@ public record SkillEffectType<T extends SkillEffect>(String id, Codec<T> codec) 
 
     /** 多态分发 Codec：根据 JSON 中 "type" 字段选择对应的子 Codec */
     @SuppressWarnings("unchecked")
-    public static final Codec<SkillEffect> DISPATCH_CODEC = Codec.STRING.fieldOf("type").codec()
-            .dispatch("type",
-                    effect -> effect.type().id(),
-                    id -> {
-                        SkillEffectType<?> type = REGISTRY.get(id);
-                        if (type == null) {
-                            throw new IllegalArgumentException("Unknown effect type: " + id);
-                        }
-                        return (Codec<? extends SkillEffect>) type.codec();
-                    }
-            );
+    public static final Codec<SkillEffect> DISPATCH_CODEC = Codec.STRING.dispatch("type",
+            effect -> effect.type().id(),
+            id -> {
+                SkillEffectType<?> type = REGISTRY.get(id);
+                if (type == null) {
+                    throw new IllegalArgumentException("Unknown effect type: " + id);
+                }
+                return (Codec<? extends SkillEffect>) type.codec();
+            }
+    );
 
     /** 注册一个效果类型 */
     public static <T extends SkillEffect> SkillEffectType<T> register(String id, Codec<T> codec) {

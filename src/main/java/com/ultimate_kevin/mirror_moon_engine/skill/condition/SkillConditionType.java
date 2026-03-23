@@ -13,17 +13,16 @@ public record SkillConditionType<T extends SkillCondition>(String id, Codec<T> c
     private static final Map<String, SkillConditionType<?>> REGISTRY = new LinkedHashMap<>();
 
     @SuppressWarnings("unchecked")
-    public static final Codec<SkillCondition> DISPATCH_CODEC = Codec.STRING.fieldOf("type").codec()
-            .dispatch("type",
-                    condition -> condition.type().id(),
-                    id -> {
-                        SkillConditionType<?> type = REGISTRY.get(id);
-                        if (type == null) {
-                            throw new IllegalArgumentException("Unknown condition type: " + id);
-                        }
-                        return (Codec<? extends SkillCondition>) type.codec();
-                    }
-            );
+    public static final Codec<SkillCondition> DISPATCH_CODEC = Codec.STRING.dispatch("type",
+            condition -> condition.type().id(),
+            id -> {
+                SkillConditionType<?> type = REGISTRY.get(id);
+                if (type == null) {
+                    throw new IllegalArgumentException("Unknown condition type: " + id);
+                }
+                return (Codec<? extends SkillCondition>) type.codec();
+            }
+    );
 
     public static <T extends SkillCondition> SkillConditionType<T> register(String id, Codec<T> codec) {
         SkillConditionType<T> type = new SkillConditionType<>(id, codec);
