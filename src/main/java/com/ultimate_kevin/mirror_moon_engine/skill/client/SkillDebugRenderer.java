@@ -51,11 +51,11 @@ public final class SkillDebugRenderer {
         matrices.push();
         matrices.translate(-camPos.x, -camPos.y, -camPos.z);
 
-        RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
+        RenderSystem.enableDepthTest(); // 开启深度测试，让范围球体更有 3D 感
 
         Vec3d playerPos = client.player.getPos();
         Vec3d playerCenter = playerPos.add(0, client.player.getHeight() / 2, 0);
@@ -66,9 +66,13 @@ public final class SkillDebugRenderer {
         if (!hoveredSkill.isEmpty()) {
             SkillTemplate template = SkillTemplateRegistry.get(hoveredSkill);
             if (template != null && template.range() > 0) {
+                // 画一个更立体的球
                 drawRangeSphere(matrices, playerCenter, template.range(), getSkillColor(template));
             }
         }
+
+        // 后续的连线、目标框、闪光需要透视遮挡，所以关闭深度测试
+        RenderSystem.disableDepthTest();
 
         // 2. 锁定目标连线
         drawTargetLine(matrices, client, playerCenter, targeting);
@@ -95,9 +99,13 @@ public final class SkillDebugRenderer {
         // YZ 平面 — 垂直圈（侧面）
         drawCircleYZ(matrices, center, radius, segments, color);
 
-        // 额外45度倾斜圈（增强球体感）
+        // 额外45度、-45度绕 X 轴倾斜圈（增强球体立体感）
         drawCircleTilted(matrices, center, radius, segments, color, Math.PI / 4);
         drawCircleTilted(matrices, center, radius, segments, color, -Math.PI / 4);
+
+        // 额外45度、-45度绕 Y 轴倾斜圈（增强球体立体感）
+        drawCircleTiltedY(matrices, center, radius, segments, color, Math.PI / 4);
+        drawCircleTiltedY(matrices, center, radius, segments, color, -Math.PI / 4);
     }
 
     /** 根据技能类型选择不同颜色 */
@@ -249,6 +257,36 @@ public final class SkillDebugRenderer {
             buf.vertex(mat, f(center.x + x1), f(center.y + y1 * cosT), f(center.z + y1 * sinT))
                     .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
             buf.vertex(mat, f(center.x + x2), f(center.y + y2 * cosT), f(center.z + y2 * sinT))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
+        }
+        tess.draw();
+    }
+
+    /** 绕 Y 轴倾斜的圆圈 */
+    private static void drawCircleTiltedY(MatrixStack matrices, Vec3d center, double radius,
+                                         int segments, int color, double tiltAngle) {
+        float[] rgba = unpackColor(color);
+        float cosT = (float) Math.cos(tiltAngle);
+        float sinT = (float) Math.sin(tiltAngle);
+        Matrix4f mat = matrices.peek().getPositionMatrix();
+        Tessellator tess = Tessellator.getInstance();
+        BufferBuilder buf = tess.getBuffer();
+
+        RenderSystem.lineWidth(1.5f);
+        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        for (int i = 0; i < segments; i++) {
+            double a1 = 2 * Math.PI * i / segments;
+            double a2 = 2 * Math.PI * (i + 1) / segments;
+
+            float x1 = (float) (Math.cos(a1) * radius);
+            float z1 = (float) (Math.sin(a1) * radius);
+            float x2 = (float) (Math.cos(a2) * radius);
+            float z2 = (float) (Math.sin(a2) * radius);
+
+            // 绕 Y 轴旋转 tiltAngle，这里以XZ为平面
+            buf.vertex(mat, f(center.x + x1 * cosT + z1 * sinT), f(center.y), f(center.z - x1 * sinT + z1 * cosT))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
+            buf.vertex(mat, f(center.x + x2 * cosT + z2 * sinT), f(center.y), f(center.z - x2 * sinT + z2 * cosT))
                     .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
         }
         tess.draw();
