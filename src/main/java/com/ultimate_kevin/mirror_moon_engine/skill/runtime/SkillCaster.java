@@ -69,10 +69,11 @@ public final class SkillCaster {
             }
         }
 
-        // 目标解析与校验
-        LivingEntity targetEntity = null;
+        // 目标解析 — 始终尝试解析锁定目标，供投射物等效果使用
+        LivingEntity targetEntity = resolveTarget(player, snapshot);
+
+        // TARGETED 模式强制要求有效目标
         if (template.requiresTarget()) {
-            targetEntity = resolveTarget(player, snapshot);
             if (targetEntity == null) {
                 SkillStateSyncS2CPacket.send(player, playerData, currentTick);
                 logReject(player, skillId, CastAttemptResult.INVALID_TARGET);

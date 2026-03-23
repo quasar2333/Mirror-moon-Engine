@@ -174,6 +174,12 @@ public final class MirrorMoonCommand {
 
         SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
 
+        // 检查是否有活跃角色
+        if (!data.hasActiveCharacter()) {
+            error(player, "请先选择角色（使用 /mm status 查看当前状态）");
+            return 0;
+        }
+
         // 验证技能是否存在
         SkillTemplate template = SkillTemplateRegistry.get(skillId);
         if (template == null) {
@@ -182,8 +188,27 @@ public final class MirrorMoonCommand {
             return 0;
         }
 
+        // 检查该槽位是否已装备相同技能
+        String currentInSlot = data.getActiveCharacterState().equippedSkills().get(slot);
+        if (skillId.equals(currentInSlot)) {
+            msg(player, "§e技能 " + skillId + " 已经在槽位 [" + slot + "]，无需重复装备§r");
+            return 0;
+        }
+
+        // 提示替换
+        boolean wasUnlocked = data.isSkillUnlocked(skillId);
         data.setEquippedSkill(slot, skillId);
-        syncAndNotify(player, data, "§a技能 " + skillId + " 已装备到槽位 [" + slot + "]§r");
+
+        StringBuilder message = new StringBuilder();
+        if (currentInSlot != null && !currentInSlot.isEmpty()) {
+            message.append("§7槽位 [").append(slot).append("] 原技能 ").append(currentInSlot).append(" 已被替换§r\n");
+        }
+        message.append("§a技能 ").append(skillId).append(" 已装备到槽位 [").append(slot).append("]§r");
+        if (!wasUnlocked) {
+            message.append("\n§7（已自动解锁该技能）§r");
+        }
+
+        syncAndNotify(player, data, message.toString());
         return 1;
     }
 
@@ -210,7 +235,22 @@ public final class MirrorMoonCommand {
         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
         String skillId = IdentifierArgumentType.getIdentifier(ctx, "skillId").toString();
 
+        // 检查技能是否存在
+        SkillTemplate template = SkillTemplateRegistry.get(skillId);
+        if (template == null) {
+            error(player, "未知技能: " + skillId);
+            msg(player, "§7使用 /mm skill list 查看可用技能§r");
+            return 0;
+        }
+
         SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
+
+        // 检查是否已解锁
+        if (data.isSkillUnlocked(skillId)) {
+            msg(player, "§e技能 " + skillId + " 已经解锁，无需重复操作§r");
+            return 0;
+        }
+
         data.unlockSkill(skillId);
         syncAndNotify(player, data, "§a技能 " + skillId + " 已解锁§r");
         return 1;
