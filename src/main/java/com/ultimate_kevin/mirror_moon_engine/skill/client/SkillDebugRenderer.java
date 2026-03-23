@@ -19,8 +19,10 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * 技能可视化调试渲染器 — 在3D世界中绘制调试线条
- * 射程圈、攻击连线、目标高亮框、攻击闪光
+ * 技能 3D 调试渲染器
+ * - hover 技能按钮时：绘制射程球体（XZ + XY + YZ 三圈）
+ * - 锁定目标时：绘制攻击连线 + 目标框
+ * - 施法成功时：攻击闪光
  */
 @Environment(EnvType.CLIENT)
 public final class SkillDebugRenderer {
@@ -34,7 +36,6 @@ public final class SkillDebugRenderer {
     public static void toggle() { enabled = !enabled; }
     public static boolean isEnabled() { return enabled; }
 
-    /** 记录一次攻击闪光 */
     public static void flashAttack(Vec3d from, Vec3d to, int color) {
         attackFlashes.add(new AttackFlash(from, to, color, System.currentTimeMillis()));
     }
@@ -50,52 +51,65 @@ public final class SkillDebugRenderer {
         matrices.push();
         matrices.translate(-camPos.x, -camPos.y, -camPos.z);
 
-        // 设置渲染状态：关闭深度测试以确保调试线始终可见
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
 
-        Vec3d playerPos = client.player.getPos().add(0, 0.05, 0);
-        Vec3d playerCenter = client.player.getPos().add(0, client.player.getHeight() / 2, 0);
-        ClientSkillData skillData = ClientSkillData.getInstance();
+        Vec3d playerPos = client.player.getPos();
+        Vec3d playerCenter = playerPos.add(0, client.player.getHeight() / 2, 0);
         TargetingContext targeting = TargetingContext.getInstance();
 
-        // 1. 射程圈
-        drawSkillRangeCircles(matrices, playerPos, skillData);
+        // 1. hover 技能按钮时绘制对应射程球体
+        String hoveredSkill = SkillDebugHud.getHoveredSkillId();
+        if (!hoveredSkill.isEmpty()) {
+            SkillTemplate template = SkillTemplateRegistry.get(hoveredSkill);
+            if (template != null && template.range() > 0) {
+                drawRangeSphere(matrices, playerCenter, template.range(), getSkillColor(template));
+            }
+        }
 
-        // 2. 硬锁定目标连线 + 框
+        // 2. 锁定目标连线
         drawTargetLine(matrices, client, playerCenter, targeting);
 
-        // 3. 软索敌候选框
+        // 3. 软索敌框
         drawSoftTargetBox(matrices, client, targeting);
 
         // 4. 攻击闪光
         drawAttackFlashes(matrices);
 
-        // 恢复渲染状态
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
         matrices.pop();
     }
 
-    // ——— 绘制逻辑 ———
+    /** 绘制射程球体（水平圈 + 两个垂直圈） */
+    private static void drawRangeSphere(MatrixStack matrices, Vec3d center, double radius, int color) {
+        int segments = 64;
+        // XZ 平面 — 水平圈
+        drawCircleXZ(matrices, center, radius, segments, color);
+        // XY 平面 — 垂直圈（正面）
+        drawCircleXY(matrices, center, radius, segments, color);
+        // YZ 平面 — 垂直圈（侧面）
+        drawCircleYZ(matrices, center, radius, segments, color);
 
-    private static void drawSkillRangeCircles(MatrixStack matrices, Vec3d center, ClientSkillData data) {
-        double maxRange = 0;
-        for (int slot = 0; slot < 12; slot++) {
-            String skillId = data.getSkillInSlot(slot);
-            if (skillId.isEmpty()) continue;
-            SkillTemplate template = SkillTemplateRegistry.get(skillId);
-            if (template != null && template.range() > maxRange) {
-                maxRange = template.range();
-            }
-        }
-        if (maxRange <= 0) return;
-        drawCircle(matrices, center, maxRange, 64, 0x6000FFFF);
+        // 额外45度倾斜圈（增强球体感）
+        drawCircleTilted(matrices, center, radius, segments, color, Math.PI / 4);
+        drawCircleTilted(matrices, center, radius, segments, color, -Math.PI / 4);
     }
+
+    /** 根据技能类型选择不同颜色 */
+    private static int getSkillColor(SkillTemplate template) {
+        var mode = template.targetMode();
+        if (mode == com.ultimate_kevin.mirror_moon_engine.skill.model.SkillTargetMode.TARGETED) return 0x80FF4444;
+        if (mode == com.ultimate_kevin.mirror_moon_engine.skill.model.SkillTargetMode.SELF) return 0x8044FF44;
+        if (mode == com.ultimate_kevin.mirror_moon_engine.skill.model.SkillTargetMode.GROUND) return 0x80FFAA00;
+        return 0x8000CCFF;
+    }
+
+    // ——— 目标相关 ———
 
     private static void drawTargetLine(MatrixStack matrices, MinecraftClient client,
                                        Vec3d playerCenter, TargetingContext targeting) {
@@ -106,16 +120,22 @@ public final class SkillDebugRenderer {
         if (lockEntity == null || !lockEntity.isAlive()) return;
 
         Vec3d targetCenter = lockEntity.getPos().add(0, lockEntity.getHeight() / 2, 0);
-
-        // 红色攻击连线
         drawLine(matrices, playerCenter, targetCenter, 0xFFFF3333);
-
-        // 目标十字
         drawCross(matrices, targetCenter, 0.5, 0xFFFFFF00);
 
-        // 目标包围盒
         if (lockEntity instanceof LivingEntity living) {
             drawEntityBox(matrices, living, 0xCCFF4444);
+        }
+
+        // 距离标记线（显示从玩家到最大射程处的刻度）
+        String hoveredSkill = SkillDebugHud.getHoveredSkillId();
+        if (!hoveredSkill.isEmpty()) {
+            SkillTemplate template = SkillTemplateRegistry.get(hoveredSkill);
+            if (template != null) {
+                double dist = client.player.distanceTo(lockEntity);
+                int lineColor = dist <= template.range() ? 0xFF44FF44 : 0xFFFF4444;
+                drawLine(matrices, playerCenter, targetCenter, lineColor);
+            }
         }
     }
 
@@ -124,7 +144,6 @@ public final class SkillDebugRenderer {
         int softId = targeting.getSoftCandidateEntityId();
         if (softId < 0 || softId == targeting.getHardLockEntityId()) return;
         if (client.world == null) return;
-
         Entity entity = client.world.getEntityById(softId);
         if (entity instanceof LivingEntity living && living.isAlive()) {
             drawEntityBox(matrices, living, 0x88FFFFFF);
@@ -143,34 +162,11 @@ public final class SkillDebugRenderer {
         }
     }
 
-    // ——— 底层绘制 ———
+    // ——— 圆圈绘制 ———
 
-    private static void drawLine(MatrixStack matrices, Vec3d from, Vec3d to, int color) {
-        float a = ((color >> 24) & 0xFF) / 255f;
-        float r = ((color >> 16) & 0xFF) / 255f;
-        float g = ((color >> 8) & 0xFF) / 255f;
-        float b = (color & 0xFF) / 255f;
-
-        Matrix4f mat = matrices.peek().getPositionMatrix();
-        Tessellator tess = Tessellator.getInstance();
-        BufferBuilder buf = tess.getBuffer();
-
-        RenderSystem.lineWidth(3.0f);
-        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-        buf.vertex(mat, (float) from.x, (float) from.y, (float) from.z).color(r, g, b, a).next();
-        buf.vertex(mat, (float) to.x, (float) to.y, (float) to.z).color(r, g, b, a).next();
-        tess.draw();
-    }
-
-    private static void drawCircle(MatrixStack matrices, Vec3d center, double radius, int segments, int color) {
-        float a = ((color >> 24) & 0xFF) / 255f;
-        float r = ((color >> 16) & 0xFF) / 255f;
-        float g = ((color >> 8) & 0xFF) / 255f;
-        float b = (color & 0xFF) / 255f;
-        float cx = (float) center.x;
-        float cy = (float) center.y;
-        float cz = (float) center.z;
-
+    /** XZ 平面水平圈 */
+    private static void drawCircleXZ(MatrixStack matrices, Vec3d center, double radius, int segments, int color) {
+        float[] rgba = unpackColor(color);
         Matrix4f mat = matrices.peek().getPositionMatrix();
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
@@ -180,13 +176,96 @@ public final class SkillDebugRenderer {
         for (int i = 0; i < segments; i++) {
             double a1 = 2 * Math.PI * i / segments;
             double a2 = 2 * Math.PI * (i + 1) / segments;
-            float x1 = (float) (cx + Math.cos(a1) * radius);
-            float z1 = (float) (cz + Math.sin(a1) * radius);
-            float x2 = (float) (cx + Math.cos(a2) * radius);
-            float z2 = (float) (cz + Math.sin(a2) * radius);
-            buf.vertex(mat, x1, cy, z1).color(r, g, b, a).next();
-            buf.vertex(mat, x2, cy, z2).color(r, g, b, a).next();
+            buf.vertex(mat, f(center.x + Math.cos(a1) * radius), f(center.y), f(center.z + Math.sin(a1) * radius))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+            buf.vertex(mat, f(center.x + Math.cos(a2) * radius), f(center.y), f(center.z + Math.sin(a2) * radius))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
         }
+        tess.draw();
+    }
+
+    /** XY 平面垂直圈（正面） */
+    private static void drawCircleXY(MatrixStack matrices, Vec3d center, double radius, int segments, int color) {
+        float[] rgba = unpackColor(color);
+        Matrix4f mat = matrices.peek().getPositionMatrix();
+        Tessellator tess = Tessellator.getInstance();
+        BufferBuilder buf = tess.getBuffer();
+
+        RenderSystem.lineWidth(2.0f);
+        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        for (int i = 0; i < segments; i++) {
+            double a1 = 2 * Math.PI * i / segments;
+            double a2 = 2 * Math.PI * (i + 1) / segments;
+            buf.vertex(mat, f(center.x + Math.cos(a1) * radius), f(center.y + Math.sin(a1) * radius), f(center.z))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+            buf.vertex(mat, f(center.x + Math.cos(a2) * radius), f(center.y + Math.sin(a2) * radius), f(center.z))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+        }
+        tess.draw();
+    }
+
+    /** YZ 平面垂直圈（侧面） */
+    private static void drawCircleYZ(MatrixStack matrices, Vec3d center, double radius, int segments, int color) {
+        float[] rgba = unpackColor(color);
+        Matrix4f mat = matrices.peek().getPositionMatrix();
+        Tessellator tess = Tessellator.getInstance();
+        BufferBuilder buf = tess.getBuffer();
+
+        RenderSystem.lineWidth(2.0f);
+        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        for (int i = 0; i < segments; i++) {
+            double a1 = 2 * Math.PI * i / segments;
+            double a2 = 2 * Math.PI * (i + 1) / segments;
+            buf.vertex(mat, f(center.x), f(center.y + Math.cos(a1) * radius), f(center.z + Math.sin(a1) * radius))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+            buf.vertex(mat, f(center.x), f(center.y + Math.cos(a2) * radius), f(center.z + Math.sin(a2) * radius))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+        }
+        tess.draw();
+    }
+
+    /** 倾斜圈 */
+    private static void drawCircleTilted(MatrixStack matrices, Vec3d center, double radius,
+                                         int segments, int color, double tiltAngle) {
+        float[] rgba = unpackColor(color);
+        float cosT = (float) Math.cos(tiltAngle);
+        float sinT = (float) Math.sin(tiltAngle);
+        Matrix4f mat = matrices.peek().getPositionMatrix();
+        Tessellator tess = Tessellator.getInstance();
+        BufferBuilder buf = tess.getBuffer();
+
+        RenderSystem.lineWidth(1.5f);
+        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        for (int i = 0; i < segments; i++) {
+            double a1 = 2 * Math.PI * i / segments;
+            double a2 = 2 * Math.PI * (i + 1) / segments;
+
+            float x1 = (float) (Math.cos(a1) * radius);
+            float y1 = (float) (Math.sin(a1) * radius);
+            float x2 = (float) (Math.cos(a2) * radius);
+            float y2 = (float) (Math.sin(a2) * radius);
+
+            // 绕 X 轴旋转 tiltAngle
+            buf.vertex(mat, f(center.x + x1), f(center.y + y1 * cosT), f(center.z + y1 * sinT))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
+            buf.vertex(mat, f(center.x + x2), f(center.y + y2 * cosT), f(center.z + y2 * sinT))
+                    .color(rgba[0], rgba[1], rgba[2], rgba[3] * 0.5f).next();
+        }
+        tess.draw();
+    }
+
+    // ——— 基础绘制 ———
+
+    private static void drawLine(MatrixStack matrices, Vec3d from, Vec3d to, int color) {
+        float[] rgba = unpackColor(color);
+        Matrix4f mat = matrices.peek().getPositionMatrix();
+        Tessellator tess = Tessellator.getInstance();
+        BufferBuilder buf = tess.getBuffer();
+
+        RenderSystem.lineWidth(3.0f);
+        buf.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        buf.vertex(mat, f(from.x), f(from.y), f(from.z)).color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
+        buf.vertex(mat, f(to.x), f(to.y), f(to.z)).color(rgba[0], rgba[1], rgba[2], rgba[3]).next();
         tess.draw();
     }
 
@@ -213,12 +292,24 @@ public final class SkillDebugRenderer {
                 new Vec3d(pos.x + w, pos.y + h, pos.z + w),
                 new Vec3d(pos.x - w, pos.y + h, pos.z + w)
         };
-
         for (int i = 0; i < 4; i++) {
             drawLine(matrices, bot[i], bot[(i + 1) % 4], color);
             drawLine(matrices, top[i], top[(i + 1) % 4], color);
             drawLine(matrices, bot[i], top[i], color);
         }
+    }
+
+    // ——— 工具 ———
+
+    private static float f(double d) { return (float) d; }
+
+    private static float[] unpackColor(int color) {
+        return new float[]{
+                ((color >> 16) & 0xFF) / 255f,
+                ((color >> 8) & 0xFF) / 255f,
+                (color & 0xFF) / 255f,
+                ((color >> 24) & 0xFF) / 255f
+        };
     }
 
     private record AttackFlash(Vec3d from, Vec3d to, int color, long timestamp) {}

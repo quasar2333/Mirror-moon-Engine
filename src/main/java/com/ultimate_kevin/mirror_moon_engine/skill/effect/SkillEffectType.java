@@ -42,5 +42,6 @@ public record SkillEffectType<T extends SkillEffect>(String id, Codec<T> codec) 
         RemoveBuffEffect.init();
         GrantResourceEffect.init();
         ConsumeResourceEffect.init();
+        ProjectileEffect.init();
     }
 }

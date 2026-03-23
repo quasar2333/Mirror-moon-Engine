@@ -38,6 +38,9 @@ public class ServerInit implements ModInitializer {
         // JSON 数据驱动加载
         loadJsonData();
 
+        // 注册投射物实体类型
+        com.ultimate_kevin.mirror_moon_engine.skill.projectile.SkillProjectileEntityTypes.init();
+
         CastSkillC2SPacket.registerServerReceiver();
 
         // 注册 /mm 管理命令

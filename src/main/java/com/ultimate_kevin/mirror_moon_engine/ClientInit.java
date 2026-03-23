@@ -49,6 +49,12 @@ public class ClientInit implements ClientModInitializer {
         instance = this;
         Config.GSON.load();
 
+        // 注册投射物实体渲染器
+        net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(
+                com.ultimate_kevin.mirror_moon_engine.skill.projectile.SkillProjectileEntityTypes.SKILL_PROJECTILE,
+                com.ultimate_kevin.mirror_moon_engine.skill.projectile.SkillProjectileRenderer::new
+        );
+
         // 注册网络包接收器
         SkillStateSyncS2CPacket.registerClientReceiver();
         CastResultS2CPacket.registerClientReceiver();
