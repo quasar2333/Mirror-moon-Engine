@@ -1,5 +1,8 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.buff;
 
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifier;
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifierContainer;
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifierEntry;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
@@ -16,6 +19,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public class BuffContainer {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("MirrorMoon");
+
+    /** 关联的属性修改器容器（由外部注入，可为 null） */
+    private AttributeModifierContainer modifierContainer;
 
     /** Buff 实例存储：buffId → BuffInstance */
     private final Map<String, BuffInstance> activeBuffs = new ConcurrentHashMap<>();
@@ -55,6 +61,11 @@ public class BuffContainer {
      * 施加 Buff，处理堆叠规则和互斥组
      * @return true 表示成功施加
      */
+    /** 设置关联的属性修改器容器 */
+    public void setModifierContainer(AttributeModifierContainer container) {
+        this.modifierContainer = container;
+    }
+
     public boolean addBuff(BuffDefinition definition, UUID sourceId) {
         if (definition == null) return false;
 
@@ -70,6 +81,7 @@ public class BuffContainer {
 
         // 新 Buff
         activeBuffs.put(definition.id(), new BuffInstance(definition, sourceId));
+        applyBuffModifiers(definition);
         dirty = true;
         LOGGER.debug("[MirrorMoon] Buff 施加: {} (新)", definition.id());
         return true;
@@ -98,6 +110,7 @@ public class BuffContainer {
     public BuffInstance removeBuff(String buffId) {
         BuffInstance removed = activeBuffs.remove(buffId);
         if (removed != null) {
+            removeBuffModifiers(buffId);
             dirty = true;
             LOGGER.debug("[MirrorMoon] Buff 移除: {}", buffId);
         }
@@ -135,6 +148,7 @@ public class BuffContainer {
     public void removeExpired() {
         activeBuffs.values().removeIf(instance -> {
             if (instance.isExpired()) {
+                removeBuffModifiers(instance.getBuffId());
                 dirty = true;
                 LOGGER.debug("[MirrorMoon] Buff 到期移除: {}", instance.getBuffId());
                 return true;
@@ -146,9 +160,34 @@ public class BuffContainer {
     /** 清空所有 Buff */
     public void clear() {
         if (!activeBuffs.isEmpty()) {
+            // 清除所有 Buff 关联的修改器
+            for (String buffId : activeBuffs.keySet()) {
+                removeBuffModifiers(buffId);
+            }
             activeBuffs.clear();
             dirty = true;
         }
+    }
+
+    // ——— Buff → 属性修改器联动 ———
+
+    /** 施加 Buff 时添加属性修改器 */
+    private void applyBuffModifiers(BuffDefinition definition) {
+        if (modifierContainer == null || !definition.hasModifiers()) return;
+        for (AttributeModifierEntry entry : definition.modifiers()) {
+            modifierContainer.addModifier(AttributeModifier.fromBuff(
+                    definition.id(), entry.attribute(), entry.operation(), entry.value()));
+            LOGGER.debug("[MirrorMoon] 属性修改器添加: {} {} {}",
+                    entry.attribute(), entry.operation(), entry.value());
+        }
+    }
+
+    /** 移除 Buff 时清除关联的属性修改器 */
+    private void removeBuffModifiers(String buffId) {
+        if (modifierContainer == null) return;
+        String source = "buff:" + buffId;
+        modifierContainer.removeBySource(source);
+        LOGGER.debug("[MirrorMoon] 属性修改器移除: source={}", source);
     }
 
     // ——— 内部逻辑 ———

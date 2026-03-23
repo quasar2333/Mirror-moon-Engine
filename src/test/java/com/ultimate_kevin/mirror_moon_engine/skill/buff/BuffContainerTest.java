@@ -2,6 +2,7 @@ package com.ultimate_kevin.mirror_moon_engine.skill.buff;
 
 import org.junit.jupiter.api.*;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -30,37 +31,37 @@ class BuffContainerTest {
         burning = new BuffDefinition(
                 "mm:burning", "燃烧", BuffCategory.DEBUFF,
                 120, 3, BuffStackRule.ADD_STACK, 40,
-                Set.of("magic", "debuff"), "", 0
+                Set.of("magic", "debuff"), "", 0, List.of()
         );
 
         strength = new BuffDefinition(
                 "mm:strength", "力量", BuffCategory.BUFF,
                 200, 1, BuffStackRule.REFRESH_DURATION, 0,
-                Set.of("magic", "buff"), "", 0
+                Set.of("magic", "buff"), "", 0, List.of()
         );
 
         shield = new BuffDefinition(
                 "mm:shield", "护盾", BuffCategory.BUFF,
                 160, 1, BuffStackRule.REPLACE, 0,
-                Set.of("magic"), "", 0
+                Set.of("magic"), "", 0, List.of()
         );
 
         poison = new BuffDefinition(
                 "mm:poison", "毒素", BuffCategory.DEBUFF,
                 100, 1, BuffStackRule.EXTEND_DURATION, 20,
-                Set.of("debuff"), "", 0
+                Set.of("debuff"), "", 0, List.of()
         );
 
         immuneBuff = new BuffDefinition(
                 "mm:immune", "免疫", BuffCategory.BUFF,
                 60, 1, BuffStackRule.IGNORE, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
 
         systemBuff = new BuffDefinition(
                 "mm:system_mark", "系统标记", BuffCategory.SYSTEM,
                 1000, 1, BuffStackRule.REFRESH_DURATION, 0,
-                Set.of("system"), "", 0
+                Set.of("system"), "", 0, List.of()
         );
     }
 
@@ -202,7 +203,7 @@ class BuffContainerTest {
         BuffDefinition shortBuff = new BuffDefinition(
                 "mm:short", "短暂", BuffCategory.BUFF,
                 5, 1, BuffStackRule.REFRESH_DURATION, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         container.addBuff(shortBuff, SOURCE);
         assertTrue(container.hasBuff("mm:short"));

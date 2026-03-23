@@ -66,7 +66,11 @@ public final class SkillTemplateRegistry {
                                 5.0f, 1.0f, 0.0f
                         ),
                         new ApplyBuffEffect("mm:burning", 1, false)
-                )
+                ),
+                0,   // castTimeTicks
+                20,  // channelTickInterval
+                0,   // channelDurationTicks
+                1    // maxCharges
         ));
     }
 }

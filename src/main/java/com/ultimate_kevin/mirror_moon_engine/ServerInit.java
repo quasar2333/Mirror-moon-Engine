@@ -2,11 +2,16 @@ package com.ultimate_kevin.mirror_moon_engine;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffRegistry;
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffTickEngine;
+import com.ultimate_kevin.mirror_moon_engine.skill.data.BuffDefinitionLoader;
+import com.ultimate_kevin.mirror_moon_engine.skill.data.DataLoadResult;
+import com.ultimate_kevin.mirror_moon_engine.skill.data.SkillTemplateLoader;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.c2s.CastSkillC2SPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.SkillDemoDataBootstrap;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.SkillPlayerData;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -15,14 +20,19 @@ import net.minecraft.server.network.ServerPlayerEntity;
 
 public class ServerInit implements ModInitializer {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger("MirrorMoon");
+
     /** 蓝量同步间隔（每 10 tick = 0.5 秒同步一次蓝量） */
     private static final int MANA_SYNC_INTERVAL = 10;
     private static int tickCounter = 0;
 
     @Override
     public void onInitialize() {
-        // 注册 Buff 定义
+        // 注册硬编码默认值（作为回退）
         BuffRegistry.registerDefaults();
+
+        // JSON 数据驱动加载
+        loadJsonData();
 
         CastSkillC2SPacket.registerServerReceiver();
 
@@ -74,5 +84,24 @@ public class ServerInit implements ModInitializer {
         // 断开连接时清理
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 ISkillPlayerDataHolder.clear(handler.getPlayer()));
+    }
+
+    /** 从 JSON 目录加载技能和 Buff 定义 */
+    private void loadJsonData() {
+        LOGGER.info("[MirrorMoon] 开始加载 JSON 数据...");
+
+        // 加载技能模板
+        SkillTemplateLoader skillLoader = new SkillTemplateLoader();
+        var skillResults = skillLoader.loadAndRegister();
+        if (skillResults.isEmpty()) {
+            LOGGER.info("[MirrorMoon] 无 JSON 技能文件，使用硬编码默认技能");
+        }
+
+        // 加载 Buff 定义
+        BuffDefinitionLoader buffLoader = new BuffDefinitionLoader();
+        var buffResults = buffLoader.loadAndRegister();
+        if (buffResults.isEmpty()) {
+            LOGGER.info("[MirrorMoon] 无 JSON Buff 文件，使用硬编码默认 Buff");
+        }
     }
 }

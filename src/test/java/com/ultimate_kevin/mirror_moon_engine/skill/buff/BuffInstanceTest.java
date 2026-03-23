@@ -2,6 +2,7 @@ package com.ultimate_kevin.mirror_moon_engine.skill.buff;
 
 import org.junit.jupiter.api.*;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -18,7 +19,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:buff", "测试", BuffCategory.BUFF,
                 100, 3, BuffStackRule.ADD_STACK, 20,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -35,7 +36,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:buff", "测试", BuffCategory.BUFF,
                 10, 1, BuffStackRule.REFRESH_DURATION, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -53,7 +54,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:dot", "DOT", BuffCategory.DEBUFF,
                 100, 1, BuffStackRule.REFRESH_DURATION, 5, // 每5tick结算
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -71,7 +72,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:buff", "普通", BuffCategory.BUFF,
                 100, 1, BuffStackRule.REFRESH_DURATION, 0, // tickInterval=0
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -86,7 +87,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:stack", "叠层", BuffCategory.BUFF,
                 100, 3, BuffStackRule.ADD_STACK, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -102,7 +103,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:stack", "叠层", BuffCategory.BUFF,
                 100, 5, BuffStackRule.ADD_STACK, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
         instance.setStacks(4);
@@ -119,7 +120,7 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:refresh", "刷新", BuffCategory.BUFF,
                 200, 1, BuffStackRule.REFRESH_DURATION, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
 
@@ -136,10 +137,11 @@ class BuffInstanceTest {
         BuffDefinition def = new BuffDefinition(
                 "test:extend", "延长", BuffCategory.BUFF,
                 100, 1, BuffStackRule.EXTEND_DURATION, 0,
-                Set.of(), "", 0
+                Set.of(), "", 0, List.of()
         );
         BuffInstance instance = new BuffInstance(def, UUID.randomUUID());
         instance.extendDuration(50);
         assertEquals(150, instance.getRemainingTicks());
     }
 }
+

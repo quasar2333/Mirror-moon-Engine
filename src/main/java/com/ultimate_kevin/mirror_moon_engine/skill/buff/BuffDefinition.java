@@ -2,6 +2,7 @@ package com.ultimate_kevin.mirror_moon_engine.skill.buff;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifierEntry;
 
 import java.util.List;
 import java.util.Set;
@@ -20,7 +21,8 @@ public record BuffDefinition(
         int tickInterval,
         Set<String> dispelTags,
         String exclusionGroup,
-        int priority
+        int priority,
+        List<AttributeModifierEntry> modifiers
 ) {
 
     public static final Codec<BuffDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -40,7 +42,9 @@ public record BuffDefinition(
             Codec.STRING.listOf().optionalFieldOf("dispel_tags", List.of())
                     .xmap(list -> Set.copyOf(list), List::copyOf).forGetter(BuffDefinition::dispelTags),
             Codec.STRING.optionalFieldOf("exclusion_group", "").forGetter(BuffDefinition::exclusionGroup),
-            Codec.INT.optionalFieldOf("priority", 0).forGetter(BuffDefinition::priority)
+            Codec.INT.optionalFieldOf("priority", 0).forGetter(BuffDefinition::priority),
+            AttributeModifierEntry.CODEC.listOf()
+                    .optionalFieldOf("modifiers", List.of()).forGetter(BuffDefinition::modifiers)
     ).apply(instance, BuffDefinition::new));
 
     public BuffDefinition {
@@ -50,6 +54,7 @@ public record BuffDefinition(
         priority = Math.max(0, priority);
         dispelTags = Set.copyOf(dispelTags);
         exclusionGroup = exclusionGroup == null ? "" : exclusionGroup;
+        modifiers = modifiers == null ? List.of() : List.copyOf(modifiers);
     }
 
     /** 是否有周期性结算（DOT/HOT） */
@@ -60,6 +65,11 @@ public record BuffDefinition(
     /** 是否属于互斥组 */
     public boolean hasExclusionGroup() {
         return !exclusionGroup.isBlank();
+    }
+
+    /** Buff 是否携带属性修改器 */
+    public boolean hasModifiers() {
+        return !modifiers.isEmpty();
     }
 
     /** 是否可以在此分类下显示于 HUD */

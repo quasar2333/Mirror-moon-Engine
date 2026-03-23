@@ -1,7 +1,11 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.buff;
 
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifierEntry;
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.ModifierOperation;
+
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -55,7 +59,8 @@ public final class BuffRegistry {
                 40,    // tickInterval (2秒)
                 java.util.Set.of("magic", "debuff"),
                 "",    // exclusionGroup
-                0      // priority
+                0,     // priority
+                List.of() // modifiers
         ));
 
         // 力量光环 — 增加攻击力，持续10秒
@@ -69,7 +74,8 @@ public final class BuffRegistry {
                 0,     // tickInterval (无周期结算)
                 java.util.Set.of("magic", "buff"),
                 "",
-                0
+                0,
+                List.of(new AttributeModifierEntry("attackPower", ModifierOperation.ADD_FLAT, 5.0f))
         ));
 
         // 护盾 — 吸收伤害，持续8秒
@@ -83,7 +89,9 @@ public final class BuffRegistry {
                 0,
                 java.util.Set.of("magic"),
                 "",
-                0
+                0,
+                List.of() // modifiers
         ));
     }
 }
+

@@ -1,5 +1,6 @@
 package com.ultimate_kevin.mirror_moon_engine.skill.player;
 
+import com.ultimate_kevin.mirror_moon_engine.skill.attribute.AttributeModifierContainer;
 import com.ultimate_kevin.mirror_moon_engine.skill.attribute.CombatAttributes;
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffContainer;
 import com.ultimate_kevin.mirror_moon_engine.skill.model.PlayerCharacterState;
@@ -27,10 +28,16 @@ public class SkillPlayerData {
     private final Map<String, PlayerCharacterState> characterStates = new LinkedHashMap<>();
     private final Map<String, PlayerSkillState> skillStates = new LinkedHashMap<>();
     private final CombatAttributes combatAttributes = new CombatAttributes();
+    private final AttributeModifierContainer modifierContainer = new AttributeModifierContainer();
     private final BuffContainer buffContainer = new BuffContainer();
 
     private String activeCharacterId = "";
     private long gcdEndsAtTick = 0L;
+
+    public SkillPlayerData() {
+        // Buff 容器与属性修改器容器联动
+        buffContainer.setModifierContainer(modifierContainer);
+    }
 
     // ——— 角色管理 ———
 
@@ -130,15 +137,28 @@ public class SkillPlayerData {
         return combatAttributes;
     }
 
+    public AttributeModifierContainer getModifierContainer() {
+        return modifierContainer;
+    }
+
+    /** 重算属性：将所有修改器应用到战斗属性 */
+    public void recalculateAttributes() {
+        modifierContainer.applyTo(combatAttributes);
+    }
+
     // ——— Buff 系统 ———
 
     public BuffContainer getBuffContainer() {
         return buffContainer;
     }
 
-    /** 每 tick 调用，处理蓝量自然恢复 + Buff tick */
+    /** 每 tick 调用，处理蓝量自然恢复 + 属性重算 */
     public void tick() {
         combatAttributes.tickManaRegen();
+        // 属性修改器脏位检测，自动重算
+        if (modifierContainer.isDirty()) {
+            recalculateAttributes();
+        }
         // Buff tick 由 ServerInit 中的 BuffTickEngine 驱动
     }
 
@@ -199,7 +219,9 @@ public class SkillPlayerData {
         activeCharacterId = other.activeCharacterId;
         gcdEndsAtTick = other.gcdEndsAtTick;
         combatAttributes.copyFrom(other.combatAttributes);
+        modifierContainer.copyFrom(other.modifierContainer);
         buffContainer.copyFrom(other.buffContainer);
+        buffContainer.setModifierContainer(modifierContainer);
     }
 
     // ——— NBT 持久化 ———

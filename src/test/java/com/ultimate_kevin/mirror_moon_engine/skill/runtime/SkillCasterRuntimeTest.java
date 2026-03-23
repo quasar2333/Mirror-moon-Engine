@@ -70,7 +70,8 @@ class SkillCasterRuntimeTest {
                 40, 5.0, 1,
                 Map.of("mana", 10),
                 List.of(), // conditions
-                List.of()  // effects
+                List.of(), // effects
+                0, 20, 0, 1 // castTimeTicks, channelTickInterval, channelDurationTicks, maxCharges
         );
 
         assertEquals("mm:test", template.id());
