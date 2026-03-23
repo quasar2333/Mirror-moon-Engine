@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.network.PacketByteBuf;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -20,7 +21,8 @@ class SkillStateSyncS2CPacketTest {
                 Set.of("mm:fire_slash"),
                 Map.of(0, "mm:fire_slash"),
                 15,
-                Map.of("mm:fire_slash", new SkillRuntimeSnapshot.SkillCooldown(30, 40))
+                Map.of("mm:fire_slash", new SkillRuntimeSnapshot.SkillCooldown(30, 40)),
+                85f, 100f, List.of()
         );
         PacketByteBuf buf = PacketByteBufs.create();
 
