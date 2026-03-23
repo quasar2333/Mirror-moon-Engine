@@ -16,11 +16,12 @@ import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder
 import com.ultimate_kevin.mirror_moon_engine.skill.player.SkillPlayerData;
 import com.ultimate_kevin.mirror_moon_engine.skill.runtime.SkillTemplateRegistry;
 import net.minecraft.command.CommandRegistryAccess;
+import net.minecraft.command.argument.IdentifierArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 
 import java.util.Collection;
 import java.util.Map;
@@ -60,7 +61,7 @@ public final class MirrorMoonCommand {
                 .then(CommandManager.literal("skill")
                         .then(CommandManager.literal("equip")
                                 .then(CommandManager.argument("slot", IntegerArgumentType.integer(0, 11))
-                                        .then(CommandManager.argument("skillId", StringArgumentType.string())
+                                        .then(CommandManager.argument("skillId", IdentifierArgumentType.identifier())
                                                 .suggests((ctx, builder) -> {
                                                     SkillTemplateRegistry.getAllIds().forEach(builder::suggest);
                                                     return builder.buildFuture();
@@ -69,7 +70,7 @@ public final class MirrorMoonCommand {
                         .then(CommandManager.literal("list")
                                 .executes(MirrorMoonCommand::listSkills))
                         .then(CommandManager.literal("unlock")
-                                .then(CommandManager.argument("skillId", StringArgumentType.string())
+                                .then(CommandManager.argument("skillId", IdentifierArgumentType.identifier())
                                         .suggests((ctx, builder) -> {
                                             SkillTemplateRegistry.getAllIds().forEach(builder::suggest);
                                             return builder.buildFuture();
@@ -79,7 +80,7 @@ public final class MirrorMoonCommand {
                 // /mm buff ...
                 .then(CommandManager.literal("buff")
                         .then(CommandManager.literal("add")
-                                .then(CommandManager.argument("buffId", StringArgumentType.string())
+                                .then(CommandManager.argument("buffId", IdentifierArgumentType.identifier())
                                         .suggests((ctx, builder) -> {
                                             BuffRegistry.getAllIds().forEach(builder::suggest);
                                             return builder.buildFuture();
@@ -88,7 +89,7 @@ public final class MirrorMoonCommand {
                                         .then(CommandManager.argument("stacks", IntegerArgumentType.integer(1, 99))
                                                 .executes(ctx -> addBuff(ctx, IntegerArgumentType.getInteger(ctx, "stacks"))))))
                         .then(CommandManager.literal("remove")
-                                .then(CommandManager.argument("buffId", StringArgumentType.string())
+                                .then(CommandManager.argument("buffId", IdentifierArgumentType.identifier())
                                         .suggests((ctx, builder) -> {
                                             ServerPlayerEntity p = ctx.getSource().getPlayerOrThrow();
                                             SkillPlayerData d = ISkillPlayerDataHolder.getOrCreate(p);
@@ -169,7 +170,7 @@ public final class MirrorMoonCommand {
     private static int equipSkill(CommandContext<ServerCommandSource> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
         int slot = IntegerArgumentType.getInteger(ctx, "slot");
-        String skillId = StringArgumentType.getString(ctx, "skillId");
+        String skillId = IdentifierArgumentType.getIdentifier(ctx, "skillId").toString();
 
         SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
 
@@ -207,7 +208,7 @@ public final class MirrorMoonCommand {
 
     private static int unlockSkill(CommandContext<ServerCommandSource> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
-        String skillId = StringArgumentType.getString(ctx, "skillId");
+        String skillId = IdentifierArgumentType.getIdentifier(ctx, "skillId").toString();
 
         SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
         data.unlockSkill(skillId);
@@ -219,7 +220,7 @@ public final class MirrorMoonCommand {
 
     private static int addBuff(CommandContext<ServerCommandSource> ctx, int stacks) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
-        String buffId = StringArgumentType.getString(ctx, "buffId");
+        String buffId = IdentifierArgumentType.getIdentifier(ctx, "buffId").toString();
 
         BuffDefinition def = BuffRegistry.get(buffId);
         if (def == null) {
@@ -244,7 +245,7 @@ public final class MirrorMoonCommand {
 
     private static int removeBuff(CommandContext<ServerCommandSource> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayerEntity player = ctx.getSource().getPlayerOrThrow();
-        String buffId = StringArgumentType.getString(ctx, "buffId");
+        String buffId = IdentifierArgumentType.getIdentifier(ctx, "buffId").toString();
 
         SkillPlayerData data = ISkillPlayerDataHolder.getOrCreate(player);
         BuffInstance removed = data.getBuffContainer().removeBuff(buffId);
