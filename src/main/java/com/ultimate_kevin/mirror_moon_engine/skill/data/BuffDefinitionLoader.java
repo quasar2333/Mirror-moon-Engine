@@ -2,6 +2,7 @@ package com.ultimate_kevin.mirror_moon_engine.skill.data;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffDefinition;
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -12,11 +13,14 @@ import java.util.List;
  */
 public final class BuffDefinitionLoader extends AbstractJsonDataLoader<BuffDefinition> {
 
-    /** 默认加载目录 */
-    public static final Path DEFAULT_DIR = Path.of("config", "mirror_moon_engine", "workspace", "buff_definitions");
+    /** 获取默认加载目录（延迟到调用时解析） */
+    public static Path getDefaultDir() {
+        return FabricLoader.getInstance().getConfigDir()
+                .resolve("mirror_moon_engine").resolve("workspace").resolve("buff_definitions");
+    }
 
     public BuffDefinitionLoader() {
-        this(DEFAULT_DIR);
+        this(getDefaultDir());
     }
 
     public BuffDefinitionLoader(Path directory) {

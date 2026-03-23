@@ -45,7 +45,12 @@ public abstract class AbstractJsonDataLoader<T> {
         List<DataLoadResult> results = new ArrayList<>();
 
         if (!Files.isDirectory(directory)) {
-            LOGGER.info("[DataLoader] {} 目录不存在，跳过: {}", loaderName, directory);
+            try {
+                Files.createDirectories(directory);
+                LOGGER.info("[DataLoader] {} 目录已自动创建: {}", loaderName, directory.toAbsolutePath());
+            } catch (IOException e) {
+                LOGGER.error("[DataLoader] {} 目录创建失败: {} — {}", loaderName, directory.toAbsolutePath(), e.getMessage());
+            }
             return results;
         }
 
