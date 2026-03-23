@@ -97,6 +97,10 @@ public abstract class AbstractJsonDataLoader<T> {
         } catch (IOException e) {
             LOGGER.error("[DataLoader] {} 文件读取失败: {} — {}", loaderName, fileName, e.getMessage());
             return DataLoadResult.error(fileName, DataLoadResult.Status.IO_ERROR, e.getMessage());
+        } catch (Exception e) {
+            // 兜底：DISPATCH_CODEC 遇到未知类型时直接抛 IllegalArgumentException
+            LOGGER.error("[DataLoader] {} 解码异常: {} — {}", loaderName, fileName, e.getMessage());
+            return DataLoadResult.error(fileName, DataLoadResult.Status.DECODE_ERROR, e.getMessage());
         }
     }
 

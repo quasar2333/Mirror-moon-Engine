@@ -2,10 +2,12 @@ package com.ultimate_kevin.mirror_moon_engine;
 
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffRegistry;
 import com.ultimate_kevin.mirror_moon_engine.skill.buff.BuffTickEngine;
+import com.ultimate_kevin.mirror_moon_engine.skill.condition.SkillConditionType;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.BuffDefinitionLoader;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.DataLoadResult;
 import com.ultimate_kevin.mirror_moon_engine.skill.data.SkillTemplateLoader;
 import com.ultimate_kevin.mirror_moon_engine.skill.command.MirrorMoonCommand;
+import com.ultimate_kevin.mirror_moon_engine.skill.effect.SkillEffectType;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.c2s.CastSkillC2SPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.player.ISkillPlayerDataHolder;
@@ -94,6 +96,10 @@ public class ServerInit implements ModInitializer {
     /** 从 JSON 目录加载技能和 Buff 定义 */
     private void loadJsonData() {
         LOGGER.info("[MirrorMoon] 开始加载 JSON 数据...");
+
+        // 确保效果/条件类型在 Codec 解码前已注册
+        SkillEffectType.bootstrap();
+        SkillConditionType.bootstrap();
 
         // 加载技能模板
         SkillTemplateLoader skillLoader = new SkillTemplateLoader();
