@@ -51,19 +51,48 @@ public final class CastResultS2CPacket {
     /** 客户端处理施法结果 */
     @Environment(EnvType.CLIENT)
     private static void handleCastResult(String skillId, SkillCaster.CastAttemptResult result) {
+        MinecraftClient client = MinecraftClient.getInstance();
+
+        // 调试 HUD 消息
+        if (com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugRenderer.isEnabled()) {
+            if (result == SkillCaster.CastAttemptResult.SUCCESS) {
+                com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugHud.addMessage(
+                        "✓ " + skillId, 0xFF44FF44);
+
+                // 触发攻击闪光线条
+                if (client.player != null) {
+                    var targeting = com.ultimate_kevin.mirror_moon_engine.skill.targeting.TargetingContext.getInstance();
+                    int lockId = targeting.getHardLockEntityId();
+                    if (lockId >= 0 && client.world != null) {
+                        net.minecraft.entity.Entity lockEntity = client.world.getEntityById(lockId);
+                        if (lockEntity != null) {
+                            net.minecraft.util.math.Vec3d from = client.player.getPos()
+                                    .add(0, client.player.getHeight() / 2, 0);
+                            net.minecraft.util.math.Vec3d to = lockEntity.getPos()
+                                    .add(0, lockEntity.getHeight() / 2, 0);
+                            com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugRenderer
+                                    .flashAttack(from, to, 0xFFFF3333);
+                        }
+                    }
+                }
+            } else {
+                String failMsg = getFailureMessage(result);
+                com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugHud.addMessage(
+                        "✗ " + skillId + " → " + (failMsg != null ? failMsg : result.name()),
+                        0xFFFF4444);
+            }
+        }
+
         if (result == SkillCaster.CastAttemptResult.SUCCESS) {
-            return; // 成功无需额外反馈
+            return;
         }
 
         // 在 action bar 显示失败原因
         String message = getFailureMessage(result);
-        MinecraftClient client = MinecraftClient.getInstance();
         if (client.player != null && message != null) {
             client.player.sendMessage(Text.literal("§c" + message), true);
         }
 
-        // 记录按钮状态
-        ClientSkillData.getInstance(); // 触发状态刷新
         LOGGER.debug("[MirrorMoon] 施法失败: skill={}, reason={}", skillId, result);
     }
 

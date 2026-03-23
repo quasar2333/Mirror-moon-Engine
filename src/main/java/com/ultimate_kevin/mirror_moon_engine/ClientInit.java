@@ -1,12 +1,13 @@
 package com.ultimate_kevin.mirror_moon_engine;
 
-
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.CastTurnAnimator;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.BuffBarRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ClientSkillData;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.ManaBarRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillButtonBridge;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugHud;
+import com.ultimate_kevin.mirror_moon_engine.skill.client.SkillDebugRenderer;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.CastResultS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.network.s2c.SkillStateSyncS2CPacket;
 import com.ultimate_kevin.mirror_moon_engine.skill.targeting.TargetingContext;
@@ -17,6 +18,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.option.KeyBinding;
@@ -32,6 +34,7 @@ public class ClientInit implements ClientModInitializer {
     public static KeyBinding cancelLock;         // Z - 取消锁定
     public static KeyBinding editModeBinding;    // F6 - 切换按钮编辑模式
     public static KeyBinding addButtonBinding;   // B - 添加新按钮 (编辑模式下)
+    public static KeyBinding debugModeBinding;   // F7 - 切换技能调试可视化
 
 
     public static boolean isConnectedToServer() {
@@ -98,11 +101,25 @@ public class ClientInit implements ClientModInitializer {
                 "mirror_moon_engine.binds.category"
         ));
 
+        // F7键 - 切换技能调试可视化
+        KeyBindingHelper.registerKeyBinding(debugModeBinding = new KeyBinding(
+                "mirror_moon_engine.binds.debugMode",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F7,
+                "mirror_moon_engine.binds.category"
+        ));
+
         // Load custom button config
         com.ultimate_kevin.mirror_moon_engine.button.CustomButtonConfig.load();
 
         // Buff 图标条 HUD 渲染
         HudRenderCallback.EVENT.register(BuffBarRenderer::render);
+
+        // 调试 HUD
+        HudRenderCallback.EVENT.register(SkillDebugHud::render);
+
+        // 3D 调试线条渲染
+        WorldRenderEvents.LAST.register(SkillDebugRenderer::render);
 
         // 断开连接时清理
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -119,6 +136,17 @@ public class ClientInit implements ClientModInitializer {
             TargetingContext.getInstance().update();
             ManaBarRenderer.tick();
             SkillButtonBridge.syncAll();
+
+            // F7 切换调试模式
+            if (debugModeBinding.wasPressed()) {
+                SkillDebugRenderer.toggle();
+                if (client.player != null) {
+                    String msg = SkillDebugRenderer.isEnabled()
+                            ? "§a[调试模式] 技能可视化 已开启§r"
+                            : "§c[调试模式] 技能可视化 已关闭§r";
+                    client.player.sendMessage(net.minecraft.text.Text.literal(msg), true);
+                }
+            }
         });
     }
 
