@@ -135,7 +135,7 @@ public final class SkillCaster {
     }
 
     private static void logReject(ServerPlayerEntity player, String skillId, CastAttemptResult result) {
-        LOGGER.debug("[MirrorMoon] 施法拒绝: player={}, skill={}, reason={}",
+        LOGGER.warn("[MirrorMoon] 施法拒绝: player={}, skill={}, reason={}",
                 player.getName().getString(), skillId, result);
     }
 
