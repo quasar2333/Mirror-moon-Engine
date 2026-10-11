@@ -1,669 +1,269 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
-import com.ultimate_kevin.mirror_moon_engine.api.*;
-import com.ultimate_kevin.mirror_moon_engine.compat.SodiumCompat;
+import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+import com.ultimate_kevin.mirror_moon_engine.client.CharacterFacing;
+import com.ultimate_kevin.mirror_moon_engine.client.ControlMode;
+import com.ultimate_kevin.mirror_moon_engine.client.CursorTargeting;
+import com.ultimate_kevin.mirror_moon_engine.client.TargetContextScreen;
+import com.ultimate_kevin.mirror_moon_engine.client.TargetInteractions;
+import com.ultimate_kevin.mirror_moon_engine.client.WorldMouseInput;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import com.google.common.collect.Lists;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.block.*;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.Mouse;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.network.ClientPlayerInteractionManager;
-import net.minecraft.client.option.GameOptions;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.option.Perspective;
-import net.minecraft.client.render.Camera;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.util.InputUtil;
-import net.minecraft.client.util.Window;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.command.argument.EntityAnchorArgumentType;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.MovementType;
-import net.minecraft.entity.ai.control.LookControl;
-import net.minecraft.entity.attribute.EntityAttributes;
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.passive.AbstractHorseEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.item.*;
-import net.minecraft.server.command.DebugCommand;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.*;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.RaycastContext;
-import net.minecraft.world.event.BlockPositionSource;
-import net.minecraft.world.gen.chunk.DebugChunkGenerator;
-import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
-import org.spongepowered.asm.mixin.Final;
+import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import com.ultimate_kevin.mirror_moon_engine.ClientInit;
-import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
-import com.ultimate_kevin.mirror_moon_engine.compat.SpellEngineCompat;
-import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
-import com.ultimate_kevin.mirror_moon_engine.skill.client.CastTurnAnimator;
-import com.ultimate_kevin.mirror_moon_engine.util.Util;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.stream.Stream;
+@Mixin(Minecraft.class)
+public abstract class MinecraftClientMixin {
+    @Unique private ClientLevel mirrorMoonWorld;
+    @Unique private HitResult mirrorMoon$clickTarget;
+    @Unique private ControlMode mirrorMoon$controlMode;
+    @Shadow private int rightClickDelay;
+    @Shadow protected abstract void startUseItem();
 
-import static com.ultimate_kevin.mirror_moon_engine.mod.Mod.isInteractable;
-
-@Mixin(MinecraftClient.class)
-public abstract class MinecraftClientMixin implements MinecraftClientAccessor {
-    public boolean shouldRebuild;
-    private boolean canUseItem;
-
-@Shadow
-    private int itemUseCooldown;
-    private Vec3d originalLocation;
-    private boolean hasClicked;
-
-    @Override
-    public boolean shouldRebuild() {
-        return Mod.shouldReload || Mod.endTime > 0;
-    }
-
-    @Shadow
-    @Nullable
-    public ClientPlayerEntity player;
-    double lookingTime;
-
-    @Override
-    public HitResult getLocation() {
-        return location;
-    }
-
-    @Override
-    public void setLocation(HitResult location) {
-        this.location = location;
-    }
-    @Override
-    public Vec3d getOriginalLocation() {
-        return originalLocation;
-    }
-    @Override
-    public void setOriginalLocation(Vec3d location) {
-        this.originalLocation = location;
-    }
-    @Shadow
-     abstract void doItemUse();
-    
-    @Shadow
-    abstract boolean doAttack();
-    
-    @Shadow
-    private int attackCooldown;
-    
-    @Shadow
-    @Nullable
-    public HitResult crosshairTarget;
-
-    @Shadow
-    @Final
-    public GameOptions options;
-    
-    @Shadow
-    @Nullable
-    public ClientPlayerInteractionManager interactionManager;
-    
-    public boolean   isIndoors;
-    public HitResult location;
-
-    private static Vec3d movementInputToVelocity(Vec3d movementInput, float speed, float yaw) {
-        double d = movementInput.lengthSquared();
-        if (d < 1.0E-7) {
-            return Vec3d.ZERO;
-        } else {
-            Vec3d vec3d = (d > 1.0 ? movementInput.normalize() : movementInput).multiply((double)speed);
-            float f = MathHelper.sin(yaw * 0.017453292F);
-            float g = MathHelper.cos(yaw * 0.017453292F);
-            return new Vec3d(vec3d.x * (double)g - vec3d.z * (double)f, vec3d.y, vec3d.z * (double)g + vec3d.x * (double)f);
-        }
-    }
-
-
-
-        @Inject(method = "tick", at = @At("HEAD"))
-    public void tickXIVHEAD(CallbackInfo ci) {
-        MinecraftClient client = (MinecraftClient) (Object) this;
-        boolean spell = false;
-        if (FabricLoader.getInstance().isModLoaded("spell_engine")) {
-
-            spell = SpellEngineCompat.isCasting();
-        }
-            if(MinecraftClient.getInstance().player != null) {
-                for(int i = 0; i < 9; ++i) {
-                    if (this.options.hotbarKeys[i].isPressed() && MinecraftClient.getInstance().player.getInventory().selectedSlot != i) {
-                        Mod.cooldownWas = 0;
-
-                    }
-                }
-            }
-        if (Mod.enabled && client.cameraEntity != null && client.player != null ) {
-
-            double x = ((Mod.crosshairTarget != null ? Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).getX():0));
-            double y = ((Mod.crosshairTarget != null ? Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).getZ():0));
-            if((Mod.crosshairTarget != null && Mod.crosshairTarget.getPos().distanceTo(client.cameraEntity.getPos()) > 4.5) ||
-                    (Mod.crosshairTarget != null && Mod.crosshairTarget.getPos().distanceTo(client.cameraEntity.getPos()) > 4.5)) {
-
-                Mod.x += MinecraftClient.getInstance().getTickDelta() * 0.10 * Mod.zoom * 1.5 * new Vec3d(x, 0, y).normalize().x;
-                Mod.z += MinecraftClient.getInstance().getTickDelta() * 0.10 * Mod.zoom * 1.5 * new Vec3d(x, 0, y).normalize().z;
-            }
-            if(Mod.crosshairTarget != null) {
-                Mod.x = MathHelper.clamp(Mod.x, -Math.abs(new Vec3d(Mod.x, 0, Mod.z).normalize().getX()) * Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).horizontalLength(), Math.abs(new Vec3d(Mod.x, 0, Mod.z).normalize().getX()) * Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).horizontalLength());
-                Mod.z = MathHelper.clamp(Mod.z, -Math.abs(new Vec3d(Mod.x, 0, Mod.z).normalize().getZ()) * Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).horizontalLength(), Math.abs(new Vec3d(Mod.x, 0, Mod.z).normalize().getZ()) * Mod.crosshairTarget.getPos().subtract(client.cameraEntity.getPos()).horizontalLength());
-
-            }
-            Mod.x = MathHelper.clamp(Mod.x,-Math.abs(new Vec3d(Mod.x,0,Mod.z).normalize().getX())*Mod.zoom*1.5,Math.abs(new Vec3d(Mod.x,0,Mod.z).normalize().getX())*Mod.zoom*1.5);
-            Mod.z = MathHelper.clamp(Mod.z,-Math.abs(new Vec3d(Mod.x,0,Mod.z).normalize().getZ())*Mod.zoom*1.5,Math.abs(new Vec3d(Mod.x,0,Mod.z).normalize().getZ())*Mod.zoom*1.5);
-
-                    SodiumCompat.run();
-
-
-
-            // 点击移动功能已移除
-            Mod.using = false;
-
-
-            boolean bool = false;
-            if(!player.isFallFlying() && this.location != null && Config.GSON.instance().clickToMove){
-                Vec3d vec3d2 = new Vec3d((double)this.player.sidewaysSpeed, (double)this.player.upwardSpeed, (double)this.player.forwardSpeed);
-
-
-           /*     while(this.options.pickItemKey.wasPressed() || this.options.useKey.wasPressed() || this.options.attackKey.wasPressed()){
-                    if(Mod.crosshairTarget != null) {
-                        this.player.lookAt(EntityAnchorArgumentType.EntityAnchor.EYES, Mod.crosshairTarget.getPos());
-                    }
-                    return;
-                }
-                if (this.options.pickItemKey.isPressed() || this.options.useKey.isPressed() || this.options.attackKey.isPressed()){
-                    if(Mod.crosshairTarget != null) {
-
-                        this.player.lookAt(EntityAnchorArgumentType.EntityAnchor.EYES, Mod.crosshairTarget.getPos());
-                    }
-                    return;
-                }*/
-
-            }
-            if(this.options.attackKey.wasPressed()){
-                mouseCooldown = 2;
-                // 强制触发攻击
-                if (this.attackCooldown <= 0) {
-                    this.doAttack();
-                }
-            }
-            if ( this.options.useKey.wasPressed() ){
-                mouseCooldown = 2;
-                bool = true;
-            }
-            // Handle mouse click rotation first (higher priority)
-            if (mouseCooldown > 0 && Mod.crosshairTarget != null) {
-                if (player.isFallFlying()){
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-                GameRenderer renderer = client.gameRenderer;
-                Camera camera = renderer.getCamera();
-                float tickDelta = client.getTickDelta();
-
-                if (Mod.prevCrosshairTarget == null) {
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-                Mod.prevCrosshairTarget = Mod.crosshairTarget;
-
-                lookAt(client.player, EntityAnchorArgumentType.EntityAnchor.EYES, new Vec3d(
-                        MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getX(), Mod.crosshairTarget.getPos().getX()),
-                        MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getY(), Mod.crosshairTarget.getPos().getY()),
-                        MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getZ(), Mod.crosshairTarget.getPos().getZ())));
-            }
-            // Then handle WASD camera-relative movement (only when not clicking)
-            else if (!player.isFallFlying() && Config.GSON.instance().cameraRelative && mouseCooldown <= 0) {
-                int keyX = (this.options.leftKey.isPressed() ? -1 : 0) + (this.options.rightKey.isPressed() ? 1 : 0);
-                int keyZ = (this.options.forwardKey.isPressed() ? 1 : 0) + (this.options.backKey.isPressed() ? -1 : 0);
-                if (keyX != 0 || keyZ != 0) {
-                    float cameraYaw = client.gameRenderer.getCamera().getYaw();
-                    float relativeAngleDeg = (float) Math.toDegrees(Math.atan2(keyX, keyZ));
-                    float targetYaw = MathHelper.wrapDegrees(cameraYaw + relativeAngleDeg);
-
-                    // Smooth factor: snap on initial press, otherwise smooth follow
-                    float smooth = (this.options.forwardKey.wasPressed() || this.options.backKey.wasPressed() || this.options.leftKey.wasPressed() || this.options.rightKey.wasPressed()) ? 1.0f : 0.15f;
-
-                    rotateYawSmooth(client.player, targetYaw, smooth);
-                    lookingTime = client.world.getTime();
-                }
-            }
-            else if (false) {  // This block is now handled above
-                if (      player.isFallFlying()){
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-                GameRenderer renderer = client.gameRenderer;
-                Camera camera = renderer.getCamera();
-                float tickDelta = client.getTickDelta();
-
-                // This is now handled in the first if block above
-                if (false) {
-                    // Placeholder to maintain structure
-
-
-
-                }
-            }
-
-
-                /*
-
-                double d = Mod.crosshairTarget.getPos().x - vec3d.x;
-                double e = Mod.crosshairTarget.getPos().y - vec3d.y;
-                double f = Mod.crosshairTarget.getPos().z - vec3d.z;
-                double g = Math.sqrt(d * d + f * f);
-                double d2 = Mod.prevCrosshairTarget.getPos().x - vec3d.x;
-                double e2 = Mod.prevCrosshairTarget.getPos().y - vec3d.y;
-                double f2 = Mod.prevCrosshairTarget.getPos().z - vec3d.z;
-                double g2 = Math.sqrt(d2 * d2 + f2 * f2);
-                client.player.setPitch(MathHelper.lerp(tickDelta,MathHelper.wrapDegrees((float)(-(MathHelper.atan2(e2, g2) * 57.2957763671875)))  ,MathHelper.wrapDegrees((float)(-(MathHelper.atan2(e, g) * 57.2957763671875)))  ));
-                client.player.setYaw(MathHelper.lerp(tickDelta,MathHelper.wrapDegrees((float)(MathHelper.atan2(f2, d2) * 57.2957763671875) - 90.0F)  ,MathHelper.wrapDegrees((float)(MathHelper.atan2(f, d) * 57.2957763671875) - 90.0F)  ));
-                client.player.setHeadYaw(MathHelper.lerp(tickDelta,MathHelper.wrapDegrees((float)(MathHelper.atan2(f2, d2) * 57.2957763671875) - 90.0F) ,MathHelper.wrapDegrees((float)(MathHelper.atan2(f, d) * 57.2957763671875) - 90.0F) ));
-*/
-
-
-        }
-        else{
-
-            Mod.crosshairTarget = null;
-            Mod.prevCrosshairTarget = null;
-        }
-    }
-    private  void lookAt(LivingEntity living, EntityAnchorArgumentType.EntityAnchor anchorPoint, Vec3d target) {
-        lookAt(living,anchorPoint,target,false);
-    }
-
-
-    private  void lookAt(LivingEntity living, EntityAnchorArgumentType.EntityAnchor anchorPoint, Vec3d target, boolean bool) {
-        Vec3d vec3d = anchorPoint.positionAt(living);
-        double d = target.x - vec3d.x;
-        double e = target.y - vec3d.y;
-        double f = target.z - vec3d.z;
-        double g = Math.sqrt(d * d + f * f);
-        living.setPitch(MathHelper.wrapDegrees((float)(-(MathHelper.atan2(e, g) * 57.2957763671875))));
-        living.setHeadYaw(MathHelper.wrapDegrees((float)(MathHelper.atan2(f, d) * 57.2957763671875) - 90.0F));
-        living.prevHeadYaw = living.headYaw;
-        living.setYaw(mouseCooldown  > 0 || bool ? living.headYaw : MathHelper.clampAngle(living.getYaw(), living.headYaw, (float) 70));
-        living.prevYaw = (living.getYaw());
-        living.bodyYaw = (living.getYaw());
-        living.prevBodyYaw = (living.bodyYaw);
-    }
-    
-    private void lookAtSmooth(LivingEntity living, EntityAnchorArgumentType.EntityAnchor anchorPoint, Vec3d target, float smoothFactor) {
-        Vec3d vec3d = anchorPoint.positionAt(living);
-        double d = target.x - vec3d.x;
-        double e = target.y - vec3d.y;
-        double f = target.z - vec3d.z;
-        double g = Math.sqrt(d * d + f * f);
-        
-        float targetYaw = MathHelper.wrapDegrees((float)(MathHelper.atan2(f, d) * 57.2957763671875) - 90.0F);
-        float currentYaw = living.getYaw();
-        
-        // Smooth interpolation for yaw
-        float yawDiff = MathHelper.wrapDegrees(targetYaw - currentYaw);
-        float newYaw = currentYaw + yawDiff * smoothFactor;
-        
-        living.setHeadYaw(newYaw);
-        living.prevHeadYaw = living.headYaw;
-        living.setYaw(newYaw);
-        living.prevYaw = living.getYaw();
-        living.bodyYaw = living.getYaw();
-        living.prevBodyYaw = living.bodyYaw;
-    }
-    
-    private void rotateYawSmooth(LivingEntity living, float targetYaw, float smoothFactor) {
-        float currentYaw = living.getYaw();
-        float clamped = MathHelper.clamp(smoothFactor, 0.0f, 1.0f);
-        float newYaw = MathHelper.lerpAngleDegrees(clamped, currentYaw, targetYaw);
-        living.setHeadYaw(newYaw);
-        living.prevHeadYaw = living.headYaw;
-        living.setYaw(newYaw);
-        living.prevYaw = living.getYaw();
-        living.bodyYaw = living.getYaw();
-        living.prevBodyYaw = living.bodyYaw;
-    }
-    private static <T, C> T raycast(Vec3d start, Vec3d end, C context, BiFunction<C, BlockPos, T> blockHitFactory, Function<C, T> missFactory) {
-        if (start.equals(end)) {
-            return missFactory.apply(context);
-        } else {
-            double d = MathHelper.lerp(-1.0E-7, end.x, start.x);
-            double e = MathHelper.lerp(-1.0E-7, end.y, start.y);
-            double f = MathHelper.lerp(-1.0E-7, end.z, start.z);
-            double g = MathHelper.lerp(-1.0E-7, start.x, end.x);
-            double h = MathHelper.lerp(-1.0E-7, start.y, end.y);
-            double i = MathHelper.lerp(-1.0E-7, start.z, end.z);
-            int j = MathHelper.floor(g);
-            int k = MathHelper.floor(h);
-            int l = MathHelper.floor(i);
-            BlockPos.Mutable mutable = new BlockPos.Mutable(j, k, l);
-            T object = blockHitFactory.apply(context, mutable);
-            if (object != null) {
-                return object;
-            } else {
-                double m = d - g;
-                double n = e - h;
-                double o = f - i;
-                int p = MathHelper.sign(m);
-                int q = MathHelper.sign(n);
-                int r = MathHelper.sign(o);
-                double s = p == 0 ? Double.MAX_VALUE : (double)p / m;
-                double t = q == 0 ? Double.MAX_VALUE : (double)q / n;
-                double u = r == 0 ? Double.MAX_VALUE : (double)r / o;
-                double v = s * (p > 0 ? 1.0 - MathHelper.fractionalPart(g) : MathHelper.fractionalPart(g));
-                double w = t * (q > 0 ? 1.0 - MathHelper.fractionalPart(h) : MathHelper.fractionalPart(h));
-                double x = u * (r > 0 ? 1.0 - MathHelper.fractionalPart(i) : MathHelper.fractionalPart(i));
-
-                Object object2;
-                do {
-                    if (!(v <= 1.0) && !(w <= 1.0) && !(x <= 1.0)) {
-                        return missFactory.apply(context);
-                    }
-
-                    if (v < w) {
-                        if (v < x) {
-                            j += p;
-                            v += s;
-                        } else {
-                            l += r;
-                            x += u;
-                        }
-                    } else if (w < x) {
-                        k += q;
-                        w += t;
-                    } else {
-                        l += r;
-                        x += u;
-                    }
-
-                    object2 = blockHitFactory.apply(context, mutable.set(j, k, l));
-                } while(object2 == null);
-
-                return (T) object2;
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void updateCameraMode(CallbackInfo ci) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (mirrorMoonWorld != client.level) {
+            Mod.reset(client);
+            mirrorMoonWorld = client.level;
+            if (client.level != null && Config.GSON.instance().onStartup) {
+                Mod.setEnabled(client, true);
             }
         }
-    }
-    public boolean first = false;
-
-    @Inject(method = "tick", at = @At("TAIL"))
-    public void tickXIV(CallbackInfo ci) {
-        MinecraftClient client =  (MinecraftClient)  (Object) this;
-        if (this.player == null) {
+        if (client.player == null || client.level == null) {
             return;
         }
-
-        // For some reason, KeyBinding#wasPressed doesn't work here, so I'm using KeyBinding#isPressed, which doesn't
-        // seem to break anything.
-        //if (ClientInit.getInstance().getKeyBinding().wasPressed() || (this.options.togglePerspectiveKey.wasPressed
-        // () && mod.isEnabled())) {
-        if(Mod.enabled && client.worldRenderer != null ){
-            ((WorldRendererAccessor)client.worldRenderer).chunks().forEach(builtChunk -> {{
-                builtChunk.scheduleRebuild(true);
-            }});
-        }
-
-        if (Config.GSON.instance().force || (Config.GSON.instance().onStartup && !first) ||ClientInit.toggleBinding.wasPressed() || (
-                this.options.togglePerspectiveKey.isPressed() && Mod.enabled
-        )) {
-            if (!Config.GSON.instance().force && Mod.enabled) {
-                Mod.enabled = false;
-
-                options.setPerspective(Mod.lastPerspective);
-                Util.debug("Disabled Minecraft XIV");
-                if(client.currentScreen == null) {
-                    InputUtil.setCursorParameters(client.getWindow().getHandle(), GLFW.GLFW_CURSOR_DISABLED,client.mouse.getX(), client.mouse.getY());
-
+        if (client.screen == null && client.isWindowActive()) {
+            while (ClientInit.toggleBinding.consumeClick()) {
+                if (!Config.GSON.instance().force) {
+                    Mod.setEnabled(client, !Mod.enabled);
                 }
-                client.mouse.lockCursor();
-
-            } else
-                if(!Mod.enabled && client.world != null && client.player != null) {
-                    if (Config.GSON.instance().onStartup) {
-                        first = true;
-                    }
-                    Mod.enabled = true;
-
-                    Mod.lastPerspective = this.options.getPerspective();
-                    this.options.setPerspective(Perspective.THIRD_PERSON_BACK);
-                    if (Mod.lastPerspective == Perspective.THIRD_PERSON_FRONT) {
-                        Mod.yaw = ((180 + this.player.getYaw() + 180) % 360) - 180;
-                        Mod.pitch = -this.player.getPitch();
-                    } else {
-                        Mod.yaw = this.player.getYaw();
-                        Mod.pitch = this.player.getPitch();
-                    }
-                    Util.debug("Enabled Minecraft XIV");
-                    client.mouse.lockCursor();
-
-                    InputUtil.setCursorParameters(client.getWindow().getHandle(), GLFW.GLFW_CURSOR_NORMAL, client.mouse.getX(), client.mouse.getY());
-                }
-
-        }
-
-        // 缩放功能通过鼠标滚轮实现（在MouseMixin中处理）
-
-        // F6 - 切换按钮编辑模式
-        if (ClientInit.editModeBinding != null && ClientInit.editModeBinding.wasPressed()) {
-            CustomButtonManager.toggleEditMode();
-        }
-        
-        // B - 添加新按钮 (仅在编辑模式下)
-        if (ClientInit.addButtonBinding != null && ClientInit.addButtonBinding.wasPressed()) {
-            if (CustomButtonManager.isEditMode()) {
-                CustomButtonManager.addNewButton();
+            }
+            if (Config.GSON.instance().force) {
+                Mod.setEnabled(client, true);
             }
         }
-        
-        // Delete键 - 删除选中的按钮 (仅在编辑模式下)
-        if (CustomButtonManager.isEditMode() && CustomButtonManager.getSelectedButton() != null) {
-            if (InputUtil.isKeyPressed(client.getWindow().getHandle(), GLFW.GLFW_KEY_DELETE)) {
-                CustomButtonManager.deleteSelectedButton();
+        while (ClientInit.controlModeBinding.consumeClick()) {
+            if (Mod.canInteract(client)) {
+                Config config = Config.GSON.instance();
+                config.controlMode = config.controls().next();
+                Config.GSON.save();
             }
         }
-
-        if (Mod.lockOnTarget != null && !Mod.lockOnTarget.isAlive()) {
+        ControlMode mode = Config.GSON.instance().controls();
+        if (mirrorMoon$controlMode != mode) {
+            if (mirrorMoon$controlMode != null && Mod.isCameraActive(client)) {
+                Mod.onControlModeChanged(client);
+            }
+            mirrorMoon$controlMode = mode;
+        }
+        if (!Mod.canInteract(client)) {
+            Mod.crosshairTarget = null;
+            Mod.hoveredTarget = null;
+            ClientInit.moveCameraBinding.setDown(false);
+            while (ClientInit.lockOn.consumeClick()) { }
+            while (ClientInit.cancelLock.consumeClick()) { }
+            ClientInit.primaryActionBinding.setDown(false);
+            while (ClientInit.primaryActionBinding.consumeClick()) { }
+            Mod.primaryAction.end();
+            WorldMouseInput.reset();
+            ClientInit.useActionBinding.setDown(false);
+            while (ClientInit.useActionBinding.consumeClick()) { }
+        } else if (!ClientInit.primaryActionBinding.isDown()) {
+            Mod.primaryAction.end();
+        }
+        if (!Mod.isCameraActive(client)) {
             Mod.lockOnTarget = null;
         }
-        boolean bool = false;
-        boolean spell = false;
-        if (FabricLoader.getInstance().isModLoaded("spell_engine")) {
-
-            spell = SpellEngineCompat.isCasting();
-        }
-
-        if(client.player != null && Mod.enabled) {
-            // V键锁定当前光标下的目标
-            if (ClientInit.lockOn != null && ClientInit.lockOn.wasPressed()) {
-                if (Mod.crosshairTarget instanceof EntityHitResult ehr) {
-                    Mod.lockOnTarget = ehr.getEntity();
-                }
-            }
-            // Z键取消锁定
-            if (ClientInit.cancelLock != null && ClientInit.cancelLock.wasPressed()) {
-                Mod.lockOnTarget = null;
-            }
-            if (this.options.attackKey.wasPressed()) {
-                mouseCooldown = 2;
-                // 强制触发攻击
-                if (this.attackCooldown <= 0) {
-                    this.doAttack();
-                }
-            }
-            if (this.options.useKey.wasPressed()) {
-                mouseCooldown = 2;
-                bool = true;
-            }
-            if((originalLocation != null && location != null && !(this.location instanceof EntityHitResult entityHitResult) && this.player.squaredDistanceTo(originalLocation) >= this.originalLocation.squaredDistanceTo(location.getPos())-0.5) || this.player.input.pressingBack ||
-                    this.player.input.pressingRight ||
-                    this.player.input.pressingLeft||
-                    this.player.input.pressingForward){
-
-                    this.location = null;
-                    this.originalLocation = null;
-
-            }
-            else{
-                if(originalLocation != null && location != null && this.location instanceof EntityHitResult entityHitResult) {
-                    this.location = new EntityHitResult(entityHitResult.getEntity(),entityHitResult.getEntity().getPos());
-                    this.originalLocation = this.player.getPos();
-
-                }
-            }
-
-            // 施法转身动画优先（最高优先级）
-            if (CastTurnAnimator.getInstance().isAnimating()) {
-                CastTurnAnimator.getInstance().tick();
-            }
-            // 锁定状态下不再强制视角注视目标，玩家可自由操控
-            // 施法时通过 CastTurnAnimator 平滑转身
-            // Handle mouse click rotation (second priority)
-            else if (mouseCooldown > 0 && Mod.crosshairTarget != null) {
-                GameRenderer renderer = client.gameRenderer;
-                Camera camera = renderer.getCamera();
-                float tickDelta = client.getTickDelta();
-                
-                if (player.isFallFlying()){
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-                if (Mod.prevCrosshairTarget == null) {
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-                Mod.prevCrosshairTarget = Mod.crosshairTarget;
-
-                if (!player.isFallFlying()) {
-                    lookAt(client.player, EntityAnchorArgumentType.EntityAnchor.EYES, new Vec3d(
-                            MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getX(), Mod.crosshairTarget.getPos().getX()),
-                            MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getY(), Mod.crosshairTarget.getPos().getY()),
-                            MathHelper.lerp((Math.min(10, client.world.getTime() - lookingTime + tickDelta)) / 10D, Mod.prevCrosshairTarget.getPos().getZ(), Mod.crosshairTarget.getPos().getZ())));
-                }
-            }
-            // Then handle WASD camera-relative movement (only when not clicking)
-            else if (!player.isFallFlying() && Config.GSON.instance().cameraRelative && mouseCooldown <= 0) {
-                int keyX = (this.options.leftKey.isPressed() ? -1 : 0) + (this.options.rightKey.isPressed() ? 1 : 0);
-                int keyZ = (this.options.forwardKey.isPressed() ? 1 : 0) + (this.options.backKey.isPressed() ? -1 : 0);
-                if (keyX != 0 || keyZ != 0) {
-                    float cameraYaw = client.gameRenderer.getCamera().getYaw();
-                    float relativeAngleDeg = (float) Math.toDegrees(Math.atan2(keyX, keyZ));
-                    float targetYaw = MathHelper.wrapDegrees(cameraYaw + relativeAngleDeg);
-
-                    float smooth = (this.options.forwardKey.wasPressed() || this.options.backKey.wasPressed() || this.options.leftKey.wasPressed() || this.options.rightKey.wasPressed()) ? 1.0f : 0.15f;
-                    rotateYawSmooth(client.player, targetYaw, smooth);
-                    lookingTime = client.world.getTime();
-                    Mod.prevCrosshairTarget = Mod.crosshairTarget;
-                }
-            }
-
-        }
-
-        Mod.cooldownWas++;
-        mouseCooldown--;
-        if(MinecraftClient.getInstance().world != null && MinecraftClient.getInstance().world.getTime()-Mod.dirtyTime > 20) {
-            Mod.dirty = false;
-        }
-        if(Mod.shouldReload){
-           Mod.endTime = 20;
-        }
-        else{
-            if(Mod.endTime >= 0) {
-                Mod.endTime--;
-            }
-        }
-        
-        // 强制确保攻击键按下时总是触发攻击
-        if (Mod.enabled && this.options.attackKey.isPressed() && this.attackCooldown <= 0) {
-            if (Mod.crosshairTarget != null) {
-                client.crosshairTarget = Mod.crosshairTarget;
-            }
-            this.doAttack();
+        Entity locked = Mod.lockOnTarget;
+        if (locked != null && (!locked.isAlive() || locked.isRemoved() || locked.level() != client.level
+                || locked.isSpectator() || locked.isInvisibleTo(client.player)
+                || client.player.distanceToSqr(locked) > CursorTargeting.LOCK_RANGE * CursorTargeting.LOCK_RANGE)) {
+            Mod.lockOnTarget = null;
         }
     }
 
-    @Inject(method = "hasOutline", at = @At("HEAD"), cancellable = true)
-    public void hasOutlineXIV(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (Mod.enabled) {
-            // Always outline the locked target
-            if (Mod.lockOnTarget != null && entity.equals(Mod.lockOnTarget)) {
-                cir.setReturnValue(true);
-                return;
-            }
-            // 高亮当前光标下的实体
-            if (Mod.crosshairTarget instanceof EntityHitResult hitResult) {
-                if (entity.equals(hitResult.getEntity())) {
-                    cir.setReturnValue(true);
-                    return;
-                }
-            }
+    @Inject(method = "handleKeybinds", at = @At("HEAD"), cancellable = true)
+    private void prepareSingleTarget(CallbackInfo ci) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (!Mod.enabled || client.player == null) {
+            return;
         }
-        if(Mod.enabled && player != null && entity == player ){
-
-
-            if(  player.getWorld().raycast(new RaycastContext(
-                    MinecraftClient.getInstance().gameRenderer.getCamera().getPos(),
-                    entity.getEyePos(),
-                    RaycastContext.ShapeType.VISUAL,
-                    RaycastContext.FluidHandling.NONE,
-                    player
-            )).getType() == HitResult.Type.BLOCK) {
-
-            }
-            else{
-
-            }
-
+        CursorTargeting.update(client, 1.0F);
+        if (!Mod.canInteract(client)) {
+            return;
         }
-
-    }
-    private int mouseCooldown = 0;
-
-
-
-    public int getMouseCooldown() {
-        return mouseCooldown;
-    }
-
-    public int setMouseCooldown(int cooldown) {
-        this.mouseCooldown = cooldown;
-        return this.mouseCooldown;
-    }
-    
-    @Inject(method = "handleInputEvents", at = @At("HEAD"))
-    public void handleInputEventsXIV(CallbackInfo ci) {
-        MinecraftClient client = (MinecraftClient) (Object) this;
-        if (Mod.enabled && this.player != null) {
-            // 确保攻击键被处理
-            while (this.options.attackKey.wasPressed()) {
-                if (Mod.crosshairTarget != null) {
-                    this.crosshairTarget = Mod.crosshairTarget;
+        WorldMouseInput.Click click;
+        while ((click = WorldMouseInput.pollClick()) != null) {
+            if (Mod.isCameraControlHeld()) {
+                continue;
+            }
+            Entity target = WorldMouseInput.selectableTarget(client, click.hit());
+            switch (click.action()) {
+                case SELECT -> Mod.lockOnTarget = target;
+                case CONTEXT -> {
+                    if (target != null) {
+                        com.ultimate_kevin.mirror_moon_engine.client.TargetContextOverlay.show(target);
+                        ci.cancel();
+                        return;
+                    }
+                    // Empty space never consumes a held item. Short block clicks retain native use.
+                    if (click.hit() != null && click.hit().getType() == HitResult.Type.BLOCK
+                            && rightClickDelay == 0 && !client.player.isUsingItem()) {
+                        mirrorMoon$clickTarget = click.hit();
+                        try {
+                            startUseItem();
+                        } finally {
+                            mirrorMoon$clickTarget = null;
+                        }
+                        if (client.screen != null) {
+                            ci.cancel();
+                            return;
+                        }
+                    }
                 }
-                if (this.attackCooldown <= 0) {
-                    this.doAttack();
-                    // 确保手臂挥动
-                    if (this.crosshairTarget != null && this.crosshairTarget.getType() != HitResult.Type.MISS) {
-                        this.player.swingHand(Hand.MAIN_HAND);
+                case INTERACT -> {
+                    if (rightClickDelay == 0) {
+                        rightClickDelay = 4;
+                        TargetInteractions.interact(client, click.hit());
+                        if (client.screen != null) {
+                            ci.cancel();
+                            return;
+                        }
                     }
                 }
             }
+        }
+        // Keyboard alternatives still select; physical mouse clicks arrive only after release.
+        while (client.options.keyAttack.consumeClick()) {
+            if (!Mod.isCameraControlHeld()) {
+                Mod.lockOnTarget = selectableTarget(client);
+            }
+        }
+        while (ClientInit.lockOn.consumeClick()) {
+            Entity hovered = selectableTarget(client);
+            if (hovered != null && !Mod.isCameraControlHeld()) {
+                Mod.lockOnTarget = hovered == Mod.lockOnTarget ? null : hovered;
+            }
+        }
+        while (ClientInit.cancelLock.consumeClick()) {
+            Mod.lockOnTarget = null;
+        }
+        while (client.options.keyUse.consumeClick()) { }
+
+    }
+
+    @Unique
+    private static Entity selectableTarget(Minecraft client) {
+        return WorldMouseInput.selectableTarget(client, Mod.hoveredTarget);
+    }
+
+    @Redirect(method = "handleKeybinds", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/client/Options;keyAttack:Lnet/minecraft/client/KeyMapping;"))
+    private KeyMapping routePrimaryAction(Options options) {
+        return Mod.isCameraActive((Minecraft) (Object) this) ? ClientInit.primaryActionBinding : options.keyAttack;
+    }
+
+    @Redirect(method = "handleKeybinds", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/client/Options;keyUse:Lnet/minecraft/client/KeyMapping;"))
+    private KeyMapping routeUseAction(Options options) {
+        return Mod.isCameraActive((Minecraft) (Object) this) ? ClientInit.useActionBinding : options.keyUse;
+    }
+
+    @Redirect(method = "handleKeybinds", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/KeyMapping;consumeClick()Z", ordinal = 0))
+    private boolean exitOnPerspectivePress(KeyMapping binding) {
+        boolean pressed = binding.consumeClick();
+        Minecraft client = (Minecraft) (Object) this;
+        if (pressed && Mod.enabled) {
+            if (Config.GSON.instance().force) {
+                return false;
+            }
+            Mod.setEnabled(client, false);
+            client.gameRenderer.pick(1.0F);
+        }
+        return pressed;
+    }
+
+    // Vanilla owns press/repeat/hold/cooldown logic. Only supply its one validated target.
+    @Inject(method = "startAttack", at = @At("HEAD"), cancellable = true)
+    private void targetAttack(CallbackInfoReturnable<Boolean> cir) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (Mod.isCameraActive(client)) {
+            CursorTargeting.update(client, 1.0F);
+            Mod.primaryAction.begin(Mod.lockOnTarget);
+            CursorTargeting.preparePrimaryAction(client);
+            if (!Mod.canInteract(client) || Mod.isCameraControlHeld()) {
+                Mod.primaryAction.end();
+                cir.setReturnValue(false);
+            } else if (Mod.primaryAction.target() != null && !CursorTargeting.isFacing(client,
+                    Mod.primaryAction.target().getBoundingBox().getCenter())) {
+                client.player.displayClientMessage(Component.translatable("mirror_moon_engine.action.faceTarget"), true);
+                cir.setReturnValue(false);
+            } else if (Mod.primaryAction.target() != null) {
+                CharacterFacing.faceAction(client.player, Mod.primaryAction.target().getBoundingBox().getCenter());
+            } else if (client.hitResult != null) {
+                CharacterFacing.faceAction(client.player, client.hitResult.getLocation());
+            }
+        }
+    }
+
+    @Inject(method = "startUseItem", at = @At("HEAD"), cancellable = true)
+    private void targetUse(CallbackInfo ci) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (Mod.isCameraActive(client)) {
+            CursorTargeting.update(client, 1.0F);
+            if (!Mod.canInteract(client) || Mod.isCameraControlHeld()) {
+                ci.cancel();
+            } else if (mirrorMoon$clickTarget != null) {
+                client.hitResult = CursorTargeting.actionHit(client, mirrorMoon$clickTarget);
+                client.crosshairPickEntity = null;
+                if (client.hitResult.getType() == HitResult.Type.MISS) {
+                    ci.cancel();
+                } else {
+                    CharacterFacing.faceAction(client.player, client.hitResult.getLocation());
+                }
+            } else if (Mod.crosshairTarget != null) {
+                CharacterFacing.faceAction(client.player, Mod.crosshairTarget.getLocation());
+            }
+        }
+    }
+
+    @Inject(method = "continueAttack", at = @At("HEAD"))
+    private void targetMining(boolean breaking, CallbackInfo ci) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (Mod.isCameraActive(client)) {
+            CursorTargeting.update(client, 1.0F);
+            CursorTargeting.preparePrimaryAction(client);
+            if (!ClientInit.primaryActionBinding.isDown()) {
+                Mod.primaryAction.end();
+            } else if (breaking && Mod.primaryAction.canMine() && client.hitResult != null
+                    && !Mod.isCameraControlHeld()) {
+                CharacterFacing.faceAction(client.player, client.hitResult.getLocation());
+            }
+        }
+    }
+
+    @Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true)
+    private void outlineTarget(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+        Minecraft client = (Minecraft) (Object) this;
+        if (Mod.canInteract(client) && WorldMouseInput.isSelectable(client, entity)
+                && (entity == Mod.lockOnTarget || (Mod.hoveredTarget != null
+                && entity == Mod.hoveredTarget.getEntity()))) {
+            cir.setReturnValue(true);
         }
     }
 }

@@ -1,0 +1,46 @@
+{
+  "id": "mirror_moon_engine:bleeding_spear",
+  "name": "破风",
+  "description": "附加流血，最多叠加三层。学习：持续伤害、叠层、刷新时长。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "range": 5,
+  "durationTicks": 16,
+  "cooldownTicks": 20,
+  "visual": {
+    "shape": "SWORD",
+    "color": "D47C73",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "damageKind": "PHYSICAL",
+      "amount": 2,
+      "coefficient": 0.4
+    },
+    {
+      "type": "DOT",
+      "damageKind": "PHYSICAL",
+      "duration": 120,
+      "interval": 20,
+      "amount": 1,
+      "coefficient": 0.1,
+      "key": "bleeding_spear",
+      "maxStacks": 3
+    }
+  ],
+  "iconIndex": 11,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.sword",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true
+}

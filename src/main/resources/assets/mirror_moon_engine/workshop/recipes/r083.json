@@ -1,0 +1,67 @@
+{
+  "id": "mirror_moon_engine:recipes/r083",
+  "name": "冰晶月刃",
+  "category": "配方 · 表现",
+  "description": "用冰晶月刃的材质与形态打击目标，表现和伤害分别编辑。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 5,
+    "length": 18,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "thickness": 0.7
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "style": {
+        "shape": "CRESCENT",
+        "color": "63CFFF",
+        "accent": "EFFAFF",
+        "material": "FROST",
+        "width": 5,
+        "length": 18,
+        "speed": 20,
+        "scale": 1,
+        "endScale": 1,
+        "lifeTicks": 30,
+        "trajectory": "FORWARD",
+        "sound": "minecraft:entity.player.attack.sweep",
+        "thickness": 0.7
+      }
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.ice_blade",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

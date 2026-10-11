@@ -1,0 +1,46 @@
+{
+  "id": "mirror_moon_engine:mind_shield",
+  "name": "坐忘无我",
+  "description": "在公共调息期间也能施放的护盾。学习：脱离公共调息、护盾容量、限时增益。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "targetMode": "SELF",
+  "gcdGroup": "NORMAL",
+  "cooldownTicks": 200,
+  "durationTicks": 30,
+  "visual": {
+    "shape": "SHIELD",
+    "color": "ACBEF7",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "effects": [
+    {
+      "type": "SHIELD",
+      "recipient": "CASTER",
+      "duration": 160,
+      "amount": 6,
+      "coefficient": 1,
+      "key": "mind_shield"
+    },
+    {
+      "type": "RESOURCE",
+      "recipient": "CASTER",
+      "key": "mana",
+      "amount": 10,
+      "coefficient": 0
+    }
+  ],
+  "iconIndex": 7,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.heal",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": false
+}

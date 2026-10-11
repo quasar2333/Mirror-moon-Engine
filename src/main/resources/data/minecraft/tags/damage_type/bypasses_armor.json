@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mirror_moon_engine:skill_physical",
+    "mirror_moon_engine:skill_spell",
+    "mirror_moon_engine:skill_fixed"
+  ]
+}

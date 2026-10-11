@@ -1,0 +1,44 @@
+{
+  "id": "mirror_moon_engine:sword_vortex",
+  "name": "风来吴山",
+  "description": "移动引导的剑气旋风。每半秒命中身边至多六个敌人。学习：引导、范围、重复事件。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "castMode": "CHANNEL",
+  "durationTicks": 80,
+  "targetMode": "SELF",
+  "shape": "SPHERE",
+  "radius": 4,
+  "maxTargets": 6,
+  "cooldownTicks": 180,
+  "allowMovement": true,
+  "visual": {
+    "shape": "VORTEX",
+    "color": "E6BD65",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:item.trident.riptide_1"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "repeatFor": 80,
+      "interval": 10,
+      "amount": 1.5,
+      "coefficient": 0.3,
+      "damageKind": "PHYSICAL",
+      "visual": "SWORD"
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.whirl",
+    "upperBodyOnly": false
+  },
+  "participatesInGcd": true
+}

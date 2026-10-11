@@ -1,0 +1,54 @@
+{
+  "id": "mirror_moon_engine:mounted_rise",
+  "name": "坐骑轻功 · 起势",
+  "category": "大轻功",
+  "description": "空格释放第 1 段；保持前进，空中可再按空格接下一段。落地后恢复连段。轨迹、人物动画、气力消耗和效果均可在工坊中编辑。",
+  "targetMode": "DIRECTION",
+  "castMode": "INSTANT",
+  "mountPolicy": "MOUNTED",
+  "participatesInGcd": false,
+  "cooldownTicks": 0,
+  "durationTicks": 1,
+  "costs": {
+    "mounted_stamina": 18
+  },
+  "iconIndex": 5,
+  "motion": {
+    "asset": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a",
+    "animation": "animation.mirror.mounted_rise",
+    "upperBodyOnly": true
+  },
+  "visual": {
+    "shape": "TRAIL",
+    "anchor": "CASTER",
+    "color": "87EACF",
+    "accent": "F8E5B0",
+    "width": 0.65,
+    "thickness": 0.16,
+    "opacity": 0.9,
+    "glow": 2,
+    "lifeTicks": 30,
+    "material": "JADE",
+    "sound": "minecraft:item.trident.riptide_1"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "recipient": "CASTER",
+      "amount": 10,
+      "coefficient": 0,
+      "movement": {
+        "mode": "TRAVEL",
+        "timing": "SPEED",
+        "direction": "TARGET",
+        "curve": "LINEAR",
+        "speed": 24,
+        "ticks": 20,
+        "verticalOffset": 5,
+        "arcHeight": 0,
+        "chain": true,
+        "matchAnimation": true
+      }
+    }
+  ]
+}

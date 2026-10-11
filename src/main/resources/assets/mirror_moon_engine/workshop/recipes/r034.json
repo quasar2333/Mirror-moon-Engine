@@ -1,0 +1,62 @@
+{
+  "id": "mirror_moon_engine:recipes/r034",
+  "name": "灼烧四跳",
+  "category": "配方 · 状态",
+  "description": "先打一击，再附加每半秒两点、四跳的灼烧。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "FIREBALL",
+    "color": "FF702D",
+    "accent": "FFE8A1",
+    "material": "FIRE",
+    "width": 1.2,
+    "length": 24,
+    "speed": 16,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "SEEK",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false
+    },
+    {
+      "type": "DOT",
+      "amount": 2,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 40,
+      "interval": 10,
+      "key": "case_burn"
+    }
+  ],
+  "iconIndex": 3,
+  "motion": {
+    "animation": "animation.forms.fire_orb",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

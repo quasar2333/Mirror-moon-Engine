@@ -1,0 +1,54 @@
+{
+  "id": "mirror_moon_engine:forms/thunder_beam",
+  "name": "雷光贯",
+  "category": "雷电",
+  "description": "一道持续电流打击前方直线上的敌人。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 0.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 43,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "BEAM",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 1,
+    "length": 20,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 40,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 2,
+      "repeatFor": 30,
+      "interval": 10,
+      "visual": "BEAM"
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_beam",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

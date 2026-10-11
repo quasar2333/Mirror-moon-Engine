@@ -1,0 +1,46 @@
+{
+  "id": "mirror_moon_engine:four_symbols",
+  "name": "四象轮回",
+  "description": "读条剑气。命中后获得一点战意，用于接续两仪化形。学习：读条、伤害系数、资源获取。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "castMode": "CAST",
+  "castTicks": 24,
+  "cooldownTicks": 0,
+  "durationTicks": 14,
+  "requireFacing": true,
+  "visual": {
+    "shape": "SWORD",
+    "color": "83D9F0",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "4e8d07f4763e0f1eafcd248961da8280db6a1bce185d80519817befe9767a6f1",
+    "animation": "animation.jade_blade.flow",
+    "sound": "minecraft:entity.evoker.cast_spell",
+    "offsetX": 0.9
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 3,
+      "coefficient": 1.1,
+      "visual": "SWORD"
+    },
+    {
+      "type": "RESOURCE",
+      "recipient": "CASTER",
+      "key": "energy",
+      "amount": 1,
+      "coefficient": 0
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.sword",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true
+}

@@ -1,0 +1,52 @@
+{
+  "id": "mirror_moon_engine:recipes/r016",
+  "name": "飞行中长大",
+  "category": "配方 · 轨迹",
+  "description": "剑气飞行中逐渐变宽，碰撞也随大小变化。",
+  "targetMode": "DIRECTION",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 1,
+    "length": 10,
+    "speed": 8,
+    "scale": 0.2,
+    "endScale": 12,
+    "lifeTicks": 20,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "piercing": true
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT"
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.jade_crescent",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

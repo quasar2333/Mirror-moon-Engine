@@ -1,0 +1,71 @@
+{
+  "id": "mirror_moon_engine:forms/thunder_seal",
+  "name": "雷印禁足",
+  "category": "雷电",
+  "description": "雷印命中后使敌人短暂眩晕，并亮起符环。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "ENEMY",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 1.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "RUNE",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 3,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "visual": "LIGHTNING"
+    },
+    {
+      "type": "STUN",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 30
+    },
+    {
+      "type": "PARTICLE",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "visual": "RUNE",
+      "duration": 24
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_seal",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

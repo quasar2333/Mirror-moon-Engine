@@ -1,0 +1,90 @@
+{
+  "id": "mirror_moon_engine:forms/slash_thunder_heal",
+  "name": "剑气 · 落雷 · 回春",
+  "category": "组合示例",
+  "description": "起手挥剑 → 剑气真实命中 → 命中者落雷 → 自身回血。未命中不触发后续；点击每个事件可改触发来源、延迟和数值。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 5,
+    "length": 20,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 18,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "at": 5
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "at": 2,
+      "visual": "LIGHTNING",
+      "style": {
+        "shape": "LIGHTNING",
+        "color": "B3A3FF",
+        "accent": "FFFFFF",
+        "material": "ARCANE",
+        "width": 2,
+        "length": 8,
+        "lifeTicks": 14,
+        "sound": "minecraft:entity.lightning_bolt.thunder"
+      }
+    },
+    {
+      "type": "HEAL",
+      "amount": 8,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "recipient": "CASTER",
+      "at": 3,
+      "visual": "HEAL_WISP",
+      "style": {
+        "shape": "HEAL_WISP",
+        "color": "65E8A9",
+        "accent": "FFFFFF",
+        "width": 3,
+        "lifeTicks": 22
+      }
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.slash_thunder_heal",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

@@ -3,38 +3,24 @@
   "minVersion": "0.8",
   "package": "com.ultimate_kevin.mirror_moon_engine.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "mirror_moon_engine.refmap.json",
+  "mixins": ["ServerMovementMixin", "TrainingMonsterMixin"],
   "client": [
-    "compat.combat_roll.RollManagerMixin",
+    "FontAccessor",
     "CameraMixin",
+    "ClientPlayerEntityMixin",
     "GameRendererAccessor",
     "GameRendererMixin",
     "InGameHudMixin",
-    "KeyboardInputMixin",
+    "KeyBindingAccessor",
     "KeyboardMixin",
+    "KeyboardInputMixin",
     "MinecraftClientMixin",
     "MouseMixin",
-    "WorldRendererMixin",
-    "client.PlayerEntityMixin",
-    "GameOptionsMixin",
-    "AbstractSoundInstanceMixin",
-    "AbstractHorseEntityMixin",
-    "WorldRendererMixin",
-    "WorldRendererMixin",
-    "WorldMixin",
-    "ClientWorldMixin",
-    "ChunkDataMixin",
-    "KeyBindingMixin",
-    "BlockMixin",
-    "ClientPlayerEntityMixin",
-    "BossBarHudMixin",
-    "compat.sodium.MixinBlockRenderer",
-    "compat.sodium.SodiumWorldRendererMixin",
-    "compat.sodium.AbstractRenderContextMixin",
-    "compat.sodium.RenderSectionManagerMixin"
-
-  ],
-  "mixins": [
-    "server.ServerPlayerEntityMixin"
+    "PlayerModelMixin",
+    "HumanoidModelMixin",
+    "NpcHumanoidModelMixin",
+    "SkeletonModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

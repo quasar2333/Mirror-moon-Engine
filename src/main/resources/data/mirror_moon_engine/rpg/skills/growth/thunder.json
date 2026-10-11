@@ -1,0 +1,105 @@
+{
+  "id": "mirror_moon_engine:growth/thunder",
+  "name": "玄雷剑诀",
+  "category": "修炼示例",
+  "description": "需要三层「雷意」才可释放；成功时扣除三层。组合条件可自由修改。",
+  "targetMode": "ENEMY",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 1.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 32,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "RUNE",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 3,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "visual": "LIGHTNING"
+    },
+    {
+      "type": "STUN",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 30
+    },
+    {
+      "type": "PARTICLE",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "visual": "RUNE",
+      "duration": 24
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_seal",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed"
+  },
+  "growth": {
+    "initiallyLearned": false,
+    "maxRank": 5,
+    "minimumLevel": 5,
+    "levelPerRank": 2,
+    "masteryPerRank": 3,
+    "masteryPerCast": 1,
+    "learnCost": 0,
+    "rankCost": 2,
+    "damagePerRank": 0.12,
+    "healingPerRank": 0.1,
+    "cooldownReductionPerRank": 0.04,
+    "talentGroup": "",
+    "talentTier": 1,
+    "unlock": {
+      "groups": []
+    }
+  },
+  "castRequirements": {
+    "groups": [
+      {
+        "match": "ALL",
+        "predicates": [
+          {
+            "kind": "BUFF",
+            "key": "thunder_intent",
+            "minimum": 3,
+            "maximum": 32,
+            "consume": true
+          }
+        ]
+      }
+    ]
+  },
+  "participatesInGcd": true
+}

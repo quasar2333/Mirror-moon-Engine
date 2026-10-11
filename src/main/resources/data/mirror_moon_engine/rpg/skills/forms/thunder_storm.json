@@ -1,0 +1,63 @@
+{
+  "id": "mirror_moon_engine:forms/thunder_storm",
+  "name": "雷暴领域",
+  "category": "雷电",
+  "description": "落点范围内周期性落雷；先显示符环再劈下雷霆。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "GROUND",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 4.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 70,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "LIGHTNING",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 8,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 70,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder",
+    "count": 5
+  },
+  "effects": [
+    {
+      "type": "PARTICLE",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "RUNE",
+      "duration": 70
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 12,
+      "repeatFor": 50,
+      "interval": 10,
+      "visual": "LIGHTNING"
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_storm",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

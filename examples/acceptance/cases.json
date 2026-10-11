@@ -1,0 +1,1008 @@
+[
+  {
+    "number": 1,
+    "name": "只打选中者",
+    "request": "攻击锁定的敌人，旁边的人不受伤。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 2,
+    "name": "自身近圈",
+    "request": "以自己为中心攻击四格以内敌人。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 100,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 3,
+    "name": "落点扩散",
+    "request": "以命中者为中心同时伤害三格内敌人。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 90,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 4,
+    "name": "前方窄扇",
+    "request": "只攻击前方窄扇形，身后的敌人不受伤。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 100,
+      "behindHealth": 100
+    },
+    "wait": 90,
+    "behind": true
+  },
+  {
+    "number": 5,
+    "name": "前方直线",
+    "request": "沿面向攻击一条八格长的窄线，侧面不受伤。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 100,
+      "farHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 6,
+    "name": "自动选敌",
+    "request": "不用锁定，攻击范围内最近的敌人。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 100,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 7,
+    "name": "跳过主目标",
+    "request": "打中主目标后，只炸它附近的其他敌人。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 95,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 8,
+    "name": "只挑一个",
+    "request": "范围里有多个敌人，也只伤害距离中心最近的一个。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 100,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 9,
+    "name": "圈内最多两人",
+    "request": "范围攻击最多两名敌人，按距离排序。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 90,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 10,
+    "name": "隔墙查询",
+    "request": "自动查找时不能攻击石墙后的人。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90,
+    "wall": true
+  },
+  {
+    "number": 11,
+    "name": "飞到才伤害",
+    "request": "剑气有飞行时间，真实碰到敌人才造成伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90,
+    "earlyTargetHealth": 100
+  },
+  {
+    "number": 12,
+    "name": "高速细针",
+    "request": "一格宽的高速细针不能漏过路径上的目标。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 13,
+    "name": "穿过两人",
+    "request": "穿透剑气能继续击中前后两人，每人每片只受伤一次。",
+    "expected": {
+      "targetHealth": 90,
+      "farHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 14,
+    "name": "首次接触停下",
+    "request": "不穿透的火球在第一个敌人处停下。",
+    "expected": {
+      "targetHealth": 90,
+      "farHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 15,
+    "name": "三道散射",
+    "request": "扇出三道细剑气，中央一片命中正前方。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 16,
+    "name": "飞行中长大",
+    "request": "剑气飞行中逐渐变宽，碰撞也随大小变化。",
+    "expected": {
+      "targetHealth": 90,
+      "sideHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 17,
+    "name": "碰墙停下",
+    "request": "飞行物碰到石墙后停下，不能伤害墙后敌人。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90,
+    "wall": true
+  },
+  {
+    "number": 18,
+    "name": "三次斩击",
+    "request": "每隔半秒斩一次，共斩三次，每次七点伤害。",
+    "expected": {
+      "targetHealth": 79
+    },
+    "wait": 90
+  },
+  {
+    "number": 19,
+    "name": "读条后落雷",
+    "request": "先读条一秒，结束后才落雷造成伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90,
+    "earlyTargetHealth": 100
+  },
+  {
+    "number": 20,
+    "name": "结束后爆炸",
+    "request": "时间轴结束后等半秒再爆炸。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90,
+    "earlyTargetHealth": 100
+  },
+  {
+    "number": 21,
+    "name": "斩中接落雷",
+    "request": "斩击命中后等一小段时间，再劈落雷。",
+    "expected": {
+      "targetHealth": 85
+    },
+    "wait": 90
+  },
+  {
+    "number": 22,
+    "name": "斩中给自己回血",
+    "request": "命中敌人后给施法者回复六点生命。",
+    "expected": {
+      "targetHealth": 90,
+      "casterHealth": 16
+    },
+    "wait": 90
+  },
+  {
+    "number": 23,
+    "name": "失手不回血",
+    "request": "飞行物没有命中，就不能触发回血。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 10
+    },
+    "wait": 90
+  },
+  {
+    "number": 24,
+    "name": "命中后连响三次",
+    "request": "首次命中后每隔六帧爆两点伤害，共三次。",
+    "expected": {
+      "targetHealth": 84
+    },
+    "wait": 90
+  },
+  {
+    "number": 25,
+    "name": "雷接冰裂",
+    "request": "第一下接落雷，落雷命中再接冰裂。",
+    "expected": {
+      "targetHealth": 82
+    },
+    "wait": 90
+  },
+  {
+    "number": 26,
+    "name": "任意斩中可回血",
+    "request": "两次斩击各命中一次，任意前置命中都可回复两点生命。",
+    "expected": {
+      "targetHealth": 84,
+      "casterHealth": 14
+    },
+    "wait": 90
+  },
+  {
+    "number": 27,
+    "name": "连击只奖励一次",
+    "request": "连续三下都命中，整招仍然只奖励一次回血。",
+    "expected": {
+      "targetHealth": 70,
+      "casterHealth": 13
+    },
+    "wait": 90
+  },
+  {
+    "number": 28,
+    "name": "会心时才回血",
+    "request": "只有会心伤害才能触发自身回血。",
+    "expected": {
+      "targetHealth": 82.5,
+      "casterHealth": 13
+    },
+    "wait": 90,
+    "critical": true
+  },
+  {
+    "number": 29,
+    "name": "普通命中不触发会心链",
+    "request": "普通命中不会触发会心后的治疗事件。",
+    "expected": {
+      "targetHealth": 90,
+      "casterHealth": 10
+    },
+    "wait": 90
+  },
+  {
+    "number": 30,
+    "name": "打完再回战意",
+    "request": "命中后恢复一点战意，整招结束后再恢复一点。",
+    "expected": {
+      "targetHealth": 90,
+      "energy": 4
+    },
+    "wait": 90
+  },
+  {
+    "number": 31,
+    "name": "眩晕封招",
+    "request": "命中后施加眩晕，目标不能普通攻击。",
+    "expected": {
+      "targetHealth": 90,
+      "blocksAttack": true
+    },
+    "wait": 90
+  },
+  {
+    "number": 32,
+    "name": "击倒封招",
+    "request": "命中后施加击倒，目标不能普通攻击。",
+    "expected": {
+      "targetHealth": 90,
+      "blocksAttack": true
+    },
+    "wait": 90
+  },
+  {
+    "number": 33,
+    "name": "缴械封招",
+    "request": "命中后施加缴械，目标不能普通攻击。",
+    "expected": {
+      "targetHealth": 90,
+      "blocksAttack": true
+    },
+    "wait": 90
+  },
+  {
+    "number": 34,
+    "name": "灼烧四跳",
+    "request": "先打一击，再附加每半秒两点、四跳的灼烧。",
+    "expected": {
+      "targetHealth": 82
+    },
+    "wait": 90
+  },
+  {
+    "number": 35,
+    "name": "持续回春",
+    "request": "自身每半秒回复两点生命，一共四跳。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 18
+    },
+    "wait": 90
+  },
+  {
+    "number": 36,
+    "name": "护盾吸收",
+    "request": "给目标一层十二点护盾，测试伤害先由护盾吸收。",
+    "expected": {
+      "targetHealth": 100,
+      "mitigateTarget": 8
+    },
+    "wait": 90
+  },
+  {
+    "number": 37,
+    "name": "减伤四成",
+    "request": "给目标四成减伤，二十点测试伤害剩十二点。",
+    "expected": {
+      "targetHealth": 100,
+      "mitigateTarget": 12
+    },
+    "wait": 90
+  },
+  {
+    "number": 38,
+    "name": "易伤放大后续",
+    "request": "先给敌人四分之一易伤，再打十点基础伤害。",
+    "expected": {
+      "targetHealth": 87.5
+    },
+    "wait": 90
+  },
+  {
+    "number": 39,
+    "name": "减少治疗",
+    "request": "施加一半减疗，十点治疗只剩五点。",
+    "expected": {
+      "targetHealth": 100,
+      "reduceHealingTarget": 5
+    },
+    "wait": 90
+  },
+  {
+    "number": 40,
+    "name": "免控挡住眩晕",
+    "request": "给目标免控，再施加眩晕，控制应该被挡住。",
+    "expected": {
+      "targetHealth": 100,
+      "blocksAttack": false
+    },
+    "wait": 90
+  },
+  {
+    "number": 41,
+    "name": "残血才自疗",
+    "request": "施法者生命低于六成才回复六点。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 16
+    },
+    "wait": 90
+  },
+  {
+    "number": 42,
+    "name": "满血分支不误触",
+    "request": "施法者至少六成生命才造成伤害；残血时不执行。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 43,
+    "name": "先命中的分支保持",
+    "request": "残血选强治疗，治疗把生命升高后仍不能接着触发同组高血分支。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 18
+    },
+    "wait": 90
+  },
+  {
+    "number": 44,
+    "name": "命中者残血爆发",
+    "request": "先打一击，只有命中者低于七成生命时才接额外伤害。",
+    "expected": {
+      "targetHealth": 42
+    },
+    "wait": 90,
+    "targetInitialHealth": 60
+  },
+  {
+    "number": 45,
+    "name": "距离四格内",
+    "request": "目标距离施法者不超过四格才执行。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 46,
+    "name": "距离至少六格",
+    "request": "目标距离不足六格就不执行。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 47,
+    "name": "零概率不会执行",
+    "request": "将触发几率设为零，后续命中事件也不能执行。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 10
+    },
+    "wait": 90
+  },
+  {
+    "number": 48,
+    "name": "战意达到门槛",
+    "request": "施法者至少两点战意才造成伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 49,
+    "name": "战意不足跳过",
+    "request": "施法者至少三点战意才造成伤害；资源不足就跳过。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 50,
+    "name": "标签限定技能",
+    "request": "只有带 arena_mark 标签的敌人才受伤。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90,
+    "initialTargetTags": [
+      "arena_mark"
+    ]
+  },
+  {
+    "number": 51,
+    "name": "锁定治疗",
+    "request": "治疗选中的队友六点生命。",
+    "expected": {
+      "targetHealth": 100,
+      "weakHealth": 10
+    },
+    "wait": 90
+  },
+  {
+    "number": 52,
+    "name": "自动急救",
+    "request": "不用锁定，治疗范围内生命比例最低的队友六点。",
+    "expected": {
+      "targetHealth": 100,
+      "weakHealth": 10,
+      "allyHealth": 16,
+      "casterHealth": 10
+    },
+    "wait": 90
+  },
+  {
+    "number": 53,
+    "name": "最近队友",
+    "request": "治疗最近队友，距离相同按实体顺序稳定选择。",
+    "expected": {
+      "targetHealth": 100,
+      "allyHealth": 19,
+      "weakHealth": 4
+    },
+    "wait": 90
+  },
+  {
+    "number": 54,
+    "name": "群体治疗",
+    "request": "自身三格内友方一起回复三点生命。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 13,
+      "allyHealth": 19,
+      "weakHealth": 7
+    },
+    "wait": 90
+  },
+  {
+    "number": 55,
+    "name": "只救残血队友",
+    "request": "查询身边友方，但只治疗生命比例不到三成的对象。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 10,
+      "allyHealth": 16,
+      "weakHealth": 9
+    },
+    "wait": 90
+  },
+  {
+    "number": 56,
+    "name": "攻击同时援助",
+    "request": "攻击敌人，同时治疗最低生命的队友。",
+    "expected": {
+      "targetHealth": 90,
+      "weakHealth": 8
+    },
+    "wait": 90
+  },
+  {
+    "number": 57,
+    "name": "击中后援助",
+    "request": "真实命中敌人后才治疗最低生命队友。",
+    "expected": {
+      "targetHealth": 90,
+      "weakHealth": 8
+    },
+    "wait": 90
+  },
+  {
+    "number": 58,
+    "name": "命中群疗",
+    "request": "命中后以自己为中心回复身边友方两点生命。",
+    "expected": {
+      "targetHealth": 90,
+      "casterHealth": 12,
+      "allyHealth": 18,
+      "weakHealth": 6
+    },
+    "wait": 90
+  },
+  {
+    "number": 59,
+    "name": "回春配护盾",
+    "request": "自身先立即治疗，再套上一层护盾。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 14,
+      "mitigateCaster": 11
+    },
+    "wait": 90
+  },
+  {
+    "number": 60,
+    "name": "持续群疗",
+    "request": "身边友方每半秒回复一点，共三次。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 13,
+      "allyHealth": 19,
+      "weakHealth": 7
+    },
+    "wait": 90
+  },
+  {
+    "number": 61,
+    "name": "踏光位移",
+    "request": "按面向向前移动两格。",
+    "expected": {
+      "targetHealth": 100,
+      "casterMoveMin": 1.7
+    },
+    "wait": 90
+  },
+  {
+    "number": 62,
+    "name": "锁定接近",
+    "request": "向锁定敌人靠近，保留一段距离。",
+    "expected": {
+      "targetHealth": 100,
+      "casterMoveMin": 2.5,
+      "casterMoveMax": 3
+    },
+    "wait": 90
+  },
+  {
+    "number": 63,
+    "name": "位移接斩击",
+    "request": "先靠近目标，之后再造成伤害。",
+    "expected": {
+      "targetHealth": 90,
+      "casterMoveMin": 1.7
+    },
+    "wait": 90
+  },
+  {
+    "number": 64,
+    "name": "位移碰墙停止",
+    "request": "向前位移遇到石墙就停止。",
+    "expected": {
+      "targetHealth": 100,
+      "casterMoveMax": 1.4
+    },
+    "wait": 90,
+    "wall": true
+  },
+  {
+    "number": 65,
+    "name": "位移加护盾",
+    "request": "先位移两格，落脚时给自己八点护盾。",
+    "expected": {
+      "targetHealth": 100,
+      "casterMoveMin": 1.7,
+      "mitigateCaster": 12
+    },
+    "wait": 90
+  },
+  {
+    "number": 66,
+    "name": "一次免伤",
+    "request": "给目标一次免伤，第一次测试伤害为零，第二次正常。",
+    "expected": {
+      "targetHealth": 100,
+      "mitigateTarget": 0,
+      "secondMitigateTarget": 20
+    },
+    "wait": 90
+  },
+  {
+    "number": 67,
+    "name": "持续免伤",
+    "request": "按持续时间免伤，连续测试两次伤害都为零。",
+    "expected": {
+      "targetHealth": 100,
+      "mitigateTarget": 0,
+      "secondMitigateTarget": 0
+    },
+    "wait": 90
+  },
+  {
+    "number": 68,
+    "name": "解除已命名控制",
+    "request": "给目标命名眩晕，再按关联标识移除，恢复攻击。",
+    "expected": {
+      "targetHealth": 100,
+      "blocksAttack": false
+    },
+    "wait": 90
+  },
+  {
+    "number": 69,
+    "name": "打断目标读条",
+    "request": "用打断模块停止敌人正在进行的可中断读条。",
+    "expected": {
+      "targetHealth": 100,
+      "interruptStopped": true
+    },
+    "wait": 90,
+    "targetCasting": true
+  },
+  {
+    "number": 70,
+    "name": "伤害击退组合",
+    "request": "造成伤害后击退目标，击退力度可单独调整。",
+    "expected": {
+      "targetHealth": 90,
+      "targetMoveMin": 0.2
+    },
+    "wait": 90
+  },
+  {
+    "number": 71,
+    "name": "创建前置状态",
+    "request": "给自己状态，后面的伤害需要这个状态。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 72,
+    "name": "没有状态不能接招",
+    "request": "没有 case_ready 状态就不能触发伤害。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 73,
+    "name": "有禁用状态就跳过",
+    "request": "先赋予封印状态，之后的伤害在封印期间不能执行。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 74,
+    "name": "移除状态再判断",
+    "request": "创建状态、移除，再检查需要它的伤害，不能继续触发。",
+    "expected": {
+      "targetHealth": 100
+    },
+    "wait": 90
+  },
+  {
+    "number": 75,
+    "name": "命中增加战意",
+    "request": "命中敌人后增加一点战意。",
+    "expected": {
+      "targetHealth": 90,
+      "energy": 3
+    },
+    "wait": 90
+  },
+  {
+    "number": 76,
+    "name": "消耗事件资源",
+    "request": "时间轴里减少一点战意，再攻击敌人。",
+    "expected": {
+      "targetHealth": 90,
+      "energy": 1
+    },
+    "wait": 90
+  },
+  {
+    "number": 77,
+    "name": "资源上限约束",
+    "request": "一次增加一百点战意，但不能超过服务器上限。",
+    "expected": {
+      "targetHealth": 100,
+      "energy": 5
+    },
+    "wait": 90
+  },
+  {
+    "number": 78,
+    "name": "资源不低于零",
+    "request": "一次减少一百点战意，不能扣成负数。",
+    "expected": {
+      "targetHealth": 100,
+      "energy": 0
+    },
+    "wait": 90
+  },
+  {
+    "number": 79,
+    "name": "命中标记接追击",
+    "request": "命中后添加实体标签，追击要求该标签存在。",
+    "expected": {
+      "targetHealth": 86,
+      "targetTags": [
+        "case_mark"
+      ]
+    },
+    "wait": 90
+  },
+  {
+    "number": 80,
+    "name": "门槛同时满足",
+    "request": "状态、战意、生命和距离四项同时满足才造成伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 81,
+    "name": "流光玉剑",
+    "request": "用流光玉剑的材质与形态打击目标，表现和伤害分别编辑。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 82,
+    "name": "流焰火球",
+    "request": "用流焰火球的材质与形态打击目标，表现和伤害分别编辑。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 83,
+    "name": "冰晶月刃",
+    "request": "用冰晶月刃的材质与形态打击目标，表现和伤害分别编辑。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 84,
+    "name": "灵光落雷",
+    "request": "用灵光落雷的材质与形态打击目标，表现和伤害分别编辑。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 85,
+    "name": "RGB 流光斩",
+    "request": "月牙材质使用连续变化的 RGB 流光，仍有独立伤害数值。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 86,
+    "name": "旋转符印",
+    "request": "符印持续旋转，可修改自转速度而不改伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 87,
+    "name": "扩大霜环",
+    "request": "霜环从小逐渐放大，玩家能修改起止缩放。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 88,
+    "name": "挥剑后施法动作",
+    "request": "起手用挥剑动作，后续落雷事件切换为施法动作。",
+    "expected": {
+      "targetHealth": 85
+    },
+    "wait": 90
+  },
+  {
+    "number": 89,
+    "name": "治疗切换自身动作",
+    "request": "先攻击，再播放自身治疗动作并回复生命。",
+    "expected": {
+      "targetHealth": 90,
+      "casterHealth": 14
+    },
+    "wait": 90
+  },
+  {
+    "number": 90,
+    "name": "命中者受击动作",
+    "request": "命中后为受影响者播放绑定动作，施法者保持自己的动作。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 91,
+    "name": "独立模型事件",
+    "request": "为特效事件单独绑定已导入模型、动画和大小。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 92,
+    "name": "播放动作事件",
+    "request": "动作事件驱动人物骨骼，后续命中盒随绑定骨骼移动。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 93,
+    "name": "命中执行指令",
+    "request": "命中后用服务器指令给实际命中者添加标记。",
+    "expected": {
+      "targetHealth": 90,
+      "targetTags": [
+        "case_command"
+      ]
+    },
+    "wait": 90
+  },
+  {
+    "number": 94,
+    "name": "标记施法者",
+    "request": "命中后指令能够引用施法者 UUID，给自己添加标记。",
+    "expected": {
+      "targetHealth": 90,
+      "casterTags": [
+        "case_caster"
+      ]
+    },
+    "wait": 90
+  },
+  {
+    "number": 95,
+    "name": "声光与伤害分开",
+    "request": "先播放蓄力声音和符印，再打出可单独调整的伤害。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 96,
+    "name": "独立延迟和配色",
+    "request": "两段打击分别设置延迟、形态和材质。",
+    "expected": {
+      "targetHealth": 90
+    },
+    "wait": 90
+  },
+  {
+    "number": 97,
+    "name": "剑气雷火回春",
+    "request": "剑气命中接雷、雷命中接火，再为自己回血，所有事件都能独立修改。",
+    "expected": {
+      "targetHealth": 85,
+      "casterHealth": 14
+    },
+    "wait": 90
+  },
+  {
+    "number": 98,
+    "name": "冰裂只波及旁人",
+    "request": "主目标中冰枪后冻结，再碎裂攻击附近其他敌人。",
+    "expected": {
+      "targetHealth": 92,
+      "sideHealth": 95,
+      "blocksAttack": true
+    },
+    "wait": 90
+  },
+  {
+    "number": 99,
+    "name": "进攻和急救分支",
+    "request": "低血量施法者选择自疗，高血量才攻击；两个分支不能先后都触发。",
+    "expected": {
+      "targetHealth": 100,
+      "casterHealth": 16
+    },
+    "wait": 90
+  },
+  {
+    "number": 100,
+    "name": "一招三种中心",
+    "request": "一招中分别攻击锁定敌人、援助最低生命队友、恢复自己的战意。",
+    "expected": {
+      "targetHealth": 90,
+      "weakHealth": 8,
+      "energy": 3
+    },
+    "wait": 90
+  }
+]

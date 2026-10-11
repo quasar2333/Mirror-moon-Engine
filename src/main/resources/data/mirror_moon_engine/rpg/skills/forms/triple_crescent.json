@@ -1,0 +1,54 @@
+{
+  "id": "mirror_moon_engine:forms/triple_crescent",
+  "name": "三叠浪",
+  "category": "剑气",
+  "description": "同时扇出三片剑气，分别检测命中；扩散角可调。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 1.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 2,
+    "length": 18,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "count": 3,
+    "spread": 18
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 9,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "at": 5
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.triple_crescent",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

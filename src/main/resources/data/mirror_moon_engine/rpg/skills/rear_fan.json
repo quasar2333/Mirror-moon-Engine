@@ -1,0 +1,34 @@
+{
+  "id": "mirror_moon_engine:rear_fan",
+  "name": "回身剑 · 背后扇形",
+  "category": "范围示例",
+  "description": "面向不变，攻击背后 100° 扇形；范围旋转 180° 与扇形开口独立调整。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "radius": 5,
+  "angle": 100,
+  "angleOffset": 180,
+  "durationTicks": 20,
+  "cooldownTicks": 40,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "C7EEDF",
+    "accent": "F4D99A",
+    "rotation": 180,
+    "width": 5,
+    "scale": 1.2
+  },
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.dash",
+    "upperBodyOnly": false
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 6,
+      "coefficient": 0.5,
+      "at": 4
+    }
+  ]
+}

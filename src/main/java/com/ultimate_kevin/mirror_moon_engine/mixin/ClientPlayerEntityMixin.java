@@ -1,26 +1,22 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
-import com.ultimate_kevin.mirror_moon_engine.api.MinecraftClientAccessor;
-import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import com.mojang.authlib.GameProfile;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.sound.ElytraSoundInstance;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.data.TrackedData;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
+import com.ultimate_kevin.mirror_moon_engine.client.CharacterFacing;
+import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Entity.class)
-public abstract class ClientPlayerEntityMixin  {
-
-
-
+@Mixin(LocalPlayer.class)
+public abstract class ClientPlayerEntityMixin {
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void mirrorMoon$keepHeadWithBody(CallbackInfo ci) {
+        Minecraft client = Minecraft.getInstance();
+        if (Mod.isCameraActive(client) && (Object) this == client.player) {
+            // Joystick keeps head/body together; traditional mode retains vanilla body animation.
+            CharacterFacing.alignModel(client.player);
+        }
+    }
 }

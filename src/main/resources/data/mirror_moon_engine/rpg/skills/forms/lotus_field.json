@@ -1,0 +1,54 @@
+{
+  "id": "mirror_moon_engine:forms/lotus_field",
+  "name": "清莲阵",
+  "category": "领域",
+  "description": "莲花领域连续治疗友方；可改为伤害、护盾或资源。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "GROUND",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 3.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 80,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "LOTUS",
+    "color": "B197FF",
+    "accent": "EAD8FF",
+    "material": "ARCANE",
+    "width": 7,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 80,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "HEAL",
+      "amount": 8,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 6,
+      "repeatFor": 64,
+      "interval": 16,
+      "visual": "LOTUS"
+    }
+  ],
+  "iconIndex": 7,
+  "motion": {
+    "animation": "animation.forms.lotus_field",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

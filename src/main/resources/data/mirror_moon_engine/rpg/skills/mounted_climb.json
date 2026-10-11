@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:mounted_climb",
+  "name": "坐骑轻功 · 快速爬升",
+  "category": "大轻功",
+  "description": "轻功状态下的按键分支示例。爬升默认绑定 Shift，空中突进默认绑定双击 W。可以自由改变触发段数、按键、路径、人物动作和特效。",
+  "targetMode": "DIRECTION",
+  "castMode": "INSTANT",
+  "mountPolicy": "MOUNTED",
+  "participatesInGcd": false,
+  "cooldownTicks": 10,
+  "durationTicks": 1,
+  "costs": {
+    "mounted_stamina": 20
+  },
+  "iconIndex": 5,
+  "motion": {
+    "asset": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a",
+    "animation": "animation.mirror.mounted_climb",
+    "upperBodyOnly": true
+  },
+  "visual": {
+    "shape": "TRAIL",
+    "anchor": "CASTER",
+    "color": "A1F6DF",
+    "accent": "FFF0BB",
+    "width": 0.65,
+    "thickness": 0.18,
+    "opacity": 0.94,
+    "glow": 2.2,
+    "lifeTicks": 22,
+    "material": "JADE",
+    "sound": "minecraft:item.trident.riptide_1"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "recipient": "CASTER",
+      "amount": 2,
+      "coefficient": 0,
+      "movement": {
+        "mode": "TRAVEL",
+        "timing": "SPEED",
+        "direction": "HORIZONTAL",
+        "speed": 38,
+        "verticalOffset": 9,
+        "arcHeight": 0,
+        "chain": true,
+        "matchAnimation": true,
+        "faceTravel": true
+      }
+    }
+  ]
+}

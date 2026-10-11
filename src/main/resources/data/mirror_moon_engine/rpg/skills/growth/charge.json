@@ -1,0 +1,89 @@
+{
+  "id": "mirror_moon_engine:growth/charge",
+  "name": "奇穴 · 追影",
+  "category": "修炼示例",
+  "description": "第二层奇穴，主动位移分支。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 28,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "80EFDE",
+    "accent": "FFFFFF",
+    "material": "JADE",
+    "width": 5,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 26,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "amount": 5,
+      "coefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "movement": {
+        "mode": "TRAVEL",
+        "curve": "LINEAR",
+        "ticks": 5,
+        "arcHeight": 0,
+        "matchAnimation": true,
+        "timing": "SPEED",
+        "speed": 32
+      }
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 0,
+      "visual": "CRESCENT",
+      "trigger": "ON_ARRIVE",
+      "source": 0
+    }
+  ],
+  "iconIndex": 9,
+  "motion": {
+    "animation": "animation.forms.dash_cut",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed"
+  },
+  "growth": {
+    "initiallyLearned": false,
+    "maxRank": 1,
+    "minimumLevel": 10,
+    "levelPerRank": 2,
+    "masteryPerRank": 3,
+    "masteryPerCast": 1,
+    "learnCost": 0,
+    "rankCost": 2,
+    "damagePerRank": 0.12,
+    "healingPerRank": 0.1,
+    "cooldownReductionPerRank": 0.04,
+    "talentGroup": "movement",
+    "talentTier": 2,
+    "unlock": {
+      "groups": []
+    },
+    "talentLabel": "身法"
+  },
+  "participatesInGcd": true
+}

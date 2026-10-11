@@ -1,0 +1,40 @@
+{
+  "id": "mirror_moon_engine:lightfoot_run",
+  "name": "大轻功 · 疾跑",
+  "category": "大轻功",
+  "description": "双击前进并保持，消耗气力进入疾跑；空格接续空中段。速度、消耗和人物动作可自行修改。",
+  "targetMode": "SELF",
+  "castMode": "INSTANT",
+  "participatesInGcd": false,
+  "cooldownTicks": 0,
+  "durationTicks": 24,
+  "costs": {
+    "stamina": 8
+  },
+  "motion": {
+    "asset": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a",
+    "animation": "animation.mirror.lightfoot_run",
+    "upperBodyOnly": false
+  },
+  "visual": {
+    "shape": "TRAIL",
+    "anchor": "CASTER",
+    "color": "74EBD1",
+    "accent": "E4F4D0",
+    "opacity": 0.7,
+    "glow": 1.2,
+    "width": 0.25,
+    "lifeTicks": 24,
+    "sound": ""
+  },
+  "effects": [
+    {
+      "type": "SPEED",
+      "recipient": "CASTER",
+      "key": "lightfoot_sprint",
+      "amount": 0.75,
+      "coefficient": 0,
+      "duration": 25
+    }
+  ]
+}

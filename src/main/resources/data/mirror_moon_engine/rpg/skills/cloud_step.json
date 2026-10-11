@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:cloud_step",
+  "name": "聂云逐月",
+  "description": "朝人物面向匀速冲刺，途中碰撞会停止。位移公共冷却与攻击独立，时长取自角色并受加速影响。学习：方向施法与弹道速度。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "targetMode": "DIRECTION",
+  "gcdGroup": "MOVEMENT",
+  "cooldownTicks": 160,
+  "durationTicks": 20,
+  "visual": {
+    "shape": "TRAIL",
+    "color": "A4E2EA",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:item.trident.riptide_2"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "recipient": "CASTER",
+      "amount": 7,
+      "coefficient": 0,
+      "movement": {
+        "mode": "TRAVEL",
+        "curve": "LINEAR",
+        "ticks": 5,
+        "arcHeight": 0,
+        "matchAnimation": true,
+        "timing": "SPEED",
+        "speed": 32
+      }
+    },
+    {
+      "type": "CONTROL_IMMUNITY",
+      "recipient": "CASTER",
+      "duration": 30,
+      "amount": 0,
+      "coefficient": 0
+    }
+  ],
+  "iconIndex": 6,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.dash",
+    "upperBodyOnly": false
+  },
+  "participatesInGcd": true
+}

@@ -1,57 +1,59 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
+import com.ultimate_kevin.mirror_moon_engine.config.Config;
 import com.ultimate_kevin.mirror_moon_engine.ClientInit;
-import com.ultimate_kevin.mirror_moon_engine.api.MinecraftClientAccessor;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.input.Input;
-import net.minecraft.client.input.KeyboardInput;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.command.argument.EntityAnchorArgumentType;
-import net.minecraft.entity.MovementType;
-import net.minecraft.util.Hand;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.math.Box;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
-import net.spell_engine.client.SpellEngineClient;
-import org.joml.Matrix2f;
-import org.joml.Vector2f;
+import com.ultimate_kevin.mirror_moon_engine.client.CharacterFacing;
+import com.ultimate_kevin.mirror_moon_engine.client.ControlMode;
+import com.ultimate_kevin.mirror_moon_engine.client.MovementReference;
+import com.ultimate_kevin.mirror_moon_engine.client.WorldMouseInput;
+import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.Input;
+import net.minecraft.client.player.KeyboardInput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin extends Input {
-
-    @Inject(
-            method = "tick", at = @At("TAIL")
-    )
-    private void movementXIV(boolean slowDown, float slowDownFactor, CallbackInfo ci) {
-        if (Mod.enabled ) {
-            MinecraftClient client = MinecraftClient.getInstance();
-            assert client.player != null;
-            Vector2f movement = new Vector2f(this.movementForward, this.movementSideways);
-
-            float tickDelta = client.getTickDelta();
-
-            float yaw = client.gameRenderer.getCamera().getYaw() - client.player.getYaw(tickDelta);
-            // 点击移动功能已移除，仅保留相机相对移动
-            if(Config.GSON.instance().cameraRelative) {
-                movement.mul(new Matrix2f().rotate((float) Math.toRadians(-yaw)));
-            }
-
-
-            this.movementForward = movement.x;
-            this.movementSideways = movement.y;
-
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void mirrorMoon$movementAndFacing(boolean slowDown, float slowDownFactor, CallbackInfo ci) {
+        Minecraft client = Minecraft.getInstance();
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.LightfootClient.pollShift())shiftKeyDown=false;
+        if (!Mod.canInteract(client) || client.player == null) {
+            return;
         }
-    }
-    public float getAngle(Vec3d start, Vec3d target) {
-        return (float) Math.toDegrees(Math.atan2(target.x - start.x, target.z - start.z));
-    }
 
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.ClientTravel.ownsFacing(client.player))return;
+        // Update after vanilla snapshots prevYaw and before travel/sendMovementPackets.
+        // Mouse callbacks only move the camera; a single tick owns character rotation.
+        if (Config.GSON.instance().controls() == ControlMode.TRADITIONAL) {
+            Float steeringTarget = WorldMouseInput.steeringTarget(client.player.getYRot());
+            if (steeringTarget != null) {
+                CharacterFacing.faceCamera(client.player, steeringTarget);
+            }
+            return; // Vanilla's local WASD gives strafing and backpedalling, with no movement turn.
+        }
+        int sidewaysInput = (left ? 1 : 0) - (right ? 1 : 0);
+        int forwardInput = (up ? 1 : 0) - (down ? 1 : 0);
+        // Camera rotation alone cannot turn an idle joystick character. With movement input,
+        // the camera defines travel direction continuously, including while dragging.
+        float movementYaw = Mod.yaw;
+        boolean using = ClientInit.useActionBinding.isDown() || client.player.isUsingItem();
+        if (!Mod.isCameraControlHeld() && using && Mod.crosshairTarget != null) {
+            CharacterFacing.faceAction(client.player, Mod.crosshairTarget.getLocation());
+        } else if (!Mod.isCameraControlHeld() && ClientInit.primaryActionBinding.isDown()
+                && Mod.primaryAction.target() != null && Mod.primaryAction.target().isAlive()) {
+            CharacterFacing.faceAction(client.player, Mod.primaryAction.target().getBoundingBox().getCenter());
+        } else {
+            CharacterFacing.faceMovement(client.player, movementYaw, sidewaysInput, forwardInput);
+        }
+
+        // Physics uses the current player yaw, not the interpolated render yaw.
+        MovementReference.Input input = MovementReference.toPlayerInput(movementYaw,
+                client.player.getYRot(), leftImpulse, forwardImpulse);
+        leftImpulse = input.sideways();
+        forwardImpulse = input.forward();
+    }
 }

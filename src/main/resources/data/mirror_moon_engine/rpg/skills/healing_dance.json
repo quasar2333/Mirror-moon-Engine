@@ -1,0 +1,39 @@
+{
+  "id": "mirror_moon_engine:healing_dance",
+  "name": "回雪飘摇",
+  "description": "引导三秒，连续为友方治疗；移动会打断。学习：引导治疗、时间轴重复和移动打断。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "targetMode": "ALLY",
+  "castMode": "CHANNEL",
+  "durationTicks": 60,
+  "cooldownTicks": 0,
+  "visual": {
+    "shape": "LOTUS",
+    "color": "F8B9E0",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:block.amethyst_block.resonate"
+  },
+  "effects": [
+    {
+      "type": "HEAL",
+      "repeatFor": 60,
+      "interval": 20,
+      "amount": 2,
+      "coefficient": 0.4,
+      "visual": "LOTUS"
+    }
+  ],
+  "iconIndex": 9,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.heal",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true
+}

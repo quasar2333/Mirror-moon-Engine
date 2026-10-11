@@ -1,0 +1,72 @@
+{
+  "id": "mirror_moon_engine:growth/guard",
+  "name": "奇穴 · 守心",
+  "category": "修炼示例",
+  "description": "与追影互斥的防御选择。",
+  "targetMode": "SELF",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 1.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 60,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "DOME",
+    "color": "65E8A9",
+    "accent": "EFFFF0",
+    "material": "JADE",
+    "width": 3,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 60,
+    "trajectory": "STATIC",
+    "sound": "minecraft:block.amethyst_block.chime"
+  },
+  "effects": [
+    {
+      "type": "SHIELD",
+      "amount": 30,
+      "coefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "duration": 120,
+      "at": 5
+    }
+  ],
+  "iconIndex": 8,
+  "motion": {
+    "animation": "animation.forms.jade_dome",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed"
+  },
+  "growth": {
+    "initiallyLearned": false,
+    "maxRank": 1,
+    "minimumLevel": 10,
+    "levelPerRank": 2,
+    "masteryPerRank": 3,
+    "masteryPerCast": 1,
+    "learnCost": 0,
+    "rankCost": 2,
+    "damagePerRank": 0.12,
+    "healingPerRank": 0.1,
+    "cooldownReductionPerRank": 0.04,
+    "talentGroup": "movement",
+    "talentTier": 2,
+    "unlock": {
+      "groups": []
+    },
+    "talentLabel": "身法"
+  },
+  "participatesInGcd": true
+}

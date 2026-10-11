@@ -1,0 +1,61 @@
+{
+  "id": "mirror_moon_engine:forms/frost_nova",
+  "name": "霜环",
+  "category": "寒冰",
+  "description": "冰霜冲击从自身扩散，伤害并减速身边的敌人。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "SELF",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 4.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 29,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "FROST_NOVA",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 8,
+    "length": 16,
+    "speed": 20,
+    "scale": 0.3,
+    "endScale": 1.3,
+    "lifeTicks": 26,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "visual": "FROST_NOVA"
+    },
+    {
+      "type": "SLOW",
+      "amount": 0.5,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 40
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.frost_nova",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

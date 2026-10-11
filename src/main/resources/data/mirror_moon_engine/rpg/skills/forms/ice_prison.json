@@ -1,0 +1,62 @@
+{
+  "id": "mirror_moon_engine:forms/ice_prison",
+  "name": "冰牢",
+  "category": "寒冰",
+  "description": "冰柱从目标脚下升起，并短暂封住目标行动。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "GROUND",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 39,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "ICE_SPIKE",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 4,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1.2,
+    "lifeTicks": 36,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "count": 8
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "visual": "ICE_SPIKE"
+    },
+    {
+      "type": "STUN",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 40
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.ice_prison",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

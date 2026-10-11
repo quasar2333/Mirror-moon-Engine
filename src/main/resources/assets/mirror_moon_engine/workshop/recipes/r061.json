@@ -1,0 +1,60 @@
+{
+  "id": "mirror_moon_engine:recipes/r061",
+  "name": "踏光位移",
+  "category": "配方 · 身法",
+  "description": "按面向向前移动两格。",
+  "targetMode": "DIRECTION",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "TRAIL",
+    "color": "80EFDE",
+    "accent": "FFFFFF",
+    "material": "JADE",
+    "width": 2,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 22,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "amount": 2,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "movement": {
+        "timing": "SPEED",
+        "speed": 32,
+        "curve": "LINEAR",
+        "mode": "TRAVEL",
+        "ticks": 5,
+        "arcHeight": 0,
+        "matchAnimation": true
+      }
+    }
+  ],
+  "iconIndex": 9,
+  "motion": {
+    "animation": "animation.forms.jade_dash",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

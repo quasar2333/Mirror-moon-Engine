@@ -1,0 +1,54 @@
+{
+  "id": "mirror_moon_engine:recipes/r035",
+  "name": "持续回春",
+  "category": "配方 · 状态",
+  "description": "自身每半秒回复两点生命，一共四跳。",
+  "targetMode": "SELF",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "LOTUS",
+    "color": "65E8A9",
+    "accent": "EFFFF0",
+    "material": "JADE",
+    "width": 4,
+    "length": 16,
+    "speed": 20,
+    "scale": 0.4,
+    "endScale": 1.2,
+    "lifeTicks": 50,
+    "trajectory": "STATIC",
+    "sound": "minecraft:block.amethyst_block.chime"
+  },
+  "effects": [
+    {
+      "type": "HOT",
+      "amount": 2,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "duration": 40,
+      "interval": 10,
+      "key": "case_hot"
+    }
+  ],
+  "iconIndex": 8,
+  "motion": {
+    "animation": "animation.forms.healing_lotus",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

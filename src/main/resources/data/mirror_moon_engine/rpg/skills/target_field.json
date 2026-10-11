@@ -1,0 +1,55 @@
+{
+  "id": "mirror_moon_engine:target_field",
+  "name": "目标气场 · 快捷施法",
+  "description": "选中目标后按技能，直接在目标脚下释放气场，不需要再次确认地面。编辑器可切回手动选点。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "castMode": "CAST",
+  "castTicks": 10,
+  "targetMode": "GROUND",
+  "shape": "SPHERE",
+  "range": 20,
+  "radius": 4,
+  "maxTargets": 8,
+  "durationTicks": 200,
+  "cooldownTicks": 240,
+  "visual": {
+    "shape": "RING",
+    "color": "79D3CC",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "effects": [
+    {
+      "type": "SLOW",
+      "repeatFor": 200,
+      "interval": 20,
+      "duration": 30,
+      "amount": 0.4,
+      "coefficient": 0,
+      "key": "taiji_slow"
+    },
+    {
+      "type": "CONTROL_IMMUNITY",
+      "repeatFor": 200,
+      "interval": 20,
+      "duration": 30,
+      "amount": 0,
+      "coefficient": 0,
+      "key": "taiji_freedom"
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.heal",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true,
+  "groundCast": "TARGET_FEET"
+}

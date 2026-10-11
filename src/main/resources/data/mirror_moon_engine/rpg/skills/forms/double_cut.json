@@ -1,0 +1,60 @@
+{
+  "id": "mirror_moon_engine:forms/double_cut",
+  "name": "双燕斩",
+  "category": "剑术",
+  "description": "先横斩再竖斩，两次切割拥有独立时机。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "SELF",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 2.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 27,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CROSS_SLASH",
+    "color": "ADE9FF",
+    "accent": "FFF4CF",
+    "material": "JADE",
+    "width": 5,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 24,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 4,
+      "visual": "CRESCENT"
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 16,
+      "visual": "CROSS_SLASH"
+    }
+  ],
+  "iconIndex": 1,
+  "motion": {
+    "animation": "animation.forms.double_cut",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

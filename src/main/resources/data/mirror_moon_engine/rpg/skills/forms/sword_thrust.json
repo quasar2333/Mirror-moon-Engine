@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:forms/sword_thrust",
+  "name": "贯虹",
+  "category": "剑术",
+  "description": "一束细长剑锋向前贯穿，适合狭窄通道。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 0.4,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "THRUST",
+    "color": "ADE9FF",
+    "accent": "FFF4CF",
+    "material": "JADE",
+    "width": 0.8,
+    "length": 24,
+    "speed": 32,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "piercing": true
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 16,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "THRUST",
+      "at": 5
+    }
+  ],
+  "iconIndex": 1,
+  "motion": {
+    "animation": "animation.forms.sword_thrust",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

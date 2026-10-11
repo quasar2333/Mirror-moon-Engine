@@ -1,164 +1,89 @@
 plugins {
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'java'
     id 'maven-publish'
-    id "com.modrinth.minotaur" version "2.+"
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
 }
-
 version = project.mod_version
 group = project.maven_group
-
-base {
-    archivesName = project.archives_base_name
-}
-loom {
-    accessWidenerPath = file("src/main/resources/mirror_moon_engine.accesswidener")
+base { archivesName = project.archives_base_name }
+java { toolchain.languageVersion = JavaLanguageVersion.of(17); withSourcesJar() }
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+    copyIdeResources = true
     runs {
+        configureEach {
+            workingDirectory project.file('run-forge')
+            property 'forge.logging.console.level', 'info'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            mods { mirror_moon_engine { source sourceSets.main } }
+        }
         client {
-            // Fix LWJGL version compatibility issue with Sodium
-            vmArg "-Dfabric.debug.disableClassPathIsolation=true"
+            if (project.hasProperty("rpgForms")) {
+                property "mirrorMoon.forms", project.property("rpgForms")
+                args "--width", "1440", "--height", "900"
+                if(project.hasProperty('rpgFeedbackVideo')){property 'mirrorMoon.feedbackVideo',project.property('rpgFeedbackVideo');property 'mirrorMoon.ffmpeg',project.property('rpgFFmpeg')}
+            }
+            if (project.hasProperty('rpgVideo')) {
+                property 'mirrorMoon.video', project.property('rpgVideo')
+                property 'mirrorMoon.videoV2', project.hasProperty('rpgVideoLegacy') ? 'false' : 'true'
+                property 'mirrorMoon.ffmpeg', project.property('rpgFFmpeg')
+                args '--width', '960', '--height', '540'
+            }
+            if (project.hasProperty('rpgPreview')) {
+                property 'mirrorMoon.preview', project.property('rpgPreview')
+                args '--width', '1440', '--height', '900'
+            }
+        }
+        server { args '--nogui' }
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', project.hasProperty('rpgCustomerTests') ? 'mirror_moon_feedback' : 'mirror_moon_engine'
+            if(project.hasProperty('rpgRecipeRange'))property 'mirrorMoon.recipeRange',project.property('rpgRecipeRange')
+            workingDirectory project.file(project.hasProperty('rpgCustomerTests') ? 'run-gametest-customer' : project.hasProperty('rpgRecipeRange') ? 'run-gametest-'+project.property('rpgRecipeRange').replace(':','-') : 'run-gametest')
         }
     }
 }
-
-configurations.all {
-    resolutionStrategy {
-        // Force LWJGL 3.3.1 for Sodium compatibility
-        force 'org.lwjgl:lwjgl:3.3.1'
-        force 'org.lwjgl:lwjgl-glfw:3.3.1'
-        force 'org.lwjgl:lwjgl-opengl:3.3.1'
-        force 'org.lwjgl:lwjgl-openal:3.3.1'
-        force 'org.lwjgl:lwjgl-stb:3.3.1'
-        force 'org.lwjgl:lwjgl-tinyfd:3.3.1'
-        force 'org.lwjgl:lwjgl-jemalloc:3.3.1'
-    }
-}
-repositories {
-    // Add repositories to retrieve artifacts from in here.
-    // You should only use this when depending on other mods because
-    // Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-    // See https://docs.gradle.org/current/userguide/declaring_repositories.html
-    // for more information about repositories.
-    maven { url 'https://maven.shedaniel.me/' }
-    maven { url "https://maven.isxander.dev/releases" }
-    maven { url "https://maven.terraformersmc.com/" }
-    maven {
-        name = 'Modrinth'
-        url = 'https://api.modrinth.com/maven'
-        content {
-            includeGroup 'maven.modrinth'
-        }
-    }
-
-    maven {
-        name = "Ladysnake Libs"
-        url = 'https://maven.ladysnake.org/releases'
-    }
-    maven { url 'https://maven.kosmx.dev/' }
-    maven { url 'https://maven.bawnorton.com/releases' }
-}
-
+repositories { mavenCentral(); maven { url = 'https://repo.spongepowered.org/repository/maven-public/' } }
 dependencies {
-    // To change the versions see the gradle.properties file
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
-    modImplementation("maven.modrinth:spell-engine:${project.spell_engine_version}")
-    include(implementation("com.github.ZsoltMolnarrr:TinyConfig:${project.tiny_config_version}"))
-    modImplementation "maven.modrinth:combat-roll:1.3.3+1.20.1-fabric"
-    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
-    modImplementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
-    modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-    modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim_version}")
-    modImplementation("maven.modrinth:spell-power:${project.spell_power_version}")
-    modImplementation("dev.emi:trinkets:${project.trinkets_version}")
-    modImplementation("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.2.0")
-    include("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.2.0")
-    annotationProcessor(("com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.2.0"))
-    modApi("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") {
-        exclude(group: "net.fabricmc.fabric-api")
-    }
-    modImplementation "maven.modrinth:sodium:${rootProject.sodium_version}-fabric"
-
-    testImplementation platform("org.junit:junit-bom:5.10.2")
-    testImplementation "org.junit.jupiter:junit-jupiter"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-
+mixin {
+    add sourceSets.main, 'mirror_moon_engine.refmap.json'
+    config 'mirror_moon_engine.mixins.json'
+}
 processResources {
-    inputs.property "version", project.version
-    filteringCharset "UTF-8"
-
-    filesMatching("fabric.mod.json") {
-        expand "version": project.version
-    }
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand 'version': project.version }
 }
-
-def targetJavaVersion = 17
-tasks.withType(JavaCompile).configureEach {
-    // ensure that the encoding is set to UTF-8, no matter what the system default is
-    // this fixes some edge cases with special characters not displaying correctly
-    // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
-    // If Javadoc is generated, this must be specified in that task too.
-    it.options.encoding = "UTF-8"
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
-        it.options.release = targetJavaVersion
-    }
-}
-
-java {
-    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
-    if (JavaVersion.current() < javaVersion) {
-        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
-    }
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-    // if it is present.
-    // If you remove this line, sources will not be generated.
-    withSourcesJar()
-}
-
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+test { useJUnitPlatform() }
 jar {
-    from("LICENSE") {
+    exclude '**/ExpansionValidation*'
+    exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*', '**/FeedbackValidation*', '**/CustomerFeedbackValidation*', '**/FollowupFeedbackValidation*', '**/FeedbackRecorder*', '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*', '**/FormPreviewCapture*', 'data/mirror_moon_engine/structures/test_arena.nbt', '**/structures/flight_arena.nbt'
+    manifest { attributes('MixinConfigs': 'mirror_moon_engine.mixins.json', 'Implementation-Version': project.version) }
+    from(files('LICENSE.cdnperspective', 'COPYING', 'COPYING.LESSER')) {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+    finalizedBy 'reobfJar'
 }
+publishing { publications { mavenJava(MavenPublication) { from components.java } } }
 
-test {
-    useJUnitPlatform()
-}
-
-modrinth {
-    token = System.getenv("MODRINTH_TOKEN")
-    // Remember to have the MODRINTH_TOKEN environment variable set or else this will fail - just make sure it stays private!
-    projectId = "mirror-moon-engine" // This can be the project ID or the slug. Either will work!
-    versionType = "release" // This is the default -- can also be `beta` or `alpha`
-    uploadFile = remapJar // With Loom, this MUST be set to `remapJar` instead of `jar`!
-    gameVersions = [project.minecraft_version] // Must be an array, even with only one version
-    loaders = ["fabric"] // Must also be an array - no need to specify this if you're using Loom or ForgeGradle
-    dependencies { // A special DSL for creating dependencies
-        // scope.type
-        // The scope can be `required`, `optional`, `incompatible`, or `embedded`
-        // The type can either be `project` or `version`
-        required.project "fabric-api" // Creates a new required dependency on Fabric API
-        required.version "yacl", project.yacl_version
-        optional.version "modmenu", project.modmenu_version
-        // Creates a new optional dependency on this specific version of Sodium
+// An opt-in production verification build includes the disposable native driver.
+// The distributable jar above always excludes it.
+if(project.hasProperty('rpgProductionValidation')) {
+    tasks.register('feedbackFixtureJar', Jar) {
+        from sourceSets.main.output
+        archiveBaseName='mirror_moon_validation'
+        exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*',
+                '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*',
+                'data/mirror_moon_engine/structures/test_arena.nbt', '**/structures/flight_arena.nbt'
+        manifest { attributes('MixinConfigs':'mirror_moon_engine.mixins.json', 'Implementation-Version':project.version) }
+        finalizedBy 'reobfFeedbackFixtureJar'
     }
-    syncBodyFrom = rootProject.file("README.md").text
-}
-
-// configure the maven publication
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-        }
-    }
-
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-    repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
-    }
+    reobf { feedbackFixtureJar {} }
 }

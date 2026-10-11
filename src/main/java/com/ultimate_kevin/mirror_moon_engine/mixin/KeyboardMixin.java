@@ -1,46 +1,47 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
-import net.minecraft.client.Keyboard;
-import net.minecraft.client.MinecraftClient;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.KeyboardHandler;
 import org.lwjgl.glfw.GLFW;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
-import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
-@Mixin(Keyboard.class)
-public class KeyboardMixin {
-    
-    @Shadow
-    @Final
-    private MinecraftClient client;
-    
-    /**
-     * Handle key press for custom button keybinds
-     */
-    @Inject(
-            method = "onKey",
-            at = @At("HEAD"),
-            cancellable = true
-    )
-    private void onKeyPressXIV(long window, int key, int scancode, int action, int modifiers, CallbackInfo ci) {
-        // Only handle key press events (not release)
-        if (action != GLFW.GLFW_PRESS) {
+@Mixin(KeyboardHandler.class)
+public abstract class KeyboardMixin {
+    @org.spongepowered.asm.mixin.injection.Inject(method="keyPress",at=@At("HEAD"),cancellable=true)
+    private void mirrorMoon$closeFloatingMenu(long window,int key,int scan,int action,int modifiers,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
+        var mc=net.minecraft.client.Minecraft.getInstance();
+        if(window==mc.getWindow().getWindow()&&mc.screen==null&&action==GLFW.GLFW_PRESS&&key==GLFW.GLFW_KEY_ESCAPE
+                &&com.ultimate_kevin.mirror_moon_engine.client.TargetContextOverlay.open()){
+            com.ultimate_kevin.mirror_moon_engine.client.TargetContextOverlay.close();ci.cancel();
+        }
+    }
+    @Redirect(method = "keyPress", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/KeyMapping;set(Lcom/mojang/blaze3d/platform/InputConstants$Key;Z)V"))
+    private void mirrorMoon$keepRepeatFromRevivingActions(InputConstants.Key input, boolean pressed, long window,
+                                                         int key, int scancode, int action, int modifiers) {
+        if (action == GLFW.GLFW_REPEAT && KeyBindingAccessor.mirrorMoon$getKeyToBindings().getAll(input).stream()
+                .anyMatch(binding -> binding == ClientInit.primaryActionBinding || binding == ClientInit.useActionBinding)) {
             return;
         }
-        
-        // Only handle when in game (no screen open)
-        if (client.currentScreen != null) {
+        KeyMapping.set(input, pressed);
+    }
+
+    @Redirect(method = "keyPress", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/KeyMapping;click(Lcom/mojang/blaze3d/platform/InputConstants$Key;)V"))
+    private void mirrorMoon$onePressPerAction(InputConstants.Key input, long window, int key, int scancode,
+                                              int action, int modifiers) {
+        if(modifiers==0&&key>=GLFW.GLFW_KEY_1&&key<=GLFW.GLFW_KEY_8&&com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgHud.shown()
+                &&com.ultimate_kevin.mirror_moon_engine.rpg.client.HudSettings.get().numberKeys)return;
+        if (action == GLFW.GLFW_REPEAT && KeyBindingAccessor.mirrorMoon$getKeyToBindings().getAll(input).stream()
+                .anyMatch(binding -> binding == ClientInit.primaryActionBinding || binding == ClientInit.useActionBinding || binding == ClientInit.toggleBinding
+                || binding == ClientInit.controlModeBinding || binding == ClientInit.lockOn || binding == ClientInit.cancelLock)) {
+            // Keep the held state for mining, but OS text-repeat must not issue new attacks.
             return;
         }
-        
-        // Check if any custom button has this keybind
-        if (CustomButtonManager.onKeyPress(key)) {
-            ci.cancel();
-        }
+        KeyMapping.click(input);
     }
 }

@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:forms/arc_blade",
+  "name": "挑月斩",
+  "category": "剑气",
+  "description": "剑气沿抛物线越过地面，升起后落下。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 4,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "ARC",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "arcHeight": 2.5
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 16,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "at": 5
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.arc_blade",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

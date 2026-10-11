@@ -1,0 +1,60 @@
+{
+  "id": "mirror_moon_engine:recipes/r040",
+  "name": "免控挡住眩晕",
+  "category": "配方 · 状态",
+  "description": "给目标免控，再施加眩晕，控制应该被挡住。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "SHIELD",
+    "color": "65E8A9",
+    "accent": "EFFFF0",
+    "material": "JADE",
+    "width": 3,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 50,
+    "trajectory": "STATIC",
+    "sound": "minecraft:block.amethyst_block.chime"
+  },
+  "effects": [
+    {
+      "type": "CONTROL_IMMUNITY",
+      "amount": 0,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "duration": 200
+    },
+    {
+      "type": "STUN",
+      "amount": 0,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "at": 3,
+      "duration": 200
+    }
+  ],
+  "iconIndex": 8,
+  "motion": {
+    "animation": "animation.forms.cleanse_aura",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

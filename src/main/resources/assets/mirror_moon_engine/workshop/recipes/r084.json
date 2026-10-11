@@ -1,0 +1,65 @@
+{
+  "id": "mirror_moon_engine:recipes/r084",
+  "name": "灵光落雷",
+  "category": "配方 · 表现",
+  "description": "用灵光落雷的材质与形态打击目标，表现和伤害分别编辑。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "LIGHTNING",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 2,
+    "length": 8,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 14,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "visual": "LIGHTNING",
+      "style": {
+        "shape": "LIGHTNING",
+        "color": "AD9DFF",
+        "accent": "E5FAFF",
+        "material": "ARCANE",
+        "width": 2,
+        "length": 8,
+        "speed": 20,
+        "scale": 1,
+        "endScale": 1,
+        "lifeTicks": 14,
+        "trajectory": "STATIC",
+        "sound": "minecraft:entity.lightning_bolt.thunder"
+      }
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_strike",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

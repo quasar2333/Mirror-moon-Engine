@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:mounted_sustain",
+  "name": "坐骑轻功 · 持续滑翔",
+  "category": "大轻功",
+  "description": "离地后保持前进，连段结束自动接入滑翔；镜头转向引导飞行，松开前进结束。持续时间、下沉速度、转向、气力消耗和循环人物动画均可自行编辑。",
+  "targetMode": "DIRECTION",
+  "castMode": "INSTANT",
+  "mountPolicy": "MOUNTED",
+  "participatesInGcd": false,
+  "cooldownTicks": 0,
+  "durationTicks": 1,
+  "costs": {},
+  "iconIndex": 5,
+  "motion": {
+    "asset": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a",
+    "animation": "animation.mirror.mounted_sustain",
+    "upperBodyOnly": true
+  },
+  "visual": {
+    "shape": "TRAIL",
+    "anchor": "CASTER",
+    "color": "BEE9FF",
+    "accent": "F3D9AE",
+    "width": 0.6,
+    "thickness": 0.12,
+    "opacity": 0.85,
+    "glow": 1.5,
+    "lifeTicks": 24,
+    "material": "FROST",
+    "sound": ""
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "recipient": "CASTER",
+      "amount": 0,
+      "coefficient": 0,
+      "movement": {
+        "mode": "GLIDE",
+        "speed": 18,
+        "ticks": 1200,
+        "sinkSpeed": 1.2,
+        "turnRate": 160,
+        "upkeepResource": "mounted_stamina",
+        "upkeepCost": 8,
+        "requireForward": true,
+        "chain": true,
+        "matchAnimation": true,
+        "faceTravel": true
+      }
+    }
+  ]
+}

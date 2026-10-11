@@ -1,0 +1,61 @@
+{
+  "id": "mirror_moon_engine:forms/ice_lance",
+  "name": "寒冰枪",
+  "category": "寒冰",
+  "description": "冰枪向前刺出，命中后附带减速。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 0.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "ICE_SPIKE",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 1,
+    "length": 22,
+    "speed": 24,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 14,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "ICE_SPIKE",
+      "at": 5
+    },
+    {
+      "type": "SLOW",
+      "amount": 0.4,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 60
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.ice_lance",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

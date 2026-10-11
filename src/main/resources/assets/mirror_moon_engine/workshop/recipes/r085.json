@@ -1,0 +1,65 @@
+{
+  "id": "mirror_moon_engine:recipes/r085",
+  "name": "RGB 流光斩",
+  "category": "配方 · 表现",
+  "description": "月牙材质使用连续变化的 RGB 流光，仍有独立伤害数值。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 5,
+    "length": 20,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "style": {
+        "shape": "CRESCENT",
+        "color": "7FFFE0",
+        "accent": "FFF3C9",
+        "material": "RAINBOW",
+        "width": 5,
+        "length": 20,
+        "speed": 20,
+        "scale": 1,
+        "endScale": 1,
+        "lifeTicks": 30,
+        "trajectory": "FORWARD",
+        "sound": "minecraft:entity.player.attack.sweep"
+      }
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.jade_crescent",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

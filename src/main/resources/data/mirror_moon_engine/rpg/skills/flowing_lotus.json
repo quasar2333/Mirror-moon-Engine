@@ -1,0 +1,39 @@
+{
+  "id": "mirror_moon_engine:flowing_lotus",
+  "name": "翔鸾舞柳",
+  "description": "为友方附加十秒持续治疗。学习：持续效果在招式结束后继续生效。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "targetMode": "ALLY",
+  "durationTicks": 20,
+  "cooldownTicks": 20,
+  "visual": {
+    "shape": "LOTUS",
+    "color": "DF99D6",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "effects": [
+    {
+      "type": "HOT",
+      "duration": 200,
+      "interval": 40,
+      "amount": 1,
+      "coefficient": 0.3,
+      "key": "flowing_lotus",
+      "visual": "LOTUS"
+    }
+  ],
+  "iconIndex": 10,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.heal",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true
+}

@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:forms/cross_blades",
+  "name": "十字剑气",
+  "category": "剑气",
+  "description": "两道交叉剑气飞向前方，形成醒目的十字切面。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CROSS_SLASH",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 4,
+    "length": 18,
+    "speed": 18,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "rotation": 45
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 20,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CROSS_SLASH",
+      "at": 5
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.cross_blades",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

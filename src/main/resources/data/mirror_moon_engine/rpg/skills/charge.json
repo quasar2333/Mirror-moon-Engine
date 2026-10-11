@@ -1,0 +1,74 @@
+{
+  "id": "mirror_moon_engine:charge",
+  "name": "突",
+  "description": "直线冲向选定敌人，自动适应目标高度；碰到障碍停止，抵达后伤害与眩晕。可在位移编辑器选择水平、三维目标或视线方向。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "range": 14,
+  "gcdGroup": "MOVEMENT",
+  "cooldownTicks": 200,
+  "charges": 2,
+  "durationTicks": 16,
+  "visual": {
+    "shape": "TRAIL",
+    "color": "F09772",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:item.trident.riptide_1"
+  },
+  "effects": [
+    {
+      "type": "DASH",
+      "recipient": "CASTER",
+      "amount": 12,
+      "coefficient": 0,
+      "movement": {
+        "mode": "TRAVEL",
+        "curve": "LINEAR",
+        "ticks": 5,
+        "arcHeight": 0,
+        "matchAnimation": true,
+        "timing": "SPEED",
+        "speed": 32,
+        "direction": "TARGET"
+      }
+    },
+    {
+      "type": "DAMAGE",
+      "at": 0,
+      "amount": 2,
+      "coefficient": 0.4,
+      "damageKind": "PHYSICAL",
+      "trigger": "ON_ARRIVE",
+      "source": 0
+    },
+    {
+      "type": "STUN",
+      "at": 0,
+      "duration": 24,
+      "amount": 0,
+      "coefficient": 0,
+      "key": "charge_stun",
+      "trigger": "ON_ARRIVE",
+      "source": 0
+    },
+    {
+      "type": "CONTROL_IMMUNITY",
+      "recipient": "CASTER",
+      "duration": 60,
+      "amount": 0,
+      "coefficient": 0
+    }
+  ],
+  "iconIndex": 5,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.dash",
+    "upperBodyOnly": false
+  },
+  "participatesInGcd": true
+}

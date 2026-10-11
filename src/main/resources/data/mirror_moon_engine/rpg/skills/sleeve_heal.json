@@ -1,0 +1,43 @@
+{
+  "id": "mirror_moon_engine:sleeve_heal",
+  "name": "风袖低昂",
+  "description": "为选中的友方急救，并附加短时减伤。没有目标时对自身施展。学习：友方选择、会心治疗、减伤。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "targetMode": "ALLY",
+  "cooldownTicks": 240,
+  "durationTicks": 24,
+  "visual": {
+    "shape": "LOTUS",
+    "color": "F4AFCF",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:block.amethyst_block.chime"
+  },
+  "effects": [
+    {
+      "type": "HEAL",
+      "amount": 5,
+      "coefficient": 1.2,
+      "visual": "LOTUS"
+    },
+    {
+      "type": "RESISTANCE",
+      "duration": 100,
+      "amount": 0.35,
+      "coefficient": 0,
+      "key": "sleeve_guard"
+    }
+  ],
+  "iconIndex": 3,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.heal",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": true
+}

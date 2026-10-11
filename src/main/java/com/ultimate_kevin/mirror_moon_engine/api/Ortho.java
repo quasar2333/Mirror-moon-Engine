@@ -1,20 +1,28 @@
 package com.ultimate_kevin.mirror_moon_engine.api;
 
 import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-public class Ortho {
+/** Shared projection dimensions for rendering, frustum culling, and cursor picking. */
+public final class Ortho {
+    private Ortho() {
+    }
 
-    public static Matrix4f createOrthoMatrix(float delta, float minScale) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        float width = Math.max(minScale, Mod.zoom*2
-                * client.getWindow().getFramebufferWidth() / client.getWindow().getFramebufferHeight());
-        float height = Math.max(minScale, Mod.zoom*2);
-        return new Matrix4f().setOrtho(
-                -width, width,
-                -height, height,
-                -4*Mod.zoom/4, 1000
-        );
+    public static float getHalfHeight() {
+        return Mth.clamp(Mod.zoom, 0.5F, 5.0F) * 2.0F;
+    }
+
+    public static float getHalfWidth() {
+        var window = Minecraft.getInstance().getWindow();
+        return getHalfHeight() * Math.max(1, window.getWidth())
+                / Math.max(1, window.getHeight());
+    }
+
+    public static Matrix4f createProjectionMatrix() {
+        float halfWidth = getHalfWidth();
+        float halfHeight = getHalfHeight();
+        return new Matrix4f().setOrtho(-halfWidth, halfWidth, -halfHeight, halfHeight, 0.05F, 1000.0F);
     }
 }

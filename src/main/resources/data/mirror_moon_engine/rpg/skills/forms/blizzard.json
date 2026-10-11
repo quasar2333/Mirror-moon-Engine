@@ -1,0 +1,64 @@
+{
+  "id": "mirror_moon_engine:forms/blizzard",
+  "name": "风雪域",
+  "category": "寒冰",
+  "description": "寒霜领域持续打击，范围内敌人受到减速。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "GROUND",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 4.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 80,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "RING",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 8,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 80,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "count": 8,
+    "spin": 40
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "repeatFor": 60,
+      "interval": 15,
+      "visual": "FROST_NOVA"
+    },
+    {
+      "type": "SLOW",
+      "amount": 0.3,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 8,
+      "duration": 80
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.blizzard",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

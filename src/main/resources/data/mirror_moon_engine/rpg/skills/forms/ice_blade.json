@@ -1,0 +1,63 @@
+{
+  "id": "mirror_moon_engine:forms/ice_blade",
+  "name": "碎冰斩",
+  "category": "寒冰",
+  "description": "厚重冰刃向前飞行，命中后冰晶炸开。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "63CFFF",
+    "accent": "EFFAFF",
+    "material": "FROST",
+    "width": 5,
+    "length": 18,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "thickness": 0.7
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 16,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "at": 5
+    },
+    {
+      "type": "PARTICLE",
+      "amount": 0,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "visual": "ICE_SPIKE",
+      "duration": 18
+    }
+  ],
+  "iconIndex": 4,
+  "motion": {
+    "animation": "animation.forms.ice_blade",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

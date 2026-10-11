@@ -1,0 +1,50 @@
+{
+  "id": "mirror_moon_engine:recipes/r069",
+  "name": "打断目标读条",
+  "category": "配方 · 身法",
+  "description": "用打断模块停止敌人正在进行的可中断读条。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "RUNE",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 3,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "INTERRUPT",
+      "amount": 0,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.thunder_seal",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

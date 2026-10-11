@@ -1,0 +1,60 @@
+{
+  "id": "mirror_moon_engine:recipes/r076",
+  "name": "消耗事件资源",
+  "category": "配方 · 连招",
+  "description": "时间轴里减少一点战意，再攻击敌人。",
+  "targetMode": "ENEMY",
+  "shape": "SINGLE",
+  "range": 24,
+  "radius": 3,
+  "angle": 110,
+  "maxTargets": 6,
+  "durationTicks": 100,
+  "cooldownTicks": 60,
+  "costs": {},
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 5,
+    "length": 20,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "RESOURCE",
+      "amount": -1,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "key": "energy"
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 10,
+      "coefficient": 0,
+      "fixedCoefficient": 0,
+      "canCrit": false,
+      "at": 3
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.jade_crescent",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "gcdGroup": "NORMAL",
+  "participatesInGcd": false
+}

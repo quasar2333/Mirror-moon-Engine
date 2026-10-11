@@ -1,0 +1,45 @@
+{
+  "id": "mirror_moon_engine:mount_leave",
+  "name": "下坐骑",
+  "category": "坐骑",
+  "description": "骑乘效果可以在时间轴中编辑。召唤并骑上自己的坐骑，或骑上附近空闲坐骑、下坐骑。骑乘状态自动维护，可用作技能和事件的条件。",
+  "targetMode": "SELF",
+  "castMode": "INSTANT",
+  "participatesInGcd": false,
+  "cooldownTicks": 20,
+  "durationTicks": 14,
+  "iconIndex": 6,
+  "motion": {
+    "asset": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a",
+    "animation": "animation.mirror.mount_leave"
+  },
+  "visual": {
+    "shape": "RING",
+    "anchor": "CASTER",
+    "color": "BDEDD7",
+    "accent": "F8DF9A",
+    "scale": 0.8,
+    "width": 2,
+    "opacity": 0.8,
+    "glow": 1.4,
+    "lifeTicks": 16,
+    "sound": "minecraft:entity.horse.armor"
+  },
+  "effects": [
+    {
+      "type": "MOUNT",
+      "recipient": "CASTER",
+      "amount": 0,
+      "coefficient": 0,
+      "visual": "RING",
+      "mount": {
+        "action": "DISMOUNT",
+        "entity": "minecraft:horse",
+        "name": "江湖坐骑",
+        "radius": 6,
+        "lifetimeTicks": 12000,
+        "requireGround": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "mirror_moon_engine:forms/chain_lightning",
+  "name": "连锁雷",
+  "category": "雷电",
+  "description": "命中目标后向周围敌人扩散一次电击。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "ENEMY",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 21,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CHAIN",
+    "color": "AD9DFF",
+    "accent": "E5FAFF",
+    "material": "ARCANE",
+    "width": 4,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 18,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.lightning_bolt.thunder"
+  },
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "amount": 12,
+      "coefficient": 0,
+      "canCrit": false,
+      "at": 4,
+      "visual": "LIGHTNING"
+    },
+    {
+      "type": "DAMAGE",
+      "amount": 8,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "area": 4,
+      "visual": "CHAIN"
+    }
+  ],
+  "iconIndex": 2,
+  "motion": {
+    "animation": "animation.forms.chain_lightning",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

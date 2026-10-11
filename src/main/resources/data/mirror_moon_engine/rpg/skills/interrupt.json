@@ -1,0 +1,43 @@
+{
+  "id": "mirror_moon_engine:interrupt",
+  "name": "崩",
+  "description": "近身打断可中断的引导和读条，并短暂沉默。学习：打断窗口、沉默、独立调息。",
+  "category": "剑网3机制示例",
+  "costs": {
+    "mana": 5
+  },
+  "range": 5,
+  "gcdGroup": "NORMAL",
+  "cooldownTicks": 160,
+  "durationTicks": 12,
+  "visual": {
+    "shape": "BURST",
+    "color": "F2AA77",
+    "accent": "F4D99A",
+    "scale": 1,
+    "asset": "",
+    "animation": "",
+    "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "effects": [
+    {
+      "type": "INTERRUPT",
+      "amount": 0,
+      "coefficient": 0
+    },
+    {
+      "type": "SILENCE",
+      "duration": 30,
+      "amount": 0,
+      "coefficient": 0,
+      "key": "interrupt_silence"
+    }
+  ],
+  "iconIndex": 8,
+  "motion": {
+    "asset": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e",
+    "animation": "animation.mirror.sword",
+    "upperBodyOnly": true
+  },
+  "participatesInGcd": false
+}

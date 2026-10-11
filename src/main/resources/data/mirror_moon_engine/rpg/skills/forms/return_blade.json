@@ -1,0 +1,53 @@
+{
+  "id": "mirror_moon_engine:forms/return_blade",
+  "name": "回风刃",
+  "category": "剑气",
+  "description": "穿透剑气飞出后折返；同一目标每片只命中一次。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 35,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "CRESCENT",
+    "color": "7FFFE0",
+    "accent": "FFF3C9",
+    "material": "JADE",
+    "width": 4,
+    "length": 12,
+    "speed": 18,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 32,
+    "trajectory": "RETURN",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "piercing": true
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 15,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "CRESCENT",
+      "at": 5
+    }
+  ],
+  "iconIndex": 0,
+  "motion": {
+    "animation": "animation.forms.return_blade",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}

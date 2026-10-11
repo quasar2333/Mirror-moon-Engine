@@ -1,76 +1,54 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.ultimate_kevin.mirror_moon_engine.api.Ortho;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.VertexSorter;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.pattern.CachedBlockPosition;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.command.argument.EntityAnchorArgumentType;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.GameMode;
+import com.ultimate_kevin.mirror_moon_engine.client.CursorTargeting;
+import com.ultimate_kevin.mirror_moon_engine.config.Config;
+import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import com.ultimate_kevin.mirror_moon_engine.ClientInit;
-import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
 
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
-    @Inject(method = "shouldRenderBlockOutline", at = @At("HEAD"),cancellable = true)
-
-    private void shouldRenderBlockOutlineXIV(CallbackInfoReturnable<Boolean>cir) {
-        if (Mod.enabled && Mod.crosshairTarget instanceof BlockHitResult result) {
-            cir.setReturnValue(true);
-        }
-    }
-    @ModifyArg(
-            method = "renderWorld",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/WorldRenderer;setupFrustum(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/util/math/Vec3d;Lorg/joml/Matrix4f;)V"
-            ),
-            index = 2
-    )
-    private Matrix4f orthoFrustumProjMat(Matrix4f projMat) {
-        if (Config.GSON.instance().ortho && Mod.enabled) {
-            return Ortho.createOrthoMatrix(1.0F, 20.0F);
-        }
-        return projMat;
+    @Redirect(method = "renderLevel", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/util/Mth;lerp(FFF)F"))
+    private float mirrorMoon$stableNauseaProjection(float delta, float previous, float current) {
+        // Screen warping would move geometry away from the world position under the cursor.
+        return Mod.isCameraActive(Minecraft.getInstance()) ? 0.0F : Mth.lerp(delta, previous, current);
     }
 
-    @ModifyArg(
-            method = "renderWorld",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/render/WorldRenderer;render(Lnet/minecraft/client/util/math/MatrixStack;FJZLnet/minecraft/client/render/Camera;Lnet/minecraft/client/render/GameRenderer;Lnet/minecraft/client/render/LightmapTextureManager;Lorg/joml/Matrix4f;)V"
-
-            ),
-            index = 7
-    )
-    private Matrix4f orthoProjMat(Matrix4f projMat, @Local(argsOnly = true) float tickDelta) {
-        if (Config.GSON.instance().ortho && Mod.enabled) {
-            Matrix4f mat = Ortho.createOrthoMatrix(tickDelta, 0.0F);
-            RenderSystem.setProjectionMatrix(mat, VertexSorter.BY_Z);
-            return mat;
+    @Inject(method = {"bobView", "bobHurt"}, at = @At("HEAD"), cancellable = true)
+    private void mirrorMoon$stableCursorProjection(PoseStack matrices, float tickDelta, CallbackInfo ci) {
+        if (Mod.isCameraActive(Minecraft.getInstance())) {
+            ci.cancel();
         }
-        return projMat;
+    }
+
+    // Camera.setup updates selection against the final rendered view. The input loop
+    // separately revalidates real actions; picking against last frame's camera duplicated work.
+
+    @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)
+    private void mirrorMoon$cameraFov(Camera camera, float tickDelta, boolean changingFov,
+                                     CallbackInfoReturnable<Double> cir) {
+        if (Mod.isCameraActive(Minecraft.getInstance())) {
+            // Adjust this camera only; querying a setting must never schedule terrain rebuilds.
+            cir.setReturnValue(90.0 - 9.0 * Mth.clamp(Mod.zoom, 0.5F, 5.0F));
+        }
+    }
+
+    @Inject(method = "getProjectionMatrix", at = @At("HEAD"), cancellable = true)
+    private void mirrorMoon$orthographicProjection(double fov, CallbackInfoReturnable<Matrix4f> cir) {
+        if (Mod.isCameraActive(Minecraft.getInstance()) && Config.GSON.instance().ortho) {
+            cir.setReturnValue(Ortho.createProjectionMatrix());
+        }
     }
 }

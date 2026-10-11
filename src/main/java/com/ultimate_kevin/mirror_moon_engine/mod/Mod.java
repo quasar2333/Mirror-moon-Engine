@@ -1,98 +1,136 @@
 package com.ultimate_kevin.mirror_moon_engine.mod;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import com.ultimate_kevin.mirror_moon_engine.ClientInit;
+import com.ultimate_kevin.mirror_moon_engine.client.PrimaryActionState;
+import com.ultimate_kevin.mirror_moon_engine.client.WorldMouseInput;
 import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import net.minecraft.block.*;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.Perspective;
-import net.minecraft.entity.Entity;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import org.lwjgl.glfw.GLFW;
 
-public class Mod {
+/** Client camera state. Never executes attacks or sends interaction packets. */
+public final class Mod {
     public static float yaw;
-    public static float lastyaw;
+    public static float pitch = 45.0F;
+    public static float zoom = 3.0F;
+    public static boolean enabled;
+    public static CameraType lastPerspective = CameraType.FIRST_PERSON;
 
-    public static float pitch;
-    public static double x;
-    public static boolean shouldReload;
-    public static double flyingYAddition;
-
-    public static double z;
-    public static int cooldownIs;
-    public static int cooldownWas;
-    public static double zoomMetric;
-
-    public static double getZoom(){
-        return zoom * (double)0.05 * (double)(Math.min((double)20, (double)Math.min((double)MinecraftClient.getInstance().world.getTime() - (double)Mod.startTime, (double)Mod.endTime)));
-    }
-
-    public static double multiplyByZoom(float f){
-        return f*1.5;
-    }
-
-    public static float zoom = 5.0F;
-    public static boolean enabled = false;
-    public static Perspective lastPerspective;
+    /** Visible cursor target; MinecraftClient.crosshairTarget is reach/occlusion checked. */
     public static HitResult crosshairTarget;
-    public static HitResult prevCrosshairTarget;
+    public static HitResult groundTarget;
+    /** UI selection may pass through scenery; this is never an unchecked action target. */
+    public static EntityHitResult hoveredTarget;
     public static Entity lockOnTarget;
-    public static boolean dirty;
-    public static long dirtyTime;
-    public static long startTime;
-    public static long endTime;
-    public static boolean using;
-    public static boolean verticalMode;
-    public static BlockHitResult horizontalTarget;
-    public static BlockHitResult lastVertical;
+    public static final PrimaryActionState<Entity> primaryAction = new PrimaryActionState<>();
 
-    public static boolean isInteractable(BlockHitResult result){
-        BlockPos pos = result.getBlockPos();
+    private Mod() {}
 
-        return (((MinecraftClient.getInstance().world.getBlockEntity(pos) != null ||
-                 MinecraftClient.getInstance().world.getBlockState(result.getBlockPos()).streamTags().anyMatch(tag ->{
-                      return tag.equals(BlockTags.ALL_SIGNS) ||  tag.equals(BlockTags.ANVIL) ||  tag.equals(BlockTags.BUTTONS) ||  tag.equals(BlockTags.CAMPFIRES)
-                              || tag.equals(BlockTags.CAULDRONS) || tag.equals(BlockTags.FENCE_GATES) || tag.equals(BlockTags.TRAPDOORS)  || tag.equals(BlockTags.DOORS);
-                 })
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof CraftingTableBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof FurnaceBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BarrelBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BellBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BeehiveBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BlastFurnaceBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof CakeBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof HopperBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BlockWithEntity
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BlockEntityProvider
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof BeaconBlock
-                || MinecraftClient.getInstance().world.getBlockState(pos).getBlock() instanceof LoomBlock
-
-        ) && MinecraftClient.getInstance().player.getPos().distanceTo(pos.toCenterPos())<
-                4.5));
+    public static boolean isCameraActive(Minecraft client) {
+        return enabled && client.player != null && client.player.isAlive()
+                && client.level != null && client.getCameraEntity() == client.player
+                && !client.player.isSleeping() && !client.player.isFallFlying();
     }
-    public static boolean isInteractable(BlockPos result){
-        return (((MinecraftClient.getInstance().world.getBlockEntity(result)) != null ||
-                MinecraftClient.getInstance().world.getBlockState(result).streamTags().anyMatch(tag ->{
-                    return tag.equals(BlockTags.ALL_SIGNS) ||  tag.equals(BlockTags.ANVIL) ||  tag.equals(BlockTags.BUTTONS) ||  tag.equals(BlockTags.CAMPFIRES)
-                            || tag.equals(BlockTags.CAULDRONS) || tag.equals(BlockTags.FENCE_GATES) || tag.equals(BlockTags.TRAPDOORS)  || tag.equals(BlockTags.DOORS);
-                })
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof CraftingTableBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof FurnaceBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BarrelBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BellBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BeehiveBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BlastFurnaceBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof CakeBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof HopperBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BlockWithEntity
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BlockEntityProvider
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof BeaconBlock
-                || MinecraftClient.getInstance().world.getBlockState(result).getBlock() instanceof LoomBlock
 
-        ) && MinecraftClient.getInstance().player.getPos().distanceTo(result.toCenterPos())<
-                4.5);
+    public static boolean canInteract(Minecraft client) {
+        return isCameraActive(client) && client.screen == null && client.getOverlay() == null && client.isWindowActive()
+                && client.mouseHandler.isMouseGrabbed() && !client.isPaused();
+    }
+
+    public static boolean isCameraControlHeld() {
+        return WorldMouseInput.isDragging() || isMiddleCameraHeld();
+    }
+
+    public static boolean isMiddleCameraHeld() {
+        return ClientInit.moveCameraBinding != null && ClientInit.moveCameraBinding.isDown();
+    }
+
+    public static void onControlModeChanged(Minecraft client) {
+        WorldMouseInput.reset();
+        primaryAction.end();
+        crosshairTarget = null;
+        hoveredTarget = null;
+        client.hitResult = null;
+        client.crosshairPickEntity = null;
+        ClientInit.moveCameraBinding.setDown(false);
+        ClientInit.primaryActionBinding.setDown(false);
+        ClientInit.useActionBinding.setDown(false);
+        while (ClientInit.primaryActionBinding.consumeClick()) { }
+        while (ClientInit.useActionBinding.consumeClick()) { }
+        if (client.gameMode != null) {
+            client.gameMode.stopDestroyBlock();
+        }
+        if (client.player != null) {
+            client.player.displayClientMessage(Component.translatable("mirror_moon_engine.mode.changed",
+                    Component.translatable(Config.GSON.instance().controls().translationKey())), true);
+        }
+    }
+
+    public static void setEnabled(Minecraft client, boolean value) {
+        if (enabled == value || (value && (client.player == null || client.level == null))) {
+            return;
+        }
+        if (value) {
+            lastPerspective = client.options.getCameraType();
+            yaw = client.player.getYRot();
+            pitch = 45.0F;
+            enabled = true;
+            client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else {
+            enabled = false;
+            client.options.setCameraType(lastPerspective);
+        }
+        WorldMouseInput.reset();
+        if (ClientInit.moveCameraBinding != null) {
+            ClientInit.moveCameraBinding.setDown(false);
+        }
+        if (ClientInit.lockOn != null) {
+            while (ClientInit.lockOn.consumeClick()) { }
+            while (ClientInit.cancelLock.consumeClick()) { }
+        }
+        crosshairTarget = null;
+        hoveredTarget = null;
+        lockOnTarget = null;
+        primaryAction.end();
+        if (ClientInit.primaryActionBinding != null) {
+            ClientInit.primaryActionBinding.setDown(false);
+            while (ClientInit.primaryActionBinding.consumeClick()) { }
+        }
+        if (ClientInit.useActionBinding != null) {
+            ClientInit.useActionBinding.setDown(false);
+            while (ClientInit.useActionBinding.consumeClick()) { }
+        }
+        client.hitResult = null;
+        client.crosshairPickEntity = null;
+        if (client.gameMode != null) {
+            client.gameMode.stopDestroyBlock();
+        }
+        // Do not carry held world actions across a camera transition.
+        client.options.keyAttack.setDown(false);
+        client.options.keyUse.setDown(false);
+        client.options.keyPickItem.setDown(false);
+        while (client.options.keyAttack.consumeClick()) { }
+        while (client.options.keyUse.consumeClick()) { }
+        while (client.options.keyPickItem.consumeClick()) { }
+        if (client.screen == null && client.isWindowActive()) {
+            client.mouseHandler.grabMouse();
+            InputConstants.grabOrReleaseMouse(client.getWindow().getWindow(),
+                    isCameraActive(client) ? GLFW.GLFW_CURSOR_NORMAL : GLFW.GLFW_CURSOR_DISABLED,
+                    client.getWindow().getScreenWidth() / 2.0, client.getWindow().getScreenHeight() / 2.0);
+        }
+    }
+
+    public static void reset(Minecraft client) {
+        setEnabled(client, false);
+        crosshairTarget = null;
+        hoveredTarget = null;
+        lockOnTarget = null;
+        primaryAction.end();
+        WorldMouseInput.reset();
     }
 }

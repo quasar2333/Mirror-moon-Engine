@@ -1,0 +1,83 @@
+{
+  "id": "mirror_moon_engine:growth/flame",
+  "name": "奇穴 · 炎浪",
+  "category": "修炼示例",
+  "description": "与霜华互斥的元素选择。",
+  "targetMode": "DIRECTION",
+  "shape": "CONE",
+  "range": 32,
+  "radius": 3.5,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 32,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "FLAME_WAVE",
+    "color": "FF702D",
+    "accent": "FFE8A1",
+    "material": "FIRE",
+    "width": 7,
+    "length": 18,
+    "speed": 12,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "FORWARD",
+    "sound": "minecraft:entity.player.attack.sweep",
+    "piercing": true
+  },
+  "effects": [
+    {
+      "type": "PROJECTILE",
+      "amount": 15,
+      "coefficient": 0,
+      "canCrit": false,
+      "visual": "FLAME_WAVE",
+      "at": 5
+    },
+    {
+      "type": "DOT",
+      "amount": 3,
+      "coefficient": 0,
+      "canCrit": false,
+      "trigger": "ON_HIT",
+      "source": 0,
+      "duration": 60,
+      "interval": 20,
+      "key": "burn"
+    }
+  ],
+  "iconIndex": 3,
+  "motion": {
+    "animation": "animation.forms.flame_wall",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed"
+  },
+  "growth": {
+    "initiallyLearned": false,
+    "maxRank": 1,
+    "minimumLevel": 5,
+    "levelPerRank": 2,
+    "masteryPerRank": 3,
+    "masteryPerCast": 1,
+    "learnCost": 0,
+    "rankCost": 2,
+    "damagePerRank": 0.12,
+    "healingPerRank": 0.1,
+    "cooldownReductionPerRank": 0.04,
+    "talentGroup": "element",
+    "talentTier": 1,
+    "unlock": {
+      "groups": []
+    },
+    "talentLabel": "元素"
+  },
+  "participatesInGcd": true
+}

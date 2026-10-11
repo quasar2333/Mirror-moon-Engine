@@ -1,5 +1,1 @@
-{
-  "exhaustion": 0.0,
-  "message_id": "skill_spell",
-  "scaling": "never"
-}
+{"message_id": "mirror_moon_skill", "exhaustion": 0.1, "scaling": "never"}

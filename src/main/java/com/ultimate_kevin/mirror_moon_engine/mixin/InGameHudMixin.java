@@ -1,68 +1,38 @@
 package com.ultimate_kevin.mirror_moon_engine.mixin;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.hud.InGameHud;
-import org.spongepowered.asm.mixin.Final;
+import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import com.ultimate_kevin.mirror_moon_engine.ClientInit;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.ultimate_kevin.mirror_moon_engine.api.HotbarClickHandler;
-import com.ultimate_kevin.mirror_moon_engine.button.CustomButtonManager;
-import com.ultimate_kevin.mirror_moon_engine.config.Config;
-import com.ultimate_kevin.mirror_moon_engine.mod.Mod;
-import com.ultimate_kevin.mirror_moon_engine.skill.client.ManaBarRenderer;
 
-@Mixin(InGameHud.class)
-public class InGameHudMixin {
-    @Shadow
-    @Final
-    private MinecraftClient client;
-
-    @Inject(
-            method = "renderCrosshair", at = @At("HEAD"), cancellable = true
-    )
-    private void crosshairPreXIV(DrawContext context, CallbackInfo ci) {
-        if (Mod.enabled) {
+@Mixin(Gui.class)
+public abstract class InGameHudMixin {
+    @Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
+    private void hideCrosshairInTopDownView(GuiGraphics context, CallbackInfo ci) {
+        if (Mod.isCameraActive(Minecraft.getInstance())) {
             ci.cancel();
         }
     }
 
-    @Inject(
-            method = "renderHotbar",
-            at = @At("TAIL")
-    )
-    private void renderHotbarHighlightXIV(float tickDelta, DrawContext context, CallbackInfo ci) {
-        if (!Mod.enabled || !Config.GSON.instance().hotbarClick || client.player == null) {
+    @Inject(method = "render", at = @At("TAIL"))
+    private void mirrorMoon$selectedTarget(GuiGraphics context, float tickDelta, CallbackInfo ci) {
+        Minecraft client = Minecraft.getInstance();
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.ready&&com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.connected())return;
+        if (!Mod.canInteract(client) || client.options.hideGui || Mod.lockOnTarget == null
+                || !Mod.lockOnTarget.isAlive()) {
             return;
         }
-
-        int hoveredSlot = HotbarClickHandler.getCurrentHoveredSlot();
-        if (hoveredSlot >= 0 && hoveredSlot <= 8) {
-            int scaledWidth = client.getWindow().getScaledWidth();
-            int scaledHeight = client.getWindow().getScaledHeight();
-
-            int hotbarWidth = 182;
-            int slotSize = 20;
-            int hotbarHeight = 22;
-
-            int hotbarX = (scaledWidth - hotbarWidth) / 2;
-            int hotbarY = scaledHeight - hotbarHeight;
-            int slotX = hotbarX + 1 + hoveredSlot * slotSize;
-            int slotY = hotbarY + 1;
-
-            context.fill(slotX, slotY, slotX + slotSize, slotY + slotSize, 0x40FFFFFF);
-        }
-    }
-
-    @Inject(
-            method = "render",
-            at = @At("TAIL")
-    )
-    private void renderCustomButtonsXIV(DrawContext context, float tickDelta, CallbackInfo ci) {
-        CustomButtonManager.render(context);
-        ManaBarRenderer.render(context, client);
+        Component label = Component.translatable("mirror_moon_engine.hud.selectedTarget", Mod.lockOnTarget.getDisplayName(),
+                ClientInit.primaryActionBinding.getTranslatedKeyMessage(), ClientInit.cancelLock.getTranslatedKeyMessage());
+        int width = client.font.width(label);
+        int x = (context.guiWidth() - width) / 2;
+        context.fill(x - 6, 6, x + width + 6, 23, 0xA0000000);
+        context.drawString(client.font, label, x, 10, 0xFFFFFF);
     }
 }

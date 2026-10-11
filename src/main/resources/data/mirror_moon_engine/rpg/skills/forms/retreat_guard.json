@@ -1,0 +1,78 @@
+{
+  "id": "mirror_moon_engine:forms/retreat_guard",
+  "name": "流风护步",
+  "category": "身法",
+  "description": "按角色面向位移，同时获得护盾；可自由改变距离。 可复制创作；表现参数与战斗数值分别编辑。",
+  "targetMode": "SELF",
+  "shape": "SPHERE",
+  "range": 32,
+  "radius": 2.0,
+  "angle": 110,
+  "maxTargets": 12,
+  "durationTicks": 33,
+  "cooldownTicks": 60,
+  "costs": {
+    "mana": 5
+  },
+  "allowMovement": true,
+  "visual": {
+    "shape": "VORTEX",
+    "color": "80EFDE",
+    "accent": "FFFFFF",
+    "material": "JADE",
+    "width": 4,
+    "length": 16,
+    "speed": 20,
+    "scale": 1,
+    "endScale": 1,
+    "lifeTicks": 30,
+    "trajectory": "STATIC",
+    "sound": "minecraft:entity.player.attack.sweep"
+  },
+  "effects": [
+    {
+      "type": "SHIELD",
+      "amount": 15,
+      "coefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "duration": 60,
+      "at": 5
+    },
+    {
+      "type": "DASH",
+      "amount": 4,
+      "coefficient": 0,
+      "canCrit": false,
+      "recipient": "CASTER",
+      "at": 2,
+      "movement": {
+        "mode": "TRAVEL",
+        "curve": "LINEAR",
+        "ticks": 5,
+        "arcHeight": 0,
+        "matchAnimation": true,
+        "timing": "SPEED",
+        "speed": 32
+      },
+      "motion": {
+        "animation": "animation.forms.retreat_guard",
+        "speed": 1,
+        "blendIn": 0.05,
+        "blendOut": 0.15,
+        "upperBodyOnly": false,
+        "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+      }
+    }
+  ],
+  "iconIndex": 9,
+  "motion": {
+    "animation": "animation.forms.retreat_guard",
+    "speed": 1,
+    "blendIn": 0.05,
+    "blendOut": 0.15,
+    "upperBodyOnly": false,
+    "asset": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+  },
+  "participatesInGcd": true
+}
