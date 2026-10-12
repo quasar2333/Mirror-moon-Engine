@@ -310,7 +310,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackValidation.java",
-      "sha256": "e7842c1c7afc718cfef28865e7b7e8367595e30467dd608e67588e38f6a50655"
+      "sha256": "d90a13498e8ea10845c3b1f4e99b5106907da7c20bdec6340974179a8d45dd18"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3CharacterScreen.java",
@@ -1669,5 +1669,6 @@
       "sha256": "9d35ada43b357441cf4dbc13635fb06dbd5eb688874d56c5a7665a237569ddb0"
     }
   ],
-  "containsOriginalJx3Resources": false
+  "containsOriginalJx3Resources": false,
+  "lineEndingsNormalizedForHandoff": true
 }
