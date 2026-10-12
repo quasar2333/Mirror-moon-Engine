@@ -126,6 +126,35 @@
       "real gameplay range binding"
     ],
     "noOriginalResourcesUploaded": true,
-    "freshCloneWithoutArtChecks": "pending"
+    "freshCloneWithoutArtChecks": {
+      "build": "PASS in clean detached worktree without original fixtures",
+      "JUnit": {
+        "tests": 176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 8,
+        "passed": 168
+      },
+      "python": {
+        "tests": 28,
+        "passed": 14,
+        "skipped": 14,
+        "failures": 0
+      },
+      "skipsAreNotPasses": true,
+      "ordinaryJarEntryContentsMatchInstalled21": true
+    },
+    "portableMaterialPackRebuild": {
+      "SHA256": "d2c0f6374420a1174e0682ad72467d91455f4378c99c04ff8a13d997ef501a4a",
+      "sameBytesAsInstalled21Pack": true,
+      "referenceHashChanges": 0,
+      "newComputerNativeValidation": "pending",
+      "changedEntriesComparedWithDev14": [
+        "assets/mirror_moon_engine/ui/jx3_provenance.json",
+        "assets/mirror_moon_engine/ui/jx3_skin.json"
+      ],
+      "resourceFilesFontsAndImagesUnchanged": true,
+      "resourcePackUploaded": false
+    }
   }
 }

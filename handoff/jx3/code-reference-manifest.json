@@ -366,7 +366,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSkin.java",
-      "sha256": "df949a1b8de6f627c694e0093b414470f46bdb90252dbfa5a1d6031fb78e9782"
+      "sha256": "437112609b98498f0201a62f293c310fe26f969b59c803b6b5e62402e5d7780e"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3WorldMesh.java",
@@ -549,6 +549,10 @@
       "sha256": "f20fead6f918b7395a9e1b49ac96d2aec11dd568dec0d52a6ba3b17ed722a9ff"
     },
     {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ParticleMaterials.java",
+      "sha256": "9fc055415a331800b8a054034664a940ec53bc19d4c2cfd18687a807082a553e"
+    },
+    {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3StaticMesh.java",
       "sha256": "609a8e6ccfdeb0e9e3b323d868b2e70c5da924e0e629b8269acd6e1c6da76e4d"
     },
@@ -610,7 +614,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition.java",
-      "sha256": "5a73ee339831b8bda397d8dccc8562b6fe8b4c47381893ddb464384ca351c881"
+      "sha256": "ca4984758d4926158daccf779b0f40cc268c4c17174351b75bd51f4cc12dc869"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/PacketJson.java",
@@ -1670,5 +1674,6 @@
     }
   ],
   "containsOriginalJx3Resources": false,
-  "lineEndingsNormalizedForHandoff": true
+  "lineEndingsNormalizedForHandoff": true,
+  "checkpoint": "stage11 material reader handoff; original JX3 resources excluded"
 }
