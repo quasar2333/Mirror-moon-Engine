@@ -1,0 +1,10 @@
+{
+  "runtimeDefaultSources": {
+    "chat": {
+      "source": "ui/config/default/ChatPanel/ChatPanel_Data.lua",
+      "sizeTable": "tDefaultSize",
+      "anchorTable": "tDefaultAnchor",
+      "backgroundTable": "tDefaultBgInfo"
+    }
+  }
+}

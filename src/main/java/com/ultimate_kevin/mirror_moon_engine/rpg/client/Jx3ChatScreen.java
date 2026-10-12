@@ -15,6 +15,7 @@ public final class Jx3ChatScreen extends ChatScreen {
     private EditBox search;
     private Jx3OriginalButton channelButton, sendButton, clearSearch;
     private boolean searching;
+    private HudLayout.Rect previousPane,previousInput;
 
     public Jx3ChatScreen(String initial) { super(initial); }
     private CommandSuggestions suggestions() { return ((ChatScreenAccessor)(Object)this).mirrorMoon$getSuggestions(); }
@@ -33,6 +34,7 @@ public final class Jx3ChatScreen extends ChatScreen {
 
     @Override protected void init() {
         if(!Jx3ChatPane.ready()){super.init();return;}
+        Jx3ChatPane.setSearchVisible(searching);
         font=Jx3UiSkin.backpackFont(minecraft.font);
         super.init(); // Initializes the real sent-message history before replacing its input geometry.
         String value=input.getValue(); removeWidget(input);
@@ -54,6 +56,22 @@ public final class Jx3ChatScreen extends ChatScreen {
         r=at(chat(),"chat","Btn_ClearSearch");
         clearSearch=addWidget(new Jx3OriginalButton(r[0],r[1],r[2],r[3],"chat/btn_clearsearch","",()->search.setValue("")));
         refreshSearch();refreshChannel();setInitialFocus(searching?search:input);
+        previousPane=chat();previousInput=frame();
+    }
+
+    private void place(net.minecraft.client.gui.components.AbstractWidget widget,HudLayout.Rect bounds,String layout,String section) {
+        int[] r=at(bounds,layout,section);widget.setX(r[0]);widget.setY(r[1]);widget.setWidth(r[2]);
+        widget.setHeight(widget instanceof EditBox?Math.max(font.lineHeight,r[3]):r[3]);
+    }
+    /** Moving/resizing the original frames updates the existing edits, preserving draft/caret/history. */
+    private void syncGeometry() {
+        if(input==null||search==null||!Jx3ChatPane.ready())return;
+        var pane=chat();var bounds=frame();
+        if(pane.equals(previousPane)&&bounds.equals(previousInput))return;
+        place(input,bounds,"chat_input","Edit_Input");place(channelButton,bounds,"chat_input","Btn_Channel");
+        place(sendButton,bounds,"chat_input","Btn_Enter");place(search,pane,"chat","Edit_Search");
+        place(clearSearch,pane,"chat","Btn_ClearSearch");
+        previousPane=pane;previousInput=bounds;suggestions().updateCommandInfo();
     }
 
     private void refreshChannel() {
@@ -70,8 +88,9 @@ public final class Jx3ChatScreen extends ChatScreen {
         if(handleChatInput(input.getValue(),true))minecraft.setScreen(null);
     }
     public void toggleSearch() {searching=!searching;refreshSearch();setFocused(searching?search:input);}
-    private void refreshSearch(){search.setVisible(searching);clearSearch.visible=searching;}
-    @Override public void tick(){if(!Jx3ChatPane.ready()){minecraft.setScreen(new ChatScreen(input.getValue()));return;}super.tick();if(search!=null)search.tick();}
+    private void refreshSearch(){Jx3ChatPane.setSearchVisible(searching);search.setVisible(searching);clearSearch.visible=searching;}
+    @Override public void removed(){Jx3ChatPane.setSearchVisible(false);super.removed();}
+    @Override public void tick(){if(!Jx3ChatPane.ready()){minecraft.setScreen(new ChatScreen(input.getValue()));return;}syncGeometry();super.tick();if(search!=null)search.tick();}
     @Override public void resize(Minecraft mc,int width,int height){super.resize(mc,width,height);if(search!=null){refreshSearch();if(searching)setFocused(search);}}
     @Override public boolean keyPressed(int key,int scan,int modifiers) {
         if(searching&&search.isFocused()){
@@ -84,6 +103,7 @@ public final class Jx3ChatScreen extends ChatScreen {
     }
     @Override public boolean mouseClicked(double x,double y,int button) {
         if(!Jx3ChatPane.ready())return false;
+        syncGeometry();
         if(suggestions().mouseClicked(x,y,button))return true;
         for(var widget:java.util.List.of(search,clearSearch,channelButton,sendButton,input))if(widget.mouseClicked(x,y,button)){
             if(widget instanceof EditBox){setFocused(widget);setDragging(button==0);}return true;
@@ -97,6 +117,7 @@ public final class Jx3ChatScreen extends ChatScreen {
     @Override public boolean mouseReleased(double x,double y,int button){Jx3ChatPane.release();return super.mouseReleased(x,y,button);}
     @Override public void render(GuiGraphics g,int mx,int my,float dt) {
         if(!Jx3ChatPane.ready())return;
+        syncGeometry();
         var pane=chat();g.pose().pushPose();g.pose().translate(pane.x(),pane.y(),0);g.pose().scale(pane.scale(),pane.scale(),1);
         Jx3ChatPane.render(g,false);if(searching){Jx3ChatPane.image(g,"chat","Image_SearchBg","normal");Jx3ChatPane.image(g,"chat","Image_SearchAreaBg","normal");}g.pose().popPose();
         var f=frame();g.pose().pushPose();g.pose().translate(f.x(),f.y(),0);g.pose().scale(f.scale(),f.scale(),1);

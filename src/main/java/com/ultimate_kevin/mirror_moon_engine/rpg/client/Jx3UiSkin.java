@@ -28,6 +28,7 @@ public final class Jx3UiSkin {
     private static volatile Map<String, com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3StaticMesh> meshes = Map.of();
     private static net.minecraft.client.gui.Font originalFont;
     private static volatile UiSkinDefinition loadedDefinition;
+    private static volatile Map<String,UiSkinDefinition.RuntimeDefault> runtimeDefaults=Map.of();
     private static volatile Map<String, java.util.List<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.Material>> particleMaterials = Map.of();
 
     private Jx3UiSkin() {}
@@ -45,6 +46,7 @@ public final class Jx3UiSkin {
         meshes = Map.of();
         originalFont = null;
         loadedDefinition = null;
+        runtimeDefaults=Map.of();
         particleMaterials = Map.of();
         var manifest = resources.getResource(MANIFEST);
         if (manifest.isEmpty()) return;
@@ -84,6 +86,19 @@ public final class Jx3UiSkin {
                 }
             }
             var originalMeshes = new HashMap<String, com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3StaticMesh>();
+            var originalDefaults=new HashMap<String,UiSkinDefinition.RuntimeDefault>();
+            for(var entry:definition.runtimeDefaults.entrySet()) {
+                try {
+                    verifiedOriginalSource(resources,entry.getValue().source,4*1024*1024);
+                    if(entry.getKey().equals("chat")) {
+                        var geometry=Jx3ChatGeometry.resize(originalLayouts.get("chat"),entry.getValue().width,entry.getValue().height,false);
+                        Jx3ChatGeometry.input(originalLayouts.get("chat_input"),geometry.width());
+                    }
+                    originalDefaults.put(entry.getKey(),entry.getValue());
+                } catch(Exception failure) {
+                    com.mojang.logging.LogUtils.getLogger().warn("Original runtime defaults unavailable: {}",entry.getKey(),failure);
+                }
+            }
             for (var entry : definition.meshes.entrySet()) {
                 try {
                     var resource = resources.getResource(new ResourceLocation(entry.getValue()))
@@ -124,6 +139,7 @@ public final class Jx3UiSkin {
             backpack = originalBackpack;
             backpackFont = definition.backpackFont == null ? null : new ResourceLocation(definition.backpackFont);
             loadedDefinition = definition;
+            runtimeDefaults=Map.copyOf(originalDefaults);
             com.mojang.logging.LogUtils.getLogger().info("Loaded {} original UI slices from client {}",
                     sprites.size(), definition.clientVersion);
             if (!particleMaterials.isEmpty()) com.mojang.logging.LogUtils.getLogger().info(
@@ -136,6 +152,7 @@ public final class Jx3UiSkin {
 
     public static Jx3BackpackLayout backpack() { return backpack; }
     public static Jx3Layout layout(String name) { return layouts.get(name); }
+    public static UiSkinDefinition.RuntimeDefault runtimeDefault(String name) { return runtimeDefaults.get(name); }
     public static com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3StaticMesh mesh(String name) { return meshes.get(name); }
     public static java.util.List<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.Material> particleMaterials(String name) {
         return particleMaterials.getOrDefault(name, java.util.List.of());

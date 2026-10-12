@@ -16,32 +16,54 @@ public final class Jx3ChatPane {
     private static String query="";
     private static boolean dragging;
     private static double dragOffset;
+    private static boolean searching;
+    private static Jx3Layout cachedSource,cachedNormal,cachedSearch,cachedInputSource,cachedInput;
+    private static com.ultimate_kevin.mirror_moon_engine.rpg.model.UiSkinDefinition.RuntimeDefault cachedDefault;
     private Jx3ChatPane() {}
     public static boolean ready(){return Jx3UiSkin.layout("chat")!=null&&Jx3UiSkin.layout("chat_input")!=null
             &&Jx3UiSkin.has("chat/image_titlebg")&&Jx3UiSkin.has("chat_input/image_bgc");}
     private static int px(int value){return (int)Math.round(value*.5);}
+    public static void setSearchVisible(boolean value){searching=value;}
+    private static Jx3Layout source(String name) {
+        var original=Jx3UiSkin.layout(name);var defaults=Jx3UiSkin.runtimeDefault("chat");
+        if(defaults==null||!name.equals("chat")&&!name.equals("chat_input"))return original;
+        var chat=Jx3UiSkin.layout("chat");
+        if(chat!=cachedSource||defaults!=cachedDefault) {
+            cachedSource=chat;cachedDefault=defaults;
+            cachedNormal=Jx3ChatGeometry.resize(chat,defaults.width,defaults.height,false);
+            cachedSearch=Jx3ChatGeometry.resize(chat,defaults.width,defaults.height,true);
+            cachedInput=null;
+        }
+        if(name.equals("chat"))return searching?cachedSearch:cachedNormal;
+        if(original!=cachedInputSource||cachedInput==null) {
+            cachedInputSource=original;cachedInput=Jx3ChatGeometry.input(original,cachedNormal.width());
+        }
+        return cachedInput;
+    }
+    public static int designWidth(){return px(source("chat").width());}
+    public static int designHeight(){return px(source("chat").height());}
     public static Jx3Layout.Rect box(String layout,String section){
-        var skin=Jx3UiSkin.layout(layout);var sprite=Jx3UiSkin.sprite(layout+"/"+section.toLowerCase(Locale.ROOT));
+        var skin=source(layout);var sprite=Jx3UiSkin.sprite(layout+"/"+section.toLowerCase(Locale.ROOT));
         var r=skin.rectangle(section,sprite==null?0:sprite.width,sprite==null?0:sprite.height);
         return new Jx3Layout.Rect(px(r.x()),px(r.y()),px(r.width()),px(r.height()));
     }
     public static HudLayout.Rect inputRectangle(HudLayout layout,int width,int height){
-        var chat=Jx3Hud.rectangle(layout,HudLayout.Part.CHAT,width,height);var source=Jx3UiSkin.layout("chat_input");
+        var chat=Jx3Hud.rectangle(layout,HudLayout.Part.CHAT,width,height);var source=source("chat_input");
         int baseWidth=px(source.width()),baseHeight=inputDesignHeight();
         float scale=Math.min(chat.scale(),width/(float)Math.max(1,baseWidth));
         int w=(int)Math.ceil(baseWidth*scale),h=(int)Math.ceil(baseHeight*scale);
-        int dx=px(source.number("EditBox","Left",13)-Jx3UiSkin.layout("chat").number("ChatPanel_Normal","Left",20));
-        int gap=px(source.number("EditBox","Top",839)-Jx3UiSkin.layout("chat").number("ChatPanel_Normal","Top",520)-Jx3UiSkin.layout("chat").height());
+        int dx=Jx3UiSkin.runtimeDefault("chat")!=null?px(4):px(source.number("EditBox","Left",13)-Jx3UiSkin.layout("chat").number("ChatPanel_Normal","Left",20));
+        int gap=inputGap();
         return new HudLayout.Rect(Math.max(0,Math.min(width-w,chat.x()+Math.round(dx*scale))),
                 Math.max(0,Math.min(height-h,chat.y()+chat.height()+Math.round(gap*scale))),w,h,scale);
     }
+    private static int inputGap(){return Jx3UiSkin.runtimeDefault("chat")!=null?px(1):px(Jx3UiSkin.layout("chat_input").number("EditBox","Top",839)-Jx3UiSkin.layout("chat").number("ChatPanel_Normal","Top",520)-Jx3UiSkin.layout("chat").height());}
     private static int inputDesignHeight(){
         int height=px(Jx3UiSkin.layout("chat_input").height());
         for(String name:List.of("Edit_Input","Btn_Channel","Btn_Enter")){var r=box("chat_input",name);height=Math.max(height,r.y()+r.height());}
         return height;
     }
-    public static int reserveDesignHeight(){return inputDesignHeight()+px(Jx3UiSkin.layout("chat_input").number("EditBox","Top",839)
-            -Jx3UiSkin.layout("chat").number("ChatPanel_Normal","Top",520)-Jx3UiSkin.layout("chat").height());}
+    public static int reserveDesignHeight(){return inputDesignHeight()+inputGap();}
     public static void image(GuiGraphics g,String layout,String section,String state){
         var r=box(layout,section);g.setColor(1,1,1,Jx3UiSkin.layout(layout).number(section,"Alpha",255)/255f);
         Jx3UiSkin.drawState(g,layout+"/"+section.toLowerCase(Locale.ROOT),state,r.x(),r.y(),r.width(),r.height());g.setColor(1,1,1,1);
@@ -73,7 +95,12 @@ public final class Jx3ChatPane {
     public static void render(GuiGraphics g,boolean edit){
         if(!ready())return;var source=Jx3UiSkin.layout("chat");var font=Jx3UiSkin.backpackFont(Minecraft.getInstance().font);
         var background=box("chat","Shadow_Back");int alpha=source.number("Shadow_Back","ShadowAlpha",64)*source.number("Shadow_Back","Alpha",255)/255;
-        g.fill(background.x(),background.y(),background.x()+background.width(),background.y()+background.height(),alpha<<24);
+        int color=alpha<<24;var defaults=Jx3UiSkin.runtimeDefault("chat");
+        if(defaults!=null&&defaults.background!=null) {
+            var rgba=defaults.background;color=rgba[3]<<24|rgba[0]<<16|rgba[1]<<8|rgba[2];
+        }
+        if(defaults==null||defaults.background==null||defaults.showBackground)
+            g.fill(background.x(),background.y(),background.x()+background.width(),background.y()+background.height(),color);
         image(g,"chat","Image_TitleBg","normal");
         var title=box("chat","CheckBox_Title");var channels=RpgChat.channels();
         for(int i=0;i<channels.size();i++){

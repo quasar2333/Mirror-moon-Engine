@@ -36,6 +36,8 @@ python scripts/rebuild_jx3_ui.py --source local-jx3/extracted --client-version "
 
 不要求自行猜测包文件名或手动删游戏包。需要补可选头像/门派背景时使用 `optional-ui-paths.txt`，研究方向/范围模型时使用 `research-ui-paths.txt`；它们与最低运行清单分开。
 
+第12阶段重建工具会从本机原ChatPanel_Data.lua静态取运行默认值。原文件已经在最低清单中，不增加完整客户端下载量。旧包不含这份元数据，保留兼容旧布局；请在新电脑重新生成包，详见[原运行布局与输入验证](原运行布局与输入验证.md)。
+
 ## 恢复原测试样本
 
 先从本机客户端按 `fixture-ui-paths.txt` 提取样本，再执行：

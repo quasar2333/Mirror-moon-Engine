@@ -89,6 +89,7 @@ public final class InstalledJx3Capture {
                 marker.addProperty("characterX",HudSettings.get().characterX);marker.addProperty("characterY",HudSettings.get().characterY);
                 Files.writeString(mc.gameDirectory.toPath().toAbsolutePath().normalize().getParent().resolve("build/jx3-installed-skills-restart.json"),marker.toString());
             }
+            if(done)Jx3ChatValidation.restoreCustomChatForRestart();
             if(done&&restartVerified)Files.writeString(mc.gameDirectory.toPath().toAbsolutePath().normalize().getParent().resolve("build/jx3-backpack-client-result.txt"),
                     "\nInstalled full application restart: skill ranks/payments, both talent presets, equipped skill and original character position PASS before fixture reset.\n",StandardOpenOption.APPEND);
         }

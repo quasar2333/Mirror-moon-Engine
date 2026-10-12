@@ -14,8 +14,25 @@ public final class UiSkinDefinition {
     public Map<String, String> meshes = new LinkedHashMap<>();
     public Map<String, String> particles = new LinkedHashMap<>();
     public Map<String, String> materialDefinitions = new LinkedHashMap<>();
+    public Map<String, RuntimeDefault> runtimeDefaults = new LinkedHashMap<>();
     public Map<String, Sprite> sprites = new LinkedHashMap<>();
     public Map<String, String> roleSprites = new LinkedHashMap<>();
+
+    public static final class RuntimeDefault {
+        public String source, self, relative;
+        public int width,height,x,y;
+        public int[] background;
+        public boolean showBackground=true;
+        public Jx3Anchor anchor() { return new Jx3Anchor(Jx3Anchor.Point.valueOf(self),Jx3Anchor.Point.valueOf(relative),x,y); }
+        public void validate() {
+            if(source==null || !source.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.lua")
+                    || width<1 || height<1 || width>8192 || height>8192
+                    || Math.abs((long)x)>8192 || Math.abs((long)y)>8192) throw new IllegalArgumentException("原运行默认配置无效");
+            try { anchor(); } catch (RuntimeException failure) { throw new IllegalArgumentException("原运行默认锚点未支持",failure); }
+            if(background!=null&&(background.length!=4||java.util.Arrays.stream(background).anyMatch(value->value<0||value>255)))
+                throw new IllegalArgumentException("原运行背景颜色无效");
+        }
+    }
 
     /** Explicit resource aliases or exact original profession names; custom roles are not reassigned. */
     public String roleSprite(String name, String icon) {
@@ -81,6 +98,11 @@ public final class UiSkinDefinition {
                 throw new IllegalArgumentException("原布局引用无效");
         });
         if (meshes == null || meshes.size() > 64) throw new IllegalArgumentException("原模型清单无效");
+        if(runtimeDefaults==null || runtimeDefaults.size()>128)throw new IllegalArgumentException("原运行默认配置清单无效");
+        runtimeDefaults.forEach((name,value)->{
+            if(name==null || !name.matches("[a-z0-9_/]{1,80}") || value==null)throw new IllegalArgumentException("原运行默认配置名称无效");
+            value.validate();
+        });
         meshes.forEach((name, path) -> {
             if (name == null || !name.matches("[a-z0-9_/]{1,80}") || path == null
                     || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.mesh"))

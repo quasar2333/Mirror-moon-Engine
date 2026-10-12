@@ -158,6 +158,40 @@ def build_pack(root, mapping, output):
         if preserved is None:
             raise ValueError('原布局没有保存在资源包中：' + source)
         definition['layouts'][name] = f"{NAMESPACE}:{preserved['preservedAt']}"
+    definition['runtimeDefaults'] = {}
+    defaults = mapping.get('runtimeDefaultSources', {})
+    if not isinstance(defaults, dict) or len(defaults) > 128:
+        raise ValueError('原运行默认配置清单无效')
+    for name, item in defaults.items():
+        if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9_/]{1,80}', name) or not isinstance(item, dict):
+            raise ValueError('原运行默认配置名称无效')
+        source = item.get('source')
+        preserved = next((value for value in layouts if value['source'] == source), None)
+        if preserved is None or not preserved['preservedAt'].endswith('.lua'):
+            raise ValueError('原默认配置Lua必须按原字节保存在包中')
+        from analyze_jx3_lua51 import inspect as inspect_lua
+        if any(not isinstance(item.get(key),str) or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,79}',item[key]) for key in ['sizeTable','anchorTable']):
+            raise ValueError('原默认配置表名无效')
+        declarations = inspect_lua(inside(root, source))['functions'][0]['literalGlobalTables']
+        size, anchor = declarations.get(item.get('sizeTable')), declarations.get(item.get('anchorTable'))
+        if not isinstance(size, dict) or not isinstance(anchor, dict) or set(size) != {'w','h'} or set(anchor) != {'s','r','x','y'}:
+            raise ValueError('原默认配置不是已核实的连续字面表声明')
+        values = [size['w'],size['h'],anchor['x'],anchor['y']]
+        if any(type(v) not in (int,float) or not -8192 <= v <= 8192 or v != int(v) for v in values):
+            raise ValueError('原默认配置坐标不是有界整数')
+        if min(size['w'],size['h']) < 1 or anchor['s'] not in {'TOPLEFT','BOTTOMLEFT'} or anchor['r'] not in {'TOPLEFT','BOTTOMLEFT'}:
+            raise ValueError('原默认配置尺寸或锚点尚未支持')
+        definition['runtimeDefaults'][name] = {'source':f"{NAMESPACE}:{preserved['preservedAt']}",
+            'width':int(size['w']),'height':int(size['h']),'self':anchor['s'],'relative':anchor['r'],
+            'x':int(anchor['x']),'y':int(anchor['y'])}
+        if item.get('backgroundTable'):
+            background=declarations.get(item['backgroundTable'])
+            if not isinstance(background,dict) or set(background)!={'bBgShow','rBg','gBg','bBg','aBg'} or type(background['bBgShow']) is not bool:
+                raise ValueError('原聊天背景不是已核实的字面表声明')
+            rgba=[background[key] for key in ['rBg','gBg','bBg','aBg']]
+            if any(type(v) not in (int,float) or not 0<=v<=255 or v!=int(v) for v in rgba):
+                raise ValueError('原聊天背景颜色无效')
+            definition['runtimeDefaults'][name].update(background=[int(v) for v in rgba],showBackground=background['bBgShow'])
     definition['meshes'] = {}
     mesh_sources = mapping.get('meshSources', {})
     if not isinstance(mesh_sources, dict) or len(mesh_sources) > 64:

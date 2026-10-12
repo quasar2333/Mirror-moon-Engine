@@ -6,7 +6,7 @@ import java.util.*;
 public final class HudLayout {
     public enum Part {PLAYER,TARGET,FOCUS,PRIMARY,SECONDARY,CAST,BUFFS,ENEMIES,FEED,PARTY,CHAT,GCD,RESOURCES,RESOURCE2,RESOURCE3,RESOURCE4,MOUNT_RESOURCE}
     public static final class Placement {
-        public double x,y,scale=1;public boolean visible=true,dragOutsideEdit=false;
+        public double x,y,scale=1;public boolean visible=true,dragOutsideEdit=false,originalAnchor=false;
         public Placement(){}public Placement(double x,double y){this.x=x;this.y=y;}
     }
     public record Rect(int x,int y,int width,int height,float scale){public boolean contains(double mx,double my){return mx>=x&&mx<x+width&&my>=y&&my<y+height;}}

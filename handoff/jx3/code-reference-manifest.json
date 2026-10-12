@@ -286,7 +286,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HudDragging.java",
-      "sha256": "73b411c5594e4bbac3f0d86a625076a1b7a33faa0d8698fb2e3c13d85de906c5"
+      "sha256": "577d53769f4a303252f1cea5eeacdca7fa1ad90115b9b142a1174f653ac54128"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HudLayoutScreen.java",
@@ -317,20 +317,24 @@
       "sha256": "eb51fbcbb4888af898ec32b7479d6c73e29e0a60adefba457d71b67bbc2fc233"
     },
     {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ChatGeometry.java",
+      "sha256": "b2b435838c38ff90dd87928aad3d0e194ab6d5ad72e9ee9311a059a30373e93f"
+    },
+    {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ChatPane.java",
-      "sha256": "fd73386364f7f59bfae3a254b67ddc93d8c66cb374ffb4a50537565fda3da7a6"
+      "sha256": "67bd5f27a38e36890ae919318af63b6fb27019675959d022cc4042649f44b5b6"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ChatScreen.java",
-      "sha256": "ca32d61e05e34612508184302bb9ae6cb563b221eddf6922b0928494147559dc"
+      "sha256": "16b9dc66ef25d5a88949eb30b584d1bca717c143a2a3227ff6e4ab80e19ccb12"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.java",
-      "sha256": "94cd89d001243a721ee30e344b1ee208339bf762b9334d7e1b584bd20f863838"
+      "sha256": "69770ce9c6f6129c51129ea9fdd7854658abd6caa453c15c31a59f3306cf26ff"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Layout.java",
-      "sha256": "f29eac7e7c1993bf6721ff71efd7975e5980d37ef5b1c94f7991031c4c25374e"
+      "sha256": "102071a2bd60b7caa4f8544561168fe29cf73e4bae2b082531dcdcbe6d2aca55"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3NumberDialog.java",
@@ -366,7 +370,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSkin.java",
-      "sha256": "437112609b98498f0201a62f293c310fe26f969b59c803b6b5e62402e5d7780e"
+      "sha256": "b6c185c73554966a29647850fd1cb051bd34efc38be0fc28592626aa011990df"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3WorldMesh.java",
@@ -430,7 +434,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgHud.java",
-      "sha256": "de6d1f04358788ca0c15c621b8c63da7cc2687e33379c47791ab491f9361226b"
+      "sha256": "06cd0aafbaca6321129753fff17f40a49146a83a896ff58073db72fd6d7967e2"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgInventoryScreen.java",
@@ -546,7 +550,11 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout.java",
-      "sha256": "f20fead6f918b7395a9e1b49ac96d2aec11dd568dec0d52a6ba3b17ed722a9ff"
+      "sha256": "263e22111814c79bda9995daabba43da9c3756dbed0593c381c58fab8737902d"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3Anchor.java",
+      "sha256": "94c2868365ed7b84e9996988a176931defd4b5929d3d078c8cfb4cc1698df5b8"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ParticleMaterials.java",
@@ -614,7 +622,7 @@
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition.java",
-      "sha256": "ca4984758d4926158daccf779b0f40cc268c4c17174351b75bd51f4cc12dc869"
+      "sha256": "4aa2053f4acaf20b68dae086e355229da3ebff93071d072dc5265bacbc50ea38"
     },
     {
       "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/PacketJson.java",
@@ -1675,5 +1683,5 @@
   ],
   "containsOriginalJx3Resources": false,
   "lineEndingsNormalizedForHandoff": true,
-  "checkpoint": "stage11 material reader handoff; original JX3 resources excluded"
+  "checkpoint": "stage12 original runtime chat layout; no downloaded JX3 resources"
 }

@@ -49,6 +49,24 @@ public final class Jx3Layout {
     public boolean contains(String section) { return sections.containsKey(section); }
     public int width() { return number(root, "Width", 0); }
     public int height() { return number(root, "Height", 0); }
+    public String root() { return root; }
+    public com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3Anchor anchor() {
+        String args=value(root,"AnchorArgs","");
+        return args.isBlank()?null:com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3Anchor.parse(args);
+    }
+    public Jx3Layout withNumbers(Map<String,Map<String,Integer>> changes) {
+        var adjusted=new LinkedHashMap<String,Map<String,String>>();
+        sections.forEach((name,fields)->adjusted.put(name,new LinkedHashMap<>(fields)));
+        changes.forEach((name,fields)->{
+            if(!adjusted.containsKey(name))throw new IllegalArgumentException("原动态布局控件不存在："+name);
+            fields.forEach((key,value)->{
+                if(!Set.of("Left","Top","Width","Height").contains(key) || Math.abs((long)value)>8192)
+                    throw new IllegalArgumentException("原动态布局字段无效");
+                adjusted.get(name).put(key,Integer.toString(value));
+            });
+        });
+        return new Jx3Layout(adjusted,root);
+    }
 
     public Rect rectangle(String section, int fallbackWidth, int fallbackHeight) {
         int x=0, y=0;

@@ -56,7 +56,7 @@ public final class RpgHud {
         }
     }
     public static HudLayout.Rect rectangle(HudLayout layout,HudLayout.Part part,int width,int height){return Jx3UiSkin.hudReady()?Jx3Hud.rectangle(layout,part,width,height):layout.rect(part,width,height);}
-    public static void move(HudLayout layout,HudLayout.Part part,double x,double y,int width,int height){var r=rectangle(layout,part,width,height);var p=layout.parts.get(part);p.x=Math.max(0,Math.min(1,x/Math.max(1,width-r.width())));int reserved=part==CHAT&&Jx3ChatPane.ready()?(int)Math.ceil(Jx3ChatPane.reserveDesignHeight()*r.scale()):0;p.y=Math.max(0,Math.min(1,y/Math.max(1,height-r.height()-reserved)));}
+    public static void move(HudLayout layout,HudLayout.Part part,double x,double y,int width,int height){var r=rectangle(layout,part,width,height);var p=layout.parts.get(part);p.originalAnchor=false;p.x=Math.max(0,Math.min(1,x/Math.max(1,width-r.width())));int reserved=part==CHAT&&Jx3ChatPane.ready()?(int)Math.ceil(Jx3ChatPane.reserveDesignHeight()*r.scale()):0;p.y=Math.max(0,Math.min(1,y/Math.max(1,height-r.height()-reserved)));}
     private static void placeholder(GuiGraphics g,String label,int w,int h){panel(g,0,0,w,h);text(g,label,8,8,MUTED);}
     private static void globalCooldown(GuiGraphics g,boolean edit){
         var clocks=RpgClient.state.getAsJsonObject("gcd");if(clocks==null&&!edit)return;

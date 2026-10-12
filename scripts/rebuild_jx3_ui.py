@@ -26,6 +26,7 @@ mapping_name='jx3-ui-9976-dev14.json' if args.include_material_research else 'jx
 mapping=json.loads((repository/'examples/acceptance'/mapping_name).read_text(encoding='utf-8'))
 if args.include_material_research:
     mapping.update(json.loads((repository/'examples/acceptance/jx3-ui-9976-dev15-materials.json').read_text(encoding='utf-8')))
+mapping.update(json.loads((repository/'examples/acceptance/jx3-runtime-defaults.json').read_text(encoding='utf-8')))
 mapping['clientVersion']=args.client_version
 result=build_pack(source,mapping,args.output)
 report={**result,'referenceHashChanges':changed,'mappingRequiresRevalidation':bool(changed),

@@ -17,6 +17,7 @@ class Reader:
             raise ValueError('Only verified little-endian Lua 5.1 client chunks are supported')
         self.data, self.offset = data, 12
         self.prototypes = []
+        self.bytecode = []
 
     def take(self, count):
         if count < 0 or self.offset + count > len(self.data): raise ValueError('Truncated bytecode')
@@ -74,12 +75,14 @@ class Reader:
                     key,value=constants[b & 255],constants[c & 255]
                     if isinstance(key,str):literals.append({'key':key,'value':value})
         prototype_index=len(self.prototypes)
+        self.bytecode.append((code, constants))
         self.prototypes.append({'source':source, 'firstLine':first, 'lastLine':last, 'instructions':count,
                                 'depth':depth, 'upvalues':upvalues, 'definition':None,
                                 'globalReads':sorted(reads), 'globalWrites':sorted(writes), 'methodReferences':sorted(methods),
                                 'stringConstants':[value for value in constants if isinstance(value,str)],
                                 'numberConstants':[value for value in constants if type(value) is float],
-                                'literalTableAssignments':literals})
+                                'literalTableAssignments':literals,
+                                'literalGlobalTables':literal_global_tables(code,constants)})
         children=[self.function(depth+1,source) for _ in range(self.integer())]
         # Identify only directly assigned closures. Upvalue-binding instructions follow CLOSURE;
         # no bytecode is executed and indirect/runtime function names remain unknown.
@@ -105,6 +108,41 @@ class Reader:
             self.string(); self.integer(); self.integer()
         for _ in range(self.integer()): self.string()
         return prototype_index
+
+
+def literal_global_tables(code,constants):
+    """Recognize contiguous literal NEWTABLE/SETTABLE/SETGLOBAL declarations only.
+
+    This is pattern inspection, not Lua execution or runtime data-flow evaluation.
+    Calls, branches, register-derived values and duplicate writes are not inferred.
+    """
+    result={}
+    writes={}
+    for instruction in code:
+        if instruction & 63 == 7:
+            index=instruction>>14
+            if index<len(constants):writes[constants[index]]=writes.get(constants[index],0)+1
+    for pc,instruction in enumerate(code):
+        if instruction & 63 != 10:continue
+        register=(instruction>>6)&255
+        cursor=pc+1
+        values={}
+        while cursor<len(code):
+            current=code[cursor]
+            if current & 63 != 9 or (current>>6)&255 != register:break
+            b,c=(current>>23)&511,(current>>14)&511
+            if not b&256 or not c&256 or (b&255)>=len(constants) or (c&255)>=len(constants):break
+            key,value=constants[b&255],constants[c&255]
+            if not isinstance(key,str) or key in values or not isinstance(value,(str,bool,float)):break
+            values[key]=value
+            cursor+=1
+        if not values or cursor>=len(code):continue
+        assignment=code[cursor]
+        index=assignment>>14
+        if assignment&63 != 7 or (assignment>>6)&255 != register or index>=len(constants):continue
+        name=constants[index]
+        if isinstance(name,str) and writes.get(name)==1:result[name]=values
+    return result
 
 
 def inspect(path):

@@ -5,6 +5,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UiSkinDefinitionTest {
+    @Test void runtimeDefaultsRequireAPreservedLuaAndVerifiedAnchorAndColorBounds() {
+        var definition=skin();var value=new UiSkinDefinition.RuntimeDefault();
+        value.source="mirror_moon_engine:ui/source_layouts/"+"a".repeat(64)+".lua";
+        value.width=376;value.height=140;value.self="BOTTOMLEFT";value.relative="BOTTOMLEFT";value.x=5;value.y=-150;
+        value.background=new int[]{0,0,0,140};definition.runtimeDefaults.put("chat",value);definition.validate();
+        value.background[3]=256;assertThrows(IllegalArgumentException.class,definition::validate);
+        value.background[3]=140;value.self="UNVERIFIED";assertThrows(IllegalArgumentException.class,definition::validate);
+        value.self="BOTTOMLEFT";value.source="mirror_moon_engine:ui/../outside.lua";assertThrows(IllegalArgumentException.class,definition::validate);
+    }
     @Test void optionalOriginalParticleReferencesUseHashedFilesAndSafeOriginalMaterialNames() {
         var value = skin();
         value.particles.put("target/brackets", "mirror_moon_engine:ui/source_layouts/" + "a".repeat(64) + ".pss");

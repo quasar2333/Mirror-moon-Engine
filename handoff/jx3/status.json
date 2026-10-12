@@ -4,7 +4,7 @@
   "forge": "47.4.10",
   "java": 17,
   "modVersion": "2.3.13",
-  "sourceOrigin": "Mirror-moon-Engine through consumables stage10 plus static material reader stage11",
+  "sourceOrigin": "stage10 gameplay + stage11 material reader + stage12 original runtime chat layout",
   "priorReferenceCheckpoint": "b8cbfe4cdae40a9ddeacbb4f105de164fa809617",
   "priorReferenceCheckpointIsNotRemoteAncestor": true,
   "historicalTests": {
@@ -89,8 +89,8 @@
     "newPackOriginalGameComparison": "pending",
     "resourcePackUploaded": false
   },
-  "currentHandoffBranch": "codex/jx3-ui-handoff-materials-20261012",
-  "previousHandoffBranch": "codex/jx3-ui-handoff-20261012",
+  "currentHandoffBranch": "codex/jx3-ui-layout-20261012",
+  "previousHandoffBranch": "codex/jx3-ui-handoff-materials-20261012",
   "stage11": {
     "codeWritten": [
       "strict PSS material reader in Python/Java",
@@ -156,5 +156,78 @@
       "resourceFilesFontsAndImagesUnchanged": true,
       "resourcePackUploaded": false
     }
+  },
+  "stage12": {
+    "codeWritten": [
+      "original literal Lua runtime defaults imported without execution",
+      "original Resize/UpdateHandleMsg/EditBox.AdjustPos adapted",
+      "fixed original anchors across resizing; user drag overrides preserved",
+      "existing edit/button widgets relocate without losing draft"
+    ],
+    "runtimePassed": {
+      "JUnit": {
+        "tests": 182,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "python": {
+        "tests": 31,
+        "failures": 0,
+        "skipped": 0
+      },
+      "nativeClientRuns": [
+        "installed23",
+        "installed24"
+      ],
+      "screenshotsEachRun": 40,
+      "screenshotsReviewedEachRun": 3,
+      "customAnchorFlagRestartVerified": true,
+      "normalJarSHA256": "3d2209d3fd647834c7560cb188595b59eea4c402c5af3a0be312d25147e88e64"
+    },
+    "rejectedPriorRun": {
+      "run": "installed22",
+      "reason": "computed frame moved but edit/button widgets stayed at old position; actual screenshot failed"
+    },
+    "resources": {
+      "packSHA256": "fcabcd7323a5888d6f6fb78d1d4dc56b3f0409c7bf74169f00cc29f80f2eb415",
+      "changedEntries": [
+        "assets/mirror_moon_engine/ui/jx3_provenance.json",
+        "assets/mirror_moon_engine/ui/jx3_skin.json"
+      ],
+      "originalImagesFontsSourceFilesUnchanged": true,
+      "originalLuaExecuted": false,
+      "runtimeDefaults": {
+        "source": "mirror_moon_engine:ui/source_layouts/2c9c1b3d3e5b958369f1d50be11d3f2d9db7fff58ebbb4cdbcec53a772a74662.lua",
+        "width": 376,
+        "height": 140,
+        "self": "BOTTOMLEFT",
+        "relative": "BOTTOMLEFT",
+        "x": 5,
+        "y": -150,
+        "background": [
+          0,
+          0,
+          0,
+          140
+        ],
+        "showBackground": true
+      },
+      "fullOriginalGameVisualComparison": "pending",
+      "originalResourcesUploaded": false
+    },
+    "portableRebuild": "exact same private pack SHA256 as installed23/24; no reference hash changes",
+    "cleanNoArtBuild": "pending",
+    "stillPending": [
+      "full original game comparison",
+      "all other main windows/global layouts",
+      "physical IME",
+      "two TCP clients",
+      "complete bag/chat/actionbars/roles",
+      "full PSS shader/animation/range"
+    ],
+    "serverGameTests": "not rerun; latest72 are stage10 history, server/protocol unchanged",
+    "consumables": "stage10 evidence retained; not rerun in this stage",
+    "originalResourcesUploaded": false
   }
 }

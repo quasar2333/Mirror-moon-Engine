@@ -10,6 +10,7 @@ public final class HudDragging {
     private static HudLayout.Part part;
     private static double startX,startY,offsetX,offsetY,originalX,originalY;
     private static boolean moved;
+    private static boolean originalAnchor;
     private HudDragging(){}
     public static boolean press(Minecraft mc,int button){
         if(button!=0||!RpgHud.shown()||!Mod.isCameraActive(mc)||Mod.isCameraControlHeld()||TargetContextOverlay.open())return false;
@@ -19,7 +20,7 @@ public final class HudDragging {
         for(int i=parts.length-1;i>=0;i--){var candidate=parts[i];var placement=layout.parts.get(candidate);
             if(!placement.visible||!placement.dragOutsideEdit||!RpgHud.partActive(candidate)||candidate==HudLayout.Part.SECONDARY&&!layout.showSecondBar)continue;
             var rect=RpgHud.rectangle(layout,candidate,w,h);if(!rect.contains(x,y))continue;
-            part=candidate;startX=mc.mouseHandler.xpos();startY=mc.mouseHandler.ypos();offsetX=x-rect.x();offsetY=y-rect.y();originalX=placement.x;originalY=placement.y;moved=false;return true;
+            part=candidate;startX=mc.mouseHandler.xpos();startY=mc.mouseHandler.ypos();offsetX=x-rect.x();offsetY=y-rect.y();originalX=placement.x;originalY=placement.y;originalAnchor=placement.originalAnchor;moved=false;return true;
         }return false;
     }
     public static boolean move(double rawX,double rawY){
@@ -35,5 +36,5 @@ public final class HudDragging {
     }
     public static boolean active(){return part!=null;}
     public static void checkContext(){var mc=Minecraft.getInstance();if(part!=null&&(!RpgHud.shown()||!mc.isWindowActive()||mc.isPaused()))cancel();}
-    public static void cancel(){if(part!=null){var p=HudSettings.get().parts.get(part);p.x=originalX;p.y=originalY;}part=null;moved=false;}
+    public static void cancel(){if(part!=null){var p=HudSettings.get().parts.get(part);p.x=originalX;p.y=originalY;p.originalAnchor=originalAnchor;}part=null;moved=false;}
 }

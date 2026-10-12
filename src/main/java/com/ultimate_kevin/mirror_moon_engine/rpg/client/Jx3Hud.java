@@ -36,7 +36,8 @@ public final class Jx3Hud {
         String name=switch(part){case PLAYER->"player";case TARGET,FOCUS->"target";case CAST->"cast";case PARTY->"raid";case CHAT->"chat";default->"";};
         var original=Jx3UiSkin.layout(name);
         int w,h;
-        if(original!=null){w=px(original.width());h=px(original.height());}
+        if(part==CHAT&&Jx3ChatPane.ready()){w=Jx3ChatPane.designWidth();h=Jx3ChatPane.designHeight();}
+        else if(original!=null){w=px(original.width());h=px(original.height());}
         else if(part==PRIMARY||part==SECONDARY){w=192;h=25;}
         else return layout.rect(part,screenWidth,screenHeight);
         if(part==PARTY&&Jx3PartyFrames.ready())h=Math.max(h,Jx3PartyFrames.designHeight());
@@ -44,16 +45,28 @@ public final class Jx3Hud {
         int reserved=part==CHAT&&Jx3ChatPane.ready()?Jx3ChatPane.reserveDesignHeight():0;
         float scale=(float)Math.min(p.scale,Math.min(screenWidth/(double)Math.max(1,w),screenHeight/(double)Math.max(1,h+reserved)));
         int rw=(int)Math.ceil(w*scale),rh=(int)Math.ceil(h*scale);
+        Jx3Anchor anchor=null;
+        if(p.originalAnchor) {
+            var defaults=Jx3UiSkin.runtimeDefault(name);
+            anchor=defaults==null?(original==null?null:original.anchor()):defaults.anchor();
+        }
+        if(anchor!=null) {
+            var at=anchor.position(screenWidth,screenHeight,rw,rh,(int)Math.ceil(reserved*scale),scale*.5);
+            return new HudLayout.Rect(at.x(),at.y(),rw,rh,scale);
+        }
         return new HudLayout.Rect((int)Math.round(Math.max(0,screenWidth-rw)*p.x),
                 (int)Math.round(Math.max(0,screenHeight-rh-(int)Math.ceil(reserved*scale))*p.y),rw,rh,scale);
     }
 
     private static void originalDefaults(HudLayout layout,int width,int height) {
-        if(layout.jx3LayoutVersion>=3)return;
+        if(layout.jx3LayoutVersion>=4)return;
+        int previousVersion=layout.jx3LayoutVersion;
         // Player.lua DefaultAnchor TOPLEFT (5,13); Target12.ini TOPLEFT (480,13).
         if(layout.jx3LayoutVersion<1){
             position(layout,PLAYER,px(5),px(13),width,height);
             position(layout,TARGET,px(480),px(13),width,height);
+            layout.parts.get(PLAYER).originalAnchor=Jx3UiSkin.layout("player").anchor()!=null;
+            layout.parts.get(TARGET).originalAnchor=Jx3UiSkin.layout("target").anchor()!=null;
             layout.parts.get(PRIMARY).x=.5;layout.parts.get(PRIMARY).y=.98;
             layout.parts.get(SECONDARY).x=.5;layout.parts.get(SECONDARY).y=.85;
             layout.parts.get(CAST).x=.5;layout.parts.get(CAST).y=.72;
@@ -61,8 +74,14 @@ public final class Jx3Hud {
         }
         // RaidPanel.lua defaults: TOPLEFT (20,240); its handles determine the dynamic height.
         if(layout.jx3LayoutVersion<2&&Jx3PartyFrames.ready()){position(layout,PARTY,px(20),px(240),width,height);layout.jx3LayoutVersion=2;}
-        if(Jx3ChatPane.ready()){position(layout,CHAT,px(20),px(520),width,height);layout.jx3LayoutVersion=3;}
-        HudSettings.save();
+        if(layout.jx3LayoutVersion<3&&Jx3ChatPane.ready()) {
+            position(layout,CHAT,px(20),px(520),width,height);
+            layout.parts.get(CHAT).originalAnchor=Jx3UiSkin.runtimeDefault("chat")!=null;
+            layout.jx3LayoutVersion=3;
+        }
+        // Existing saved user positions remain authoritative during this schema upgrade.
+        if(layout.jx3LayoutVersion>=3)layout.jx3LayoutVersion=4;
+        if(previousVersion!=layout.jx3LayoutVersion)HudSettings.save();
     }
 
     private static void position(HudLayout layout,HudLayout.Part part,int x,int y,int width,int height) {
