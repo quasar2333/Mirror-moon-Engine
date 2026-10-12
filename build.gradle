@@ -20,6 +20,7 @@ minecraft {
             mods { mirror_moon_engine { source sourceSets.main } }
         }
         client {
+            if(project.hasProperty('rpgPhysicalJx3'))property 'mirrorMoon.jx3Physical','true'
             if (project.hasProperty("rpgForms")) {
                 property "mirrorMoon.forms", project.property("rpgForms")
                 args "--width", "1440", "--height", "900"
@@ -61,9 +62,13 @@ processResources {
     filesMatching('META-INF/mods.toml') { expand 'version': project.version }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
-test { useJUnitPlatform() }
+test {
+    useJUnitPlatform()
+    // Restoring ignored original fixtures must invalidate previous skipped tests.
+    inputs.files(fileTree('examples/acceptance') { include 'jx3-original-*.mesh' })
+}
 jar {
-    exclude '**/ExpansionValidation*'
+    exclude '**/ExpansionValidation*', '**/Jx3BackpackValidation*', '**/Jx3SkillValidation*', '**/Jx3PartyValidation*'
     exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*', '**/FeedbackValidation*', '**/CustomerFeedbackValidation*', '**/FollowupFeedbackValidation*', '**/FeedbackRecorder*', '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*', '**/FormPreviewCapture*', 'data/mirror_moon_engine/structures/test_arena.nbt', '**/structures/flight_arena.nbt'
     manifest { attributes('MixinConfigs': 'mirror_moon_engine.mixins.json', 'Implementation-Version': project.version) }
     from(files('LICENSE.cdnperspective', 'COPYING', 'COPYING.LESSER')) {
@@ -76,8 +81,28 @@ publishing { publications { mavenJava(MavenPublication) { from components.java }
 // An opt-in production verification build includes the disposable native driver.
 // The distributable jar above always excludes it.
 if(project.hasProperty('rpgProductionValidation')) {
+    sourceSets {
+        productionValidation {
+            java.srcDir layout.buildDirectory.dir('generated/jx3ProductionDrivers')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += output + compileClasspath
+        }
+    }
+    tasks.register('prepareJx3ProductionDrivers', Copy) {
+        from('src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client') {
+            include 'Jx3BackpackValidation.java', 'Jx3SkillValidation.java', 'Jx3PartyValidation.java'
+            filter { String line ->
+                line.replace('package com.ultimate_kevin.mirror_moon_engine.rpg.client;',
+                    'package com.ultimate_kevin.mirror_moon_engine.validation;\nimport com.ultimate_kevin.mirror_moon_engine.rpg.client.*;')
+                    .replace('modid=com.ultimate_kevin.mirror_moon_engine.MirrorMoonEngine.MOD_ID', 'modid="mirror_moon_jx3_validation"')
+            }
+        }
+        into layout.buildDirectory.dir('generated/jx3ProductionDrivers/com/ultimate_kevin/mirror_moon_engine/validation')
+    }
+    tasks.named('compileProductionValidationJava') { dependsOn 'prepareJx3ProductionDrivers' }
     tasks.register('feedbackFixtureJar', Jar) {
         from sourceSets.main.output
+        from sourceSets.productionValidation.output
         archiveBaseName='mirror_moon_validation'
         exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*',
                 '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*',

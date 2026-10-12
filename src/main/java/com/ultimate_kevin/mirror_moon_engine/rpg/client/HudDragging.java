@@ -18,7 +18,7 @@ public final class HudDragging {
         var layout=HudSettings.get();var parts=HudLayout.Part.values();
         for(int i=parts.length-1;i>=0;i--){var candidate=parts[i];var placement=layout.parts.get(candidate);
             if(!placement.visible||!placement.dragOutsideEdit||!RpgHud.partActive(candidate)||candidate==HudLayout.Part.SECONDARY&&!layout.showSecondBar)continue;
-            var rect=layout.rect(candidate,w,h);if(!rect.contains(x,y))continue;
+            var rect=RpgHud.rectangle(layout,candidate,w,h);if(!rect.contains(x,y))continue;
             part=candidate;startX=mc.mouseHandler.xpos();startY=mc.mouseHandler.ypos();offsetX=x-rect.x();offsetY=y-rect.y();originalX=placement.x;originalY=placement.y;moved=false;return true;
         }return false;
     }
@@ -26,7 +26,7 @@ public final class HudDragging {
         if(part==null)return false;var mc=Minecraft.getInstance();
         if(!RpgHud.shown()||!mc.isWindowActive()){cancel();return true;}
         if(Math.hypot(rawX-startX,rawY-startY)>=5)moved=true;
-        if(moved){int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();HudSettings.get().move(part,rawX*w/mc.getWindow().getScreenWidth()-offsetX,rawY*h/mc.getWindow().getScreenHeight()-offsetY,w,h);}return true;
+        if(moved){int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();RpgHud.move(HudSettings.get(),part,rawX*w/mc.getWindow().getScreenWidth()-offsetX,rawY*h/mc.getWindow().getScreenHeight()-offsetY,w,h);}return true;
     }
     public static boolean release(Minecraft mc,int button){
         if(part==null||button!=0)return false;

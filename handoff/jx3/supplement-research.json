@@ -1,0 +1,282 @@
+{
+  "clientCandidate": "1.5.0.9977",
+  "containsOriginalFileBytes": false,
+  "files": [
+    {
+      "path": "ui/Image/Mark/Cloud.Tga",
+      "hash": 1782664838,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/Mark/Cloud.UITex",
+      "hash": 3904840088,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/Mark/Cloud.dds",
+      "hash": 1790555446,
+      "exists": true,
+      "bytes": 65664,
+      "sha256": "545682052cd3c78a18bb239894a3dcb34522d554e13012ea47e639d808e883a0"
+    },
+    {
+      "path": "ui/Image/Mark/Cloud.tga",
+      "hash": 1782664838,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/Cangjian.Tga",
+      "hash": 2963540995,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/Cangjian.UITex",
+      "hash": 2427666467,
+      "exists": true,
+      "bytes": 188,
+      "sha256": "bc8ed36669ca2c911ccfd6dd1e2017e4578bb01a334bbe348592d0b1d7b6e44d"
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/Cangjian.dds",
+      "hash": 2961220577,
+      "exists": true,
+      "bytes": 371632,
+      "sha256": "d36491eb8ece685fb6b9101343b392ff53e00ac1edbc808fe9e1ec6742c67daa"
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/NewSkillPanel.Tga",
+      "hash": 1773265369,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/NewSkillPanel.UITex",
+      "hash": 4246011595,
+      "exists": true,
+      "bytes": 152,
+      "sha256": "625fee77b028bb2e3904ad9a22d2050183201d41cdc3dfa073b2cb100e422ef5"
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/NewSkillPanel.dds",
+      "hash": 1770286430,
+      "exists": true,
+      "bytes": 4288,
+      "sha256": "4dcde30d83f4049c4d07ae47812c2696b7bd94bbc7e8c2fb49c5cd3186f4e71e"
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/江湖一-1.Tga",
+      "hash": 1602208265,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/江湖一-1.UITex",
+      "hash": 2916599556,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/江湖一-1.dds",
+      "hash": 1598323191,
+      "exists": true,
+      "bytes": 78416,
+      "sha256": "692068d84c10af3d8641c20a461e049a90419b2346cb1571712babdd5ec888ff"
+    },
+    {
+      "path": "ui/Image/NewSkillsBG/江湖一-1.tga",
+      "hash": 1602208265,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/AvatarBgTest.Tga",
+      "hash": 3539508569,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/AvatarBgTest.UITex",
+      "hash": 3060386224,
+      "exists": true,
+      "bytes": 180,
+      "sha256": "f560e419920e35c163ceeda85af8c71b9975ac561e3479b19dc8aa0e46710c86"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/AvatarBgTest.dds",
+      "hash": 3536001246,
+      "exists": true,
+      "bytes": 83088,
+      "sha256": "7d2ecbfb8aaa5efc392d56e090f7ac0846db9f47746e2bf949f66652f7242618"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/CHGJ_1_DK_2.Tga",
+      "hash": 3973086601,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/CHGJ_1_DK_2.UITex",
+      "hash": 2934070405,
+      "exists": true,
+      "bytes": 188,
+      "sha256": "b23ae9eca32c357ca935f91ac5432e6e9d460a887165ed7759c0e7dbb1d6dcb1"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/CHGJ_1_DK_2.dds",
+      "hash": 3979990659,
+      "exists": true,
+      "bytes": 28096,
+      "sha256": "fc1a2e4b2ea76a17017da1c08de55aa128c0ae86aa7a0690875d5c164d7295ed"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/HYGY_001.Tga",
+      "hash": 2825918656,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/HYGY_001.UITex",
+      "hash": 3601725536,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/HYGY_001.dds",
+      "hash": 2824752681,
+      "exists": true,
+      "bytes": 10496,
+      "sha256": "f91eccc082692a34fa85cf083147f3506a8a9e3733b4fa3b53da7acee4d39a6d"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/HYGY_001.tga",
+      "hash": 2825918656,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/gif_m2.Tga",
+      "hash": 2485616473,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/gif_m2.UITex",
+      "hash": 1265817182,
+      "exists": true,
+      "bytes": 372,
+      "sha256": "922789639479d2578ec4db3ade65e43322f8578ae40c647e18b7bf7820c0e6dd"
+    },
+    {
+      "path": "ui/Image/PlayerAvatar/gif_m2.dds",
+      "hash": 2483209148,
+      "exists": true,
+      "bytes": 107488,
+      "sha256": "5b3c8901636c61ee72d8d543745639340b2357f5c996634b107e6d8ce252e90a"
+    },
+    {
+      "path": "ui/Image/UICommon/ScienceTreeNode.Tga",
+      "hash": 1645733756,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/UICommon/ScienceTreeNode.UITex",
+      "hash": 129959843,
+      "exists": true,
+      "bytes": 4344,
+      "sha256": "6848b4b4118492a837e522b4d4d299e964cb26ab83bdcbfdd95bee2656897609"
+    },
+    {
+      "path": "ui/Image/UICommon/ScienceTreeNode.dds",
+      "hash": 1652117622,
+      "exists": true,
+      "bytes": 355232,
+      "sha256": "9c8d25e5e2189b28552fdce368459d29060b01721b4fc5d9edd39ca5c984ec2a"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button7.Tga",
+      "hash": 1318853719,
+      "exists": true,
+      "bytes": 557074,
+      "sha256": "b8aae0872a25147591b3deb287508a2dab5acaf24581fd724373a8c03fcacc4b"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button7.UITex",
+      "hash": 85740921,
+      "exists": true,
+      "bytes": 3076,
+      "sha256": "f5cdbfac585f814e8128cf86cf4b45382e796fdd85b107cde120a8619afe0e20"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button7.dds",
+      "hash": 1323736012,
+      "exists": false
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/CharacterPanel.Tga",
+      "hash": 3203877129,
+      "exists": true,
+      "bytes": 1048338,
+      "sha256": "7bd77e18049083f9b766d3c4a314a18b8d6e90b476ad474a6cff2a129a1fd465"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/CharacterPanel.UITex",
+      "hash": 2530327778,
+      "exists": true,
+      "bytes": 2424,
+      "sha256": "4ab7fb9c67b83411b4dc973e7dbce5d40dfab10301f6e75c5c1c5840e8e064f2"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/CharacterPanel.dds",
+      "hash": 3200368171,
+      "exists": false
+    },
+    {
+      "path": "ui/image/mark/cloud.tga",
+      "hash": 1782664838,
+      "exists": false
+    },
+    {
+      "path": "ui/image/newskillsbg/cangjian.dds",
+      "hash": 2961220577,
+      "exists": true,
+      "bytes": 371632,
+      "sha256": "d36491eb8ece685fb6b9101343b392ff53e00ac1edbc808fe9e1ec6742c67daa"
+    },
+    {
+      "path": "ui/image/newskillsbg/newskillpanel.dds",
+      "hash": 1770286430,
+      "exists": true,
+      "bytes": 4288,
+      "sha256": "4dcde30d83f4049c4d07ae47812c2696b7bd94bbc7e8c2fb49c5cd3186f4e71e"
+    },
+    {
+      "path": "ui/image/newskillsbg/江湖一-1.tga",
+      "hash": 1602208265,
+      "exists": false
+    },
+    {
+      "path": "ui/image/playeravatar/avatarbgtest.dds",
+      "hash": 3536001246,
+      "exists": true,
+      "bytes": 83088,
+      "sha256": "7d2ecbfb8aaa5efc392d56e090f7ac0846db9f47746e2bf949f66652f7242618"
+    },
+    {
+      "path": "ui/image/playeravatar/chgj_1_dk_2.dds",
+      "hash": 3979990659,
+      "exists": true,
+      "bytes": 28096,
+      "sha256": "fc1a2e4b2ea76a17017da1c08de55aa128c0ae86aa7a0690875d5c164d7295ed"
+    },
+    {
+      "path": "ui/image/playeravatar/gif_m2.dds",
+      "hash": 2483209148,
+      "exists": true,
+      "bytes": 107488,
+      "sha256": "5b3c8901636c61ee72d8d543745639340b2357f5c996634b107e6d8ce252e90a"
+    },
+    {
+      "path": "ui/image/playeravatar/hygy_001.tga",
+      "hash": 2825918656,
+      "exists": false
+    },
+    {
+      "path": "ui/image/uicommon/sciencetreenode.dds",
+      "hash": 1652117622,
+      "exists": true,
+      "bytes": 355232,
+      "sha256": "9c8d25e5e2189b28552fdce368459d29060b01721b4fc5d9edd39ca5c984ec2a"
+    }
+  ],
+  "note": "Individual existing-file results; entire client and integration not verified. Do not copy candidate art into production without checks."
+}

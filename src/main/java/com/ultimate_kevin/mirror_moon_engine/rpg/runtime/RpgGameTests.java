@@ -20,8 +20,11 @@ public final class RpgGameTests {
         return player(h,false);
     }
     private static ServerPlayer player(GameTestHelper h,boolean admin) {
+        return player(h,admin,"rpg-test");
+    }
+    private static ServerPlayer player(GameTestHelper h,boolean admin,String name) {
         // Vanilla's mock login lacks a Netty pipeline under Forge. A Forge FakePlayer avoids a fabricated login channel.
-        var p=new net.minecraftforge.common.util.FakePlayer(h.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),"rpg-test")) {
+        var p=new net.minecraftforge.common.util.FakePlayer(h.getLevel(),new com.mojang.authlib.GameProfile(UUID.randomUUID(),name)) {
             @Override public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source){return false;}
             @Override public boolean canHarmPlayer(net.minecraft.world.entity.player.Player other){return true;}
             @Override public boolean hasPermissions(int level){return admin;}
@@ -46,6 +49,48 @@ public final class RpgGameTests {
     }
     private static void cast(ServerPlayer p,LivingEntity target){RpgServer.get(p.server).cast(p,new RpgNetwork.Cast(0,target==null?-1:target.getId(),0,0,0));}
     private static void done(GameTestHelper h,ServerPlayer p){RpgServer.get(p.server).logout(p);p.discard();h.succeed();}
+
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void partyRosterKeepsDistantOfflineMembersAndRejectsOutsiders(GameTestHelper h) {
+        String suffix=UUID.randomUUID().toString().substring(0,6);
+        var viewer=player(h,false,"pv_"+suffix);var member=player(h,false,"pm_"+suffix);
+        var outsider=player(h,false,"po_"+suffix);var r=RpgServer.get(viewer.server);
+        var board=viewer.getScoreboard();var team=board.addPlayerTeam("party_"+suffix);
+        board.addPlayerToTeam(viewer.getScoreboardName(),team);board.addPlayerToTeam(member.getScoreboardName(),team);
+        board.addPlayerToTeam("offline_"+suffix,team);board.addPlayerToTeam(UUID.randomUUID().toString(),team);
+        member.setPos(viewer.getX()+1000,viewer.getY(),viewer.getZ());member.setHealth(7);
+        r.setRole(member,"实际职业","SHIELD");
+        var snapshot=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.toJsonTree(r.partySnapshot(viewer)).getAsJsonObject();
+        var members=snapshot.getAsJsonArray("members");h.assertTrue(members.size()==3,"Roster lost distant/offline players or included a mob/outsider");
+        var distant=members.asList().stream().map(com.google.gson.JsonElement::getAsJsonObject)
+                .filter(v->v.get("uuid").getAsString().equals(member.getUUID().toString())).findFirst().orElseThrow();
+        h.assertTrue(distant.get("online").getAsBoolean()&&distant.get("health").getAsFloat()==7,"Roster did not use real remote health");
+        h.assertTrue(distant.get("role").getAsString().equals("实际职业")&&distant.get("roleIcon").getAsString().equals("SHIELD"),"Role metadata was fabricated");
+        h.assertTrue(distant.get("distance").getAsDouble()>999&&distant.get("entity").getAsInt()==member.getId(),"Remote identity or distance was stale");
+        h.assertTrue(members.asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).anyMatch(v->!v.get("online").getAsBoolean()&&v.get("entity").getAsInt()==-1),"Offline member retained a selectable entity");
+        board.removePlayerFromTeam(member.getScoreboardName(),team);
+        var after=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.toJsonTree(r.partySnapshot(viewer)).getAsJsonObject().getAsJsonArray("members");
+        h.assertTrue(after.size()==2,"Leaving a team did not remove its roster entry");
+        board.removePlayerTeam(team);r.logout(member);member.discard();r.logout(outsider);outsider.discard();done(h,viewer);
+    }
+
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void partyRosterNeverInventsASoloTeamAndReportsOtherDimensions(GameTestHelper h) {
+        String suffix=UUID.randomUUID().toString().substring(0,6);var viewer=player(h,false,"pd_"+suffix);
+        var r=RpgServer.get(viewer.server);
+        var solo=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.toJsonTree(r.partySnapshot(viewer)).getAsJsonObject();
+        h.assertTrue(solo.getAsJsonArray("members").isEmpty(),"Solo player was given an invented party");
+        var nether=viewer.server.getLevel(net.minecraft.world.level.Level.NETHER);
+        var remote=new net.minecraftforge.common.util.FakePlayer(nether,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"pn_"+suffix));
+        nether.addNewPlayer(remote);remote.setNoGravity(true);remote.moveTo(0,128,0);r.trainingReset(remote);
+        var board=viewer.getScoreboard();var team=board.addPlayerTeam("dim_"+suffix);
+        board.addPlayerToTeam(viewer.getScoreboardName(),team);board.addPlayerToTeam(remote.getScoreboardName(),team);
+        var members=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.toJsonTree(r.partySnapshot(viewer)).getAsJsonObject().getAsJsonArray("members");
+        var entry=members.asList().stream().map(com.google.gson.JsonElement::getAsJsonObject).filter(v->v.get("uuid").getAsString().equals(remote.getUUID().toString())).findFirst().orElseThrow();
+        h.assertTrue(entry.get("online").getAsBoolean()&&!entry.get("sameDimension").getAsBoolean()&&!entry.has("distance"),"Different dimension produced a false usable distance");
+        h.assertTrue(entry.get("dimension").getAsString().equals("minecraft:the_nether"),"Remote dimension was incorrect");
+        board.removePlayerTeam(team);r.logout(remote);remote.discard();done(h,viewer);
+    }
 
     @GameTest(template="test_arena",timeoutTicks=50)
     public static void invalidIntentNeverSpends(GameTestHelper h) {
@@ -346,6 +391,53 @@ public final class RpgGameTests {
         h.assertTrue(diamonds==47&&namedCount==7,"Sorting lost items or merged different NBT");h.assertTrue(inv.getItem(9).getCount()==10,"Sorting moved a locked slot");h.assertTrue(inv.getItem(0).getCount()==3,"Sorting changed hotbar items");done(h,p);}
     @GameTest(template="test_arena",timeoutTicks=50)
     public static void inventoryOrganizationRejectsCarriedStackAndInvalidLocks(GameTestHelper h){var p=player(h);var r=RpgServer.get(p.server);p.getInventory().setItem(11,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,10));p.inventoryMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,4));InventoryOrganizer.request(r,p,"sort",-1);h.assertTrue(p.getInventory().getItem(11).getCount()==10&&p.inventoryMenu.getCarried().getCount()==4,"Sorting with carried items mutated inventory");p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);InventoryOrganizer.request(r,p,"lock",-1);InventoryOrganizer.request(r,p,"lock",36);h.assertTrue(r.character(p).lockedInventory.isEmpty(),"Out-of-range lock accepted");done(h,p);}
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void originalQuantitySplitConservesCountAndNbt(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);var original=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,36);
+        original.setHoverName(net.minecraft.network.chat.Component.literal("保留物品说明"));original.getOrCreateTag().putInt("original_data",42);
+        p.getInventory().setItem(11,original);InventoryOrganizer.request(r,p,"split:7",11);
+        h.assertTrue(original.getCount()==29&&p.inventoryMenu.getCarried().getCount()==7,"Requested quantity was not conserved");
+        h.assertTrue(net.minecraft.world.item.ItemStack.isSameItemSameTags(original,p.inventoryMenu.getCarried()),"Split changed item NBT/name");
+        p.inventoryMenu.getCarried().getOrCreateTag().putInt("original_data",99);
+        h.assertTrue(original.getTag().getInt("original_data")==42,"Split shared mutable NBT between the stacks");
+        p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);done(h,p);
+    }
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void originalBagRightClickSwapsActualEquipmentAndPreservesNbt(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);p.getInventory().clearContent();
+        var armor=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE);armor.getOrCreateTag().putInt("source",7);
+        var worn=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_CHESTPLATE);worn.getOrCreateTag().putInt("worn",8);
+        p.getInventory().setItem(9,armor);p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,worn);InventoryOrganizer.request(r,p,"use",9);
+        h.assertTrue(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)==armor&&p.getInventory().getItem(9)==worn,"Right click copied/lost equipment or swapped wrong destination");
+        h.assertTrue(armor.getTag().getInt("source")==7&&worn.getTag().getInt("worn")==8,"Right click changed equipment NBT");
+        var sword=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);var sticks=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK,3);
+        p.getInventory().setItem(10,sword);p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,sticks);InventoryOrganizer.request(r,p,"use",10);
+        h.assertTrue(p.getMainHandItem()==sword&&p.getInventory().getItem(10)==sticks&&sticks.getCount()==3,"Weapon equip lost original held stack");
+        var shield=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD);p.getInventory().setItem(11,shield);InventoryOrganizer.request(r,p,"use",11);
+        h.assertTrue(p.getOffhandItem()==shield&&p.getInventory().getItem(11).isEmpty(),"Shield was not equipped in actual offhand");done(h,p);
+    }
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void originalBagRightClickRejectsBindingCarriedAndInvalidRequests(GameTestHelper h){
+        var p=player(h);p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);var r=RpgServer.get(p.server);p.getInventory().clearContent();
+        var source=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS);var worn=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_LEGGINGS);
+        worn.enchant(net.minecraft.world.item.enchantment.Enchantments.BINDING_CURSE,1);p.getInventory().setItem(9,source);p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,worn);
+        InventoryOrganizer.request(r,p,"use",9);h.assertTrue(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS)==worn&&p.getInventory().getItem(9)==source,"Right click bypassed binding curse");
+        p.inventoryMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,4));InventoryOrganizer.request(r,p,"use",9);
+        h.assertTrue(p.inventoryMenu.getCarried().getCount()==4&&p.getInventory().getItem(9)==source,"Right click replaced carried/source items");p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);
+        var malformed=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD,2);p.getInventory().setItem(10,malformed);
+        InventoryOrganizer.request(r,p,"use",10);InventoryOrganizer.request(r,p,"use",-1);InventoryOrganizer.request(r,p,"use",36);
+        h.assertTrue(p.getMainHandItem().isEmpty()&&p.getInventory().getItem(10)==malformed&&malformed.getCount()==2,"Invalid use discarded or duplicated a malformed stack");done(h,p);
+    }
+    @GameTest(template="test_arena",timeoutTicks=50)
+    public static void originalQuantitySplitRejectsStaleInvalidAndCarriedRequests(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);p.getInventory().setItem(11,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,10));
+        for(String action:java.util.List.of("split:0","split:-1","split:10","split:999999","split:1234567","split:bad"))InventoryOrganizer.request(r,p,action,11);
+        InventoryOrganizer.request(r,p,"split:3",-1);InventoryOrganizer.request(r,p,"split:3",36);
+        h.assertTrue(p.getInventory().getItem(11).getCount()==10&&p.inventoryMenu.getCarried().isEmpty(),"Rejected quantity altered real inventory");
+        p.inventoryMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,4));InventoryOrganizer.request(r,p,"split:3",11);
+        h.assertTrue(p.getInventory().getItem(11).getCount()==10&&p.inventoryMenu.getCarried().getCount()==4,"Split replaced a carried item");
+        p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);done(h,p);
+    }
     @GameTest(template="test_arena",timeoutTicks=50)
     public static void eventConditionsConsumeStateAndSkipLaterUnqualifiedEvents(GameTestHelper h){var p=player(h);var target=dummy(h,5.5,2.5);var r=RpgServer.get(p.server);var s=skill("event_payment",EffectType.BUFF);s.effects.get(0).recipient=Recipient.CASTER;s.effects.get(0).key="payment";s.effects.get(0).duration=100;
         for(int i=0;i<2;i++){var fx=new Effect();fx.type=EffectType.DAMAGE;fx.amount=10;fx.coefficient=0;fx.canCrit=false;fx.condition.subject=ConditionSubject.CASTER;fx.condition.requirements=stacks("payment",1,true);s.effects.add(fx);}equip(p,s);cast(p,target);h.assertTrue(target.getHealth()==90,"Conditional event ran more than once");h.assertTrue(r.requirementContext(p,0).buffStacks("payment")==0,"Event cost not consumed");done(h,p);}

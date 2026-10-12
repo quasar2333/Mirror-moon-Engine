@@ -1,0 +1,1493 @@
+{
+  "referenceClientVersion": "1.5.0.9976",
+  "containsOriginalFileBytes": false,
+  "historicallyTestedPackSHA256": "bc84cfd57cb6e31f300980bc8da6f35934317cadfbee8f7cf0df8d34013e51bd",
+  "requiredFiles": [
+    {
+      "path": "Represent/common/global_effect.txt",
+      "sha256": "183ca24dd5c59d879f2b03bcee86bb3669e7ffe7c2186f195b142ae8c7bebc33",
+      "bytes": 21666
+    },
+    {
+      "path": "Represent/common/selection_enhance.txt",
+      "sha256": "ea5ce56a8ca1affa97e562404aa1c60db62f48adb3b78e7dbbdade0f3a607acf",
+      "bytes": 1588
+    },
+    {
+      "path": "Represent/filepath.ini",
+      "sha256": "91c6a5cdedceec479f3b9e750440adb7cd98fce94bf61da38bd29c86ff3bf2ed",
+      "bytes": 23011
+    },
+    {
+      "path": "Represent/player/other/target_lightning_connection.txt",
+      "sha256": "a118b4af7017454590a82e545e397caf29c29243274120031863e4af94e82a92",
+      "bytes": 1733
+    },
+    {
+      "path": "Represent/sfx_tips/skill_early_warning.txt",
+      "sha256": "3c657d57b44d9dc55e45e29eb9f5541b8288e823b4510ca16de022faff19bb7b",
+      "bytes": 181419
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/J_角色箭头02.Mesh",
+      "sha256": "6a400cc2f48b2c3aed2cad295362ce77362a6be5b6fa1421c9a2f61c44261f86",
+      "bytes": 1235
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/J_角色箭头面向.pss",
+      "sha256": "4045a9e2307b3ce030112b7b5dde30a003f5e6530566f1556b5e53e8cc7fa4e1",
+      "bytes": 22927
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/J_角色箭头面向_30°.pss",
+      "sha256": "e60b51a8313e378fb85486bedf38039b7b4103f1208cb4ebe2bb7982823e2a42",
+      "bytes": 22775
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/J_角色箭头面向_90°.pss",
+      "sha256": "ce773647b9c2332ce6fa6d9f7faa4e88ea9b4fdce20d31142aae590859161e50",
+      "bytes": 22629
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/x_选中角色ui_mb.pss",
+      "sha256": "195d1c788ce2b6bc429c56684270758846f0ec04598951a729df403b9a33d772",
+      "bytes": 11206
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/z_战场链状01.pss",
+      "sha256": "0bf1ed92d8fab6e11856685e7df2ed112b3206055dc6bae2d12e58f21df11c14",
+      "bytes": 16564
+    },
+    {
+      "path": "data/source/other/hd特效/材质/ui材质/ui_标准单层.jsondef",
+      "sha256": "16b81404290aacce065921c24e6d5b8f41eababa7ada63fe0a683042ad7bbe74",
+      "bytes": 4197
+    },
+    {
+      "path": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef",
+      "sha256": "e28da90a2036cbb2d36fdf46841a7c54e5a68a40e14bcaba944a87f2a9687bd6",
+      "bytes": 5809
+    },
+    {
+      "path": "data/source/other/hd特效/材质/标准单层.jsondef",
+      "sha256": "08dbe49bb36744b7c1ba5c55f630b5e76de14cc3710ba3934e5f4cd609e82f3d",
+      "bytes": 6953
+    },
+    {
+      "path": "data/source/other/hd特效/材质/标准双层.jsondef",
+      "sha256": "0ddb4fbe808bfad6d0e29fc6c8f7ce5fa0fb8223aea60cf671b79896d04ef772",
+      "bytes": 9999
+    },
+    {
+      "path": "data/source/other/hd特效/材质/标准材质.jsondef",
+      "sha256": "01be267ff07a658bf51c479b3910212d66cde4736f688e860766a448d52546b9",
+      "bytes": 5283
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头01_60.dds",
+      "sha256": "f5edfaa30fe10a3fac82ada94a75c57ebe64b4baaf43185fe8f6a24ab10b54dc",
+      "bytes": 1656
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头02_30.dds",
+      "sha256": "61ed99fb387bb6e6a92c8b2c3cc35892628e4b4f5299d89763908156ff49f737",
+      "bytes": 1339
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头02_90.dds",
+      "sha256": "460b77d52fba839504114c8c03487451005e03252e757cde32e92adcc85243af",
+      "bytes": 1599
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/x_选中角色位置提示3_1.dds",
+      "sha256": "d69b0d5aa957c0c1d3a17afe0012bb9441d2b6d496a328c3bddc6616ff5113ee",
+      "bytes": 1866
+    },
+    {
+      "path": "ui/Font/fzht_GBK.ttf",
+      "sha256": "88bb8b847cddf8b562ccabf5296426f3b1f9f44c270aaecbf82ec8ff8986f38b",
+      "bytes": 9019244
+    },
+    {
+      "path": "ui/Image/Common/Animate.UITex",
+      "sha256": "7d10ea1eebf4a3323801af8f3afaf5181a995845440e5abb9bfd9cb67a0c7647",
+      "bytes": 1596
+    },
+    {
+      "path": "ui/Image/Common/Box.Tga",
+      "sha256": "46c6cc2299f1013517bd01ac24e1bd104627a7c0ecf9649acab9a2b6d4fd66b8",
+      "bytes": 1862418
+    },
+    {
+      "path": "ui/Image/Common/Box.UITex",
+      "sha256": "e6827a502cc7944e8a10afaab21d1af84a34e1cbbfecf07866499e6696929044",
+      "bytes": 3228
+    },
+    {
+      "path": "ui/Image/Common/GreenFire.Tga",
+      "sha256": "346a584b36118f4733d5ba045059245bb2f165ce8693174f13c0dd7a89209ac3",
+      "bytes": 233298
+    },
+    {
+      "path": "ui/Image/Common/GreenFire.UITex",
+      "sha256": "8f8df75759d70b8c52328f4b48f07120735b82f1d91b59b409c9768a592d2568",
+      "bytes": 768
+    },
+    {
+      "path": "ui/Image/Common/MainPanel_1.Tga",
+      "sha256": "d2834838246c72de79be89a4d6afe3a91a1150fd6f075c2a6ac09596156d11ce",
+      "bytes": 548882
+    },
+    {
+      "path": "ui/Image/Common/MainPanel_1.UITex",
+      "sha256": "9a2b29763efa7811bfde939801d241bb46732ac0c5a29d543fcb377423eaff9c",
+      "bytes": 1272
+    },
+    {
+      "path": "ui/Image/Common/Money.Tga",
+      "sha256": "80a49c17ef6ec2d8e2f234d0ace4c77dd6c236ef558e6de22bd6fc89c0fa856b",
+      "bytes": 1398738
+    },
+    {
+      "path": "ui/Image/Common/Money.UITex",
+      "sha256": "707d6b658d53eeb7139a810162ec3b24e71849afa87196e8c37202d0264cd9ea",
+      "bytes": 5840
+    },
+    {
+      "path": "ui/Image/Common/PlayerFight.UITex",
+      "sha256": "1b49697a43ebdb3f208b6e4318ae7a690c697a4db8725c1523c1ca3652548459",
+      "bytes": 628
+    },
+    {
+      "path": "ui/Image/Common/ProgressBar.Tga",
+      "sha256": "50b8d1270c077fd1e71673106694adcd569b22105bfa8a1a3262f9c3ae829a55",
+      "bytes": 901138
+    },
+    {
+      "path": "ui/Image/Common/ProgressBar.UITex",
+      "sha256": "8dc960cb7939b053f5ec1432c5b9cd50f3febb9e9ed21b4daa293ec20cf97ffb",
+      "bytes": 2124
+    },
+    {
+      "path": "ui/Image/Common/SprintGreenPower1.UITex",
+      "sha256": "ad73b7da2c7843479b1d88e785f8ab56b55bb9d49c9070904f57ba554e11d996",
+      "bytes": 1100
+    },
+    {
+      "path": "ui/Image/Common/SprintGreenPower2.UITex",
+      "sha256": "9bd254337a1c40098855e2d2b6415ee99d5253c6bc283931f22bfcfed065c2c6",
+      "bytes": 1100
+    },
+    {
+      "path": "ui/Image/Common/TempBox.Tga",
+      "sha256": "1e2dadc64e5045ce5d838357ebca83d991476049d8905da045d03e26550eb1a4",
+      "bytes": 180268
+    },
+    {
+      "path": "ui/Image/Common/TempBox.UITex",
+      "sha256": "b38deaffd6356a89b0a1a4967912eaef9f1d5abac01e1e395db520a5a9efed2f",
+      "bytes": 600
+    },
+    {
+      "path": "ui/Image/Common/TextShadow.UITex",
+      "sha256": "b738f3ec55ed1b37ee67301919a3268c6685fcfdeaeb6824ebc9c2fc8fd617ff",
+      "bytes": 424
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_anqigongji.UITex",
+      "sha256": "1d3c4c698b6f00f834d855b2ad1d79a2f4b0d4f3ab888964a0c20a42c2dc5079",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_anqigongji.dds",
+      "sha256": "2549c1469cf2a5a65a612ba3f97a9d4e73f371f0f72909ecf7638a87404f671a",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_bigongji.UITex",
+      "sha256": "0fa73418693b33628801b464cb9de6d43eed226d49d7bac9d7ae6b647633ef68",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_bigongji.dds",
+      "sha256": "8d2d5588b748b304ceb50dde2e217ec5156df3f3865a1bc2588e516ff01b62e2",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_gungongji.UITex",
+      "sha256": "57a2ad78ed76fb6214cb1ed73fa92597a3d18b24ad1ff0d0d248e7e1a44ffa05",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_gungongji.dds",
+      "sha256": "bf55a6020ccfaeb6e9724a09cb2706e52b7a3408070cf1c85a76889a9f2e2408",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jiangongji.UITex",
+      "sha256": "0ff25bbee4b174427b71263e8123b6c0a64ec5c4a8e10faaff463ed21cbf1335",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jiangongji.dds",
+      "sha256": "5718e3244944e6fe38574f1e665fa83f9403b21b032424d2ba4c5832bab274c1",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuanqi.UITex",
+      "sha256": "568d4295f5ab11954240787497ed77aa9160c88c2a5836168b5bb82a8b0a32a8",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuanqi.dds",
+      "sha256": "f20110fdce2926c22547865989adbd8eb362574df6150c3d3ebc7b65cd3ea85c",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichubifa.UITex",
+      "sha256": "f93ec8c6fb2351348ff702affef7ca85e770412919580405c0571b662863886f",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichubifa.dds",
+      "sha256": "511158ad0299ff828246fbe065997dbeaab14334402f55029d6c5720c56ae1c8",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichugunfa.UITex",
+      "sha256": "fbbec1c72cf73fcba62e0b3bf90405041a734c5a4a82888d6dab735887cd06a5",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichugunfa.dds",
+      "sha256": "f5c8bd3da02e3187dfde65f7f17a002431bc905e8ee9b635630d29106b5ee840",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichujianfa.UITex",
+      "sha256": "3e203535443ec32ee5ba7287674bacfbdab2a59232318e34442dc4fddd5ac915",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichujianfa.dds",
+      "sha256": "ec1c6c707e2b453277d0ff4d55e2917e114631bb4f18c1ae0ef9efb5d220e709",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuneigong.UITex",
+      "sha256": "f68ccaa0a81ab87b53bcdede83eac6a03a6dda7d4452e00f614ecac5a518f497",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuneigong.dds",
+      "sha256": "7cb99727970f0b038991490a67392f0d7126807fe93e537eb0d10e40a390758f",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuqiangfa.UITex",
+      "sha256": "b542e42189c5588492a67deeff875af513097c9d57b6d82664576d90179dd4b9",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuqiangfa.dds",
+      "sha256": "ebc2f9ec0479811279de6d78fe361916494947ea855430edcbce80b6e24f9279",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuquanzhang.UITex",
+      "sha256": "4593d987a4d0b2dd69c647bf57bc71235573fd37291a8f6ecb7bb4492ab04106",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichuquanzhang.dds",
+      "sha256": "b385815afb05573fcafdb66eedcabc2cc8c0bafef663f25bc06e3fdd4b36091e",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichushuangbing.UITex",
+      "sha256": "12cfb1c6f40bdb525e2d4fef2709638659da4098f64c3d4b91cfa951c347a0bd",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_jichushuangbing.dds",
+      "sha256": "e4365a60d1019de5f6539762200b48efb2a2acea84848e14cc094bda30b9dfd7",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_neigongdazuo.UITex",
+      "sha256": "7b58d83d34c5c275f09b9d0309166a33fd362f088eac3ef6612d32343679a6fa",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_neigongdazuo.dds",
+      "sha256": "4dd8342a3cf4d03f111619af8d8845087538c343682ca64ac465284d0f4ed8fb",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_qianggongji.UITex",
+      "sha256": "58755371871c3825346bdf13178499d8d93243d2df9a2d33435a75bed2ba7fba",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_qianggongji.dds",
+      "sha256": "d49d39ce1a9911729ecd1829faf0523d14744e31e0d96e0baa84d118e354bccc",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_qinggong.UITex",
+      "sha256": "a301963ec59ebdf6158b39605f71c263378def30e23335c7e869873b7988aa87",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_qinggong.dds",
+      "sha256": "4ff4a7ccfced712b016b796ed3acd9b5eded949f6c9ea1d0c319f3e24c2f874b",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_quanzhanggongji.UITex",
+      "sha256": "b16772f4ec0f674fd688a8d1c43d5e1e9f5fa3f8ab26ed9ee1002d4e7d050966",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_quanzhanggongji.dds",
+      "sha256": "b04139fa31845469d0eba027491716ce37ba64cd7c6449e8d87e88f0e9db16fa",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_shuangbinggongji.UITex",
+      "sha256": "abb2e0fdb14b4c6484431f78e7124920bf700ed4c9a08fda8004975eb4369363",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_jianghu_shuangbinggongji.dds",
+      "sha256": "f99f0173c5ff622624c14db7f1b6f547290eddd8c54f52a00171d6a625c9b520",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_bimianneigong.UITex",
+      "sha256": "d5b79e56d554377e8a45f6b40dd319252a4335e33d8cc3c0a4f5a30ca2a6b7ba",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_bimianneigong.dds",
+      "sha256": "224398eab8280af7846f64440cdf5fefc32136d714260339d5009d3633f7e867",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_fuhuo.UITex",
+      "sha256": "d31150c81af6b0929194e5a1277a15f0d8ffa2af26c2b9f4d4bc4662797dbe57",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_fuhuo.dds",
+      "sha256": "432cc2c230e99f2871b06e64f96cb110be09b8fffa5d97562ac8126d4dbae143",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_hot.UITex",
+      "sha256": "e94ab32eb3cfa894845148179f38370913179cf041844d722479a4b5e7d39e91",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_hot.dds",
+      "sha256": "581533fe149a1a30da52882cacc3f807772759896cd5f0cb2594a89c7ca1e705",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_huifushaoliang.UITex",
+      "sha256": "d5ff727819fbc922bf697fca7d420278ecd5240eea35261bea24efde00209859",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_huifushaoliang.dds",
+      "sha256": "5e68db4501262e79d9241d288a70af1f001e8e08d68d5b1f13f749c4daba88a2",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_huifutuanti.UITex",
+      "sha256": "e3a526f8bb46f4fa3abdf2646cec94e4d934c38171c18247607fd9518ed9a40c",
+      "bytes": 112
+    },
+    {
+      "path": "ui/Image/Icon/skill/Common/skill_wanhua_huifutuanti.dds",
+      "sha256": "1dc839323f717708dc817a5af359cf68b4b0b18233f486e0699c755b4460dc84",
+      "bytes": 2432
+    },
+    {
+      "path": "ui/Image/JYPlay/BigBagPanel/BigBagPanel01.Tga",
+      "sha256": "8236f7f40486db70928820d57e345cfcf5d46aa7bf7f0265fdc692cb456407f1",
+      "bytes": 966674
+    },
+    {
+      "path": "ui/Image/JYPlay/BigBagPanel/BigBagPanel01.UITex",
+      "sha256": "7e42b6216faab5c6bfc9ba5f68d96d1dbbed740a339fd82f9c3a24f5bc31e3cf",
+      "bytes": 1100
+    },
+    {
+      "path": "ui/Image/JYPlay/HousePVP.Tga",
+      "sha256": "ba9a8be62c3ec2ff6d17747b906317b06232cfebb3a52a1453a047c1281e4695",
+      "bytes": 1284114
+    },
+    {
+      "path": "ui/Image/JYPlay/HousePVP.UITex",
+      "sha256": "d457d7a04a48086d1066bf0d012e1ec60cc0041bca2df634ecb3f587b2c5b182",
+      "bytes": 1768
+    },
+    {
+      "path": "ui/Image/JiangHu/JiangHu07.Tga",
+      "sha256": "37d4c28c32ea9c1e9d6f30c6f40626d3ab76f4963dc7d29d4678b5cc4adc8986",
+      "bytes": 952018
+    },
+    {
+      "path": "ui/Image/JiangHu/JiangHu07.UITex",
+      "sha256": "2c0f18529c756dbec1d188694f530bc56eb664e8cd941e6a3fd6d91f2c6140da",
+      "bytes": 892
+    },
+    {
+      "path": "ui/Image/LootPanel/LootPanel.Tga",
+      "sha256": "5b57db0f9e90d2b8dfc9ead3e07275f3386e3983c112c3ccc8eebe3c32efd88b",
+      "bytes": 2609042
+    },
+    {
+      "path": "ui/Image/LootPanel/LootPanel.UITex",
+      "sha256": "2c440ea688a9074dc500eeef17feed2b876923c881b9a48a45abc313d571ab5b",
+      "bytes": 2352
+    },
+    {
+      "path": "ui/Image/LootPanel/PlayerView.Tga",
+      "sha256": "49ec106f16e54914d37e4d92dbf43a0254353d496e1daa027243d91af0a9527a",
+      "bytes": 983506
+    },
+    {
+      "path": "ui/Image/LootPanel/PlayerView.UITex",
+      "sha256": "fd3cb4b5a17424f79d4a4926a776bee2cf5964cf6a98f92e200673bbc367fc6a",
+      "bytes": 712
+    },
+    {
+      "path": "ui/Image/MiddleMap/MapWindow8.Tga",
+      "sha256": "44fdcaf8c1d82bfeda806acef8d4cec051954b324993109e7381c206bdd96662",
+      "bytes": 5204178
+    },
+    {
+      "path": "ui/Image/MiddleMap/MapWindow8.UITex",
+      "sha256": "7759159e574990592e37733b04d4eba1ffceafcb1b6837f25c2f2374035a54e6",
+      "bytes": 1904
+    },
+    {
+      "path": "ui/Image/Minimap/MapMark.Tga",
+      "sha256": "209dbaa40944e21186f60afbd5672dbc63abbd0f14efa6a3dccfe730260a626e",
+      "bytes": 1173778
+    },
+    {
+      "path": "ui/Image/Minimap/MapMark.UITex",
+      "sha256": "d2e8776f191d34c17a15dd8d6f3c03de8680c6462de15a1a5257a929acd302e3",
+      "bytes": 3632
+    },
+    {
+      "path": "ui/Image/Minimap/Minimap.Tga",
+      "sha256": "e66b6880ecd7457f253458e622c20d11d67f9d46a0e69f56d335f607fb1156b4",
+      "bytes": 2955794
+    },
+    {
+      "path": "ui/Image/Minimap/Minimap.UITex",
+      "sha256": "0af23d0b3c8bb1008b786faf6ca40bb1f0a7af85707cfc43bf1d2fcfce055f78",
+      "bytes": 11008
+    },
+    {
+      "path": "ui/Image/NewWorldMap/NewWorldMap_02.Tga",
+      "sha256": "3c4b41ea0fa9dc5a48ab8a9011d9d37e49189a04a778239729fb2965d89fbdc6",
+      "bytes": 1731282
+    },
+    {
+      "path": "ui/Image/NewWorldMap/NewWorldMap_02.UITex",
+      "sha256": "bc773b1a1264fc3aef217d775805205e4a99e1ac654f8fb28a3513addb8c2b17",
+      "bytes": 1320
+    },
+    {
+      "path": "ui/Image/NewWorldMap/NewWorldMap_03.Tga",
+      "sha256": "9e4117f4ff94724b76db800e1ec3d74c122311d04e77e4281259a0a724cf1b6a",
+      "bytes": 1210002
+    },
+    {
+      "path": "ui/Image/NewWorldMap/NewWorldMap_03.UITex",
+      "sha256": "bc9c3eaa8b094500066978a9ffec4effa73abf165388b9461a65ded4befeb5db",
+      "bytes": 2032
+    },
+    {
+      "path": "ui/Image/Partner/ParterNew1.Tga",
+      "sha256": "70ab70faf96c24a50d9891a06731bf3ea095d879f133414b3dc51ea487e4a885",
+      "bytes": 3620882
+    },
+    {
+      "path": "ui/Image/Partner/ParterNew1.UITex",
+      "sha256": "3d7e274aebb14f6d6745471946525020c2c167abbec0e1952c91e8541584db55",
+      "bytes": 3296
+    },
+    {
+      "path": "ui/Image/PersonalCard/PersonalCard.Tga",
+      "sha256": "9f32f184b662401939d220ffba8ef5c0f0f790314b356cd41863c3960f965624",
+      "bytes": 1040402
+    },
+    {
+      "path": "ui/Image/PersonalCard/PersonalCard.UITex",
+      "sha256": "d896ff4a24763c172026df50739e545333e79f24f24fd121afe9cca7918dfbd4",
+      "bytes": 472
+    },
+    {
+      "path": "ui/Image/TargetPanel/FramePlayer.Tga",
+      "sha256": "474641e5804a07ebf990e51bea6840448053721b2dc858027d97eca48b6724b8",
+      "bytes": 390738
+    },
+    {
+      "path": "ui/Image/TargetPanel/FramePlayer.UITex",
+      "sha256": "a33298347fa0f6976f97ad73e971f702d2eb7e8b29c64f841aa70abfe52b3b7c",
+      "bytes": 472
+    },
+    {
+      "path": "ui/Image/TargetPanel/Player.Tga",
+      "sha256": "75a9a93c4678af2a7cc41253dcd73d0f15666efc2694a306aacbd291215f39ec",
+      "bytes": 1302546
+    },
+    {
+      "path": "ui/Image/TargetPanel/Player.UITex",
+      "sha256": "72532affac3300362774c81dd8acf6d9eb17fdb07ba4fe1117db92b9cffed6ce",
+      "bytes": 3460
+    },
+    {
+      "path": "ui/Image/TargetPanel/Player2.Tga",
+      "sha256": "4448af647ea6eeb406e2942eafe376dc97e06d235517045315b0ba7bf1fb0f6f",
+      "bytes": 1155090
+    },
+    {
+      "path": "ui/Image/TargetPanel/Player2.UITex",
+      "sha256": "f59ad7fe43e7e1f5b787bc15ec02b229a65ec09c96bf85e5188f39c12fdeaf9a",
+      "bytes": 3396
+    },
+    {
+      "path": "ui/Image/TargetPanel/Target.Tga",
+      "sha256": "8e494d05932becce540c1a00234e1c94ac6d5a8a92b1399d0872b6ca6c153ca2",
+      "bytes": 1546706
+    },
+    {
+      "path": "ui/Image/TargetPanel/Target.UITex",
+      "sha256": "5b3665af0a23cae15b876f7ef1841802b3f81e72e3bb9e1a6f270c7ddc937ff0",
+      "bytes": 2528
+    },
+    {
+      "path": "ui/Image/TeachingPanel/TeachingPanel6.Tga",
+      "sha256": "81cbaa79c8bb12d5221103811e0d2762d4861bf9279595475f5a896ab25d60b7",
+      "bytes": 883628
+    },
+    {
+      "path": "ui/Image/TeachingPanel/TeachingPanel6.UITex",
+      "sha256": "dc7d60f60265347ffaf7067b13800b70957211ebb1d0dc77f56a4ad5e2b7ca71",
+      "bytes": 760
+    },
+    {
+      "path": "ui/Image/TeachingPanel/TeachingPanel7.Tga",
+      "sha256": "0499c1c654ed679a53913ee264f739dbf9a234b230d2725a1a15fa9df8398ee5",
+      "bytes": 647186
+    },
+    {
+      "path": "ui/Image/TeachingPanel/TeachingPanel7.UITex",
+      "sha256": "1a50a9771ffec4213a51dbfdd1ccf8d929ec42e0088b811f837f4db099b16783",
+      "bytes": 1692
+    },
+    {
+      "path": "ui/Image/UICommon/Achievement1.Tga",
+      "sha256": "d1cb957889a86fc25d0288e1a843853ef1ebfa3c83836fa747132c5926488851",
+      "bytes": 1291154
+    },
+    {
+      "path": "ui/Image/UICommon/Achievement1.UITex",
+      "sha256": "426213a4071dafe027b34d5b8b12b7c62a7ae47e1c7aed51b41e7b04a8f2ab36",
+      "bytes": 3636
+    },
+    {
+      "path": "ui/Image/UICommon/ActivePopularize.Tga",
+      "sha256": "29c5e6628ed96ea4dd1a426dd19f16513239dc57df14bbdcaa9d783542264425",
+      "bytes": 1048594
+    },
+    {
+      "path": "ui/Image/UICommon/ActivePopularize.UITex",
+      "sha256": "4690dfd4851cdf978b5e57ae9dc74b12816f753289ac5d9b20a280eafcd5c94d",
+      "bytes": 1320
+    },
+    {
+      "path": "ui/Image/UICommon/ActivePopularize2.Tga",
+      "sha256": "6fb59c2146789a64e77ad4c7796c8a2e051e4fadbf70189b07305cc82db2f352",
+      "bytes": 1040402
+    },
+    {
+      "path": "ui/Image/UICommon/ActivePopularize2.UITex",
+      "sha256": "e5e71a224ba6b74d910cac8d9d1a6f41cafbbb6aa82d7b9e6ec5b64bc6b71f61",
+      "bytes": 1460
+    },
+    {
+      "path": "ui/Image/UICommon/AssistNewbie.Tga",
+      "sha256": "4fde03b8578cb8cd8cd8453d4708cca034bba6daa66bb11cab87ad2c8e8a97eb",
+      "bytes": 147474
+    },
+    {
+      "path": "ui/Image/UICommon/AssistNewbie.UITex",
+      "sha256": "1c544108daf92b58b3c4a5866b6c32b8194b64d2bbd8535dd5107cc58ba4b1df",
+      "bytes": 708
+    },
+    {
+      "path": "ui/Image/UICommon/Baizhan.Tga",
+      "sha256": "e6223b5a71e1dd7fd044f72c8a613e8b9fea41144f5fd5945a7ea51a092af8ef",
+      "bytes": 3522578
+    },
+    {
+      "path": "ui/Image/UICommon/Baizhan.UITex",
+      "sha256": "83037e91f4cc2baef6d0add4887258dad74045b1cb77c2616b11f24037e2594c",
+      "bytes": 1188
+    },
+    {
+      "path": "ui/Image/UICommon/Baizhan4.Tga",
+      "sha256": "4609921521bc0cf6c61df2b6e474117b59d081f057eb083792f45994da55447e",
+      "bytes": 2997330
+    },
+    {
+      "path": "ui/Image/UICommon/Baizhan4.UITex",
+      "sha256": "1f2ba206e68c33d1d7a91d44e51a329ab21b4fae378362e1c8654d8eda273296",
+      "bytes": 788
+    },
+    {
+      "path": "ui/Image/UICommon/Camp.Tga",
+      "sha256": "ea1b95bd48ace09027b7dfdc287033d584dc6ca60bfe420c05b6cf3567ad5f5f",
+      "bytes": 1155090
+    },
+    {
+      "path": "ui/Image/UICommon/Camp.UITex",
+      "sha256": "d1ad3214dcf1c7f1e77acfa0c100655b144c43a25b2e9e1d1398babc2bc9709f",
+      "bytes": 892
+    },
+    {
+      "path": "ui/Image/UICommon/CasterBar.Tga",
+      "sha256": "c2a3d97ae6dbf901eacef5ea0c3d88fcdd8e2166f35732a73844b35746d7d567",
+      "bytes": 818706
+    },
+    {
+      "path": "ui/Image/UICommon/CasterBar.UITex",
+      "sha256": "897ce6095aa3f9563c849c6be3549408438b9bbd1c1846d9d2ba925f558ddf4b",
+      "bytes": 688
+    },
+    {
+      "path": "ui/Image/UICommon/CasterBar3.Tga",
+      "sha256": "62ef5280d9c1e8fb9e19951a8269a590dd372d8fa812f6c07ff5e2ea967b6f12",
+      "bytes": 999762
+    },
+    {
+      "path": "ui/Image/UICommon/CasterBar3.UITex",
+      "sha256": "9ebd80fc294405af83ac4fe65b05f4d4154f951720e43c80b14f8c834b1cb63e",
+      "bytes": 1832
+    },
+    {
+      "path": "ui/Image/UICommon/Casting01.Tga",
+      "sha256": "d572f4252e0a67c11d885e044477afa1c22d661d6d4e57dd81ce59cd9890b5f6",
+      "bytes": 1032274
+    },
+    {
+      "path": "ui/Image/UICommon/Casting01.UITex",
+      "sha256": "f7c85137f7fc1e223bccd1412d9ae89dac9d395e8a868ac17d4a0af937e3701f",
+      "bytes": 1080
+    },
+    {
+      "path": "ui/Image/UICommon/ChangGe.Tga",
+      "sha256": "054b38dd03f043c1cdf4d93228e5a5b85b41ab1139b62118c3659f0aacce9ff9",
+      "bytes": 1007890
+    },
+    {
+      "path": "ui/Image/UICommon/ChangGe.UITex",
+      "sha256": "bb00848434da38b345a979934c0c35af6ee6d49c8a15fa21da2058d832290975",
+      "bytes": 1664
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel.Tga",
+      "sha256": "1eec0f2a8b8fa0307b82cafe4e2de772a3f0cb3c6047cf58b09d9085bc2a22c1",
+      "bytes": 2853484
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel.UITex",
+      "sha256": "5daaa0fdc072837627dcaa78b653f206f22b23d73784f8e93eca48e9e8a5543b",
+      "bytes": 6128
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel2.Tga",
+      "sha256": "4773c6386e9c11fb42b992ff9b3ae4bc8def7b79e82a40e06f432075ce594a95",
+      "bytes": 1237010
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel2.UITex",
+      "sha256": "25b9350dcfefc2f09bd4c35fd3bd1b6fc240b0736549e1001533f8b34a43cf20",
+      "bytes": 4004
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel4.Tga",
+      "sha256": "e73cec505cd73a3fc876f68f33aa7bc1b779c824366e9eb413703eb34c65a0fe",
+      "bytes": 1372844
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel4.UITex",
+      "sha256": "87640ddd63d686ed84706e0d489412a1e671e7128062e4abca34c3c25bfc1127",
+      "bytes": 3180
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel7.Tga",
+      "sha256": "cf90657ace038a2ef3566f3646ecf0272938df935caa469f2885eb80f12eb397",
+      "bytes": 1847058
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel7.UITex",
+      "sha256": "1157e6f53a1149b38c24a057fb237dad1ba9612580f050230babd119fdd3b283",
+      "bytes": 3600
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel8.Tga",
+      "sha256": "4bdb278a347b9b4a81a7db49188aa394d545dc400071aa1372841e9fef380395",
+      "bytes": 1137938
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel8.UITex",
+      "sha256": "54c3c96d82e242d2af31bae6966bd96d3613f833bb126d25c2d07cb9f445fe05",
+      "bytes": 2216
+    },
+    {
+      "path": "ui/Image/UICommon/Doudizhu_Playing_1.Tga",
+      "sha256": "5fd9156a75a7276ff87b35dd3b84e2a31b59a993543a5e6147ef4c538dcc10c1",
+      "bytes": 3729938
+    },
+    {
+      "path": "ui/Image/UICommon/Doudizhu_Playing_1.UITex",
+      "sha256": "4de6ad1397fc9a37040dce2c17eb5cd98675d6cffc9099e12ca6e2bd48680552",
+      "bytes": 2308
+    },
+    {
+      "path": "ui/Image/UICommon/ExteriorBox3.Tga",
+      "sha256": "9433a07ca9c4b20bec4401bbb45bd11721826eaf3379b7c4118fd98648af5d9d",
+      "bytes": 1056786
+    },
+    {
+      "path": "ui/Image/UICommon/ExteriorBox3.UITex",
+      "sha256": "404f485bf4e249d287f88ef77714e17ac7e8d54fb43b6e4a0fc1d66a1c2bac79",
+      "bytes": 2636
+    },
+    {
+      "path": "ui/Image/UICommon/ExteriorBox4.Tga",
+      "sha256": "89dfa28faa3c2c0fcaac45e0e962e5f4253e6dc55bdba728716ec5fd29fd7500",
+      "bytes": 446994
+    },
+    {
+      "path": "ui/Image/UICommon/ExteriorBox4.UITex",
+      "sha256": "924aa831b118e1714246074e0a38b885673a16748aeef1a01262165e177dc75d",
+      "bytes": 244
+    },
+    {
+      "path": "ui/Image/UICommon/FEPanel.Tga",
+      "sha256": "56f324235022df10a88b4c768cd2586eedddf64d04fd9419db4f93700b5abe16",
+      "bytes": 1064978
+    },
+    {
+      "path": "ui/Image/UICommon/FEPanel.UITex",
+      "sha256": "536a0ac6b9e1180a4a6df8442d71068370167e47bee0c2ea192478921ba9bdf6",
+      "bytes": 1352
+    },
+    {
+      "path": "ui/Image/UICommon/FaceLift1.Tga",
+      "sha256": "fba4ee15e30b879459e754520d10a43b9e91db9d74fd4c02e3a78dea3e019d71",
+      "bytes": 933906
+    },
+    {
+      "path": "ui/Image/UICommon/FaceLift1.UITex",
+      "sha256": "903a481ec3018581c6847e4a1493a5b6331decab7d1edbced4ebe2013c1ba71a",
+      "bytes": 1068
+    },
+    {
+      "path": "ui/Image/UICommon/Feedanimials.Tga",
+      "sha256": "32117387e02762594215b8985b8019ebe1da365125af6873501235bde2ef6a42",
+      "bytes": 1163282
+    },
+    {
+      "path": "ui/Image/UICommon/Feedanimials.UITex",
+      "sha256": "e28764dcbc886d94c0861a90d222ffe806435e09864f720e292ba1f092e4d5ca",
+      "bytes": 3684
+    },
+    {
+      "path": "ui/Image/UICommon/GuildMainPanel1.Tga",
+      "sha256": "3b77ea28f31692df79f1f7eef0b229bfd8281ff8fe544b8c312570cee28eb64f",
+      "bytes": 1219218
+    },
+    {
+      "path": "ui/Image/UICommon/GuildMainPanel1.UITex",
+      "sha256": "b00878523be06816a2a791e18c3edb99944a63f6b98abd5efa91bcb56a9bd3a6",
+      "bytes": 1604
+    },
+    {
+      "path": "ui/Image/UICommon/HelpPanel.Tga",
+      "sha256": "8e025697a4d5956d4a38ab436bbdb0b91d6b32c24b22bd34aaf8b6953ab52aea",
+      "bytes": 1434834
+    },
+    {
+      "path": "ui/Image/UICommon/HelpPanel.UITex",
+      "sha256": "db71e48283745e3507f91b2d5312035cf0acc10e314350f9f1fb4efc0873555e",
+      "bytes": 1636
+    },
+    {
+      "path": "ui/Image/UICommon/HorsePanel.Tga",
+      "sha256": "a77043e81f2394254d3bb2f2f18c7a2100e0ffd9544ed82632b67878504b806f",
+      "bytes": 1024018
+    },
+    {
+      "path": "ui/Image/UICommon/HorsePanel.UITex",
+      "sha256": "6cabaa82dc1e0dfccbad8751308ca286c5362c42915ae93be72b06e052a0e0b5",
+      "bytes": 1316
+    },
+    {
+      "path": "ui/Image/UICommon/JiangHu2.Tga",
+      "sha256": "dd2b6ee682f0b9724601fe7bb542888b511d5307333fb89a7ce8b335e01f4baf",
+      "bytes": 1016018
+    },
+    {
+      "path": "ui/Image/UICommon/JiangHu2.UITex",
+      "sha256": "f63553cf97e6213a048fdf6f411f7f993387f3ac62df9d5dd53163d5336e4bb3",
+      "bytes": 564
+    },
+    {
+      "path": "ui/Image/UICommon/NewQiXue1.Tga",
+      "sha256": "bc5225d6ef7c2e21bb9d4615e6f2bfc0604b7ed0423e81eda29992de7c673a1d",
+      "bytes": 860178
+    },
+    {
+      "path": "ui/Image/UICommon/NewQiXue1.UITex",
+      "sha256": "d27df136461dc7050dbaae88c60fc09c5bf2601b2419d5795b4cc2c83ba2be28",
+      "bytes": 552
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills1.Tga",
+      "sha256": "f6408ac934640ad9db9fd3736793623f71ba472b0f784bc182253ed154b21317",
+      "bytes": 1433618
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills1.UITex",
+      "sha256": "2f185403e435050e345c879405ee65ea5313ca9dcf681570bd31b6295799730e",
+      "bytes": 3300
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills4.Tga",
+      "sha256": "78859eeb710ac5350995b271d911a826f38ac12bad27d5b0e2ff983688ca460d",
+      "bytes": 799698
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills4.UITex",
+      "sha256": "1fe77be64641c552200600f1ed3a7d54af36da609c920c9c363fc3de5995559c",
+      "bytes": 788
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills5.Tga",
+      "sha256": "85898dead99f3fa2e7f4919b7089f5b6d6665cc4b83a7ed7e8fa4a382444089c",
+      "bytes": 865042
+    },
+    {
+      "path": "ui/Image/UICommon/NewSkills5.UITex",
+      "sha256": "6334dbba06695fa36188ce448a9dc23f05999e10c24aab535c9682b063bb2b16",
+      "bytes": 1800
+    },
+    {
+      "path": "ui/Image/UICommon/PqUI3.Tga",
+      "sha256": "23118a21cd8769aaf8eb852b9bbce39e1a986f834694529281f5bd83a074733c",
+      "bytes": 2006418
+    },
+    {
+      "path": "ui/Image/UICommon/PqUI3.UITex",
+      "sha256": "2e6aa6e7be2f5508a7cfd11a42ffff260c5406f865175d795cceb4d1104249fe",
+      "bytes": 692
+    },
+    {
+      "path": "ui/Image/UICommon/RaidTotal.Tga",
+      "sha256": "b53a2626edea844ac1f110cb4f4af983c17c25fd9b32d29c2ac44bd70255fa6c",
+      "bytes": 1228818
+    },
+    {
+      "path": "ui/Image/UICommon/RaidTotal.UITex",
+      "sha256": "970ee348140d51c1221b8bc8d6422cffd57777bb73b90ece2762e694764fb6cb",
+      "bytes": 3944
+    },
+    {
+      "path": "ui/Image/UICommon/RankingPanel.Tga",
+      "sha256": "28de556aa6e904bcaba7c819a1ac5bd28b2519a6fb1566340bc6c90e13819d94",
+      "bytes": 1202962
+    },
+    {
+      "path": "ui/Image/UICommon/RankingPanel.UITex",
+      "sha256": "8da006a67676351a337277f0bee01b97a7d6fa7ca35b9c7827402e04c16647b5",
+      "bytes": 888
+    },
+    {
+      "path": "ui/Image/UICommon/ScienceTree.Tga",
+      "sha256": "a168fa74b5428cbc536bae38f65d13d7379e97924cb4885b0ffd6ac5477f73d3",
+      "bytes": 251986
+    },
+    {
+      "path": "ui/Image/UICommon/ScienceTree.UITex",
+      "sha256": "4cf25d48320e0e11e1efffb5fbea95aa5fac364c54e0a15ade2b655a18f6e09f",
+      "bytes": 716
+    },
+    {
+      "path": "ui/Image/UICommon/VH1.Tga",
+      "sha256": "15fd3aec57d5ca339c6ea4b363afe0074fed8992704c4b996722cc494a72e7b4",
+      "bytes": 1081362
+    },
+    {
+      "path": "ui/Image/UICommon/VH1.UITex",
+      "sha256": "24bc63ee1e1a8232db658e94f3ee7a677b607885a5554743a754b5a7c2bc3d65",
+      "bytes": 2224
+    },
+    {
+      "path": "ui/Image/UICommon/yirong17.Tga",
+      "sha256": "a6f8520246cde1d6c3bdadae6b069b9b542f11d5528a57133f96b6a28e07be90",
+      "bytes": 1016018
+    },
+    {
+      "path": "ui/Image/UICommon/yirong17.UITex",
+      "sha256": "fcf0683c65b8522b0558d17a40e7815fc318640058595c0bb182544a196e54c1",
+      "bytes": 2456
+    },
+    {
+      "path": "ui/Image/UITga/CommandUI01.Tga",
+      "sha256": "2bbb6777f20bc643b98d4ec24191c1c577967fc15eb56e109e0817f6cdadff6d",
+      "bytes": 1299474
+    },
+    {
+      "path": "ui/Image/UITga/CommandUI01.UITex",
+      "sha256": "ed9fc94e7f4166391fc4ea2b5ba7d89c8465acf321dc36cc838a146e7cd158cf",
+      "bytes": 3764
+    },
+    {
+      "path": "ui/Image/UITga/DLCUI02.Tga",
+      "sha256": "a6963fdcda08e2e842f1a5b7ccb9a6b79c04cc819382ed4c766c03103a80652f",
+      "bytes": 3594642
+    },
+    {
+      "path": "ui/Image/UITga/DLCUI02.UITex",
+      "sha256": "5a6765837758575daa5395d9d182ea3140ab0eebb87c88657f564b784cdec0e5",
+      "bytes": 2436
+    },
+    {
+      "path": "ui/Image/UITga/RoomPanel.Tga",
+      "sha256": "98d3c2ff0cd438a47c7176334a057d7ac858dc4d69d3cdeabcc751a0c9b28e43",
+      "bytes": 788114
+    },
+    {
+      "path": "ui/Image/UITga/RoomPanel.UITex",
+      "sha256": "c844d8782da14357948f2fc9e56aef179dfdec0da24879d56c9f4fe5099a964f",
+      "bytes": 3096
+    },
+    {
+      "path": "ui/Image/UITga/SeasonJx3/SeasonJx3_1.Tga",
+      "sha256": "8c4b583cb5c56b940a74bed6398652e8395aaa2d3d7ad30eabfeb8a4b8021c95",
+      "bytes": 2823378
+    },
+    {
+      "path": "ui/Image/UITga/SeasonJx3/SeasonJx3_1.UITex",
+      "sha256": "ba948f75d51a4e82152b3882b0b4078f97a195ef40025db74d03063ae862587e",
+      "bytes": 1488
+    },
+    {
+      "path": "ui/Image/UITga/Voice.Tga",
+      "sha256": "c980d4f1a7eb69aac2346435d60b3aa47b7a9bd9c7a1d2666300795a6e9fe829",
+      "bytes": 260114
+    },
+    {
+      "path": "ui/Image/UITga/Voice.UITex",
+      "sha256": "2e9319923d4edeabfecc06234501338f53dd39889c3f8bc7761285ed1baecfed",
+      "bytes": 1832
+    },
+    {
+      "path": "ui/Image/UITga/Voice1.Tga",
+      "sha256": "fdb88a694c85322f8666ff7766b3d98781ce7a760ebbdb3cc1d429a47b215d09",
+      "bytes": 456786
+    },
+    {
+      "path": "ui/Image/UITga/Voice1.UITex",
+      "sha256": "b802fb68651f498378e46b3b06fe718d8d3c726b5b3e8c7401e13b690b8ef3b6",
+      "bytes": 1772
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/BigBagPanel.Tga",
+      "sha256": "199afaaf194341c359b77405b18f2f7ec44231566285cc3cad4e2d0caba11d97",
+      "bytes": 712722
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/BigBagPanel.UITex",
+      "sha256": "2760bfad8df7e363f7d8ab6e165477d143d74d1786b50a7e1457f0464053c651",
+      "bytes": 3420
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button.Tga",
+      "sha256": "0b7aa093d8db23cde3d5b5cb7701b46a6dd1e3c361334ef2a8141ad2f14882de",
+      "bytes": 1180626
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button.UITex",
+      "sha256": "4ab9203fb08aaa212955cfad3e006e76a969a8c32f39d93a2bc0ae598ff73036",
+      "bytes": 5776
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button4.Tga",
+      "sha256": "223c865c6d10be71620f901e723f09ba948ccfe2311fd6a3f452b9944f0de51a",
+      "bytes": 959122
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button4.UITex",
+      "sha256": "e1f1023d0684713bc6f0f78e04c86120614cd8e4e4ebf25dc198ca7c1c43561d",
+      "bytes": 2244
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button7.Tga",
+      "sha256": "b8aae0872a25147591b3deb287508a2dab5acaf24581fd724373a8c03fcacc4b",
+      "bytes": 557074
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button7.UITex",
+      "sha256": "f5cdbfac585f814e8128cf86cf4b45382e796fdd85b107cde120a8619afe0e20",
+      "bytes": 3076
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button9.Tga",
+      "sha256": "c02f190029da512aa01aa21546933f8437dad302faf9cc15e2e4d230c42e1bec",
+      "bytes": 890258
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button9.UITex",
+      "sha256": "bcf95516303af460c7c2a3dc01cdba4462b686a45c86e4dd10d37d3efe8ef745",
+      "bytes": 988
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/CharacterPanel.Tga",
+      "sha256": "7bd77e18049083f9b766d3c4a314a18b8d6e90b476ad474a6cff2a129a1fd465",
+      "bytes": 1048338
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/CharacterPanel.UITex",
+      "sha256": "4ab7fb9c67b83411b4dc973e7dbce5d40dfab10301f6e75c5c1c5840e8e064f2",
+      "bytes": 2424
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/ChatPanel.Tga",
+      "sha256": "a1df07a9c64165277d33d38eec188c38b66d28f8e673b1374b51755f8f00afcb",
+      "bytes": 814482
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/ChatPanel.UITex",
+      "sha256": "4736d88c31725ca24b769ed4305ba0126278c63d1a6762dca3c2352c8d7073ab",
+      "bytes": 3052
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Common.Tga",
+      "sha256": "841732c35643d8390cd322b6264d7452a53f05ddb6e9826cf0725dd4878e2d50",
+      "bytes": 1040402
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Common.UITex",
+      "sha256": "1d614591cde9b846b93e1b196afbc182997bf2a34f3b574d5086d1ce9027bbbe",
+      "bytes": 1320
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/FBZB1.Tga",
+      "sha256": "0ea2703a0cdb99c492f9d42564d5ed0d41ec1db898a8a6f904527fe09bc37156",
+      "bytes": 788498
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/FBZB1.UITex",
+      "sha256": "7773e3ad7bbc2412277d524ba2cc20e197797a77071018773105b66d84618b67",
+      "bytes": 2220
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/MainBarPanel.Tga",
+      "sha256": "52b8a44841eaa30cd0ab6417bc54a5ee157f3ea6345bc1a61e149867b2ecb1ec",
+      "bytes": 277778
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/MainBarPanel.UITex",
+      "sha256": "5c28ecb4232bd1cd8b742059091d5133a25533e0bacdc7322c2654a9ed360d5c",
+      "bytes": 1048
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/NewSkillPanel.Tga",
+      "sha256": "40c39fa52a2425dd5461831263f1ab39a45dea393842c4c410146d550588bf42",
+      "bytes": 609618
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/NewSkillPanel.UITex",
+      "sha256": "ad37958b1b7afa2d6ac5b0d429b312306094c489876c9cfcdaf9659dbc0c9be7",
+      "bytes": 756
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/PanelBg.Tga",
+      "sha256": "bd422ff66e25ac56a506f349315ba775143c4bb3e9ef50cce600da505981fe54",
+      "bytes": 2085906
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+      "sha256": "125b023514f65c6901cfb1a1d193cd3631afab1ba11105e7aca38a857b2a19a8",
+      "bytes": 552
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/PartnerTeam.Tga",
+      "sha256": "c5fea9b067c25d035c5631feae26ffc753e81922b66181e11bcacff6fc6114da",
+      "bytes": 976146
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/PartnerTeam.UITex",
+      "sha256": "ae7a4ed524dfd00202fcbce4148053ec7c4571b7424074f5f643e3bf6835e806",
+      "bytes": 640
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Player.Tga",
+      "sha256": "52a42c587bfbb17c32ef46b1d0ccf94c3b140bfdb74801251848c53be41a5711",
+      "bytes": 429330
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Player.UITex",
+      "sha256": "69c7904c06ac22de7a1ace1533ee3fc794122cb9ade029c51c9901ee8a146b50",
+      "bytes": 504
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/RaidRelated.Tga",
+      "sha256": "25727ab2db6e5c8a411d92a7bac3d196cf669a0f00cc34d6dde272ba7b76ad0b",
+      "bytes": 53266
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/RaidRelated.UITex",
+      "sha256": "4956e58585cbcc972c4f41f6e6a2fe740620b858b287daa9ceabd64a2e266d63",
+      "bytes": 732
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/TargetBg.Tga",
+      "sha256": "c7c2f1371b0f090ce0f8637f65182a672b43271e83c4cbb08e6758fdfe73fcfa",
+      "bytes": 724626
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/TargetBg.UITex",
+      "sha256": "7772cf856c1bbc1d8d023dab7b491426249ae0d4bdf6188b2439ce2f89d54247",
+      "bytes": 544
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/TopMenu.Tga",
+      "sha256": "33ee72515c860f32aa5e5031abb53a88d562780d90322c652155ac27e3d0bbe7",
+      "bytes": 239378
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/TopMenu.UITex",
+      "sha256": "d8e675508313ece33a278c7bcd903b6e2a4da2b883457a3296856ecef3457793",
+      "bytes": 1320
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Voice1.Tga",
+      "sha256": "0424c6143cac4913164013d13fb0132038a846829f938c973f0b1f381c2f9905",
+      "bytes": 611090
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Voice1.UITex",
+      "sha256": "812592df5bad11bc9cefb9058b6530d3d7f67513c43bf69f1589ca8deb900b62",
+      "bytes": 2376
+    },
+    {
+      "path": "ui/Image/button/CommonButton_1.Tga",
+      "sha256": "a71465eed1940fa2abb10fa88f4a14699697892dc1016a10e126ffd1e03626fb",
+      "bytes": 920210
+    },
+    {
+      "path": "ui/Image/button/CommonButton_1.UITex",
+      "sha256": "a5f06442c8fe3717c32f7dedb511a6fb03cbc5e7d6977c2eca722a6c2acf8b7e",
+      "bytes": 3360
+    },
+    {
+      "path": "ui/Image/button/SystemButton_1.Tga",
+      "sha256": "c3d0dc957849245fb119840fcae68f86bb9704b70a624c849e9a80b08a86b3a8",
+      "bytes": 1413138
+    },
+    {
+      "path": "ui/Image/button/SystemButton_1.UITex",
+      "sha256": "4104bd5c3e34d9e07a6a9a9feca98b94a5a6d06a43db6663f85152d02da61a75",
+      "bytes": 4556
+    },
+    {
+      "path": "ui/config/default/ActionBar.ini",
+      "sha256": "2622dd5c3727a49168dd9395f627c50f2999087940498394da021a52956dd11e",
+      "bytes": 2920
+    },
+    {
+      "path": "ui/config/default/BattleCountdown.ini",
+      "sha256": "f48543770b767dcc00a5037b42608bb5597d7b9a5b71e13770b8af1011c6bc23",
+      "bytes": 1739
+    },
+    {
+      "path": "ui/config/default/CharInfoMore.ini",
+      "sha256": "81e610e9e9a40e5c754578c9fdf8e4a3661d79b1dc51e1d4174578c89edc3dee",
+      "bytes": 8643
+    },
+    {
+      "path": "ui/config/default/CharInfoMore.lua",
+      "sha256": "39660c283ba909628d513ec59381f25ec3d58001749c5d46a5bfdd4ee712298f",
+      "bytes": 33574
+    },
+    {
+      "path": "ui/config/default/CharacterPanel.ini",
+      "sha256": "2921356837a13da0dddd5e93bda630cba4e0d147c5f81a302abedaaeb07e00d8",
+      "bytes": 197799
+    },
+    {
+      "path": "ui/config/default/CharacterPanel.lua",
+      "sha256": "57612c52c8b2f2d7eeff4afbb17c5eab6d8e29167eea2b62b41564837cfc88dd",
+      "bytes": 107341
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Base.lua",
+      "sha256": "3a0eb03a689f53d4462c7be5920dbd6b54fef74caa60cce87dcb87937e397344",
+      "bytes": 12827
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Bg.lua",
+      "sha256": "7218662d03753f0a8e41be01460f3ed01e10e0b7b284643f6d6d9020c827cb80",
+      "bytes": 2622
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Center.lua",
+      "sha256": "eb58b06cc66fa2d7067f8b2dcd820ca298c1bd45c73d46b8cc064ff1746b5d24",
+      "bytes": 10177
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Data.lua",
+      "sha256": "2c9c1b3d3e5b958369f1d50be11d3f2d9db7fff58ebbb4cdbcec53a772a74662",
+      "bytes": 16975
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Game.lua",
+      "sha256": "86f501838e713ff284ba13e84b8864f907f5dd99c334d32fb2483e2865f8b28a",
+      "bytes": 17172
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Main.lua",
+      "sha256": "b8232eee2b6fc31adb77b67950825b290f5ee8e2dd061ec7124f5f9afec2ef01",
+      "bytes": 11934
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Normal.ini",
+      "sha256": "3657fefa76cdd266ef876b800897daf8082f72957c365a5e4bbb19aca619ba40",
+      "bytes": 11723
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Normal.lua",
+      "sha256": "3914ca77d8bf32fad535c001a70c80a27fce5319185d1eb491d3d69bfd8e74e1",
+      "bytes": 23234
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Other.lua",
+      "sha256": "2278156807fd8ea91981aed89404c0269515fee6a052a832792ccc5d2a3fae84",
+      "bytes": 16657
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_Recent.lua",
+      "sha256": "5a84f502c75e3cfbecf2fa96eee4e65d715e80e0f4522785737693bcb84f5327",
+      "bytes": 18814
+    },
+    {
+      "path": "ui/config/default/ChatPanel/ChatPanel_SpecialMode.lua",
+      "sha256": "32b2990e3a55a8a8208716243d98e88f26965cbfeb78d41d50007cc4ca1da2ea",
+      "bytes": 12507
+    },
+    {
+      "path": "ui/config/default/EditBox.ini",
+      "sha256": "5c92e8dd35dffab54e136732a28865d26bee6a0472d41f994d54cd8774f80976",
+      "bytes": 8151
+    },
+    {
+      "path": "ui/config/default/EditBox.lua",
+      "sha256": "d650fcaf3f97f1c70f7107a14e5bda6eeb0296f16e96b0ea7cc3067b943a1fa7",
+      "bytes": 58100
+    },
+    {
+      "path": "ui/config/default/GetNumberPanel.ini",
+      "sha256": "53aedbe72e746e0b895873755a943a668f4c493961155dba7a8586521c1296ff",
+      "bytes": 4740
+    },
+    {
+      "path": "ui/config/default/GetNumberPanel.lua",
+      "sha256": "3468a7fcb2d192dcc681c54df4ffa89aff79c2144d9872adfa7a45e7a036c1c9",
+      "bytes": 5718
+    },
+    {
+      "path": "ui/config/default/MainBarPanel.ini",
+      "sha256": "ae8cd306f43cba9259a9a19f6640fce3061a403a20945f45c6eefedaa6b7f25e",
+      "bytes": 18360
+    },
+    {
+      "path": "ui/config/default/NewSkillPanel.ini",
+      "sha256": "5506e99419479b1fa628427540a27671119d3940c213592fd64b78dddb76330d",
+      "bytes": 222652
+    },
+    {
+      "path": "ui/config/default/NewSkillPanel.lua",
+      "sha256": "edb811219cd31f71105566fb457c7476c21e5775ac34e288950927a7825d0278",
+      "bytes": 135097
+    },
+    {
+      "path": "ui/config/default/Player.ini",
+      "sha256": "ba6c40f908235b114bdd4f2b68f98a0ec68620c05e5b63505baa21e560afcdb9",
+      "bytes": 18175
+    },
+    {
+      "path": "ui/config/default/Player.lua",
+      "sha256": "90a9f86f9d644ccba910ff703d64f409c78b32e176f17a56e5acfa37927abeb1",
+      "bytes": 28615
+    },
+    {
+      "path": "ui/config/default/ProgressBar.ini",
+      "sha256": "d44e3c4932c2bfa43536f108a0fa0b11c4c839a2cd608d03bad8bd32bcc26baf",
+      "bytes": 2994
+    },
+    {
+      "path": "ui/config/default/RaidPanel.ini",
+      "sha256": "09984a5566e1b81eb6590ee0d7f2d79785d2bc6bca5e55103582abdb2b8725a8",
+      "bytes": 19998
+    },
+    {
+      "path": "ui/config/default/RaidPanel.lua",
+      "sha256": "89aa853401d85096d12cfe1699634304031f69d2ba2ccba0ab512c461e5ff7f7",
+      "bytes": 93707
+    },
+    {
+      "path": "ui/config/default/RaidPanelItem.ini",
+      "sha256": "924d406952c10f76a3e393c86baadd44b68220b2c0389a67a4a6b4202be4cebe",
+      "bytes": 26817
+    },
+    {
+      "path": "ui/config/default/Target12.ini",
+      "sha256": "595129d72f35d68d11908cd7e191375c7399ac596c2146d91aaef31b4f8af4fe",
+      "bytes": 12548
+    },
+    {
+      "path": "ui/config/default/TeamSwitchBtn.ini",
+      "sha256": "54988af3f300d6dd07fc4fed179ffa874bbd1b46c782ca7719d6ababe1a570c9",
+      "bytes": 3708
+    },
+    {
+      "path": "ui/config/default/TeamSwitchBtn.lua",
+      "sha256": "e2db9f54f80820ee633b095c1280eb4bca44470ceb100b6e5eb256d0199bb477",
+      "bytes": 5776
+    },
+    {
+      "path": "ui/config/default/Teammate.ini",
+      "sha256": "cddd4e943f562a7b1aa7576cb4cf0dca756fc34c62e49f96fa7087c0a7b429af",
+      "bytes": 66233
+    },
+    {
+      "path": "ui/config/default/TipPanel.ini",
+      "sha256": "e4c8242a417c79668490ad3aa6fd834e753f1e2144fb4990af5279f422f5ce8b",
+      "bytes": 6799
+    },
+    {
+      "path": "ui/config/default/actionbar.lua",
+      "sha256": "a2fa30e8aec809ea8c13744d1410f5d4926a4044317ee9bc326244943b158e55",
+      "bytes": 89200
+    },
+    {
+      "path": "ui/config/default/bigbagpanel.ini",
+      "sha256": "e51caac77d1ddcf99533d01e4583607ced7682e8c09a99d7f28f251c57ab7b39",
+      "bytes": 53325
+    },
+    {
+      "path": "ui/config/default/bufflist.ini",
+      "sha256": "d13617960f2d1226b5e06bdb3e74a494d5113f1d5b09694e87f8897ac80f726d",
+      "bytes": 2849
+    },
+    {
+      "path": "ui/config/default/charinfo.ini",
+      "sha256": "66857ae461c7c9f1dd589fc2f3f097dc71106d28ad72b91977e514260daea301",
+      "bytes": 18589
+    },
+    {
+      "path": "ui/config/default/charinfo.lua",
+      "sha256": "d3fd75542d5c474d82c5302baca66330f31e80af019c751f1955f2e881245cdb",
+      "bytes": 11617
+    },
+    {
+      "path": "ui/config/default/debufflist.ini",
+      "sha256": "8a8264df95257e5991455b4084e5356affa884a868ef068ac59913f759b86510",
+      "bytes": 1926
+    },
+    {
+      "path": "ui/config/default/mainbarpanel.lua",
+      "sha256": "9b5799ff3ad6e7e07f2f74bdfbeb90e8e5bb888f3733b14750fc06b21af6b695",
+      "bytes": 23298
+    },
+    {
+      "path": "ui/config/default/progressbar.lua",
+      "sha256": "481dff421b3dae6a948903e55bad2b8dcb9677c436343bcf7764086b47372c70",
+      "bytes": 4668
+    },
+    {
+      "path": "ui/config/default/target.lua",
+      "sha256": "2f6d9cc06ea58e84cb25e02004d86b4dd156f374c41cfc0d5163789a03416c60",
+      "bytes": 45705
+    },
+    {
+      "path": "ui/filepath.txt",
+      "sha256": "81f486ea4ccba574192da3fdee54fdb7bbffb46ec9dbfe23bcdd57a35aa71de0",
+      "bytes": 1803
+    },
+    {
+      "path": "ui/module_info.xml",
+      "sha256": "d256679230d6126f7480103309c4dab2e29ab6cdb6643e24eb462d93fcb39739",
+      "bytes": 188406
+    },
+    {
+      "path": "ui/scheme/case/ForceUI.txt",
+      "sha256": "279394efd979437c9d54c41f635ea4a6fd5cadedb3b9d8036b173b951cbdb059",
+      "bytes": 1407
+    },
+    {
+      "path": "ui/scheme/case/icon.txt",
+      "sha256": "57c14850fff04d71a684cfcb78d54fccc173abe88251bbe00b018d40c5dc44a5",
+      "bytes": 1812231
+    },
+    {
+      "path": "ui/scheme/elem/font.ini",
+      "sha256": "5da09a0a9ff267653a6910404f096b70de5cf52e2f29fe643a422c0a2c0489b2",
+      "bytes": 58772
+    },
+    {
+      "path": "ui/scheme/elem/fontlist.ini",
+      "sha256": "d63e25d0492c98c423be8f6830a5302e98b8f16e6f000f1f72567cf7772c71d6",
+      "bytes": 5096
+    },
+    {
+      "path": "ui/scheme/elem/fontpathlist.ini",
+      "sha256": "e50a5896e3b8ee936c222b0f8592048dfed2e8e5e1517523839abaffef297cb7",
+      "bytes": 128
+    },
+    {
+      "path": "ui/scheme/elem/uiconfig.ini",
+      "sha256": "c6d76f63f246084d704fa4d71fe5cf6a2a68f828cc2f158910668c96284a3e47",
+      "bytes": 469
+    },
+    {
+      "path": "ui/script/common/table_defs.lua",
+      "sha256": "5ce88e486521bd883082085ae77685fe9a9ab5689598f15dfd6121d86aef5627",
+      "bytes": 258550
+    },
+    {
+      "path": "ui/script/force.lua",
+      "sha256": "710614aaaee925bfc84ed958128eae88478a5fbdfc4c6c8b475d3793531e55a2",
+      "bytes": 4273
+    },
+    {
+      "path": "ui/script/hotkeys.lua",
+      "sha256": "baa7935eb04dcb44bcaeb7b45d9d3dd3d4500b119dbeb0910588af1e7782f4a3",
+      "bytes": 63047
+    }
+  ],
+  "note": "Reference hashes and paths only; new computer downloads/extracts original resources locally. New client versions require rechecking mappings."
+}

@@ -1,0 +1,104 @@
+package com.ultimate_kevin.mirror_moon_engine.rpg;
+
+import com.ultimate_kevin.mirror_moon_engine.rpg.model.UiSkinDefinition;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class UiSkinDefinitionTest {
+    private static UiSkinDefinition skin() {
+        var definition = new UiSkinDefinition();
+        definition.clientVersion = "test-fixture";
+        var sprite = new UiSkinDefinition.Sprite();
+        sprite.texture = "mirror_moon_engine:textures/gui/jx3/atlas.png";
+        sprite.textureWidth = 128;
+        sprite.textureHeight = 64;
+        sprite.u = 16;
+        sprite.v = 8;
+        sprite.width = 40;
+        sprite.height = 24;
+        sprite.left = 7;
+        sprite.right = 5;
+        sprite.top = 4;
+        sprite.bottom = 4;
+        definition.sprites.put("panel", sprite);
+        return definition;
+    }
+
+    @Test void keepsOriginalBorderWidthsWhenControlExpands() {
+        var definition = skin();
+        definition.validate();
+        var sprite = definition.sprites.get("panel");
+        assertArrayEquals(new int[]{0, 7, 195, 200}, sprite.horizontal(200));
+        assertArrayEquals(new int[]{0, 4, 96, 100}, sprite.vertical(100));
+    }
+
+    @Test void tinyControlsKeepBordersInsideDestinationAndDoNotInvert() {
+        var sprite = skin().sprites.get("panel");
+        assertArrayEquals(new int[]{0, 3, 3, 6}, sprite.horizontal(6));
+        assertArrayEquals(new int[]{0, 0, 0, 0}, sprite.vertical(0));
+        assertThrows(IllegalArgumentException.class, () -> sprite.horizontal(-1));
+    }
+
+    @Test void rejectsWrongAtlasSizeOutOfBoundsAndOverflow() {
+        var definition = skin();
+        var sprite = definition.sprites.get("panel");
+        sprite.u = 120;
+        assertThrows(IllegalArgumentException.class, definition::validate);
+        sprite.u = Integer.MAX_VALUE;
+        assertThrows(IllegalArgumentException.class, definition::validate);
+        sprite.u = 16;
+        sprite.textureHeight = 8193;
+        assertThrows(IllegalArgumentException.class, definition::validate);
+    }
+
+    @Test void rejectsInvalidPathsEmptyManifestAndBordersWithoutCenter() {
+        var definition = skin();
+        var sprite = definition.sprites.get("panel");
+        sprite.texture = "mirror_moon_engine:textures/../outside.png";
+        assertThrows(IllegalArgumentException.class, definition::validate);
+        sprite.texture = "mirror_moon_engine:textures/gui/jx3/atlas.png";
+        sprite.left = 35;
+        assertThrows(IllegalArgumentException.class, definition::validate);
+        definition.sprites.clear();
+        assertThrows(IllegalArgumentException.class, definition::validate);
+    }
+
+    @Test void namedLayoutsAndFontsCannotEscapeThePack() {
+        var definition=skin();
+        definition.layouts.put("player","mirror_moon_engine:ui/source_layouts/"+"a".repeat(64)+".ini");
+        definition.validate();
+        definition.layouts.put("target","mirror_moon_engine:ui/../outside.ini");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.layouts.remove("target");
+        definition.backpackFont="mirror_moon_engine:../outside";
+        assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+    @Test void originalMeshesAreOptionalAndCanOnlyReferencePreservedMeshFiles() {
+        var definition=skin();definition.validate();
+        definition.meshes.put("selection/arrow","mirror_moon_engine:ui/source_layouts/"+"a".repeat(64)+".mesh");
+        definition.validate();
+        definition.meshes.put("selection/arrow","mirror_moon_engine:ui/../outside.mesh");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+    @Test void keepsPunctuationInOriginalSectionNamesWithoutChangingResourcePaths() {
+        var definition=skin();definition.sprites.put("skills/image_changemiji_0!",definition.sprites.get("panel"));
+        assertDoesNotThrow(definition::validate);
+    }
+    @Test void professionUsesExactOriginalNamesOrExplicitAliasesWithoutFabricatingCustomRoles() {
+        var definition=skin();definition.roleSprites.put("江湖","panel");definition.roleSprites.put("jianghu","panel");
+        definition.validate();
+        assertEquals("panel",definition.roleSprite("江湖","SWORD"));
+        assertEquals("panel",definition.roleSprite("实际职业","JIANGHU"));
+        assertNull(definition.roleSprite("实际职业","SWORD"));
+        assertNull(definition.roleSprite(null,null));
+        definition.sprites.put("role/custom",definition.sprites.get("panel"));
+        assertEquals("role/custom",definition.roleSprite("江湖","CUSTOM"));
+    }
+    @Test void missingProfessionTexturesOrCorruptAliasesAreRejected() {
+        var definition=skin();definition.roleSprites.put("少林","role/missing");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.roleSprites.clear();definition.roleSprites.put("少林\n其他","panel");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.roleSprites=null;assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+}

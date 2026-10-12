@@ -33,6 +33,8 @@ public final class RpgClient {
     public static int aimingSlot=-1;
     public static int focusId=-1;
     public static final Map<Integer,JsonObject> WATCHED=new HashMap<>();
+    public static final List<JsonObject> PARTY=new ArrayList<>();
+    public static long partyReceived;
     private static final Map<Integer,UUID> PROTECTED_MOUNTS=new HashMap<>();
     public static long watchedReceived;
     private RpgClient() {}
@@ -68,6 +70,7 @@ public final class RpgClient {
                 }
             }
             case "watched" -> {WATCHED.clear();watchedReceived=System.nanoTime();for(var v:json.getAsJsonArray("targets")){var s=v.getAsJsonObject();WATCHED.put(s.get("entity").getAsInt(),s);}}
+            case "party" -> {PARTY.clear();partyReceived=System.nanoTime();for(var member:json.getAsJsonArray("members"))PARTY.add(member.getAsJsonObject());}
             case "motion" -> PlayerAnimations.receive(json);
             case "movement_start" -> ClientTravel.start(json);
             case "movement_stop" -> ClientTravel.stop(json);
@@ -125,5 +128,5 @@ public final class RpgClient {
         if(button==0) {var point=hit instanceof BlockHitResult?hit:groundHit();if(point instanceof BlockHitResult&&point.getType()==HitResult.Type.BLOCK)sendCast(aimingSlot,point.getLocation());else notify("请选择可见的地面",false);return true;}
         return false;
     }
-    public static void clear() { LIBRARY.clear();REVISIONS.clear();PUBLISH_ACK.clear();DELETE_ACK.clear();libraryChanges++;WATCHED.clear();PROTECTED_MOUNTS.clear();ClientTravel.clear();LightfootClient.clear();PlayerAnimations.clear();CombatJournal.clear();RpgChat.clear();focusId=-1;state=new JsonObject();ready=editable=false;rulesAcknowledged=0;ruleDocument=new RuleDocument();rules=ruleDocument.combat;rulesRevision=1;aimingSlot=-1;SkillEffects.clear();ClientAssets.clear(); }
+    public static void clear() { LIBRARY.clear();REVISIONS.clear();PUBLISH_ACK.clear();DELETE_ACK.clear();libraryChanges++;WATCHED.clear();PARTY.clear();partyReceived=0;PROTECTED_MOUNTS.clear();ClientTravel.clear();LightfootClient.clear();PlayerAnimations.clear();CombatJournal.clear();RpgChat.clear();focusId=-1;state=new JsonObject();ready=editable=false;rulesAcknowledged=0;ruleDocument=new RuleDocument();rules=ruleDocument.combat;rulesRevision=1;aimingSlot=-1;SkillEffects.clear();ClientAssets.clear(); }
 }

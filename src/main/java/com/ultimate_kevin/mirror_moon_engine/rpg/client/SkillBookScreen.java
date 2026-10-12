@@ -11,6 +11,11 @@ import static com.ultimate_kevin.mirror_moon_engine.rpg.client.WorkshopTheme.*;
 
 /** Routine rows, ranks, learning gates, mutually exclusive talents and both action bars. */
 public final class SkillBookScreen extends WorkshopScreen {
+    public static net.minecraft.client.gui.screens.Screen create(){return create("");}
+    public static net.minecraft.client.gui.screens.Screen create(String id){
+        return Jx3UiSkin.layout("skills")!=null&&Jx3UiSkin.has("skills/image_bg_960x624")
+                &&Jx3UiSkin.has("skills/checkbox_kungfu_checked")?new Jx3SkillScreen(id):new SkillBookScreen(id);
+    }
     private String search="",dragId="",category="全部";private int page,selectedSlot,dragSlot=-1;private boolean talents;
     private SkillDefinition selected;private Button learn,equip,talent,quickCast;private final List<Button> plans=new ArrayList<>();
     private record Row(String name,List<SkillDefinition> skills){}

@@ -1,0 +1,93 @@
+剑网三原UI资源导入（第08阶段记录，完整迁移进行中）
+
+当前状态
+已经从1.5.0.9976稳定快照提取原资源，直接使用原图片、字体、布局和图集。
+第13版资源包有112张原图、2483个切片、184份原配置/脚本/图集/特效依赖。
+图片格式转换保留RGBA颜色和透明度，原配置/脚本/字体按字节保留，没有AI重绘。
+背包、角色、技能、团队、职业图标、右键装备和基础原聊天在安装版实际运行。
+这是阶段实现；完整原界面、操作、多人和原游戏对照仍有未完成项。
+
+本项目仍使用 Minecraft 1.20.1、Forge 47.4.10、Java 17。
+运行源码：设置 JAVA_HOME 后使用 gradlew.bat runClient。
+构建检查：gradlew.bat test build。
+
+导入输入
+1. 实际提取出来的原资源目录；原文件不修改。
+2. mapping.json，clientVersion填写实际版本，sprites记录原图文件和矩形。
+3. 每个rect的顺序是 [u, v, width, height]。
+4. border的顺序是 [left, top, right, bottom]；读取原边框定义后填写。
+   没有边框的图标填写 [0,0,0,0]。边框用于九宫格缩放，保留原图角落。
+5. layouts列出相关原INI、UITex二进制、Lua、PSS、Mesh或jsondef文件；它们作为迁移依据保存，
+   资源包不会执行Lua。UITex的二进制帧表必须先正确解析，不能当PNG读取。
+
+命令
+开发者先在独立Python工具环境安装 scripts/requirements-jx3-import.txt 中的依赖。
+其中texture2ddecoder固定1.0.6，用于Hx/CRN原纹理；普通游戏玩家无需安装。
+python scripts/import_jx3_ui.py --source <提取目录> --mapping <映射JSON> --output <新资源包.zip>
+python scripts/audit_jx3_client.py --client <客户端目录> --output <检查报告.json>
+python -m unittest discover -s scripts -p "test_*.py" -v
+python scripts/analyze_jx3_pss.py <原PSS文件> --output <元数据JSON>
+PSS工具只读取已核实的分段表和资源路径，不执行、不模拟原动画或材质。
+
+mapping.json的结构
+{
+  "clientVersion": "填写实际客户端版本",
+  "sprites": {
+    "panel": {
+      "source": "填写原图相对路径.png",
+      "rect": [0, 0, 100, 100],
+      "border": [8, 8, 8, 8]
+    }
+  },
+  "layouts": []
+}
+上面的尺寸和路径只展示结构，不能当作实际剑网三数据使用。
+
+已接入的切片名称
+panel                       共享窗口／HUD面板
+background                  全屏背景
+button                      按钮
+button_primary              主要按钮；不存在时使用button
+button_normal / _hover / _pressed / _disabled       按钮状态
+button_primary_normal / _hover / _pressed / _disabled
+search / search_normal / search_focused  搜索框
+slot                        背包格子
+skill/<完整模组技能ID>       对应技能的原图标
+role/<职业图标小写标识>      团队血条左上方职业图标
+currency/gold / currency/silver / currency/copper  背包货币图标
+effect/<负面状态类型小写>    状态图标，例如effect/stun
+world/target_brackets       选中实际世界目标时的原双括号图片
+world/direction_30 / _60 / _90 原方向纹理，当前仅已提取，范围适配未完成
+
+安装生成的原资源包
+将zip放入该Minecraft实例的resourcepacks文件夹，在游戏的资源包设置中
+启用。按F3+T重新加载资源。加载成功时日志记录原资源版本及切片数量。
+资源包读取位置：assets/mirror_moon_engine/ui/jx3_skin.json。
+来源记录：assets/mirror_moon_engine/ui/jx3_provenance.json。
+缺失或无效的资源包保留现有界面，并写入日志；这不能算原UI迁移通过。
+
+当前复现映射
+examples/acceptance/jx3-ui-9976-dev13.json记录该阶段全部原文件路径与图块。
+配合实际提取的同版本原资源目录，用上面的导入命令生成新的输出文件名。
+资源包内的jx3_provenance.json记录每个原文件的校验与原配置保存位置。
+
+运行证据与下一阶段
+165项单元测试、19项原资源/特效文件检查通过。第10/11轮基础原聊天运行通过；
+第11轮完整退出再启动，聊天频道、位置与缩放仍保留。
+第08阶段原括号实际渲染与剩余范围另见JX3_SOURCE_DEPENDENCIES.md和安装包验收记录。
+最新88项服务器测试记录来自第05阶段，不能当作本阶段新跑的服务器测试。
+下一步继续原目标标记、连线、范围，完整背包操作、快捷栏分页、额外装备槽、
+团队管理、原聊天菜单/表情/语音及其他主要窗口；补整体原画布、排版和特效。
+两个真实客户端、Windows中文输入法和原剑网三游戏内截图对照尚未通过。
+原文件依赖、复用和改写范围见doc/JX3_SOURCE_DEPENDENCIES.md。
+
+第09阶段：原模型研究（技能范围功能仍待实现）
+第14版开发资源包112张图、2483切片、220份原文件和原字体。
+meshSources是可选对照表，名称指向layouts中已按原字节保存的Mesh文件。
+客户端核对内容哈希，再读取原顶点、UV及三角面；不直接执行原PSS。
+例如meshSources的selection/arrow指向实际J_角色箭头02.Mesh路径。
+映射见examples/acceptance/jx3-ui-9976-dev14.json，不要用猜测路径替换原路径。
+169项Java、20项资源检查通过；安装版第16轮加载17个原模型，
+原箭头配30/60/90纹理的基础GPU绘制已查看三张截图。
+研究绘制只在单独测试驱动中启用，固定1/80比例不等于技能命中范围。
+原材质/动画/变换、配套贴图、真实技能范围绑定和原客户端对照待做。

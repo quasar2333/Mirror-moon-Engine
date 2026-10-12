@@ -260,6 +260,9 @@ public abstract class MinecraftClientMixin {
     @Inject(method = "shouldEntityAppearGlowing", at = @At("HEAD"), cancellable = true)
     private void outlineTarget(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         Minecraft client = (Minecraft) (Object) this;
+        // The original selection bitmap replaces our former forced white outline.
+        // Vanilla glow effects still use Minecraft's normal result below.
+        if (com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetMarkers.ready()) return;
         if (Mod.canInteract(client) && WorldMouseInput.isSelectable(client, entity)
                 && (entity == Mod.lockOnTarget || (Mod.hoveredTarget != null
                 && entity == Mod.hoveredTarget.getEntity()))) {

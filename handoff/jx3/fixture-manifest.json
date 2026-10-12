@@ -1,0 +1,30 @@
+{
+  "containsOriginalFileBytes": false,
+  "fixtures": [
+    {
+      "destination": "examples/acceptance/jx3-original-cone60.mesh",
+      "source": "data/source/other/HD特效/其他/Mesh/S_扇形面60度_HD.Mesh",
+      "sha256": "9958066a1a942e29b3ebe18b2dc65b8beb97c2ca3874628a939059bba6aafdb1"
+    },
+    {
+      "destination": "examples/acceptance/jx3-original-cone90.mesh",
+      "source": "data/source/other/hd特效/其他/mesh/s_扇形面90度_hd.mesh",
+      "sha256": "41ccb6b027214760fa010f5d018ab28cece933f4f6b71fbe6d345835c46df773"
+    },
+    {
+      "destination": "examples/acceptance/jx3-original-direction-arrow.mesh",
+      "source": "data/source/other/hd特效/其他/Mesh/J_角色箭头02.Mesh",
+      "sha256": "6a400cc2f48b2c3aed2cad295362ce77362a6be5b6fa1421c9a2f61c44261f86"
+    },
+    {
+      "destination": "examples/acceptance/jx3-original-target-brackets.dds",
+      "source": "data/source/other/特效/贴图/qt_其他/x_选中角色位置提示3_1.dds",
+      "sha256": "d69b0d5aa957c0c1d3a17afe0012bb9441d2b6d496a328c3bddc6616ff5113ee"
+    },
+    {
+      "destination": "examples/acceptance/jx3-original-target-brackets.pss",
+      "source": "data/source/other/hd特效/其他/pss/x_选中角色ui_mb.pss",
+      "sha256": "195d1c788ce2b6bc429c56684270758846f0ec04598951a729df403b9a33d772"
+    }
+  ]
+}

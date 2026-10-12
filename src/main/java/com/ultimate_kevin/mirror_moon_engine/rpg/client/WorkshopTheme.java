@@ -16,6 +16,7 @@ public final class WorkshopTheme {
     public static final ResourceLocation BACKDROP=new ResourceLocation("mirror_moon_engine","textures/gui/workshop.png");
     private WorkshopTheme(){}
     public static void background(GuiGraphics g,int w,int h){
+        if(Jx3UiSkin.draw(g,"background",0,0,w,h))return;
         int sw=(int)Math.min(1672,941*w/(double)Math.max(1,h)),sh=(int)Math.min(941,1672*h/(double)Math.max(1,w));
         g.blit(BACKDROP,0,0,w,h,(1672-sw)/2f,(941-sh)/2f,sw,sh,1672,941);
         g.fillGradient(0,0,w,h,0x38121D22,0x080C191D);
@@ -23,6 +24,7 @@ public final class WorkshopTheme {
         frame(g,6,6,w-12,h-12,0x506E674B);
     }
     public static void panel(GuiGraphics g,int x,int y,int w,int h){
+        if(Jx3UiSkin.draw(g,"panel",x,y,w,h))return;
         g.fill(x-2,y+3,x+w+2,y+h+4,0x44000000);
         g.fillGradient(x+2,y,x+w-2,y+h,0xF0243438,0xF00C181F);
         g.fillGradient(x,y+3,x+w,y+h-3,0xF0203034,0xF00C181F);
@@ -50,12 +52,18 @@ public final class WorkshopTheme {
     private static int shade(int c,float n){return c&0xFF000000|((int)((c>>16&255)*n)<<16)|((int)((c>>8&255)*n)<<8)|(int)((c&255)*n);}
     public static EditBox edit(Font font,int x,int y,int w,int h,String label){
         var box=new EditBox(font,x+6,y+5,w-12,h-10,Component.literal(label)){
-            @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt){int ox=getX()-6,oy=getY()-5;g.fillGradient(ox,oy,ox+width+12,oy+height+10,0xFF09151C,0xFF15242B);frame(g,ox,oy,width+12,height+10,isFocused()?JADE:LINE);if(isFocused())glowFrame(g,ox,oy,width+12,height+10,JADE);g.fill(ox+1,oy+1,ox+width+11,oy+2,SHADOW);super.renderWidget(g,mx,my,dt);}
+            @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt){int ox=getX()-6,oy=getY()-5;if(!Jx3UiSkin.drawState(g,"search",isFocused()?"focused":"normal",ox,oy,width+12,height+10)){g.fillGradient(ox,oy,ox+width+12,oy+height+10,0xFF09151C,0xFF15242B);frame(g,ox,oy,width+12,height+10,isFocused()?JADE:LINE);if(isFocused())glowFrame(g,ox,oy,width+12,height+10,JADE);g.fill(ox+1,oy+1,ox+width+11,oy+2,SHADOW);}super.renderWidget(g,mx,my,dt);}
         };box.setBordered(false);box.setTextColor(TEXT);box.setTextColorUneditable(MUTED);return box;
     }
     public static Button button(int x,int y,int w,int h,String label,boolean primary,Runnable click){return new Button(x,y,w,h,Component.literal(label),b->click.run(),java.util.function.Supplier::get){
-        private float warmth;
+        private float warmth;private boolean pressed;
+        @Override public boolean mouseClicked(double mx,double my,int key){boolean handled=super.mouseClicked(mx,my,key);pressed=handled;return handled;}
+        @Override public boolean mouseReleased(double mx,double my,int key){pressed=false;return super.mouseReleased(mx,my,key);}
         @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt){boolean hover=isHoveredOrFocused();warmth+=( (hover?1:0)-warmth)*.18f;
+            String state=!active?"disabled":pressed?"pressed":hover?"hover":"normal";
+            boolean original=Jx3UiSkin.drawState(g,primary?"button_primary":"button",state,getX(),getY(),width,height);
+            if(!original&&primary)original=Jx3UiSkin.drawState(g,"button",state,getX(),getY(),width,height);
+            if(!original){
             int top=primary?0xFF29634E:0xFF2B3C3C,bottom=primary?0xFF123629:0xFF17272B;if(!active){top=0xFF202A2C;bottom=0xFF172023;}
             g.fill(getX()+1,getY()+height,getX()+width,getY()+height+1,0x65000000);
             g.fillGradient(getX()+1,getY()+1,getX()+width-1,getY()+height-1,top,bottom);
@@ -64,6 +72,7 @@ public final class WorkshopTheme {
             frame(g,getX(),getY(),width,height,active?(primary?BRONZE:hover?JADE:LINE):0xFF374746);
             g.fill(getX()+3,getY()+2,getX()+width-3,getY()+3,primary?0x709BCD96:0x305E8275);
             if(primary&&active){if(hover)glowFrame(g,getX(),getY(),width,height,JADE);g.fillGradient(getX()+4,getY()+3,getX()+width-4,getY()+height/2,0x244FC695,0x004FC695);}
+            }
             var font=UiFonts.get();String text=font.plainSubstrByWidth(getMessage().getString(),width-10);g.drawString(font,text,getX()+(width-font.width(text))/2,getY()+(height-UiFonts.height())/2,active?TEXT:MUTED,false);
         }
     };}

@@ -43,6 +43,7 @@ public final class RpgServer {
     private boolean ticking;
     private long visualSequence;
     public final NpcAbilities npcs=new NpcAbilities(this);
+    public final InventoryConsumables consumables=new InventoryConsumables(this);
 
     private RpgServer(MinecraftServer server) {
         this.server=server;
@@ -58,7 +59,7 @@ public final class RpgServer {
     public static RpgServer get(MinecraftServer server) { return SERVERS.computeIfAbsent(server,RpgServer::new); }
     public static void close(MinecraftServer server) {
         var runtime=SERVERS.get(server);
-        if(runtime!=null){for(var action:runtime.actions)runtime.stopTravel(action,false);runtime.actions.clear();}
+        if(runtime!=null){for(var action:runtime.actions)runtime.stopTravel(action,false);runtime.actions.clear();runtime.consumables.clear();}
         SERVERS.remove(server);
     }
     public static boolean traveling(ServerPlayer player) {
@@ -225,11 +226,13 @@ public final class RpgServer {
         }catch(Exception ex){result(player,false,"规则发布失败："+ex.getMessage());}
     }
     public void logout(ServerPlayer player) {
+        consumables.cancel(player);
         var f=fighters.remove(player.getUUID());if(f!=null){character(player).clock=f.clock.snapshot();progress.setDirty();f.buffs.clear();updateModifiers(f);}
         removeActions(player);assets.logout(player.getUUID());
         watching.remove(player.getUUID());
     }
     public void transition(ServerPlayer player) {
+        consumables.cancel(player);
         // A control anchor belongs to its original world/entity. Keep progression and cooldowns, not temporary effects.
         var f=fighter(player);f.buffs.clear();
         endLightfoot(f);f.lightfoot.stage=0;
@@ -238,6 +241,7 @@ public final class RpgServer {
     }
     public void setStats(ServerPlayer player,CombatStats stats) {stats.validate();character(player).stats=stats;fighter(player).stats=stats;progress.setDirty();sendState(player);}
     public void trainingReset(ServerPlayer player) {
+        consumables.cancel(player);
         var f=fighter(player);removeActions(player);f.buffs.clear();f.combat.clear();character(player).combatUntil=0;
         endLightfoot(f);f.lightfoot.stage=0;f.lightfoot.forward=false;
         for(var s:library.all())f.clock.reset(s.id);
@@ -251,6 +255,7 @@ public final class RpgServer {
     }
     private boolean castSkill(ServerPlayer player,SkillDefinition s,RpgNetwork.Cast request) {
         if(!player.isAlive()||player.isSpectator())return false;
+        if(consumables.busy(player)){result(player,false,"正在使用物品，请先完成或取消");return false;}
         var f=fighter(player);long tick=now();
         if(s==null) { result(player,false,"这个技能栏尚未装备招式");return false; }
         if(inCombat(player)&&rules.lightfoot.containsSkill(s.id)){result(player,false,"战斗中不能施展大轻功");return false;}
@@ -339,9 +344,10 @@ public final class RpgServer {
         return switch(type) { case HEAL,HOT,SPEED,SHIELD,INVULNERABLE,CONTROL_IMMUNITY,RESISTANCE,RESOURCE,RESET_COOLDOWN,BUFF,REMOVE_BUFF -> true;default -> false; };
     }
     public void cancel(LivingEntity player,String reason) {
+        boolean itemUse=player instanceof ServerPlayer p&&consumables.cancel(p);
         if(player instanceof ServerPlayer)endLightfoot(fighter(player));
         boolean found=actions.stream().anyMatch(a->a.caster==player&&(a.blocksCast(now())||a.travel!=null));
-        if(!found)return;
+        if(!found&&!itemUse)return;
         for(var a:actions)if(a.caster==player&&(a.blocksCast(now())||a.travel!=null)){stopTravel(a,false);a.finished=true;}
         if(!ticking)actions.removeIf(a->a.finished);
         stopMotion(player);if(player instanceof ServerPlayer p)RpgNetwork.send(p,"cancel",Map.of("reason",reason));result(player,false,reason);
@@ -732,6 +738,7 @@ public final class RpgServer {
     public long combatRemaining(LivingEntity entity){return fighter(entity).combat.remaining(now());}
     /** Called after mitigation, armor and absorption. Attempts and fully blocked hits do not count. */
     public void damageTaken(LivingEntity victim,DamageSource source){
+        if(victim instanceof ServerPlayer p&&consumables.cancel(p))result(p,false,"受伤打断物品使用");
         enterCombat(victim);
         if(source.getEntity() instanceof LivingEntity attacker&&attacker!=victim&&attacker.isAlive()&&attacker.level()==victim.level())enterCombat(attacker);
     }
@@ -810,6 +817,7 @@ public final class RpgServer {
     }
     public void tick() {
         assets.tick();mounts.tick(now());
+        consumables.tick(now());
         long tick=now();npcs.tick(tick);ticking=true;
         try {
             for(var a:actions)if(!a.finished)advance(a,tick);
@@ -876,7 +884,8 @@ public final class RpgServer {
     }
     public void result(LivingEntity player,boolean success,String message) { if(player instanceof ServerPlayer p)RpgNetwork.send(p,"result",Map.of("success",success,"message",message)); }
     private void stopMotion(LivingEntity entity){broadcast((ServerLevel)entity.level(),entity.position(),"motion_stop",Map.of("caster",entity.getId()));}
-    public boolean casting(LivingEntity entity){return actions.stream().anyMatch(a->a.caster==entity&&a.blocksCast(now()));}
+    public boolean casting(LivingEntity entity){return entity instanceof ServerPlayer p&&consumables.busy(p)||actions.stream().anyMatch(a->a.caster==entity&&a.blocksCast(now()));}
+    public boolean inventoryUseAllowed(ServerPlayer player){return !fighter(player).controlled();}
     private boolean isTraveling(LivingEntity entity){return actions.stream().anyMatch(a->a.caster==entity&&!a.finished&&a.travel!=null);}
     public void clearNpc(Mob mob){removeActions(mob);stopMotion(mob);}
     public void initializeNpc(Mob mob){var f=fighter(mob);rules.resources.forEach((key,r)->f.resources.putIfAbsent(key,r.maximum()));}
@@ -910,14 +919,45 @@ public final class RpgServer {
             var target=living instanceof Mob mob?mob.getTarget():actions.stream().filter(a->a.caster==living&&!a.finished).map(a->a.target).filter(Objects::nonNull).findFirst().orElse(null);state.put("target",target==null?-1:target.getId());state.put("ally",living!=viewer&&viewer.isAlliedTo(living));state.put("health",living.getHealth());state.put("maxHealth",living.getMaxHealth());
             states.add(state);
         }RpgNetwork.send(viewer,"watched",Map.of("targets",states));
+        RpgNetwork.send(viewer,"party",partySnapshot(viewer));
+    }
+
+    /** A scoreboard team is the existing authoritative party, including distant/offline members. */
+    public Map<String,Object> partySnapshot(ServerPlayer viewer) {
+        var team=viewer.getTeam();
+        if(team==null)return Map.of("team","","members",List.of());
+        var online=new HashMap<String,ServerPlayer>();
+        for(var level:server.getAllLevels())for(var player:level.players())online.put(player.getScoreboardName(),player);
+        var members=new ArrayList<Map<String,Object>>();
+        for(String name:team.getPlayers().stream().sorted(String.CASE_INSENSITIVE_ORDER).toList()) {
+            var player=online.get(name);
+            // Scoreboard teams may also contain mob UUIDs. They are not player party members.
+            if(player==null&&!name.matches("[A-Za-z0-9_]{1,16}"))continue;
+            var member=new LinkedHashMap<String,Object>();
+            member.put("account",name);member.put("name",player==null?name:player.getDisplayName().getString());
+            member.put("online",player!=null);member.put("uuid",player==null?"":player.getUUID().toString());
+            member.put("entity",player==null?-1:player.getId());
+            if(player!=null) {
+                var f=fighter(player);var c=character(player);
+                member.put("dimension",player.level().dimension().location().toString());
+                member.put("sameDimension",player.level()==viewer.level());member.put("alive",player.isAlive());
+                member.put("health",player.getHealth());member.put("maxHealth",player.getMaxHealth());
+                member.put("role",c.role);member.put("roleIcon",c.roleIcon);member.put("level",f.stats.level);
+                member.put("resources",new LinkedHashMap<>(f.resources));member.put("buffs",buffSnapshot(f));
+                if(player.level()==viewer.level())member.put("distance",viewer.distanceTo(player));
+            }
+            members.add(member);
+        }
+        return Map.of("team",team.getName(),"members",members);
     }
     private List<Map<String,Object>> buffSnapshot(Combatant f){
         long tick=now();var buffs=new ArrayList<Map<String,Object>>();
         if(f.entity.isPassenger())buffs.add(Map.of("key",RIDING_BUFF,"name","骑乘状态","type",EffectType.MOUNT,"remaining",0,"stacks",1,"value",0,"persistent",true));
         if(f.combat.active(tick))buffs.add(Map.of("key",CombatState.KEY,"name","战斗状态","type",EffectType.BUFF,"remaining",f.combat.remaining(tick),"stacks",1,"value",0));
-        f.buffs.values().stream().filter(b->b.expires>tick&&!RIDING_BUFF.equals(b.key)&&!CombatState.KEY.equals(b.key)).forEach(b->buffs.add(Map.of("key",b.key,"name",b.name,"type",b.effect.type,"remaining",Math.max(0,b.expires-tick),"stacks",b.stacks,"value",b.value)));return buffs;
+        f.buffs.values().stream().filter(b->b.expires>tick&&!RIDING_BUFF.equals(b.key)&&!CombatState.KEY.equals(b.key)).forEach(b->buffs.add(Map.of("key",b.key,"name",b.name,"type",b.effect.type,"remaining",Math.max(0,b.expires-tick),"stacks",b.stacks,"value",b.value)));
+        buffs.addAll(NativeEffectSnapshot.read(f.entity));return buffs;
     }
-    private Map<String,Object> castSnapshot(LivingEntity entity){long tick=now();var a=actions.stream().filter(v->v.caster==entity&&!v.finished&&v.blocksCast(tick)).findFirst().orElse(null);return a==null?Map.of():Map.of("name",a.skill.name,"id",a.skill.id,"channel",a.skill.castMode==CastMode.CHANNEL,"total",a.skill.castMode==CastMode.CAST?a.skill.castTicks:a.skill.durationTicks,"elapsed",tick-a.start);}
+    private Map<String,Object> castSnapshot(LivingEntity entity){long tick=now();var a=actions.stream().filter(v->v.caster==entity&&!v.finished&&v.blocksCast(tick)).findFirst().orElse(null);return a==null?entity instanceof ServerPlayer p?consumables.snapshot(p):Map.of():Map.of("name",a.skill.name,"id",a.skill.id,"channel",a.skill.castMode==CastMode.CHANNEL,"total",a.skill.castMode==CastMode.CAST?a.skill.castTicks:a.skill.durationTicks,"elapsed",tick-a.start);}
     private static String compactReason(String reason){return reason.length()>96?reason.substring(0,93)+"…":reason;}
     private void sendState(ServerPlayer player) {
         var f=fighter(player);long tick=now();var c=character(player);List<Map<String,Object>> slots=new ArrayList<>();
@@ -937,7 +977,7 @@ public final class RpgServer {
             int rank=SkillLearning.rank(c,skill);var context=requirementContext(player,0);
             learning.put(skill.id,Map.of("rank",rank,"mastery",c.mastery.getOrDefault(skill.id,0),"active",SkillLearning.active(c,skill),"learnFailure",compactReason(SkillLearning.learnFailure(c,skill,context)),"castFailure",compactReason(SkillLearning.castFailure(c,skill))));
         }state.put("learning",learning);
-        state.put("cast",active==null?Map.of():Map.of("name",active.skill.name,"id",active.skill.id,"channel",active.skill.castMode==CastMode.CHANNEL,"total",active.skill.castMode==CastMode.CAST?active.skill.castTicks:active.skill.durationTicks,"elapsed",tick-active.start));
+        state.put("cast",castSnapshot(player));
         RpgNetwork.send(player,"state",state);
     }
     private static final class Action {

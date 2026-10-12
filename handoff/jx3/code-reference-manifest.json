@@ -1,0 +1,1673 @@
+{
+  "files": [
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/ClientInit.java",
+      "sha256": "65f9d341ed9e0a51a859a1b0d55a23215663a0c3712244ead7d8e45443a5b821"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/MirrorMoonEngine.java",
+      "sha256": "96815222a3737ce198b3875cc1be7e35a3027e9f28b9d403240bfb16b4266ce6"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/api/Ortho.java",
+      "sha256": "f24ec4e72b9b649f9e161e53c0253f1b27019393e04888534012788e0169bd84"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/api/SkillVehicleSync.java",
+      "sha256": "a30fa274c254645a037628aa5f83c7aad5da8857e1494f5e0747e5f3e03aea00"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/CharacterFacing.java",
+      "sha256": "486a4f44185c139bc280c65afe4dd4457fbd741291097ec1c228312cff7989ac"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/ControlMode.java",
+      "sha256": "1041088d34d28e40f2c4ec62a3f2335e178c954006435c9c0ffa60803a9ced65"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/CursorTargeting.java",
+      "sha256": "616551181df23cceec1ddeaac1cef56f014fc23a18e576d2fd735ce6e11cd8c7"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/MouseGestures.java",
+      "sha256": "da4042bf15985521cd9c5d763f5bc69f9e8220ebfc2a7fefdccf26d3e2a45422"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/MovementReference.java",
+      "sha256": "d59a9a0647aefd2c4c9efa6a76ca94c98d33ede5b1d13f312159093eeedde3b5"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/PrimaryActionState.java",
+      "sha256": "ca6f36345ceeff4f88db4415fb4231ccc93c99f9876f6b1a770ffd1c16549e9f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/TargetContextOverlay.java",
+      "sha256": "11424293bb78cc9785b6db6b1315cd4f929e899c1e5989d6726ff0eb55687107"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/TargetContextScreen.java",
+      "sha256": "34a194f985b9cc5734c2064fb3c9103c9ec3b64f7fbeb664b7dd9e87b43514b3"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/TargetInteractions.java",
+      "sha256": "9f7192565c2126ae7f8c71c3d406577b09355cdc65d056eafd4c6e494156bc0a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/TargetingMath.java",
+      "sha256": "2199d2f3fed9ac3441640c3880945d699f5529f8513d3ee4e394e9cc8b39e220"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/client/WorldMouseInput.java",
+      "sha256": "7ca625cf8d04961a2a3ee0c74e7883eb802cec777a681c7bfd1f53fa6304a058"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/config/Config.java",
+      "sha256": "4d5454f1e7cc0e957a23515f0870c8e270fb1ea6b72f30e6e745188c84037ce5"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/config/Gui.java",
+      "sha256": "d0335c449d772d2eab51880fa5a82a14ee58e20e787dbdf563b1847b8e00c1df"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/CameraMixin.java",
+      "sha256": "f05d5577ccd5bebad19e7ee7abe0cd236cb69cc73f25a6903a7dcc1bbe6bbc42"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ChatComponentAccessor.java",
+      "sha256": "fdce380f50a9e44ab6a0484248750738a155543962d568f4ec249ec068fa9413"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ChatScreenAccessor.java",
+      "sha256": "44d46a39a3cd4df2b2ede813d438b438ea7cf0c57e8cf26987bb61dde8e53ef4"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ClientPlayerEntityMixin.java",
+      "sha256": "af296788455f34629394c72be0d71b3e936abdbb5b3448a3e5c5bde4824a7e3b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ContainerInputAccessor.java",
+      "sha256": "df70e6a913847b237b0d25d612e52f9c823f6223203c97a5fff2ab03b3d61f6f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/FontAccessor.java",
+      "sha256": "e58875328ddcc9f52e6a2995c973bcb149c1a2833cd3b3896097b53870bc9fb0"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/GameRendererAccessor.java",
+      "sha256": "227491e22f4d9915ba099aa35b462ba8288590c80938112b54ac8d50ae181796"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/GameRendererMixin.java",
+      "sha256": "c10d7ee3cc2ed1e3d2092ebaf85d621ea184aa92e248ea6ff1d61a5da018477c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/HumanoidModelMixin.java",
+      "sha256": "d7d37d7c86c2b3e921356c5147ea168d9ce2e919597c631573dff7e09531ed90"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/InGameHudMixin.java",
+      "sha256": "b3287c9606b092d7f4b834788bcd5ca18444953b09dbbb96bba5617a328dda09"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/InventorySlotAccessor.java",
+      "sha256": "d233eb0c6f4d753c5fefe5e3d2e162e5b146f570b28f69ffe3ba27489767459c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/KeyBindingAccessor.java",
+      "sha256": "c80bbb278254ec5b828591511a3dc6c71733ca0d483f01334f30b5fb6e638b47"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/KeyboardInputMixin.java",
+      "sha256": "9649c5d993579d34ab06873e951ee1a6a2d443f8684c0983a94aa42ab622352a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/KeyboardMixin.java",
+      "sha256": "12a2a7cce27f680ae643a03590c0891b3957c94679b7cf16ef27f15fec72be6c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/MinecraftClientMixin.java",
+      "sha256": "6c996e5d67f01c0be9cdc183ed0d41262fac6c3d094d77b93d85cdac38c14aee"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/MouseInputAccessor.java",
+      "sha256": "4eaad599cf08b7dc9b8a9ece382af85879570b23a84675cef56384250f2315b7"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/MouseMixin.java",
+      "sha256": "9f28712dab2794eba99ccc8e1a0c32afc4f79c6bd7b204ef9c8f07e15b1f4a49"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/NpcHumanoidModelMixin.java",
+      "sha256": "0420d9abd2635c450f673ef888b89935cf341eb5207260b67de926712d58a9a7"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/PlayerModelMixin.java",
+      "sha256": "038570159579ed5a5b0a514e6642b95429b31566b600a39dc0659be010d79224"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ServerMovementMixin.java",
+      "sha256": "c512a70c200c58d64010d92342c5086e63408dab81213445ad3eae58f9a22bf5"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/SkeletonModelMixin.java",
+      "sha256": "56c770104603806e3c99b2d29906e4d55f7e209996850c2f89f87e2982f15554"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/TrainingMonsterMixin.java",
+      "sha256": "34f21c464ef72b71c0b5081aace5301dd836cf5418e9ad7a58f6d947c77370c9"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/mod/Mod.java",
+      "sha256": "967183ae8ae38ab28aa37c302a72b962f5f551a1ed088a3ba1be9d10163722f8"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/AnimationDocument.java",
+      "sha256": "12efc6d7287a905c114951be87e9730813f2ebade1baf81ca26b3e1e924f9920"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/AssetAssembly.java",
+      "sha256": "e8029a8a0fad285159b3b844c12d3278755a311e87aa1e6d83e19a90ceb2acab"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/AssetBundle.java",
+      "sha256": "92c1ececbc704ae7fe889baa0ab8f0bf58486e077b2dfef66caf59d9c387fa17"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/AssetImporter.java",
+      "sha256": "e2d705566fb3e78dc47ef206f73caec98030592b0f4ad1fa7a789164ac1d61a2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/BedrockModel.java",
+      "sha256": "26a11bc394993a6675400ce508b14c8ab46e7f5e1e9c321166d691783016044c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/BlockbenchImporter.java",
+      "sha256": "e3550bc4c4d7a2b738649f0c896e6568ba3020c53f84439dc4e0298e78261f23"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/BoneTransforms.java",
+      "sha256": "68df856bce4b5410be4514db9bf45bd3c0b819aafc9153695aa472a88fbd4a03"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/MotionBindings.java",
+      "sha256": "f31975ab41393e94ba33fdc9ee78f419790a3aaf994eb9af5722dbb3b11915d2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/SkillIcon.java",
+      "sha256": "0fb9bfe17c1b5b3699e5f7f4fc09e79a78545bc12ad62046a3442f40e56001f7"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/asset/SkillPackage.java",
+      "sha256": "f7debd21dcdeda33d7b4eacadcda784378a1d6a3e8778e9ea63aed44b26ec1c8"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/AnimationEditorScreen.java",
+      "sha256": "8854200d4c95a144b17ac9fd331fab050160dd08418e0cfaffc486b9afe3c0de"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/AssetRenderer.java",
+      "sha256": "11589b3cfba3a76cfed74092f974e9f49e4e69750991c37d8aed3b2e8e8a11d2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CastSettingsScreen.java",
+      "sha256": "2b5b9cb3be662597d880756cfc710df2ec8fb1e375f41b92bc575fe828d8fb1b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CharacterScreen.java",
+      "sha256": "0b91ff6ac1c1b18d02a6c990bb8a889c6a29f7e17f4bd748ade38601fe91ceaf"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/ClientAssets.java",
+      "sha256": "da000fedaf1f55362cedf692b49bb02bc8c79093a07cfb7669e7cf843a9cb310"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/ClientTravel.java",
+      "sha256": "0b7aafb273ba191859e86278c64661bfa25d8ee45598401f59f8ad6dc36286dc"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CombatJournal.java",
+      "sha256": "e7d059b9a0fa9dd58d7a6d7a716c360000c805b49a894854100741ce42be1df4"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CombatNameplates.java",
+      "sha256": "c607f3475698798f866863331d92b2d14d70c7ab93f38267eca2fa4839b0d7ce"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CombatViewCache.java",
+      "sha256": "705d4c4e8b62877cb6769a1fc5c13727c70c831b7fd7548405ebc2e3d962a1e2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/CustomerFeedbackValidation.java",
+      "sha256": "46f2d5530975b7cff0ee90f473e33f5e6c5568aad882f667037f5af77317c536"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/EffectMeshes.java",
+      "sha256": "eb86b5ded4eb0bd566e9547e0a32df8217266c4230c9697aec39234877ec7a11"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/EffectPalette.java",
+      "sha256": "339fef4156a37ee11337f727402d78dc64402f28013860b53b5da8076438782a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/EffectShaders.java",
+      "sha256": "9545cac231d053190932e012907185c83c5917d7f8996f5d9a87130d2ff83eb4"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/EventRulesScreen.java",
+      "sha256": "ad4ef397c03ed59f533a100f85c1fd70397301285bd6bb691af57bf94b904338"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/ExpansionValidation.java",
+      "sha256": "db73fc3414417d730d716f504cc7764af72ab90188f7d4ff3d013383cb1e1c85"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FeedbackRecorder.java",
+      "sha256": "d9bb700c0e8be56436066296552110f6eed09f057781a235fa25bf02b1e2df77"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FeedbackValidation.java",
+      "sha256": "37afc3c709437e610337be49ee1f6034b41a831480f9b40b4d258506216039cd"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FollowupFeedbackValidation.java",
+      "sha256": "2ad9d9e1f3a552e25552cc715ece8d9289bf81eabb1dd563d72b301ae07d8f1f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FormLibraryScreen.java",
+      "sha256": "b008c248871cb6be96f6564952a9435dcd935da66f868f56f3e6179f8dc3f484"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FormPreviewCapture.java",
+      "sha256": "7a435d5acf06d9f28f4b86617a84eb8c3d8c54e5d2114b8e383f3e6ec56fc3ec"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/GrowthEditorScreen.java",
+      "sha256": "d3790c0539acbd1deb12ccb43573ece8ba0280c7d7b440615e2221425ab79f6c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HudDragging.java",
+      "sha256": "73b411c5594e4bbac3f0d86a625076a1b7a33faa0d8698fb2e3c13d85de906c5"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HudLayoutScreen.java",
+      "sha256": "c24373184e0fe133a47989f5e3ee30eb715c7fd1797a8cc43f52bceca8874389"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HudSettings.java",
+      "sha256": "3fbf83ffa93775ba6dd97a19b88d8f75d4b75afc58bbbd39e7bd933059068919"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/HumanoidRig.java",
+      "sha256": "25a3301d061892b038bc88e101812fd19f3f06e8afea8488abc8b2eee4483308"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackLayout.java",
+      "sha256": "17e6d985c55f29ad74417bd65ccecff93c26d60b134c2de61636a7eb12fb9bdc"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen.java",
+      "sha256": "148f80975caf95019301bb16a2317e2d045740b09929c1604c6342ddae4bef45"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackValidation.java",
+      "sha256": "e7842c1c7afc718cfef28865e7b7e8367595e30467dd608e67588e38f6a50655"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3CharacterScreen.java",
+      "sha256": "eb51fbcbb4888af898ec32b7479d6c73e29e0a60adefba457d71b67bbc2fc233"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ChatPane.java",
+      "sha256": "fd73386364f7f59bfae3a254b67ddc93d8c66cb374ffb4a50537565fda3da7a6"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ChatScreen.java",
+      "sha256": "ca32d61e05e34612508184302bb9ae6cb563b221eddf6922b0928494147559dc"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.java",
+      "sha256": "94cd89d001243a721ee30e344b1ee208339bf762b9334d7e1b584bd20f863838"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Layout.java",
+      "sha256": "f29eac7e7c1993bf6721ff71efd7975e5980d37ef5b1c94f7991031c4c25374e"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3NumberDialog.java",
+      "sha256": "a851ead6e84277e219914023806cd2719942e1a062511ad20e6c8ae23406ca79"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3OriginalButton.java",
+      "sha256": "c14f1ff11a9958c541fea9a0e64b3a65d9e3f291b448ad3b9e2c9f0653289e37"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PartyFrames.java",
+      "sha256": "c5b32a94a0c8a1cde6eeef9a0af2c856a4cef72dafc3c4f109372ad120ba11e9"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PartyValidation.java",
+      "sha256": "a277ac2999c8ff3f8d35123b3602ae1625a7699b45255bbebc6731c752ae267b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3SkillScreen.java",
+      "sha256": "04bab49808a8276f76606c9aea164b2b4c678a52f84520a8ae71d3402c341daf"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3SkillValidation.java",
+      "sha256": "be489f9b6cfad7a795c3dd6ef8496f4cbfb847370778f809bcadeee1381a0718"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetMarkers.java",
+      "sha256": "19ebe4a6d451285bc25b3f97e2a8d93545279c1ee8d2c420e0304b6dfc50a765"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TooltipRenderer.java",
+      "sha256": "f1dade92953c7a913c5760cc0d9ef6d7a915b7fe44f54e234ac839d1a60aa18e"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSkin.java",
+      "sha256": "df949a1b8de6f627c694e0093b414470f46bdb90252dbfa5a1d6031fb78e9782"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3WorldMesh.java",
+      "sha256": "5e90c5e276ef90a96b133277ec8f502c50c0aa50536dc8de6ec9ced453e006ef"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/LightfootClient.java",
+      "sha256": "47e91c8342646ee964166e974e8a89e8325337b023a11ac6c41380367c65f976"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/LightfootRulesScreen.java",
+      "sha256": "483a12a3f92fff022c18ccef1024dfe1969fe10d4074a708323a2b296371824f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/MountEditorScreen.java",
+      "sha256": "6d0c5fe5f14cd32b858c4ca6f232f0f362021c6f0953cd30fac6626de7bb7285"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/MovementEditorScreen.java",
+      "sha256": "15a6fe88c52e211dbb8b011c6ff7e065903829fe9b04dbedd977b4115e582ef2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/MovementPathScreen.java",
+      "sha256": "f08d065bff7e8ad794a117708f8905150bc7f6e991885c8bab5f709e2f6cb035"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/PartyFrames.java",
+      "sha256": "76ea45813f36bc99a97e135911d117eb749ea55714361d35cb7bc3b89d1f5cae"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/PlayerAnimations.java",
+      "sha256": "da571726a4c7aef1453f28e823c9e65ef7376ed8e54304b09441e54e02214452"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/PlayerCastSettings.java",
+      "sha256": "d8fed616c3703bb2a19dabac387efd3c1c7141c9b6f6c7893e007de3878f9684"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/PreviewStage.java",
+      "sha256": "9dad419f7a917f9ab762520bef11c556acdd71ccc27c3f3c9cbd7c77de875e24"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RequirementsScreen.java",
+      "sha256": "c4d78216d9682f96da1242dcca132ffd670ad3738adc230e5f287efac6e8eb47"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RigPreview.java",
+      "sha256": "c32aa639ed4b8551ae7a09fc8d3d96e64bf1a12dea9a0898802db6e5b44c29b6"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgChat.java",
+      "sha256": "8548c27793dca08ad130dabfd4b51337368a81071898fccf121d28c26f54eee9"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgClient.java",
+      "sha256": "7c0791517cb0f742521871c7d264c8c4293b8723cba3c7b7c3021da04741866f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgClientEvents.java",
+      "sha256": "a37a256a1a68652a69d0b13aa4a60ca7d5fc818efb733074bdb416ddc07a599f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgHud.java",
+      "sha256": "de6d1f04358788ca0c15c621b8c63da7cc2687e33379c47791ab491f9361226b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgInventoryScreen.java",
+      "sha256": "4e564b507ccbfe1b55b1cfadae47d72ba30eed8432bd0d954e273969ba92692e"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgWorldRenderer.java",
+      "sha256": "f1266d1b0f1e53652b8a6b26efdbaef816395fa530cb1a7004241ed2d93f317b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RulesScreen.java",
+      "sha256": "ffccacf8b95295e8a2bceeaeb828459b09938afcabe927490b099ea5c7eb3ad7"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/ServerDisplayNames.java",
+      "sha256": "39cf96b39b8d44502430b2e23f4a03a8ec2d2da483eb0180c1020f1d38350a77"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/SkillBookScreen.java",
+      "sha256": "ea08e85f5e92c806534c78708e8ad361945bded9cab9305e358f2136961a015a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/SkillChoiceScreen.java",
+      "sha256": "c4d5d95219f0e9b7e24fdd535c4b58d5a5e309fc79156a84e196133972709f05"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/SkillEditorScreen.java",
+      "sha256": "27981bb05f5777ddbac2b68fe88abd6bdf3995cb949bde67a31cf5f8270cec8a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/SkillEffects.java",
+      "sha256": "902d877090d9f96eb697d7e0066f3f6b60b210c24a45c0fc7194e91558b0864c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/SkillIcons.java",
+      "sha256": "8acb1d8a4884b6b7a4b187418d6c25d4f8242de421f91200358c843452a3374a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/TravelRibbon.java",
+      "sha256": "3bbb3a05a2252a5ece022d56d9acd7b59d564dc8efe738d5f7bedf5d40f68201"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/UiFonts.java",
+      "sha256": "bc80d3fed2c98adf9d352be32abeadae205c7a6f6e6e51b09cde7036b0ca2cc0"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/VisualEditorScreen.java",
+      "sha256": "d4c124c78c506725361216d52171a91032367a6f48a64ae0d5dafa7de25512b3"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopCategoryScreen.java",
+      "sha256": "eb2e2efef55218318fe1e7d93a440d0f6b7b23f5895680531c310e21fc960efa"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopCombatPreview.java",
+      "sha256": "86ee6d722299c0ca267068e62e94e2ca9f3cc50cc00b3534d2c1472f4258e003"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopFiles.java",
+      "sha256": "8dae9af9745f312021a82fc02152c024912348e828d277c449c39269789d1c8f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopPreviewCapture.java",
+      "sha256": "644625f7e2d361c490480856165c77bc9aadd8c4bac4cb3fd8f26aee2cd35253"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopPreviewScreen.java",
+      "sha256": "7627e0ed86d88a63aeccd232492422dd16e7053d45ca4096b4c1aa69729740d2"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopScreen.java",
+      "sha256": "7c2581fec8d101da64bed190dcba396164d9b774a46815eb9d98de9668662906"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopTheme.java",
+      "sha256": "d4d0eb2e7bc892f3d81ef50799dcf6c9714af30d0686016320b0fd0865c50268"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/WorkshopVideoCapture.java",
+      "sha256": "e8f539de0e27e138516cf9277cdee85ce1fedee571cd9f0fe7518d46718de2cb"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/CastPreferences.java",
+      "sha256": "6fda77b39824879e747f36cd9279c93dd84f4b1a84b0c12eaa3b82a1e8b22b5c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/CombatState.java",
+      "sha256": "f59b8fbd78e7e201d06a2585c1743bd664000e025902fc207db02b45e6beebc9"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/CombatStats.java",
+      "sha256": "a499b288ab26a9c2a0c95a9c8a663edd48d6fbf7d7ef11a1ef982d4a94bed82c"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/ConditionRules.java",
+      "sha256": "c6ec09a5ed86bde433ac7be46523540141b841219b1094f7c0af62f30e82dd94"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/EconomyRules.java",
+      "sha256": "50da6b64762c63f8b89239508753c86221c899c98fb749dae9d495511f33795f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/EffectCollision.java",
+      "sha256": "78a76ac4f57a4c85534b2d7834388baca3c86ff6374c06a443966a19dcbfe9b6"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/EffectTrajectory.java",
+      "sha256": "0abd3b79a3a71e6d34fdb0d944d24008919a75d71a33c00d7f65416ebcbf542a"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/GlideMotion.java",
+      "sha256": "7cefedc0f55cb38d0d1b600b123adb0997db4a9e10b9e56ed5a39f81f04d321b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout.java",
+      "sha256": "f20fead6f918b7395a9e1b49ac96d2aec11dd568dec0d52a6ba3b17ed722a9ff"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3StaticMesh.java",
+      "sha256": "609a8e6ccfdeb0e9e3b323d868b2e70c5da924e0e629b8269acd6e1c6da76e4d"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/LightfootRules.java",
+      "sha256": "f85a67f9339aa0838c5d0848068391bce2e43c26022b0864386cd721b0457d96"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/MovementMotion.java",
+      "sha256": "04e917879cd289f7387c7a0159bb26e24013ddb8813303909355e72381616121"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/MovementSweep.java",
+      "sha256": "db5f84b878f41c7cf8bc7404623e272cdd153c75c2cb1146cbcf993f28f2b3bf"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/MovementTrajectory.java",
+      "sha256": "8df7358db64f367e6889cc100eb43c04552ddfcd8b48cb7c4968e6dff544f2cd"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/RpgRules.java",
+      "sha256": "f06667d36892bbbd3394160dd22acbbec185dc49b27504cc8534ba4553de5344"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/RuleDocument.java",
+      "sha256": "cfa053e5ec1354ad4f3c234c823c273afcca8f06c21b5e0ccde21ac9ce4b8d30"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillCodec.java",
+      "sha256": "eb8e5e678ea56cc2e6990ce1eb23933d3d84dca1c4e679a0ece7dca3ba7ff953"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillComposer.java",
+      "sha256": "9c15b9cc86cdadd28980f558f23a2e36e6f2b22fa15ecb18bcda1b6f28c130fe"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillDefinition.java",
+      "sha256": "6403a16f33a4d971d9479735afbadc8441bb71483b37d81ff751369f4f5482bd"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillGrowth.java",
+      "sha256": "764889b4573ae5f07d969e9d0ed645d4e1eb492698ff2389e294c8d869e30a4d"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillRehearsal.java",
+      "sha256": "aeb368508c30c99ad010c84a4e8d95caff6a13fc03cf0df5bc48bab0a49134eb"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/SkillRequirements.java",
+      "sha256": "064b3fefbeb7326d66304c0cec2a00e73a6b6337bd341ed00c24e8c5e60fbe11"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/TargetingGeometry.java",
+      "sha256": "c10bd8a4df5592146602cdece6ce59831476d8e434d16ccd5026a8b633712560"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/TravelFacing.java",
+      "sha256": "e4cc627403d6c25d8c3efd30f6d16250dbbf00a2e94fedca9df2e83a119e6cdd"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition.java",
+      "sha256": "5a73ee339831b8bda397d8dccc8562b6fe8b4c47381893ddb464384ca351c881"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/PacketJson.java",
+      "sha256": "9992a3a1249972ed9a9bf8ea54c948e11ea6145ca8352aac18122d6112d49c6f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/RpgNetwork.java",
+      "sha256": "7bbe89200c35746365b78060345434f2cc0f956be0ee28fa7d4ad604cf9635a0"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/AuthoringGameTests.java",
+      "sha256": "4831f245bb9716fde8740192d053748aa1da74f4a7559a891dc760b33468119f"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/CombatMath.java",
+      "sha256": "28ab20b17ac406c1c2e9d877e5ebca26f2d21ca3b8fc32f48d905fb00b86926b"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/Combatant.java",
+      "sha256": "42537d71dd9f71b18c286ae16b620181fe7c2bfe5a7fbc47c090eab5e9969fff"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/CustomerFeedbackGameTests.java",
+      "sha256": "76a951dfe339bccf8440a220d71022ed9432d23ab8db7d38dd6f1769b58909a3"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/InventoryConsumables.java",
+      "sha256": "f2a09d1002c2b70355ede0828635e59ac118fd5719b176f566fa47401930ceba"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/InventoryOrganizer.java",
+      "sha256": "76a06bcce8a9d8ef41941dced42e725bd50fd17309fcffe4b39e49603cc952a3"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/MovementGameTests.java",
+      "sha256": "27b919d0bb2df6cec28f30950b418d333bda7883a0a444a72e201b57b3fd6d13"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/NativeEffectSnapshot.java",
+      "sha256": "445c9053cdced3eacc2f7aa2f3ced6b775fed1e5ea5fc81532959087e0f1fc49"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/NpcAbilities.java",
+      "sha256": "6dac3409592d41f21d35e1c4fa6dde8041264f643cccd448dde4a4e907116206"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/PlayerProgress.java",
+      "sha256": "c093540eb6b4a936399b271151e86f89094df1bafcb87c7fb1991fb2c6052324"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgCommands.java",
+      "sha256": "6e36cdca4d5bb2a59fef70f8ea780902e3b1fc14860a7412706d2f1145a5eb05"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgEvents.java",
+      "sha256": "2d303bb48dd4c0ff15808ff5df234f6d96f3bd8a39561a6c23bbddd31c8a7c22"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgGameTests.java",
+      "sha256": "1c4aa016b319c99a9fe7796b9d6d515ecd9187c7707b1f9cdb510e0116caab04"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgMounts.java",
+      "sha256": "54952e3f00c14e2126ecd44f93ea004cb07bca0124e50168d6151326d9b7caa0"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgServer.java",
+      "sha256": "2c68da4fb0e6be32bc3b904bacd29c3730c665e4630ec9ea7c5319ddfb8cf727"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/ServerAssets.java",
+      "sha256": "c58d960a322c3af1ac50914fc76700a0ec5fabb1f3a4e98d699c417fc7c84cde"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/SkillClock.java",
+      "sha256": "ed7e70dafcedfadae8a0c11d7bf77a4a2010ddf488e5e73cab0ade03e4ec3fcb"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/SkillLearning.java",
+      "sha256": "84a03a37a3a8b540e2e63ca5017e3ef1d968d6fe8e0ac4eabefd73473fb34242"
+    },
+    {
+      "path": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/SkillLibrary.java",
+      "sha256": "040ea198c06a75d296fdcca52c230a5430b5e842cec5138bd05b1f12add8019f"
+    },
+    {
+      "path": "src/main/resources/META-INF/mods.toml",
+      "sha256": "b6151cbc4dab76d14bf0b55a53829644a93aa16f9e59e5c1ed2670ba6986fdb6"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/icon.png",
+      "sha256": "02a922fd62d05fe2c34310b8ac782c80d76af12c138e3cc4564e031c9326ada1"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/lang/en_us.json",
+      "sha256": "d72b9df1bd969d35e31ab8402b8e9d370f61543aff51d0b6eb6966b2327fb757"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/lang/zh_cn.json",
+      "sha256": "5c000dbf9e74e1675f7075c162810a4ac1994a23bcfec338342a9d333d3f94ec"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_arcane.fsh",
+      "sha256": "a1bc0bc0c03d7c0aa05e1d5a87f3f2f17873abb1423cb131e77646c1a5e594cf"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_arcane.json",
+      "sha256": "94c191dfa234e17f5cb2d135d3d70608677ed158294b5aad7faa51066a1448d2"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_arcane.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_fire.fsh",
+      "sha256": "3c862bcfae65600c1a0565305ede1cc204ea980b55d8c9c32daebb883bc78aa8"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_fire.json",
+      "sha256": "247eefa29be7d7a8751b97fde5383522c40f761e66204d44b3f6dcfe64d49532"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_fire.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_frost.fsh",
+      "sha256": "de5e7bb123b654441094377f78646a25027d456d57965a5fa1e9c22f5092c750"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_frost.json",
+      "sha256": "fa1f8f3addbc3d8f7a23711034c7cf78cf71d4555556d7527e024eee20bb15a5"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_frost.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_glow.fsh",
+      "sha256": "2f0c96b839149e2e61d5521439b6ddea7d47eb3309e2079d79ce63deafb3fb07"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_glow.json",
+      "sha256": "d24cc9c675421b02b4614ced453e2e8d5c2616854a6372fc98ba49d491d2e234"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_glow.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_jade.fsh",
+      "sha256": "4b8384066fa17b9974f9cde4c43040c0b931de11eec68a185219f1fea5c0f13d"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_jade.json",
+      "sha256": "0b4aa5c54ef61e2db7b455da2a66209a2b436201a26de61db39cbf3bace34bba"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_jade.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_rainbow.fsh",
+      "sha256": "0d71ea0939128923cb449605ca31d1f50f2ca82c86b220e0798cec45644014ce"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_rainbow.json",
+      "sha256": "084dbcec76f8eeeb21ff99f5b6acdaca24d90f06bcf8fef47ade0f6694f08278"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_rainbow.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_trail.fsh",
+      "sha256": "4ba9f15cf8076d919c870d96db68d0c7b6a954efc7be40ca0aa12aee51067bdb"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_trail.json",
+      "sha256": "c6f06103ec507a3762b98dc08faad3480ee4d49c1a00289c1ec00f974c6114ed"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_trail.vsh",
+      "sha256": "05a6bab711a7476de107430354ce9c53b89684ca65885194f205303bbc60feac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/rpg_trail_glow.json",
+      "sha256": "fea218f1e7d9ee6312fcf44806d442eca424432e17874c6fba85ec89a6efb443"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/ui_jade.fsh",
+      "sha256": "a42b7ae4a1764766c100d71e0e714367e090c07438ebab94fe22a6d3310ca198"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/ui_jade.json",
+      "sha256": "e39d0465335bb962b57a2b2bce4fb9076970421432fc26e9f20b10ce31786077"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/shaders/core/ui_jade.vsh",
+      "sha256": "812c824c80a136d3015ec1cf94f1289075de16e6113d231865090347dd4a7b79"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/textures/gui/skill-forms-v3.png",
+      "sha256": "3c76397dd6fe77ec5d317fbc54cb08593459844354d301db480c05882b434c74"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/textures/gui/skills.png",
+      "sha256": "7ebbda36631ff361cc7d753b3ebf6ae4c2f974fc4fcbd66c13d234815a68f32e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/textures/gui/workshop.png",
+      "sha256": "9aa70b6f9607e96f64fc69f9b7034b7b3524a582d92fed08159fa066a6a83634"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/0ba3e601dd699a9b1ab53ed27b8fcfc5962da5d82e6b1d7e27b6a7885efdf241.mma",
+      "sha256": "0ba3e601dd699a9b1ab53ed27b8fcfc5962da5d82e6b1d7e27b6a7885efdf241"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/0faacfa4fcef40a8669c874f9be01548a86a7afb2f10bea16a83ef7138fdfe3c.mma",
+      "sha256": "0faacfa4fcef40a8669c874f9be01548a86a7afb2f10bea16a83ef7138fdfe3c"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/17639fc5114e6450dd24c63b654e0ff47df59437d8f1ec8b3d49bfbf0cded5b3.mma",
+      "sha256": "17639fc5114e6450dd24c63b654e0ff47df59437d8f1ec8b3d49bfbf0cded5b3"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/4e8d07f4763e0f1eafcd248961da8280db6a1bce185d80519817befe9767a6f1.mma",
+      "sha256": "4e8d07f4763e0f1eafcd248961da8280db6a1bce185d80519817befe9767a6f1"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e.mma",
+      "sha256": "b3efb16bb547d2d1d034de909afa1e904af232e9f6e9dc9505d1c81d8505d59e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed.mma",
+      "sha256": "ee0094e14925ed86b2f7658a46fd6df81352c3bd42ca996967f0daead0d2d5ed"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e.mma",
+      "sha256": "f23e3692b3027dc21b070157ad9663f8e16f54d193b0966944ce55a9a5114c9e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a.mma",
+      "sha256": "fa81b77c3b5c5a9e16e79c10dcc3d8cbb9538a2bf62aab8b9823b6d5b06c317a"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/forms.json",
+      "sha256": "f5d6121300690479ce57934e2f264ec611d22a3b855fb52ef0f71e67222c1636"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes.json",
+      "sha256": "a951a8d12ee19a40418c646b80620bf6fa4131699b5c5c3e1d2c3f62afdfecb5"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r001.json",
+      "sha256": "26d7b81b904b129f3b23605a29a70585356421562fefa2b1d0a9d95a32c46477"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r002.json",
+      "sha256": "12238d26133f9a77fc4ea882c8b62cffe47deb132adb56b6bcbb73bebb96abcc"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r003.json",
+      "sha256": "92a5ed9df398e1e9ba53187cbdf64aa0901217a29244a37e2ca61b97cd1d3b24"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r004.json",
+      "sha256": "33529a3f53a00f92a64a6714ec0b36ce6f98eb32cbec65c626b742a5a0acc83f"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r005.json",
+      "sha256": "98aa30686b6ce12666e4c1df39618cf46b9f7a6584352666a7015170e455b17c"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r006.json",
+      "sha256": "bb9938f79c762746839f72f1f1b8cef9b9660d7701abc0bdcde42fdbe5fad928"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r007.json",
+      "sha256": "95eded2dc1cc7dbadad5f862933f81e995cac1e28473c41f5541d99231ad9d2c"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r008.json",
+      "sha256": "7997b72a6c3b9c15379bd61179f79b2a4acd069ceaed9be4fa54bf2f3a6a2022"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r009.json",
+      "sha256": "6a3b0834b3cf52b1c5f8f33dc201a830575cbe15867921c500d1acb1713eb021"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r010.json",
+      "sha256": "f371096f16281c78f3cca02a106d1705b2c3932ef3349360982f0fcd378f5cfd"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r011.json",
+      "sha256": "59c10bebf21bb361a15a97e702f2fd6410e020f48278b1070439180ac2471db9"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r012.json",
+      "sha256": "1c67a4a9a51c5faec081959445d5974d9085f019841c67f3e23d0649c3c82d7e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r013.json",
+      "sha256": "572af775f470d3de7a64ac97041d83cd46f4a8b66ff8ed6965a518c960b8661b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r014.json",
+      "sha256": "b5928da9239b7977d341f965cfd65acc429c14618e4fdb4856f1ff140c3dd9d3"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r015.json",
+      "sha256": "aca22646a87014a38d9f815971db3e94788c76c9b58afd6c0da2fdf33d7fcf02"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r016.json",
+      "sha256": "ffb643eb366fc6bcd006d77255763d3bd2c382faf42e3f0c26a77176779eca30"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r017.json",
+      "sha256": "bb054a9e0f399665c515b1ddb09d3d3f9302d2d41a978ae2cf5c1f3b7f070d46"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r018.json",
+      "sha256": "ca1276d4de18457ddf8ac52381920c78b398a2f0af0a1a5c0e18b0b74dbd99b8"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r019.json",
+      "sha256": "6f2b2845848bfaf40e3ce8f347ad232294b399192cc77a49a5c8336af4068b71"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r020.json",
+      "sha256": "b3c8552e44299fa9352367ac49c66bb29c06b975a84e63e601c4ad0c1e2ce761"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r021.json",
+      "sha256": "3d52953b25371d2a7bef086e2515262f74fd1ae272248d5f298314c24b545cb6"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r022.json",
+      "sha256": "6b76bdcee3ce83e9322cfcbe51c3c1dbec05cf3e4b719f18905b394eb8e99bec"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r023.json",
+      "sha256": "a1f8d6048b7387fafec57c373c018c2c43e0379ad2099fc5fe4da1292edd152a"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r024.json",
+      "sha256": "78be552edfb5b8262443a261b7f69c79be5d9778d6e5ab53166eda091f8402cc"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r025.json",
+      "sha256": "b72fce0e0d4f0d6fb9cf727b0a5f05c5c78756da90fd3a04ee4e87e8e0e10a91"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r026.json",
+      "sha256": "94be4ddd5e3f99144739553e9d6759344e9c867bf0c819300897acee5af29aff"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r027.json",
+      "sha256": "9ff293c251273216fcf9608a6894abbeef90a6a34e3111fb29464619a545e978"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r028.json",
+      "sha256": "7ad3f0fa7e2d6e4ee6a5a8610ccccbf31d436c4bc2c7e4532c27496309056c4f"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r029.json",
+      "sha256": "4ba2d5d47a3498f3d1bbc82fce3f5e620c040c984ce47bc4b8d94f9c37b96ce6"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r030.json",
+      "sha256": "173f42260d478413e3e3fb0df95ac85893690be64b9b1706a1c6f67d578dd8fd"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r031.json",
+      "sha256": "118bf826f0d887ba40172d440b5126d6d9265607630ffba010fa56f43a52a574"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r032.json",
+      "sha256": "1f1788279656c6695218a0f0bd2078b1eea8a3ebca49c11ce6669a6bfae1ae9d"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r033.json",
+      "sha256": "96d6b35ec8cb219b80438f204b6a22b046c6456397d8d14fad97d9eaaeee2d9c"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r034.json",
+      "sha256": "8c188bea6e4047c5ef3af749a9ac30b29a38a7a7a1242ebca53e6ff3ef0b79c9"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r035.json",
+      "sha256": "cda4ca2a1008ad5397b9ba3b1acca6dabeee86d0806512deb0f6073f6000a44a"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r036.json",
+      "sha256": "e717868883b499dc6befc0853b749e178a6a1883409467d24f0595deea3115a9"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r037.json",
+      "sha256": "bd0d0603c13850438eeeaa217db73776ef3ada4c1620429c58e6a7e37c2df03f"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r038.json",
+      "sha256": "ad5deb21b808ec54565d2f6623913d0d494d6e1c3c6c85c0513d033d253c6030"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r039.json",
+      "sha256": "068f776c22509b817de763ffda1af7cda7e9e426b1c33883475eda9bb02faba6"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r040.json",
+      "sha256": "a27062ea50c7cddfdeff374c944eca7a1f7ea6fedbf1376a969560f4daf32668"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r041.json",
+      "sha256": "882f7208390cd263d8a876a38ca62035dde9e2c9685efc03553606091c554f86"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r042.json",
+      "sha256": "736862bca99005a35c31905714dc6dce7685ea9d4987f54924827cc268e50c6e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r043.json",
+      "sha256": "0b8ed7e28e879b783a2a05155d4b4d5b63acf260c7087d8fcb0a6a8b71807357"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r044.json",
+      "sha256": "6158ee2c3b89268450d52a568f49f4229988095573447527dde057f991cfc9d3"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r045.json",
+      "sha256": "8cfc6d157b1bb977df76f25dc478974e09fd08ef9305225854d0e9c773da3ccb"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r046.json",
+      "sha256": "f0c1bb5bc4c714e733de48f189bc3a49ad4015e3ddbe4312a22aacbc7809dc0d"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r047.json",
+      "sha256": "cdc244f8ad1cfd9089f1b3da85f20681b804eaf2b0eedd49a363fdc376b40cfa"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r048.json",
+      "sha256": "6a8023b2d8a1a6a5dd570131d37993cd2c47cf25e34d2625a30d12e92d35d0df"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r049.json",
+      "sha256": "fc2fe22d7aca830e08ef37ec1da3fadac9fab6137b824152fc45c509ac128c86"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r050.json",
+      "sha256": "3894fc4766ba4c5aeab59c9c00fd11cfba9b4f5c9521b668d77e42820d2d7776"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r051.json",
+      "sha256": "c2e7d46005e867e3572ff9a175b8cac79987eb247dcdcc875862bc1acf024e8b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r052.json",
+      "sha256": "2e40ed231a2762bd66afb1fee6038cf6520e30ec5d60d831110f8856c9133a5a"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r053.json",
+      "sha256": "7bcf17ee6dfb3cf5df5668bb8131bf046cc0ed3291525ece485b6b226cb3923b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r054.json",
+      "sha256": "ff4a75f2e7353e745ec4e8de8d9cccfc511e100a4761faf1266010f261f01368"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r055.json",
+      "sha256": "272969486cd597ac2e51ecdd126429772049524332b51010233a2f9487ec6d07"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r056.json",
+      "sha256": "e5f8e5ae8369344dce1382796ddc1ed9ff74586751fd6f7f65ce7c301d57b9ac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r057.json",
+      "sha256": "ba4f17efc801df0fce7f768219a03a30e551530c34fbf7d5881772a5196fc9ac"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r058.json",
+      "sha256": "f3c92bc571705b8bbe3d6cfaa63fdb742f9f50e44cf405177595cfb9d8b4e4a1"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r059.json",
+      "sha256": "73aa0f9fc9f353684dd6aac2c6a5f6719b26cfe796f5be71be1dc2267889d090"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r060.json",
+      "sha256": "f5ff9775c69c59646831c813d7cf37745557ff125b60792945c13c9fdf28b046"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r061.json",
+      "sha256": "fb23287a84749cb98effbe2e6c92fe4a06ce638c8621e43754955fc442876614"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r062.json",
+      "sha256": "48dc2f09e3e0bd6b08058c992da4c16702632a7253db530f4fad6b6d90df30d9"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r063.json",
+      "sha256": "4213e30bc77e53d3cda4b1e9b36b36a04dd696a14737b2fdf7f49f799c122346"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r064.json",
+      "sha256": "cef237bb164a676955ef98f605d1aa63294ff5b9244e27970a31ab0a881d1b6c"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r065.json",
+      "sha256": "def03b2625887355d3fd506c72a7f75a3219dba8a43dde9915b855bbf1592ae5"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r066.json",
+      "sha256": "7c1bcfefee44d13c46ef7a7ef1a432fae49225ce8bf8dd33025ded68b918bb0f"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r067.json",
+      "sha256": "475974197bacd7084adcfab5a70b9633b280f16946f6f8d87f31e6788cf447b1"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r068.json",
+      "sha256": "c826320072e7162a60efd6c3d452fbfaf97a10f254028cfa3416c982931c6ee5"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r069.json",
+      "sha256": "8a8776fe90a6d24ef6f326e09f43d3ff6ea06a358a3fb6aaacb458b5b5aea251"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r070.json",
+      "sha256": "d7828aeac23f0b9beb3585a93eb90d5b036eac1783a737e53fbd2ac871b64ef6"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r071.json",
+      "sha256": "33a310f52b9ce9419774dea094897fc445e001a692980c2d473884c98e7851ea"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r072.json",
+      "sha256": "e38bd70406c721f35bc1cb6dcc59a143bac954f88797faf8b92b4d41a907be7b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r073.json",
+      "sha256": "2132614ee8dd1e30a73656d228b3bc5d5d5fccdf33279448eecd6677714074bc"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r074.json",
+      "sha256": "a106c0c59c47500bcfdc6b570ff82f10befe18da77fc39faafc362f4ccfa56b9"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r075.json",
+      "sha256": "662347aa0a71f7e5f31985b73d65fcf4db219856204fcd9d04b8b7d05e2c63ba"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r076.json",
+      "sha256": "a743f981205f702fe0db86beb59402ed1f6be4c1e4f8c331a14563d2e961cc74"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r077.json",
+      "sha256": "7f31be0f7eeb37cf2516f07f37e66d9d5efe9fe6a7a3a6e9e9a6cac063779e0d"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r078.json",
+      "sha256": "f4769a418abb805eba8ae810978337138ef2334dc0a0902e40be8665f68dbc08"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r079.json",
+      "sha256": "7f8249062d595df052ef94d15195a733835a4696d1853b9c4a31ce218501f31f"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r080.json",
+      "sha256": "fbb234fa7b71f78a5dd7e73b58279dc28d86ec2022f65be9c78fd17a4c2e7279"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r081.json",
+      "sha256": "2c70968032cae28ee94597fb07929a87067e1f7d7fe9408fd82ac38d6f515776"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r082.json",
+      "sha256": "7982893cb89a7aa1fef842370215973e88c0484804531cbc92f28cf526e5de3b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r083.json",
+      "sha256": "36d8293f97e1bb06f83309da9f1d66d702d6464b3ed81967814de517d2550adf"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r084.json",
+      "sha256": "d0bfc474b56a9a78d1da64cdfe2a4eed7b195a5a2c7bc4f832a3d06704500966"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r085.json",
+      "sha256": "2f78335ba9059ac4a1517530735900d760b0093d17a8eeb9c6e5682bf2ac0730"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r086.json",
+      "sha256": "fa8b0f92e886fc04520de05ad120ad40370752cbce1994c4f44104a925cf35ab"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r087.json",
+      "sha256": "01d0e35f17821e86b1839995223e3a27de5901b330bfebe9aea08402c275ef24"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r088.json",
+      "sha256": "2f58f2d77583c065f31e84362a2b00bacf37cb73d5129e9c77bd15dcf5a9ac49"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r089.json",
+      "sha256": "8f2afd59d1042789292afcdace5ba29aaef1f164b4f3547b0df0da45263ec497"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r090.json",
+      "sha256": "68e16abc2e934d9c4413f7bce759a8a88203c1e806f29280609edb7ce039795b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r091.json",
+      "sha256": "cc1f883f1359c97561b5b48e6230df99f21b620efd030ce91543bf07f5ffd29d"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r092.json",
+      "sha256": "423703d6f6983462a71f0765317dd7fd5d38bc18f7c930b8c412bd85d1fc8e50"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r093.json",
+      "sha256": "d61ab23a697746936466c3823164b1b14255caa46720fef4d935ed32896ba12b"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r094.json",
+      "sha256": "830bc1dafe4afa42f7a9cb10bd27505eef4272cf5ced70cd68630cec2ba4d844"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r095.json",
+      "sha256": "4ab814b022dd01bdca233d83f5bef1ea2adf0c339dbef50f29aa39965c44a666"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r096.json",
+      "sha256": "123c1122d649f27b3ace12fd3accc2876dbe08f1ccf8b65c27f912d2392bdc56"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r097.json",
+      "sha256": "0c8ad94d179971aa3b66964bdcfe5364e683db785c393bf16654a04bbcd7ad6e"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r098.json",
+      "sha256": "8ce565afa8806abff7d05726ae926e4ecfd2d8fc0c97262a249278c296d4eb08"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r099.json",
+      "sha256": "27fd9d610f50d5cd50d2056f05e6edf6ce42b0fb818f51e11992c878a0a357f3"
+    },
+    {
+      "path": "src/main/resources/assets/mirror_moon_engine/workshop/recipes/r100.json",
+      "sha256": "f7bdced91c125817d221daded7d1623be14b7e0d64671101304eb81b742ed5b6"
+    },
+    {
+      "path": "src/main/resources/data/minecraft/tags/damage_type/bypasses_armor.json",
+      "sha256": "ba1bf557238778060c5ffa5c39116579f7fee775822ce6f70acc69699a070c9a"
+    },
+    {
+      "path": "src/main/resources/data/minecraft/tags/damage_type/bypasses_cooldown.json",
+      "sha256": "ba1bf557238778060c5ffa5c39116579f7fee775822ce6f70acc69699a070c9a"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/damage_type/skill_fixed.json",
+      "sha256": "c97c7dcaeac9943ba8abf1dd626fee6ce2c004a4d4d3c2cf14d7ef34a203719d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/damage_type/skill_physical.json",
+      "sha256": "c97c7dcaeac9943ba8abf1dd626fee6ce2c004a4d4d3c2cf14d7ef34a203719d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/damage_type/skill_spell.json",
+      "sha256": "c97c7dcaeac9943ba8abf1dd626fee6ce2c004a4d4d3c2cf14d7ef34a203719d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/bleeding_spear.json",
+      "sha256": "d69ac3c15ea50db2a2d9c064f037e7487da93a928c7defd058a8e4bf8b2886cb"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/charge.json",
+      "sha256": "88ada8286eb720a4df55d2ee403b63554d37c2a6d813b4f6666f9caa857e6e42"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/cloud_step.json",
+      "sha256": "b15566a6f68e4ef25ab462eddd663ac1f50653a709e25404298a5e5682a6c7a6"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/flowing_lotus.json",
+      "sha256": "c3c9d14496fe9a570edb4d33e41c119f5c76451c48524c5626587acefd42cb46"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/arc_blade.json",
+      "sha256": "b6d67f0dcce2feae0f3bbf596854a06711aa40206f989c5e2574eeff230dab64"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/arcane_circle.json",
+      "sha256": "12f3c1ff2a2ad5f63761e4313e3c0c483e06140c574917f8ac2ae11d42492395"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/binding_tether.json",
+      "sha256": "062c58947cfc0a83c32edb44fa418611630c31b5da3ebe2f2409f7991e1f58e9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/blink_gate.json",
+      "sha256": "fb494e9badc758044394980fed8dcccff8f86337da5e0fd56601b979ad68976f"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/blizzard.json",
+      "sha256": "91ee68828d737cf2314d9a19a6b90ca13d8408d1e157dc10cb0750bd18ae2e27"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/chain_lightning.json",
+      "sha256": "34ba009cd617756059dba981fbef606ed704251db9fd1d9f818b4f9575ca844f"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/cleanse_aura.json",
+      "sha256": "a7fb9c539498225a051f49a4ac0908fd77679a273eb9af923655845b102eaeb5"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/cross_blades.json",
+      "sha256": "4c90d5deca5af7dfe1ea2f89388b70ee1ec6b9b1a78eec5f911fa06fac30e61c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/dash_cut.json",
+      "sha256": "594af3ccee99741608df471c91cdf03d17fd12a4f7bcf30626f12be6439de107"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/dash_flame_guard.json",
+      "sha256": "3a39a5bc8d47bb954fd4890a87420feceabe0ecae06eb9eb6a314ad4de2540f4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/double_cut.json",
+      "sha256": "57abc819fb92531814ca86f2cc56ee3750ae0917d75f33ad25e56cc248725317"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/earth_quake.json",
+      "sha256": "ea83b524a63baa58781f80634b4d10862654921724cc0fc66c5da9b5d343d1d3"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/earth_seal.json",
+      "sha256": "7e59cb00f2e714caf63c6ede311de3a47770abd2f78c2eb208cba04020b3ef7c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/earth_spire.json",
+      "sha256": "813ca6bc0d44e63583dcc346b253311c0069414fe4a914e1fb616b594d9a0657"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/fire_burst.json",
+      "sha256": "554aa5740fb5ee5f29c164e8088e1d92a9656bbcd044f4072ce103b1a34ad14e"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/fire_orb.json",
+      "sha256": "65d2e971a7c3ab2ebe8cddc1f0e036a4279b3679d6e9d4a5b6427b808327b1a4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/flame_bloom.json",
+      "sha256": "1a34fe96665e8155d15a4fe5fb8ab378604a5a258e51233dd96c33709e885543"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/flame_wall.json",
+      "sha256": "d6d275dcd95b99133cf919314ba9cdcd774931c693fb3baf53e33b3b9557aea5"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/frost_nova.json",
+      "sha256": "dd2b79b9a947227e8f52ddb790748aec4554dec89eca8f420485189d4ed8183a"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/healing_lotus.json",
+      "sha256": "389cc20fdaf0fa50f5293398b9a08fc0d12de594dc9f3dcbf763104cf711fa8b"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/healing_wisps.json",
+      "sha256": "85cbfc89e2d321e25b3f8e574ae8d820982330694a9c43ca609d2249157f9920"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/ice_blade.json",
+      "sha256": "8fb5f9346fd83d0314cd54848ffdb122946b062c0b140adc0ca105e83dbf74ff"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/ice_lance.json",
+      "sha256": "d8ff538ebf7fe41f87edc4488aba61f5f0e21540bbabde38df5e54723deab0c9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/ice_prison.json",
+      "sha256": "96dc2b90543686facba0f476f3522a7e88eaba72b926767042f9e1fd78e4ae9a"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/ice_shatter.json",
+      "sha256": "a5ca7b41b63c369faf4d94275b6bb323f8516ff9ead477770b32cb261c8bb576"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/jade_crescent.json",
+      "sha256": "2ee5e7bbd07f4ffd3b3f93c1ae281b89a98b4fddd9b8a2936861f24878372ed9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/jade_dash.json",
+      "sha256": "ac551ff28c590fa277cfca85549072659b3b809f24b47d7ad38025ef36b63e30"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/jade_dome.json",
+      "sha256": "6e887ae8df07dd1f8569d80df64bd61a45c0425d19c7ab63d06db4f1d6bde8af"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/lotus_field.json",
+      "sha256": "c86c762fe2c1b4180d0f0046c9bc646bd830cf18cb2ed16721f2925fd8baab26"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/meteor_drop.json",
+      "sha256": "8fb0dcc7f55fd56a4c83d2724cd72e2f89839fc8f3e17d50d7df5439d34fc5f0"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/orbit_swords.json",
+      "sha256": "d5be5f200800bafb86205810eb95bdcf1bdbdb3b11cbb45e349d0c7ea2c8309e"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/poison_pool.json",
+      "sha256": "faba1279218f88f6a9821cf30741fa4af6a4b307a56f20c906704c6029b42f2c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/retreat_guard.json",
+      "sha256": "59e5e1b1a2fb0f9f89f396872d10777f5c041fb73bee786e579af987489b535c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/return_blade.json",
+      "sha256": "f5ede6607e70deddde7753cd13dcfada4871a7b11e345dd943c431bda78f5695"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/rock_fall.json",
+      "sha256": "a283286fca6b184854abc40cac8e4e6cdc19b5a0d4701f0adc9e6a2dc7d676ef"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/slash_thunder_heal.json",
+      "sha256": "ae9a4ca06bcf73fa0578aa86b8b80f7e4b2a5299ddfcfd1a465d76e402c8e94f"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/spirit_stream.json",
+      "sha256": "040a117a450dc1e3414d5607bf02943f4a56699d92038f179283ef3e77dc8ca9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/stone_guard.json",
+      "sha256": "cf5988f7d95d6285b509abd2054f896be04a563c8e10ccfc47d2db5ed64bc0f2"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/swift_orbit.json",
+      "sha256": "29a7f38c401eb7efff243924f3e245a265f2972b92a3eb164dc2422b64b44944"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/sword_execution.json",
+      "sha256": "641035cd689f0a121c25f560207a1897c6a38515183000d82f9439b4ebcb3f7a"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/sword_rain.json",
+      "sha256": "799c87f2bc3918aa86b1ce6ec0826d65405d7d440df5d012fbaece8e12f7af4a"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/sword_thrust.json",
+      "sha256": "0e45c945fc45c83f04b65cb1435c9b9f1559071e1ad1bc0ceebb2466de6126a1"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/thunder_beam.json",
+      "sha256": "0233caa521107c18fe1063e3d0f043648207d6f6eb5bc8a3e9963d6d2ea741b4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/thunder_seal.json",
+      "sha256": "c122aeccd4f844a1e8a6623e9ebd124cf58e8f230989bfb49ede500a7b12168b"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/thunder_storm.json",
+      "sha256": "8cfc14579f7587b00c6384ea118b0e0de7e750336e9a5f2425a1b3a2cb164ad4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/thunder_strike.json",
+      "sha256": "66eb1aa464ab96b4b200b330db91740669fe54f59c5ae0967e636d7aee7bdffe"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/triple_crescent.json",
+      "sha256": "92e0a634edb7f2614f19b9bf3623aa48a5eaed1f2fa8cc0131eda2e9ed0649f4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/void_gate.json",
+      "sha256": "0493798f6814f95e52e3f77b66da3317751b059386defcad1a91c8acf22dc8a3"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/wind_dart.json",
+      "sha256": "aa15ba74312cfda60ecb97998626c38c57562cb010c302265b9c8a678eb5ed34"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/wind_fan.json",
+      "sha256": "62c5a57ab1114cfba25ebc7757f8d56386df25a48e97c6ea365ec7568260e152"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/wind_pulse.json",
+      "sha256": "7e381171463084fa93cbdb8d18756d84395c9c05076169f8cc05e8e5665847fa"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/wind_tornado.json",
+      "sha256": "031879cd8b99623b809a8d8953953e0f93888fbf91a68df3d0488542902f67d9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/forms/wind_vortex.json",
+      "sha256": "1571c96778df8d6a1f11a825b589874e4ab286bcfbe8bdfdd435d3d6e00fc40c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/four_symbols.json",
+      "sha256": "849fad41dccf0a06543c1ce8e1261507acdf21d060ce863c22f5a6bcef502294"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/charge.json",
+      "sha256": "29d83d803a8db29d24d72b1f3bb1b4a0649e43f8468d70bf2b2f861ec7b311ff"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/crescent.json",
+      "sha256": "c34c9c1779d754a49125e75ce5493d9ea1f838e4307a7db33d1d51d46bbc4f41"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/flame.json",
+      "sha256": "adfe356e2461edb5d7c1170acac0dcf1d55580915f15e720dc35542f588a759d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/frost.json",
+      "sha256": "b8b38f4cf3fde7dfdc071b81751db62ad607fa1b5d6d1c7325b086be42b9fe91"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/guard.json",
+      "sha256": "8ddb536205b5ea00289b23cce0b1da829c469292ba86d893e864dfb3fca555a8"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/growth/thunder.json",
+      "sha256": "c66160169dfb085d8787455b091fdc584625e25ef15a201b38dcaca8d3039ac1"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/healing_dance.json",
+      "sha256": "81dad2787201ac189c112001ab10f7622283e3a9adc2ee53806c40bf352be94d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/interrupt.json",
+      "sha256": "a17e77e92aa5644929efc6bc6f5c772e9ebbd8d97d312090ffd19037375ea78c"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/last_stand.json",
+      "sha256": "9fd2cc44dfb78bbff28bd08147a6badd332f78f5d5d490d99074a9ba8d4f0319"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_climb.json",
+      "sha256": "981d2d137d3258ea118dca21b5402813fa1adf6f272554265afcb3f1999f2caa"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_glide.json",
+      "sha256": "3246aefcf126b284c9db13d4dc0ce75c4420503f36ac31835251e56bcd6eebd4"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_rise.json",
+      "sha256": "7f4a48bf43fefb2f1c1662a6d354ff8c205e209b5264a47a09cc5ee389a7c663"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_run.json",
+      "sha256": "880f54677097f091790c77301447fffce30b44deaba260eff4ab329feba9583f"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_soar.json",
+      "sha256": "8a1d2025338a8d5aff6f893298122e82f1b90c577bdadd334580c598a35b5676"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_surge.json",
+      "sha256": "94f3e9641bbc1cfeaee869448e4715500519f693baa03978bf4778a8f72ed389"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/lightfoot_sustain.json",
+      "sha256": "6e5e8242d9b7712c1c7cce5a6b0e5a5d902808bf6300083004916f1a0c56f20d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mind_shield.json",
+      "sha256": "b5f54c1a1d7f352f325f500933654d683ae91e3e5791d97c776a00222f8338dc"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mount_call.json",
+      "sha256": "0b1dc79993ae7e693dc0cdbb38fa2dfe5007255258a3be2cc70be9a6d5a3499e"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mount_leave.json",
+      "sha256": "814ab548063f7d9a461067f6e229160d3c7e3854a4d2a77d0ef4874bbb391b60"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_climb.json",
+      "sha256": "5bf4c4103a783c91b900c49066fb38a0f13e21d8bea396c0800dadd5a0634a59"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_glide.json",
+      "sha256": "9e13dddb7f816ee11741f6128e9f6c97b1357dd3cde6e09ef36ce3241abb87f2"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_rise.json",
+      "sha256": "5443995b7eda35729289a4e1c36f0f13c3a1355f5cdcf2a7764e6c972f0af97f"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_soar.json",
+      "sha256": "ef3f454c7dda9fe8ffe1ae0ddc195b07f6af9c8de48d8946d11dbcf1116f296d"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_surge.json",
+      "sha256": "51fd678dda5e9a67e104951b5a3e5e4152e6bf25d4827e0cd62d835ee792a4aa"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/mounted_sustain.json",
+      "sha256": "99b68bdb6aebaaeb18e61b0e859e2f5e47b990388efa3e5c5b3a24d55269c473"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/rear_fan.json",
+      "sha256": "b163506b9a49f94dfcf9992c15ba248b853b9990268fdf2519eb0c6023aaf3e9"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/sleeve_heal.json",
+      "sha256": "8d6591b000a5022d0a87839134a314ad1a2feddf1c9412996f6d6f6564ee3a86"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/sword_finish.json",
+      "sha256": "48c1a01e7158e889919478636c9288a1aaff868e263d8ec1128cfd1cf2094bda"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/sword_vortex.json",
+      "sha256": "bdfc43eb6ae9a771f315163ce5eff3ac77eb3f22c642436297f070b3572c0708"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/taiji_field.json",
+      "sha256": "f12dc086aa326bbf922e95f2c8065f1b4eef744c766955913ef96e3bb09f374b"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/target_field.json",
+      "sha256": "c63175d96ced0ed1866e19a739217887f10cc5e6f3c184fdd1010a41424f7c0e"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/rpg/skills/two_forms.json",
+      "sha256": "9db945f63a2e0d2c15d64e11705a82deb10cef544c18b9c8baba13593764d9f5"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/structures/flight_arena.nbt",
+      "sha256": "f03fdca093122051bfec4cac9c0238bf7b2a15fcf7a67471b82c60f3b7d9ad9e"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/structures/test_arena.nbt",
+      "sha256": "db9d15e839ce50c1eeee6073d97b62ef249f5cc06d8f85b127cfda5978def576"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_engine/tags/entity_types/bosses.json",
+      "sha256": "f30583b45190cdf58bb2447fee92462f5b1b368f717e721395621aad1266ff02"
+    },
+    {
+      "path": "src/main/resources/data/mirror_moon_feedback/structures/flight_arena.nbt",
+      "sha256": "f03fdca093122051bfec4cac9c0238bf7b2a15fcf7a67471b82c60f3b7d9ad9e"
+    },
+    {
+      "path": "src/main/resources/mirror_moon_engine.mixins.json",
+      "sha256": "3819a9bcef2e1d7b4dcf056d0a59ab294a3842c97c80d56fd735443bd8618358"
+    },
+    {
+      "path": "src/main/resources/pack.mcmeta",
+      "sha256": "9d35ada43b357441cf4dbc13635fb06dbd5eb688874d56c5a7665a237569ddb0"
+    }
+  ],
+  "containsOriginalJx3Resources": false
+}

@@ -122,7 +122,7 @@ public final class ExpansionValidation {
         if(t==223){Mod.lockOnTarget=null;RpgClient.castSlot(0);}
         if(t==228){check(ClientTravel.active(mc.player)&&PlayerAnimations.playback(mc.player.getId()).isPresent(),"Restyled book did not equip a real moving/animated skill");shot.accept("ui-combat-bars-and-dash.png");}
         if(t==245)mc.setScreen(new CharacterScreen());if(t==250)shot.accept("ui-character-overview.png");if(t==255)press("查看详细属性");if(t==262)shot.accept("ui-character-details.png");
-        if(t==269){mc.setScreen(new RpgInventoryScreen(mc.player));field("搜索物品","diamond");}if(t==274)shot.accept("ui-inventory-search.png");if(t==277)press("整理");
+        if(t==269){mc.setScreen(RpgInventoryScreen.create(mc.player));field("搜索物品","diamond");}if(t==274)shot.accept("ui-inventory-search.png");if(t==277)press("整理");
         if(t==285){mc.screen.onClose();mc.setScreen(new HudLayoutScreen());var r=HudSettings.get().rect(HudLayout.Part.PRIMARY,mc.screen.width,mc.screen.height);drag(r.x()+r.width()/2d,r.y()+r.height()/2d,r.x()+r.width()/2d-45,r.y()+r.height()/2d-15);}
         if(t==292)shot.accept("ui-hud-layout-drag.png");if(t==298)press("保存布局");
         if(t==309){var saved=SkillCodec.GSON.fromJson(Files.readString(WorkshopFiles.ROOT.resolve("hud-layout.json")),HudLayout.class);check(saved.parts.get(HudLayout.Part.PRIMARY).x<.5,"Restyled HUD lost drag/save behavior");mc.options.guiScale().set(3);mc.resizeDisplay();mc.setScreen(new SkillBookScreen(uiSkill.id));}

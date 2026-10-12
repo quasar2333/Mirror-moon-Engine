@@ -34,6 +34,8 @@ public final class RpgEvents {
         if(amount<=0)event.setCanceled(true);else event.setAmount(amount);
     }
     @SubscribeEvent public static void attack(LivingAttackEvent event) {
+        if(!event.getEntity().level().isClientSide()&&event.getSource().getEntity() instanceof ServerPlayer p)
+            RpgServer.get(p.server).consumables.cancel(p);
         if(!event.getEntity().level().isClientSide()&&RpgMounts.protectedMount(event.getEntity())){event.setCanceled(true);return;}
         if(!event.getEntity().level().isClientSide()&&event.getSource().getEntity() instanceof LivingEntity source
                 &&RpgServer.get(source.getServer()).blocksAttack(source))event.setCanceled(true);

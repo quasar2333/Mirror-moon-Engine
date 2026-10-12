@@ -14,11 +14,46 @@ public final class RpgChat {
     private static final Deque<Message> history=new ArrayDeque<>();
     private static final String[] CHANNELS={"全部","世界","队伍","战斗","系统"};
     private static String channel="全部";
+    public record NativeMessage(net.minecraft.client.GuiMessage message,String channel) {}
+    private record Pending(String text,String channel,long time,int guiTick) {}
+    private static final Deque<Pending> pending=new ArrayDeque<>();
+    private static final Map<net.minecraft.client.GuiMessage,String> categories=new IdentityHashMap<>();
     private RpgChat(){}
-    public static void receive(ClientChatReceivedEvent event){String type=event.getBoundChatType()==null?"":Optional.ofNullable(Minecraft.getInstance().level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CHAT_TYPE).getKey(event.getBoundChatType().chatType())).map(k->k.getPath()).orElse("");add(event.getMessage().copy(),event.isSystem()?"系统":type.contains("team")?"队伍":"世界");}
-    public static void add(String text,String category){add(net.minecraft.network.chat.Component.literal(text),category);}
+    public static void receive(ClientChatReceivedEvent event){
+        var mc=Minecraft.getInstance();if(mc.level==null)return;
+        String type=event.getBoundChatType()==null?"":Optional.ofNullable(mc.level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.CHAT_TYPE).getKey(event.getBoundChatType().chatType())).map(k->k.getPath()).orElse("");
+        String category=event.isSystem()?"系统":type.contains("team")?"队伍":"世界";
+        add(event.getMessage().copy(),category);
+        // ForgeHooksClient supplies the already-decorated displayed component.
+        remember(event.getMessage().getString(),category);
+    }
+    public static void add(String text,String category){
+        var component=net.minecraft.network.chat.Component.literal(text);add(component,category);
+        if(Jx3ChatPane.ready()){var decorated=net.minecraft.network.chat.Component.literal("["+category+"] ").append(component);
+            remember(decorated.getString(),category);Minecraft.getInstance().gui.getChat().addMessage(decorated);}
+    }
+    private static void remember(String text,String category){pending.addLast(new Pending(text,category,System.currentTimeMillis(),Minecraft.getInstance().gui.getGuiTicks()));while(pending.size()>128)pending.removeFirst();}
+    /** Native components and deletion markers are read afresh, never rendered from stale copies. */
+    public static List<NativeMessage> nativeMessages(){
+        var originals=((com.ultimate_kevin.mirror_moon_engine.mixin.ChatComponentAccessor)Minecraft.getInstance().gui.getChat()).mirrorMoon$getMessages();
+        var current=Collections.newSetFromMap(new IdentityHashMap<net.minecraft.client.GuiMessage,Boolean>());current.addAll(originals);
+        categories.keySet().removeIf(message->!current.contains(message));
+        pending.removeIf(value->System.currentTimeMillis()-value.time>2000);
+        var result=new ArrayList<NativeMessage>();
+        // Classify oldest first, matching arrival order even when messages have equal text.
+        for(int i=originals.size()-1;i>=0;i--){var message=originals.get(i);
+            if(categories.containsKey(message))continue;String category="系统";
+            for(var iterator=pending.iterator();iterator.hasNext();){var value=iterator.next();if(message.addedTime()==value.guiTick&&message.content().getString().equals(value.text)){category=value.channel;iterator.remove();break;}}
+            categories.put(message,category);
+        }
+        for(var message:originals)result.add(new NativeMessage(message,categories.get(message)));
+        return result;
+    }
+    public static List<String> channels(){return List.of(CHANNELS);}
+    public static String selected(){return HudSettings.get().chatChannel;}
+    public static void choose(String value){if(!channels().contains(value))throw new IllegalArgumentException("聊天频道无效");channel=value;HudSettings.get().chatChannel=value;HudSettings.save();Jx3ChatPane.resetScroll();}
     private static void add(net.minecraft.network.chat.Component text,String category){history.addFirst(new Message(text,category,System.currentTimeMillis()));while(history.size()>128)history.removeLast();}
-    public static void clear(){history.clear();}
+    public static void clear(){history.clear();pending.clear();categories.clear();Jx3ChatPane.clear();}
     public static void render(GuiGraphics g,boolean edit){boolean open=Minecraft.getInstance().screen instanceof ChatScreen;g.fillGradient(0,0,250,98,open?0xEB0B161E:0x8B0B161E,0x50111D24);frame(g,0,0,250,98,0x60405460);
         for(int i=0;i<CHANNELS.length;i++){int x=4+i*48;boolean chosen=channel.equals(CHANNELS[i]);if(chosen)g.fill(x,3,x+45,16,0x70577662);text(g,CHANNELS[i],x+9,6,chosen?GOLD:MUTED);}
         int y=80,count=0;for(var m:history){if(!channel.equals("全部")&&!channel.equals(m.channel)||!open&&System.currentTimeMillis()-m.time>45000)continue;

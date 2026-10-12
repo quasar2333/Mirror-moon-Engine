@@ -12,9 +12,20 @@ public final class SkillIcons {
     static {try(var in=SkillIcons.class.getResourceAsStream("/assets/mirror_moon_engine/workshop/forms.json")){if(in!=null){String[] ids=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.fromJson(new String(in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8),String[].class);for(int i=0;i<ids.length;i++)FORM_TILES.put("animation."+ids[i].replace('/','.'),i);}}catch(Exception ex){com.mojang.logging.LogUtils.getLogger().warn("Icon manifest unavailable",ex);}}
     private SkillIcons(){}
     public static void draw(GuiGraphics g,SkillDefinition s,int x,int y,int size){
+        if(Jx3UiSkin.hudReady()){original(g,s,x,y,size);return;}
         if(s!=null&&!s.icon.isEmpty()){var icon=ClientAssets.getIcon(s.icon);if(icon!=null){g.blit(icon.texture(),x,y,size,size,0,0,icon.icon().width(),icon.icon().height(),icon.icon().width(),icon.icon().height());frame(g,x,y,size,size,BRONZE);return;}}
+        if(s!=null&&Jx3UiSkin.draw(g,"skill/"+s.id,x,y,size,size))return;
         if(s!=null&&(s.id.contains(":forms/")||s.motion.animation.startsWith("animation.forms."))){Integer index=FORM_TILES.get(s.motion.animation);if(index!=null){double cell=1254/8d;int u=(int)Math.round(index%8*cell),v=(int)Math.round(index/8*cell),uw=(int)Math.round((index%8+1)*cell)-u,vh=(int)Math.round((index/8+1)*cell)-v;g.blit(FORM_ATLAS,x,y,size,size,u,v,uw,vh,1254,1254);frame(g,x,y,size,size,BRONZE);}else form(g,s,x,y,size);return;}
         tile(g,s==null?15:s.iconIndex,x,y,size);
+    }
+    private static void original(GuiGraphics g,SkillDefinition skill,int x,int y,int size){
+        if(skill==null){Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);return;}
+        if(Jx3UiSkin.draw(g,"skill/"+skill.id,x,y,size,size))return;
+        String id=switch(skill.visual.shape){case HEAL_WISP,LOTUS->"327";case SHIELD,DOME->"325";case TRAIL->"22";case THRUST,SWORD_RAIN,ICE_SPIKE,ROCK_SPIRE->"18";case FIREBALL,METEOR,LIGHTNING,CHAIN->"13";default->"17";};
+        if(Jx3UiSkin.draw(g,"icon/"+id,x,y,size,size))return;
+        Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);
+        var font=Jx3UiSkin.backpackFont(net.minecraft.client.Minecraft.getInstance().font);
+        g.drawCenteredString(font,font.plainSubstrByWidth(skill.name,size-2),x+size/2,y+(size-9)/2,0xFFE6DFBE);
     }
     private static void form(GuiGraphics g,SkillDefinition s,int x,int y,int size){
         int c=0xFF000000|EffectMeshes.color(s.visual.color,0x72D8CB),a=0xFF000000|EffectMeshes.color(s.visual.accent,0xF4D99A);
@@ -35,5 +46,16 @@ public final class SkillIcons {
         g.pose().popPose();
     }
     public static void tile(GuiGraphics g,int index,int x,int y,int size){int n=Math.floorMod(index,16);g.blit(ATLAS,x,y,size,size,n%4*256f,n/4*256f,256,256,1024,1024);}
+    public static void statusIcon(GuiGraphics g,com.google.gson.JsonObject status,int x,int y,int size){
+        if(!status.has("nativeEffect")){effectIcon(g,status.get("type").getAsString(),x,y,size);return;}
+        String name="effect/native_"+status.get("nativeEffect").getAsString().replace(':','_').replace('/','_');
+        if(Jx3UiSkin.draw(g,name,x,y,size,size))return;
+        // No semantic icon mapping has been verified for this native effect.
+        // Keep the original empty slot and actual translated name, not another skill's picture.
+        Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);
+        var font=Jx3UiSkin.backpackFont(net.minecraft.client.Minecraft.getInstance().font);
+        g.drawCenteredString(font,font.plainSubstrByWidth(ServerDisplayNames.effect(status),Math.max(1,size-2)),x+size/2,y+(size-9)/2,0xFFE6DFBE);
+    }
     public static int effect(String type){return switch(type){case "HEAL","HOT"->9;case "DOT","VULNERABILITY"->11;case "STUN","KNOCKDOWN","SILENCE","DISARM"->15;case "SHIELD","RESISTANCE","INVULNERABLE","CONTROL_IMMUNITY"->7;case "SPEED","DASH"->6;default->4;};}
+    public static void effectIcon(GuiGraphics g,String type,int x,int y,int size){if(Jx3UiSkin.draw(g,"effect/"+type.toLowerCase(java.util.Locale.ROOT),x,y,size,size))return;if(Jx3UiSkin.hudReady()){String id=type.equals("HEAL")||type.equals("HOT")?"324":type.equals("SHIELD")?"325":"13";if(!Jx3UiSkin.draw(g,"icon/"+id,x,y,size,size))Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);return;}tile(g,effect(type),x,y,size);}
 }

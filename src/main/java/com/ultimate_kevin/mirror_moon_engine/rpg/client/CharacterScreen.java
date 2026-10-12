@@ -8,9 +8,13 @@ import static com.ultimate_kevin.mirror_moon_engine.rpg.client.WorkshopTheme.*;
 
 /** Live equipment and derived attributes, with a readable actor portrait. */
 public final class CharacterScreen extends WorkshopScreen {
+    public static net.minecraft.client.gui.screens.Screen create() {
+        return Jx3UiSkin.layout("character")!=null&&Jx3UiSkin.layout("charinfo")!=null&&Jx3UiSkin.layout("charinfomore")!=null
+                ?new Jx3CharacterScreen(net.minecraft.client.Minecraft.getInstance().player):new CharacterScreen();
+    }
     private boolean detail;
     public CharacterScreen(){super("镜月 · 角色");}
-    @Override protected void init(){super.init();addRenderableWidget(button(870,25,102,26,"返回江湖",false,this::onClose));addRenderableWidget(button(724,497,238,28,detail?"收起详细属性":"查看详细属性",false,()->{detail=!detail;rebuildWidgets();}));addRenderableWidget(button(35,499,182,28,"打开背包 / 更换装备",true,()->minecraft.setScreen(new RpgInventoryScreen(minecraft.player))));addRenderableWidget(button(227,499,138,28,"武学与奇穴",false,()->minecraft.setScreen(new SkillBookScreen())));}
+    @Override protected void init(){super.init();addRenderableWidget(button(870,25,102,26,"返回江湖",false,this::onClose));addRenderableWidget(button(724,497,238,28,detail?"收起详细属性":"查看详细属性",false,()->{detail=!detail;rebuildWidgets();}));addRenderableWidget(button(35,499,182,28,"打开背包 / 更换装备",true,()->minecraft.setScreen(RpgInventoryScreen.create(minecraft.player))));addRenderableWidget(button(227,499,138,28,"武学与奇穴",false,()->minecraft.setScreen(new SkillBookScreen())));}
     @Override protected void canvas(GuiGraphics g,int mx,int my,float dt){var p=minecraft.player;if(p==null)return;title(g,p.getName().getString(),32,27);var state=RpgClient.state;String role=state.has("role")?state.get("role").getAsString():"江湖";int level=state.has("stats")?state.getAsJsonObject("stats").get("level").getAsInt():1;text(g,role+" · "+level+"级",240,33,JADE);divider(g,24,63,952);panel(g,24,77,677,466);panel(g,716,77,260,466);
         g.fillGradient(116,92,609,481,0xE019242F,0xE009121C);ring(g,359,443,139,30,0,LINE);g.flush();InventoryScreen.renderEntityInInventoryFollowsAngle(g,359,435,148,.20f,.03f,p);
         EquipmentSlot[] slots={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET,EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND};String[] labels={"头部","上衣","下装","鞋履","主手","副手"};for(int i=0;i<slots.length;i++){int x=i<4?47:622,y=132+(i<4?i:i-4)*76;g.fill(x,y,x+49,y+49,SHADOW);frame(g,x,y,49,49,BRONZE);var stack=p.getItemBySlot(slots[i]);g.pose().pushPose();g.pose().translate(x+7,y+7,0);g.pose().scale(2.2f,2.2f,1);g.renderItem(stack,0,0);g.pose().popPose();text(g,labels[i],x+10,y+55,MUTED);if(mx>=x&&mx<x+49&&my>=y&&my<y+49&&!stack.isEmpty())g.renderTooltip(font,stack,mx,my);}

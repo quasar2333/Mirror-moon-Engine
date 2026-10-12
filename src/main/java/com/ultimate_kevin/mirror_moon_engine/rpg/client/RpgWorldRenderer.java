@@ -25,7 +25,7 @@ public final class RpgWorldRenderer {
         if(RpgClient.ready&&HudSettings.get().targetLine&&Mod.lockOnTarget instanceof net.minecraft.world.entity.LivingEntity target&&target.isAlive()&&mc.player.distanceToSqr(target)<64*64){
             var a=mc.player.position().add(0,.08,0);var b=target.position().add(0,.08,0);var delta=b.subtract(a);int color=mc.player.isAlliedTo(target)?0x8DEAC1:0xF1C786;
             for(int i=0;i<20;i++){var start=a.add(delta.scale(i/20d));var end=a.add(delta.scale((i+.7)/20d));bar(pose,mesh,start.x,start.y,start.z,end.x,end.y,end.z,.016,color,.56f);}
-            pose.pushPose();pose.translate(b.x,b.y,b.z);ring(pose,mesh,Math.max(.45,target.getBbWidth()*.8),0,.025,0,color,.85f);pose.popPose();
+            if(!Jx3TargetMarkers.ready()){pose.pushPose();pose.translate(b.x,b.y,b.z);ring(pose,mesh,Math.max(.45,target.getBbWidth()*.8),0,.025,0,color,.85f);pose.popPose();}
         }
         int budget=24;
         for(var v:SkillEffects.VISUALS) {

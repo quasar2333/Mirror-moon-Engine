@@ -6,7 +6,12 @@
   "refmap": "mirror_moon_engine.refmap.json",
   "mixins": ["ServerMovementMixin", "TrainingMonsterMixin"],
   "client": [
+    "ChatComponentAccessor",
+    "ChatScreenAccessor",
     "FontAccessor",
+    "InventorySlotAccessor",
+    "ContainerInputAccessor",
+    "MouseInputAccessor",
     "CameraMixin",
     "ClientPlayerEntityMixin",
     "GameRendererAccessor",

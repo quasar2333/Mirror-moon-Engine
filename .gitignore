@@ -118,6 +118,8 @@ run-gametest/
 run-gametest-customer/
 run-gametest-*/
 .worktrees/
+__pycache__/
+*.pyc
 
 # Generated/agent temporary content
 bin/
@@ -127,3 +129,9 @@ docs/superpowers/
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
 !examples/workshop/*.zip
+
+# Downloaded JX3 resources stay local; this branch publishes code/handoff only.
+local-jx3/
+examples/acceptance/jx3-original-*.mesh
+examples/acceptance/jx3-original-*.pss
+examples/acceptance/jx3-original-*.dds

@@ -141,6 +141,11 @@ public abstract class MouseMixin {
     @Redirect(method = "onScroll", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Inventory;swapPaint(D)V"))
     private void zoomOrScroll(Inventory inventory, double amount) {
+        if(Mod.canInteract(minecraft)&&com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.ready
+                &&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3UiSkin.hudReady()
+                &&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ChatPane.scroll(
+                xpos*minecraft.getWindow().getGuiScaledWidth()/minecraft.getWindow().getScreenWidth(),
+                ypos*minecraft.getWindow().getGuiScaledHeight()/minecraft.getWindow().getScreenHeight(),amount))return;
         if (Mod.canInteract(minecraft) && Config.GSON.instance().scrollWheelZoom
                 && !minecraft.options.keyShift.isDown()) {
             Mod.zoom = Mth.clamp(Mod.zoom - (float) amount * 0.2F, 0.5F, 5.0F);

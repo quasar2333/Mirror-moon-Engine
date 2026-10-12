@@ -15,6 +15,95 @@ import static com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillDefinition.*;
 /** Customer regressions run against actual Forge entities, collision and packet handlers. */
 @GameTestHolder("mirror_moon_feedback") @PrefixGameTestTemplate(false)
 public final class CustomerFeedbackGameTests {
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagFoodUseConsumesOneAndRetainsActualWeaponAndTags(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);
+        var food=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,3);food.getOrCreateTag().putString("audit","kept");
+        var sword=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD);p.getInventory().setItem(0,sword);p.getInventory().setItem(9,food);
+        p.getFoodData().setFoodLevel(20);InventoryOrganizer.request(r,p,"use",9);
+        h.assertTrue(!r.consumables.busy(p)&&food.getCount()==3,"Full player consumed ordinary food");
+        p.getFoodData().setFoodLevel(10);r.inventory(p,"use",9);
+        h.assertTrue(r.consumables.busy(p),"Actual inventory request did not start item use");
+        h.runAfterDelay(12,()->{h.assertTrue(food.getCount()==3,"Food was consumed before completing its native duration");r.inventory(p,"use",9);});
+        h.runAfterDelay(42,()->{
+            h.assertTrue(food.getCount()==2&&p.getFoodData().getFoodLevel()==14&&!r.consumables.busy(p),"Food did not consume exactly once or apply actual nutrition");
+            h.assertTrue("kept".equals(food.getTag().getString("audit"))&&p.getMainHandItem()==sword,"Food tags or actual held weapon changed");done(h,p);
+        });
+    }
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagPotionReturnsOneBottleAndExposesActualNativeEffect(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);
+        var potion=net.minecraft.world.item.alchemy.PotionUtils.setPotion(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.POTION),net.minecraft.world.item.alchemy.Potions.SWIFTNESS);
+        p.getInventory().setItem(11,potion);r.inventory(p,"use",11);
+        h.runAfterDelay(42,()->{
+            h.assertTrue(p.getInventory().getItem(11).is(net.minecraft.world.item.Items.GLASS_BOTTLE)&&p.getInventory().getItem(11).getCount()==1,"Potion return container was missing or duplicated");
+            h.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED),"Actual native potion effect was not applied");
+            var effects=NativeEffectSnapshot.read(p);h.assertTrue(effects.stream().anyMatch(e->e.get("nativeEffect").equals("minecraft:speed")&&e.get("negative").equals(false)),"Actual potion state was missing from UI snapshot");done(h,p);
+        });
+    }
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagMovementCancellationNeverConsumesOrSwapsStacks(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);var food=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,4);
+        p.getInventory().setItem(10,food);p.getFoodData().setFoodLevel(10);r.inventory(p,"use",10);
+        h.runAfterDelay(8,()->p.setPos(p.getX()+.5,p.getY(),p.getZ()));
+        h.runAfterDelay(42,()->{h.assertTrue(food.getCount()==4&&p.getFoodData().getFoodLevel()==10&&!r.consumables.busy(p),"Movement consumed pending food");done(h,p);});
+    }
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagSplitDuringUsePreservesBothActualStacksWithoutFinishing(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);p.getInventory().setItem(9,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,3));
+        p.getFoodData().setFoodLevel(10);r.inventory(p,"use",9);
+        h.runAfterDelay(8,()->r.inventory(p,"split:1",9));
+        h.runAfterDelay(42,()->{
+            h.assertTrue(p.getInventory().getItem(9).getCount()==2&&p.inventoryMenu.getCarried().getCount()==1&&p.getFoodData().getFoodLevel()==10&&!r.consumables.busy(p),"Split/use race lost or consumed actual items");
+            p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);done(h,p);
+        });
+    }
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagLogoutAndRestartOfSessionCancelPendingUseWithoutMovingInventory(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);var food=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,3);
+        p.getInventory().setItem(9,food);p.getFoodData().setFoodLevel(10);r.inventory(p,"use",9);
+        h.runAfterDelay(8,()->{r.logout(p);r.login(p);});
+        h.runAfterDelay(42,()->{h.assertTrue(p.getInventory().getItem(9)==food&&food.getCount()==3&&p.getFoodData().getFoodLevel()==10&&!r.consumables.busy(p),"Logout kept a detached use or lost actual items");done(h,p);});
+    }
+    @GameTest(template="flight_arena",timeoutTicks=30)
+    public static void originalBagRejectsCarriedCooldownAndInvalidUseSlots(GameTestHelper h){
+        var p=player(h);var r=RpgServer.get(p.server);var food=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,3);
+        p.getInventory().setItem(9,food);p.getFoodData().setFoodLevel(10);
+        p.inventoryMenu.setCarried(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));InventoryOrganizer.request(r,p,"use",9);
+        p.inventoryMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);p.getCooldowns().addCooldown(net.minecraft.world.item.Items.APPLE,20);
+        InventoryOrganizer.request(r,p,"use",9);InventoryOrganizer.request(r,p,"use",-1);InventoryOrganizer.request(r,p,"use",36);
+        h.assertTrue(!r.consumables.busy(p)&&food.getCount()==3,"Invalid, carried or cooldown use started");done(h,p);
+    }
+    @GameTest(template="flight_arena",timeoutTicks=180)
+    public static void originalBagActualSoupMilkAndFullInventoryHoneyKeepReturnContainers(GameTestHelper h){
+        var p=player(h,true);var r=RpgServer.get(p.server);p.getFoodData().setFoodLevel(10);
+        p.getInventory().setItem(9,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MUSHROOM_STEW));r.inventory(p,"use",9);
+        h.runAfterDelay(42,()->{
+            h.assertTrue(p.getInventory().getItem(9).is(net.minecraft.world.item.Items.BOWL)&&p.getInventory().getItem(9).getCount()==1,"Actual soup did not return one bowl");
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,400));
+            p.getInventory().setItem(10,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MILK_BUCKET));r.inventory(p,"use",10);
+        });
+        h.runAfterDelay(84,()->{
+            h.assertTrue(p.getInventory().getItem(10).is(net.minecraft.world.item.Items.BUCKET)&&!p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Milk did not apply native removal/return bucket");
+            for(int i=0;i<36;i++)p.getInventory().setItem(i,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE,64));
+            p.getInventory().setItem(11,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.HONEY_BOTTLE,2));r.inventory(p,"use",11);
+        });
+        h.runAfterDelay(138,()->{
+            int bottles=0;for(int i=0;i<36;i++)if(p.getInventory().getItem(i).is(net.minecraft.world.item.Items.GLASS_BOTTLE))bottles+=p.getInventory().getItem(i).getCount();
+            // A native overflow drop moves forward before this assertion. Count
+            // the disposable arena, rather than only the player's pickup radius.
+            for(var e:p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(8)))
+                if(e.getItem().is(net.minecraft.world.item.Items.GLASS_BOTTLE))bottles+=e.getItem().getCount();
+            h.assertTrue(p.getInventory().getItem(11).is(net.minecraft.world.item.Items.HONEY_BOTTLE)&&p.getInventory().getItem(11).getCount()==1&&bottles==1,"Full-inventory honey lost or copied return container: stack="+p.getInventory().getItem(11)+", bottles="+bottles+", pending="+r.consumables.busy(p));done(h,p);
+        });
+    }
+    @GameTest(template="flight_arena",timeoutTicks=70)
+    public static void originalBagActualDamageInterruptsUseWithoutConsumingFood(GameTestHelper h){
+        var p=player(h,true);var r=RpgServer.get(p.server);var food=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE,3);
+        p.getInventory().setItem(9,food);p.getFoodData().setFoodLevel(10);r.inventory(p,"use",9);
+        h.runAfterDelay(8,()->{h.assertTrue(p.hurt(p.damageSources().generic(),1),"Fixture damage was not applied to the actual server player");});
+        h.runAfterDelay(42,()->{h.assertTrue(food.getCount()==3&&p.getFoodData().getFoodLevel()==10&&!r.consumables.busy(p),"Actual damage consumed interrupted food");done(h,p);});
+    }
     private static ServerPlayer player(GameTestHelper h){return player(h,false);}
     private static ServerPlayer player(GameTestHelper h,boolean damageable){
         for(int x=0;x<18;x++)for(int z=0;z<18;z++){h.setBlock(x,1,z,Blocks.STONE);for(int y=2;y<16;y++)h.setBlock(x,y,z,Blocks.AIR);}

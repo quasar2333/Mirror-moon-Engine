@@ -1,0 +1,104 @@
+package com.ultimate_kevin.mirror_moon_engine.rpg.model;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Locale;
+
+/** Original atlas rectangles and border widths, without a dependency on client rendering. */
+public final class UiSkinDefinition {
+    public int format = 1;
+    public String clientVersion = "";
+    public String backpackLayout;
+    public String backpackFont;
+    public Map<String, String> layouts = new LinkedHashMap<>();
+    public Map<String, String> meshes = new LinkedHashMap<>();
+    public Map<String, Sprite> sprites = new LinkedHashMap<>();
+    public Map<String, String> roleSprites = new LinkedHashMap<>();
+
+    /** Explicit resource aliases or exact original profession names; custom roles are not reassigned. */
+    public String roleSprite(String name, String icon) {
+        String configured = icon == null ? "" : icon.toLowerCase(Locale.ROOT);
+        if (sprites.containsKey("role/" + configured)) return "role/" + configured;
+        if (roleSprites.containsKey(configured)) return roleSprites.get(configured);
+        if (name == null) return null;
+        return roleSprites.getOrDefault(name, roleSprites.get(name.toLowerCase(Locale.ROOT)));
+    }
+
+    public static final class Sprite {
+        public String texture;
+        public int textureWidth, textureHeight, u, v, width, height;
+        public int left, top, right, bottom;
+
+        public void validate() {
+            if (texture == null || !texture.matches("[a-z0-9_.-]+:textures/[a-z0-9_./-]+\\.png")
+                    || texture.contains("..")) {
+                throw new IllegalArgumentException("无效的界面纹理路径");
+            }
+            if (textureWidth < 1 || textureHeight < 1 || textureWidth > 8192 || textureHeight > 8192
+                    || width < 1 || height < 1 || u < 0 || v < 0
+                    || (long) u + width > textureWidth || (long) v + height > textureHeight) {
+                throw new IllegalArgumentException("界面切片越出图集边界");
+            }
+            if (left < 0 || top < 0 || right < 0 || bottom < 0
+                    || (long) left + right >= width || (long) top + bottom >= height) {
+                throw new IllegalArgumentException("界面边框宽度无效");
+            }
+        }
+
+        /** Small controls shrink both borders proportionally rather than invert the center. */
+        public int[] horizontal(int destinationWidth) {
+            return cuts(destinationWidth, left, right);
+        }
+
+        public int[] vertical(int destinationHeight) {
+            return cuts(destinationHeight, top, bottom);
+        }
+
+        private static int[] cuts(int size, int first, int last) {
+            if (size < 0) throw new IllegalArgumentException("控件尺寸不能为负数");
+            int sum = first + last;
+            if (sum > size) {
+                int scaledFirst = (int) ((long) size * first / sum);
+                return new int[]{0, scaledFirst, scaledFirst, size};
+            }
+            return new int[]{0, first, size - last, size};
+        }
+    }
+
+    public void validate() {
+        if (backpackFont != null && (!backpackFont.matches("[a-z0-9_.-]+:[a-z0-9_/.-]+") || backpackFont.contains(".."))) {
+            throw new IllegalArgumentException("原字体标识无效");
+        }
+        if (backpackLayout != null && (!backpackLayout.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.ini"))) {
+            throw new IllegalArgumentException("背包原配置路径无效");
+        }
+        if (layouts == null || layouts.size() > 128) throw new IllegalArgumentException("原布局清单无效");
+        layouts.forEach((name, path) -> {
+            if (name == null || !name.matches("[a-z0-9_/]{1,80}") || path == null
+                    || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.ini"))
+                throw new IllegalArgumentException("原布局引用无效");
+        });
+        if (meshes == null || meshes.size() > 64) throw new IllegalArgumentException("原模型清单无效");
+        meshes.forEach((name, path) -> {
+            if (name == null || !name.matches("[a-z0-9_/]{1,80}") || path == null
+                    || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.mesh"))
+                throw new IllegalArgumentException("原模型引用无效");
+        });
+        if (format != 1 || sprites == null || sprites.isEmpty() || sprites.size() > 4096
+                || clientVersion == null || clientVersion.isBlank() || clientVersion.length() > 160) {
+            throw new IllegalArgumentException("界面资源清单格式或客户端版本无效");
+        }
+        sprites.forEach((name, sprite) -> {
+            if (name == null || !name.matches("[a-z0-9_./:!-]+") || name.length() > 180 || sprite == null) {
+                throw new IllegalArgumentException("界面切片名称无效");
+            }
+            sprite.validate();
+        });
+        if (roleSprites == null || roleSprites.size() > 256) throw new IllegalArgumentException("原职业对照表无效");
+        roleSprites.forEach((name, sprite) -> {
+            if (name == null || name.isBlank() || name.length() > 64 || name.chars().anyMatch(c -> c < 32)
+                    || sprite == null || !sprites.containsKey(sprite))
+                throw new IllegalArgumentException("原职业图标引用无效");
+        });
+    }
+}
