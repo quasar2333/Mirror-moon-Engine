@@ -217,7 +217,24 @@
       "originalResourcesUploaded": false
     },
     "portableRebuild": "exact same private pack SHA256 as installed23/24; no reference hash changes",
-    "cleanNoArtBuild": "pending",
+    "cleanNoArtBuild": {
+      "build": "PASS",
+      "JUnit": {
+        "tests": 182,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 10,
+        "passed": 172
+      },
+      "python": {
+        "discovered": 31,
+        "passed": 16,
+        "skipped": 15,
+        "failures": 0
+      },
+      "skipsAreNotPasses": true,
+      "ordinaryJarEntryContentsIdenticalToInstalled24": true
+    },
     "stillPending": [
       "full original game comparison",
       "all other main windows/global layouts",
