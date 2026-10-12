@@ -1,0 +1,187 @@
+{
+  "referenceClientVersion": "1.5.0.9976",
+  "originalResourceBytesIncluded": false,
+  "additionalFiles": [
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形直线边线_HD.Mesh",
+      "bytes": 482,
+      "sha256": "545d627815b706ff728b7b005d6388e9df83773defebc45bbdebcde2a55af7b4"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形边120度_HD.Mesh",
+      "bytes": 2629,
+      "sha256": "a26d20f4096b3a85c4ffccfba9eb98a22c36866e974fd9bd09370ccabbcae2af"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形边180度_HD.Mesh",
+      "bytes": 4324,
+      "sha256": "5efedd0ba1a22dc9725e0c07d175cc1e4979116efe49de10ce091d6fc8212524"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形边45度_HD.Mesh",
+      "bytes": 1838,
+      "sha256": "a888111150262d737c64aaf8d8e318985725f556c0f1f611b8d54f99a91ac87b"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形边90度.Mesh",
+      "bytes": 2462,
+      "sha256": "278ab7dcf7cca52c18a9db226fda95b55bae5d539ddaaa1e392b360375ccb3fc"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形边线30度_HD.Mesh",
+      "bytes": 1838,
+      "sha256": "e58a3770db65c163cbb02076b91b4203f5c548bb9e665dc6174f13fe2aec9097"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形面120度_HD.Mesh",
+      "bytes": 10700,
+      "sha256": "755e4ada5eba82fa8e71873b16111f0e24517e1be338714801f6f6b1133d5e1d"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形面180度_HD.Mesh",
+      "bytes": 15780,
+      "sha256": "8cb0354c12eb7399eba7ae7af22f802428ce07286ba3e23f3dab9ac7f56430a4"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形面30度_HD.Mesh",
+      "bytes": 5468,
+      "sha256": "8e90560d9cf05abd76387b9f58d62f4d0af057ea65daafdf0f35e90c2ad1a33a"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/S_扇形面45度_HD.Mesh",
+      "bytes": 5525,
+      "sha256": "24ec67e5f484b626b19965e20d34f05caed4497811c2fb317d16355c8fcca74e"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/s_扇形边60度_hd.mesh",
+      "bytes": 1838,
+      "sha256": "fb22286de8e16584c9f04d500909da47a55e2e1ae65defdea2d659e883f9c166"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/s_扇形面60度_hd.mesh",
+      "bytes": 5620,
+      "sha256": "9958066a1a942e29b3ebe18b2dc65b8beb97c2ca3874628a939059bba6aafdb1"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/Mesh/s_扇形面90度_hd.mesh",
+      "bytes": 11408,
+      "sha256": "41ccb6b027214760fa010f5d018ab28cece933f4f6b71fbe6d345835c46df773"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈圆_6尺红.pss",
+      "bytes": 37640,
+      "sha256": "977c2897f81b8703ddbbd7f51d40122bac1b6d580aa41bb69aa5c58369b9e514"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈圆_6尺红_贴地.pss",
+      "bytes": 89105,
+      "sha256": "0a86bf2aeed22e99653465bc654242568ab73fd98132abd907619689ff31e340"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红.pss",
+      "bytes": 94621,
+      "sha256": "508ba6170d47e5beeb762b549981e08aa3da905df164eb19dc9587cbeaea9f89"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_120度.pss",
+      "bytes": 104186,
+      "sha256": "d189f8d01f023c133e299c9a7ba2d66dcf9131d80b196bb6ab7e77b05c3af31a"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_180度.pss",
+      "bytes": 86104,
+      "sha256": "ce994a1ad3c42d17928d31d832d257e10a13146303740b4ae0cbe83927c2a03c"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_180度_贴地.pss",
+      "bytes": 156776,
+      "sha256": "049462bdd35bf8a3e99e388d82f48ae04ac91b29fde3de78f4f847741fa6bbe8"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_30度.pss",
+      "bytes": 112624,
+      "sha256": "f0fbf26e6add402dedf58963ae9fe057d1155efa19d71d135fb2a19390b5ad6f"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_45度.pss",
+      "bytes": 122441,
+      "sha256": "13a73301df09968a210fa3184a1a968d0899d14f67da1ca01597599494608f2a"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_60度.pss",
+      "bytes": 125202,
+      "sha256": "27c69da9d092736242892bb202992f8dec8aa848bae5214842b3605ff8ed867f"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_60度_贴地.pss",
+      "bytes": 188807,
+      "sha256": "2218cf5db3796f8ac1974510072153671f2e80175be7ef413d58c63e2b021983"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈方_6尺红.pss",
+      "bytes": 83244,
+      "sha256": "b5c473b49a0091a3f1831fcbad89f74b400e39ad33616a2d45895a8b3ba74441"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/T_提示圈方_6尺红_贴地.pss",
+      "bytes": 145781,
+      "sha256": "73df7f838c57eaffc8d8fd999ed2d49f93e6e5f8e788968a9f64578c0800e966"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/Y_预警球形5M_01.pss",
+      "bytes": 13203,
+      "sha256": "9a06e6e0a8673c7edb4589aac08073a011d23cc61bdf02270bdb069649227deb"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/t_提示圈圆_6尺绿.pss",
+      "bytes": 39349,
+      "sha256": "c7bffbfa6c40a272fb690e5dceeb50006fad0cae86b93c586bc49344da75b8de"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/t_提示圈方_6尺绿.pss",
+      "bytes": 82233,
+      "sha256": "2faf2ad3a581dc8a49a88e528ed568dfdbe6e80f8b38568d690286c91ea388cd"
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/t_提示圈方_6尺黄.pss",
+      "bytes": 82566,
+      "sha256": "78fd34cfafdbcbc5146b6d6017297f97685f80f9b8020330024ad19126724792"
+    },
+    {
+      "path": "data/source/other/hd特效/技能/Mesh/发招/P_蓬莱盾球_01.Mesh",
+      "bytes": 20229,
+      "sha256": "30c65ccc895179a6cf0f0eb339e30e964ee9195662b488d9520a69b8f404e9b7"
+    },
+    {
+      "path": "data/source/other/hd特效/技能/pss/发招/y_雪尘曲宫警示圈_30尺.pss",
+      "bytes": 41891,
+      "sha256": "d6f39fcc261b4fe4d5e1b8d200cd4164c2d3544aef36f05780aae364f4084438"
+    },
+    {
+      "path": "data/source/other/hd特效/技能/pss/状态/y_预警扇形120度横扫_贴地.pss",
+      "bytes": 42165,
+      "sha256": "36fd9231df3014eed0765e07e4bd729a01300fa12b8375296999f02a33e4bcfc"
+    },
+    {
+      "path": "data/source/other/hd特效/材质/独立材质/fresnel勾边.jsondef",
+      "bytes": 2707,
+      "sha256": "705402a59451eb933391a37aa560d5036cc76f3abef4c0b892aa3203641d2044"
+    },
+    {
+      "path": "data/source/other/hd特效/材质/独立材质/标准双层_极坐标.jsondef",
+      "bytes": 4246,
+      "sha256": "419c3252c4cc49a37b0f3a49ec059095b3b8c7df7afc1cb513842860d6a091f7"
+    },
+    {
+      "path": "data/source/other/新特效/技能/Mesh/状态/C_长方形01.Mesh",
+      "bytes": 614,
+      "sha256": "0af5fd01b5fe543622fb225fc9452069e3b76f3c117d7941e08f81f314057ba0"
+    },
+    {
+      "path": "data/source/other/新特效/技能/Mesh/状态/S_扇形120度01.Mesh",
+      "bytes": 4508,
+      "sha256": "cd3ba9f724852490cca848252a1e218256112130fa418d3b89df4d77e66d35e3"
+    }
+  ],
+  "fullEffectImplemented": false
+}

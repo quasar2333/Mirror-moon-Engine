@@ -28,6 +28,7 @@ public final class Jx3UiSkin {
     private static volatile Map<String, com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3StaticMesh> meshes = Map.of();
     private static net.minecraft.client.gui.Font originalFont;
     private static volatile UiSkinDefinition loadedDefinition;
+    private static volatile Map<String, java.util.List<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.Material>> particleMaterials = Map.of();
 
     private Jx3UiSkin() {}
 
@@ -44,6 +45,7 @@ public final class Jx3UiSkin {
         meshes = Map.of();
         originalFont = null;
         loadedDefinition = null;
+        particleMaterials = Map.of();
         var manifest = resources.getResource(MANIFEST);
         if (manifest.isEmpty()) return;
         try (var reader = new InputStreamReader(manifest.get().open(), StandardCharsets.UTF_8)) {
@@ -96,14 +98,37 @@ public final class Jx3UiSkin {
                     com.mojang.logging.LogUtils.getLogger().warn("Original mesh unavailable: {}", entry.getKey(), failure);
                 }
             }
+            var originalMaterialDefinitions = new HashMap<String, byte[]>();
+            for (var entry : definition.materialDefinitions.entrySet()) {
+                try {
+                    originalMaterialDefinitions.put(entry.getKey().toLowerCase(java.util.Locale.ROOT),
+                            verifiedOriginalSource(resources, entry.getValue(), 2 * 1024 * 1024));
+                } catch (Exception failure) {
+                    com.mojang.logging.LogUtils.getLogger().warn("Original material definition unavailable: {}", entry.getKey(), failure);
+                }
+            }
+            var originalParticles = new HashMap<String, java.util.List<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.Material>>();
+            for (var entry : definition.particles.entrySet()) {
+                try {
+                    byte[] bytes = verifiedOriginalSource(resources, entry.getValue(), 4 * 1024 * 1024);
+                    originalParticles.put(entry.getKey(), com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.read(bytes,
+                            name -> originalMaterialDefinitions.get(name.toLowerCase(java.util.Locale.ROOT))));
+                } catch (Exception failure) {
+                    com.mojang.logging.LogUtils.getLogger().warn("Original particle materials unavailable: {}", entry.getKey(), failure);
+                }
+            }
             sprites = Map.copyOf(definition.sprites);
             layouts = Map.copyOf(originalLayouts);
             meshes = Map.copyOf(originalMeshes);
+            particleMaterials = Map.copyOf(originalParticles);
             backpack = originalBackpack;
             backpackFont = definition.backpackFont == null ? null : new ResourceLocation(definition.backpackFont);
             loadedDefinition = definition;
             com.mojang.logging.LogUtils.getLogger().info("Loaded {} original UI slices from client {}",
                     sprites.size(), definition.clientVersion);
+            if (!particleMaterials.isEmpty()) com.mojang.logging.LogUtils.getLogger().info(
+                    "Loaded original material parameters for {} PSS files ({} material sections); shader/animation not implemented",
+                    particleMaterials.size(), particleMaterials.values().stream().mapToInt(java.util.List::size).sum());
         } catch (Exception failure) {
             com.mojang.logging.LogUtils.getLogger().warn("Original UI pack could not be loaded; retaining the existing UI", failure);
         }
@@ -112,6 +137,21 @@ public final class Jx3UiSkin {
     public static Jx3BackpackLayout backpack() { return backpack; }
     public static Jx3Layout layout(String name) { return layouts.get(name); }
     public static com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3StaticMesh mesh(String name) { return meshes.get(name); }
+    public static java.util.List<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3ParticleMaterials.Material> particleMaterials(String name) {
+        return particleMaterials.getOrDefault(name, java.util.List.of());
+    }
+    public static int particleMaterialFileCount() { return particleMaterials.size(); }
+    public static int particleMaterialSectionCount() { return particleMaterials.values().stream().mapToInt(java.util.List::size).sum(); }
+    private static byte[] verifiedOriginalSource(ResourceManager resources, String path, int maximum) throws Exception {
+        var resource = resources.getResource(new ResourceLocation(path)).orElseThrow(() -> new IllegalArgumentException("缺少原资源：" + path));
+        byte[] bytes;
+        try (var in = resource.open()) { bytes = in.readNBytes(maximum + 1); }
+        if (bytes.length < 1 || bytes.length > maximum) throw new IllegalArgumentException("原资源长度越界");
+        String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+        String file = path.substring(path.lastIndexOf('/') + 1);
+        if (!file.startsWith(hash + ".")) throw new IllegalArgumentException("原资源哈希不一致");
+        return bytes;
+    }
     public static UiSkinDefinition.Sprite sprite(String name) { return sprites.get(name); }
     public static boolean hudReady() {
         return layouts.containsKey("player") && layouts.containsKey("target") && layouts.containsKey("actionbar")

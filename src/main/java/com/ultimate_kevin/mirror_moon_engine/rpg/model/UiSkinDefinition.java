@@ -12,6 +12,8 @@ public final class UiSkinDefinition {
     public String backpackFont;
     public Map<String, String> layouts = new LinkedHashMap<>();
     public Map<String, String> meshes = new LinkedHashMap<>();
+    public Map<String, String> particles = new LinkedHashMap<>();
+    public Map<String, String> materialDefinitions = new LinkedHashMap<>();
     public Map<String, Sprite> sprites = new LinkedHashMap<>();
     public Map<String, String> roleSprites = new LinkedHashMap<>();
 
@@ -83,6 +85,21 @@ public final class UiSkinDefinition {
             if (name == null || !name.matches("[a-z0-9_/]{1,80}") || path == null
                     || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.mesh"))
                 throw new IllegalArgumentException("原模型引用无效");
+        });
+        if (particles == null || particles.size() > 128) throw new IllegalArgumentException("原特效清单无效");
+        particles.forEach((name, path) -> {
+            if (name == null || !name.matches("[a-z0-9_/]{1,80}") || path == null
+                    || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.pss"))
+                throw new IllegalArgumentException("原特效引用无效");
+        });
+        if (materialDefinitions == null || materialDefinitions.size() > 128) throw new IllegalArgumentException("原材质定义清单无效");
+        var materialKeys = new java.util.HashSet<String>();
+        materialDefinitions.forEach((name, path) -> {
+            if (name == null || name.isBlank() || name.length() > 260 || name.startsWith("/") || name.contains("\\")
+                    || name.contains(":") || name.chars().anyMatch(c -> c < 32) || java.util.Arrays.asList(name.split("/", -1)).contains("..")
+                    || !name.toLowerCase(Locale.ROOT).endsWith(".jsondef") || !materialKeys.add(name.toLowerCase(Locale.ROOT))
+                    || path == null || !path.matches("[a-z0-9_.-]+:ui/source_layouts/[a-f0-9]{64}\\.jsondef"))
+                throw new IllegalArgumentException("原材质定义引用无效");
         });
         if (format != 1 || sprites == null || sprites.isEmpty() || sprites.size() > 4096
                 || clientVersion == null || clientVersion.isBlank() || clientVersion.length() > 160) {

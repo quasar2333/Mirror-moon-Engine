@@ -169,6 +169,32 @@ def build_pack(root, mapping, output):
         if preserved is None or not preserved['preservedAt'].endswith('.mesh'):
             raise ValueError('原模型必须按字节保存在资源包中')
         definition['meshes'][name] = f"{NAMESPACE}:{preserved['preservedAt']}"
+    definition['particles'] = {}
+    particle_sources = mapping.get('particleSources', {})
+    if not isinstance(particle_sources, dict) or len(particle_sources) > 128:
+        raise ValueError('原特效对照表无效')
+    for name, source in particle_sources.items():
+        if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9_/]{1,80}', name):
+            raise ValueError('原特效名称无效')
+        preserved = next((item for item in layouts if item['source'] == source), None)
+        if preserved is None or not preserved['preservedAt'].endswith('.pss'):
+            raise ValueError('原特效必须按原字节保存在资源包中')
+        definition['particles'][name] = f"{NAMESPACE}:{preserved['preservedAt']}"
+    definition['materialDefinitions'] = {}
+    material_sources = mapping.get('materialDefinitionSources', {})
+    if not isinstance(material_sources, dict) or len(material_sources) > 128:
+        raise ValueError('原材质定义对照表无效')
+    material_names = set()
+    for name, source in material_sources.items():
+        if not isinstance(name, str) or not name or len(name) > 260 or name.startswith('/') or ':' in name or '\\' in name or '..' in name.split('/') or any(ord(c) < 32 for c in name):
+            raise ValueError('原材质定义名称无效')
+        if not isinstance(source, str) or name.casefold() != source.casefold() or not name.lower().endswith('.jsondef') or name.casefold() in material_names:
+            raise ValueError('原材质定义必须保留原资源路径且不能重复')
+        material_names.add(name.casefold())
+        preserved = next((item for item in layouts if item['source'] == source), None)
+        if preserved is None or not preserved['preservedAt'].endswith('.jsondef'):
+            raise ValueError('原材质定义必须按原字节保存在资源包中')
+        definition['materialDefinitions'][name] = f"{NAMESPACE}:{preserved['preservedAt']}"
     entries[f"assets/{NAMESPACE}/ui/jx3_skin.json"] = json.dumps(definition, ensure_ascii=False, indent=2).encode("utf-8")
     entries[f"assets/{NAMESPACE}/ui/jx3_provenance.json"] = json.dumps(provenance, ensure_ascii=False, indent=2).encode("utf-8")
     entries["pack.mcmeta"] = json.dumps({"pack": {"pack_format": 15,

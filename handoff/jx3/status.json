@@ -4,7 +4,7 @@
   "forge": "47.4.10",
   "java": 17,
   "modVersion": "2.3.13",
-  "sourceOrigin": "Mirror-moon-Engine prepared workspace through consumables stage10",
+  "sourceOrigin": "Mirror-moon-Engine through consumables stage10 plus static material reader stage11",
   "priorReferenceCheckpoint": "b8cbfe4cdae40a9ddeacbb4f105de164fa809617",
   "priorReferenceCheckpointIsNotRemoteAncestor": true,
   "historicalTests": {
@@ -42,8 +42,9 @@
     "native item start/tick hooks/hand animation/native status icon mapping"
   ],
   "newFindings": [
-    "31 material override sections match exact original Texture/Float/Float2 declarations; remaining formats and formulas unimplemented",
-    "45 targeted optional UI paths probed in existing candidate; no extra client download required for this probe"
+    "230 static material sections across 23 files parsed against 7 original jsondefs; verified header variants2/3, Texture/Float/Float2/Color",
+    "152 render-state bytes and nine extra animation suffixes retained opaque; shader/animation/full effects still not implemented",
+    "earlier 31-of-230 static research superseded by stage11; optional UI supplement remains unintegrated"
   ],
   "computerUse": "last launcher read was updating; UI control interrupted by Esc. Pause was not executed; do not assume updater paused.",
   "handoffWithoutArtChecks": {
@@ -87,5 +88,44 @@
     "onlyDifferenceFromOldPack": "optional meshes={} metadata field; images/fonts/source layouts identical",
     "newPackOriginalGameComparison": "pending",
     "resourcePackUploaded": false
+  },
+  "currentHandoffBranch": "codex/jx3-ui-handoff-materials-20261012",
+  "previousHandoffBranch": "codex/jx3-ui-handoff-20261012",
+  "stage11": {
+    "codeWritten": [
+      "strict PSS material reader in Python/Java",
+      "optional hash-verified PSS/jsondef resource loading",
+      "portable optional research pack mapping"
+    ],
+    "runtimePassed": {
+      "JUnit": {
+        "tests": 176,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "python": {
+        "tests": 28,
+        "failures": 0,
+        "skipped": 0
+      },
+      "nativeClient": "installed21 single actual client + integrated server",
+      "nativeScreenshotsCaptured": 38,
+      "nativeScreenshotsReviewed": 3,
+      "PSSFiles": 23,
+      "staticMaterialSections": 230,
+      "materialDefinitions": 7,
+      "normalJarSHA256": "979acbe5909df746450f075c393337a73e881ae4742934d02974e49c71f074ad",
+      "serverGameTests": "not rerun in stage11; server gameplay/network unchanged"
+    },
+    "stillUnimplemented": [
+      "render-state meanings",
+      "animation suffix binding/time semantics",
+      "shader formulas",
+      "full PSS rendering",
+      "real gameplay range binding"
+    ],
+    "noOriginalResourcesUploaded": true,
+    "freshCloneWithoutArtChecks": "pending"
   }
 }

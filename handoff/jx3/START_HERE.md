@@ -69,6 +69,23 @@ gradlew.bat feedbackFixtureJar -PrpgProductionValidation
 
 实际常规安装版的旧电脑检查已保留结果；这里没有上传官方游戏库、常规模组二进制或旧电脑缓存。新电脑还需建立自己的普通 Forge 测试实例，不能仅用 `runClient` 代替安装版验收。
 
+## 可选：继续第11阶段静态材质研究
+
+普通背包等开发仍使用上面的最低资源清单，不需要先获得这些可选文件。
+
+```text
+python scripts/read_jx3_snapshot.py --snapshot "E:\Game\JX3" --paths handoff/jx3/material-research-paths.txt --output local-jx3/extracted
+python scripts/rebuild_jx3_ui.py --source local-jx3/extracted --client-version "本机实际版本号" --include-material-research --output local-jx3/jx3-ui-local.zip
+```
+
+材质原文件回归还需将 `JX3_MATERIAL_RESOURCES` 指向本机提取目录，再运行Java/Python测试。PowerShell设置示例：
+
+```powershell
+$env:JX3_MATERIAL_RESOURCES = (Resolve-Path 'local-jx3/extracted').Path
+```
+
+这组测试针对9976参考文件；新版结构/数量变化需研究后调整，不能自动算失败或通过。未设置原文件目录会明确跳过。工具已验证静态参数读取，完整shader、动画和技能范围仍未实现。详见 [第11阶段资料](材质读取与验证.md)。
+
 ## 给新电脑上的助手
 
 直接将 [给接手助手.txt](给接手助手.txt) 的内容发送给它，并让它在本仓库目录工作。不需要重新讲一遍此前聊天。

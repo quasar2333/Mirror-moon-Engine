@@ -5,6 +5,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UiSkinDefinitionTest {
+    @Test void optionalOriginalParticleReferencesUseHashedFilesAndSafeOriginalMaterialNames() {
+        var value = skin();
+        value.particles.put("target/brackets", "mirror_moon_engine:ui/source_layouts/" + "a".repeat(64) + ".pss");
+        value.materialDefinitions.put("data/材质/原定义.jsondef", "mirror_moon_engine:ui/source_layouts/" + "b".repeat(64) + ".jsondef");
+        value.validate();
+        value.particles.put("bad", "mirror_moon_engine:ui/../outside.pss");
+        assertThrows(IllegalArgumentException.class, value::validate);
+        value.particles.remove("bad");
+        value.materialDefinitions.put("../outside.jsondef", "mirror_moon_engine:ui/source_layouts/" + "b".repeat(64) + ".jsondef");
+        assertThrows(IllegalArgumentException.class, value::validate);
+    }
+    @Test void originalMaterialPathAliasesCannotCollideAfterCaseNormalization() {
+        var value = skin();
+        value.materialDefinitions.put("data/原定义.jsondef", "mirror_moon_engine:ui/source_layouts/" + "a".repeat(64) + ".jsondef");
+        value.materialDefinitions.put("DATA/原定义.jsondef", "mirror_moon_engine:ui/source_layouts/" + "b".repeat(64) + ".jsondef");
+        assertThrows(IllegalArgumentException.class, value::validate);
+    }
     private static UiSkinDefinition skin() {
         var definition = new UiSkinDefinition();
         definition.clientVersion = "test-fixture";

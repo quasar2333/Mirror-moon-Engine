@@ -26,6 +26,15 @@ public final class Jx3MeshValidation {
     public static boolean tick(int tick, Consumer<String> shot) throws Exception {
         var mc = Minecraft.getInstance();
         if (tick == 2190) {
+            if (Boolean.getBoolean("mirrorMoon.jx3Materials")) {
+                check(Jx3UiSkin.particleMaterialFileCount() == 23 && Jx3UiSkin.particleMaterialSectionCount() == 230,
+                        "Actual native resource loader did not read all original PSS material instances");
+                var materials = Jx3UiSkin.particleMaterials("target/brackets");
+                check(materials.size() == 2 && materials.get(0).recordStart == 316,
+                        "Actual native loader lost the original gold material header/layers");
+                var angle = materials.get(0).parameters.stream().filter(p -> p.name().equals("通道UV旋转")).findFirst().orElseThrow();
+                check(angle.values().equals(java.util.List.of(180f)), "Actual native loader changed original channel rotation");
+            }
             check(Jx3UiSkin.mesh("selection/arrow") != null, "Original mesh resource did not load in the actual client");
             check(Jx3UiSkin.mesh("selection/arrow").vertexCount() == 25 && Jx3UiSkin.mesh("selection/arrow").triangleCount() == 32,
                     "Native loader altered the original arrow topology");
@@ -75,6 +84,9 @@ public final class Jx3MeshValidation {
         }
         if (tick==2340) {angle=0;Mod.lockOnTarget=null;HudSettings.get().nameplates=previousNameplates;}
         if (tick==2360) {
+            if (Boolean.getBoolean("mirrorMoon.jx3Materials")) Files.writeString(
+                    mc.gameDirectory.toPath().toAbsolutePath().normalize().getParent().resolve("build/jx3-backpack-client-result.txt"),
+                    "\nOriginal PSS material loading stage PASS: actual native resource reload loaded23 original PSS files/230 static material instances and7 original jsondef definitions; content hashes checked; original names/types/float values including180 channel rotation retained. Render-state meanings, animation suffixes, shader formulas and full effect rendering are NOT implemented by this check.\n", StandardOpenOption.APPEND);
             check(renderedSubject==null,"Research overlay did not clear");
             Files.writeString(mc.gameDirectory.toPath().toAbsolutePath().normalize().getParent().resolve("build/jx3-backpack-client-result.txt"),
                     "\nOriginal mesh research stage PASS: actual native resource loader read 17 unchanged original Mesh files, including compressed/uncompressed profiles; original arrow topology and 30/60/90 base textures rendered against a real server entity; actual server move and research overlay cleanup. Fixed research scale1/80, not an attack radius or JX3 unit conversion. Native PSS transforms/materials/animation, full area texture dependencies, gameplay range binding and original-game comparison are NOT implemented by this fixture.\n",StandardOpenOption.APPEND);

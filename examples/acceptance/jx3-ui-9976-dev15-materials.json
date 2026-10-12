@@ -1,0 +1,36 @@
+{
+  "particleSources": {
+    "source/a2e9304d7574bfb9": "data/source/other/hd特效/其他/pss/J_角色箭头面向.pss",
+    "source/f111159d74ab5d6c": "data/source/other/hd特效/其他/pss/J_角色箭头面向_30°.pss",
+    "source/e5574115a57bc6e3": "data/source/other/hd特效/其他/pss/J_角色箭头面向_90°.pss",
+    "source/ca27a03f115425da": "data/source/other/hd特效/其他/pss/T_提示圈圆_6尺红.pss",
+    "source/790f1e9ba31a8c70": "data/source/other/hd特效/其他/pss/T_提示圈圆_6尺红_贴地.pss",
+    "source/a88509e5a8fb90b1": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红.pss",
+    "source/e6a8f450f11249c4": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_120度.pss",
+    "source/28bf871c6635f62b": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_180度.pss",
+    "source/3c78040495a5254c": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_180度_贴地.pss",
+    "source/2cef39e2028c6635": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_30度.pss",
+    "source/1807f2d5c1e8a30d": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_45度.pss",
+    "source/240d00512ebf364e": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_60度.pss",
+    "source/fc8e3002b5c9ea8b": "data/source/other/hd特效/其他/pss/T_提示圈扇_6尺红_60度_贴地.pss",
+    "source/58a69a59c2deee35": "data/source/other/hd特效/其他/pss/T_提示圈方_6尺红.pss",
+    "source/c7d77450a28a2714": "data/source/other/hd特效/其他/pss/T_提示圈方_6尺红_贴地.pss",
+    "source/82e0b5e669252608": "data/source/other/hd特效/其他/pss/Y_预警球形5M_01.pss",
+    "source/702841beadecf412": "data/source/other/hd特效/其他/pss/t_提示圈圆_6尺绿.pss",
+    "source/d19920b49cc47b4d": "data/source/other/hd特效/其他/pss/t_提示圈方_6尺绿.pss",
+    "source/1332704e22d66b8a": "data/source/other/hd特效/其他/pss/t_提示圈方_6尺黄.pss",
+    "target/brackets": "data/source/other/hd特效/其他/pss/x_选中角色ui_mb.pss",
+    "source/5e980335dc3b8e9c": "data/source/other/hd特效/其他/pss/z_战场链状01.pss",
+    "source/1f11335cb20faaa5": "data/source/other/hd特效/技能/pss/发招/y_雪尘曲宫警示圈_30尺.pss",
+    "source/e477743bc0a12b96": "data/source/other/hd特效/技能/pss/状态/y_预警扇形120度横扫_贴地.pss"
+  },
+  "materialDefinitionSources": {
+    "data/source/other/hd特效/材质/ui材质/ui_标准单层.jsondef": "data/source/other/hd特效/材质/ui材质/ui_标准单层.jsondef",
+    "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef",
+    "data/source/other/hd特效/材质/标准单层.jsondef": "data/source/other/hd特效/材质/标准单层.jsondef",
+    "data/source/other/hd特效/材质/标准双层.jsondef": "data/source/other/hd特效/材质/标准双层.jsondef",
+    "data/source/other/hd特效/材质/标准材质.jsondef": "data/source/other/hd特效/材质/标准材质.jsondef",
+    "data/source/other/hd特效/材质/独立材质/fresnel勾边.jsondef": "data/source/other/hd特效/材质/独立材质/fresnel勾边.jsondef",
+    "data/source/other/hd特效/材质/独立材质/标准双层_极坐标.jsondef": "data/source/other/hd特效/材质/独立材质/标准双层_极坐标.jsondef"
+  }
+}
