@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "bank-shop-original-controls-scoped-pass",
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141549575,
+    "sha256": "9173e2dc8a817a0b580dba57fcc6ee048be3c6ecc90cc7c8df78f36b47bd1380"
+  },
+  "fixtureSha256": "a96f5a38311aec640bcec847fb404d2f781b24c4ddbc38e35593904e9823cb82",
+  "embeddedArchive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "installation": "embedded-in-one-mod-jar"
+  },
+  "originalSources": {
+    "bank": {
+      "reference": "mirror_moon_engine:ui/source_layouts/12b8028ec7de16703e127b9cbb516f2b921d51b9f95d46849f7cc31f974d68dd.ini",
+      "bytes": 31973,
+      "sha256": "12b8028ec7de16703e127b9cbb516f2b921d51b9f95d46849f7cc31f974d68dd"
+    },
+    "shop": {
+      "reference": "mirror_moon_engine:ui/source_layouts/1bf9e452a74c7b24267e7fb55566c0078521c0caeff0f6e85fe7b3a7e7514b13.ini",
+      "bytes": 44744,
+      "sha256": "1bf9e452a74c7b24267e7fb55566c0078521c0caeff0f6e85fe7b3a7e7514b13"
+    }
+  },
+  "bankLua": {
+    "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/BigBankPanel.lua",
+    "bytes": 47879,
+    "sha256": "70fbae3b703767742efc8b68d2c8273944bc72a72fc83ee78a59a0078d14afc0"
+  },
+  "originalLuaExecuted": false,
+  "sourceEvidence": "build/ui-port/bank-shop52-source-evidence.json",
+  "junit": {
+    "tests": 668,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildLog": "build/ui-port/bank-shop52-final-build.log",
+  "native": {
+    "receipt": "build/ui-port/bank-shop52-native-evidence/receipt.json",
+    "modes": {
+      "nativeBank": 11,
+      "nativeShop": 17,
+      "nativeFeedback": 98,
+      "nativeContainer": 6,
+      "refiningActions": 109
+    },
+    "screenshots": 241,
+    "testLocale": "zh_cn",
+    "actualPaintMetrics": {
+      "bank": {
+        "path": "build/ui-port/bank-shop52-native-evidence/nativeBank/ui-port/bank-control-native-metrics.json",
+        "stages": [
+          {
+            "stage": "bank-open",
+            "guiScale": 0,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "bank-footer-hover",
+            "guiScale": 0,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "bank-equipment",
+            "guiScale": 0,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "bank-limited",
+            "guiScale": 0,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "bank-gui4",
+            "guiScale": 4,
+            "uiScale": 1.0
+          }
+        ]
+      },
+      "shop": {
+        "path": "build/ui-port/bank-shop52-native-evidence/nativeShop/ui-port/shop-control-native-metrics.json",
+        "stages": [
+          {
+            "stage": "shop-disabled-gui2",
+            "guiScale": 2,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "shop-enabled-gui2",
+            "guiScale": 2,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "shop-checked-services",
+            "guiScale": 2,
+            "uiScale": 1.0
+          },
+          {
+            "stage": "shop-gui4",
+            "guiScale": 4,
+            "uiScale": 1.0
+          }
+        ]
+      }
+    },
+    "visualReview": "build/ui-port/bank-shop52-native-evidence/visual-review.json",
+    "acceptedVisualSamples": 7,
+    "discardedSamples": 1,
+    "allClientsExited": true,
+    "worldAndPreferencesRestoredByteExact": true
+  },
+  "identityAudit": "build/ui-port/bank-shop52-native-evidence/class-resource-audit.json",
+  "productionClasses": 824,
+  "assetsAndData": 37377,
+  "allProductionBytesMatchFixture": true,
+  "allResourceBytesUnchanged": true,
+  "backendClassesUnchanged": 444,
+  "selectedFontTextClassesUnchanged": 29,
+  "forge337Rerun": false,
+  "fullNativeRegressionComplete": false,
+  "physicalInputImeAccepted": false,
+  "externalTcpAccepted": false,
+  "remaining": [
+    "Original bank group captions, rich currency/image Handle flow and remaining source component states.",
+    "Replace confirmed native backpack getSlotColor/renderSlotHighlight path using verified original Box states; finish Box/CicleBox/Hand coverage.",
+    "Complete FontScale232/233, DPI, rich markup, layout/batch order, glass and all-window alignment/scaling against real references.",
+    "Complete original talent point/choice-level/color/quest binding, remaining recipes/monitoring/passives/macros and original skill UI functions with existing custom skills.",
+    "Complete backpack acquisition/lifecycle, special containers, party/social/assist/distribution/trade/quest/NPC/map/workshop and all remaining vanilla/mod windows and business.",
+    "Verify all non-settings windows movement/camera, physical keyboard/mouse/IME and current external TCP; complete full visual and functional acceptance.",
+    "Keep one embedded-resource JAR, original art/fonts, current skills and optional line; models parked; deliver through QQ to 春一大盆 only when requested build is ready."
+  ]
+}

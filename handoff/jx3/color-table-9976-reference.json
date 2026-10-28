@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "developmentOnly": true,
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/color52-native-evidence/development-runtime.jar",
+    "bytes": 134066376,
+    "sha256": "58f6f486e250e583d3d3c0cbf07b1aa6242db025c2f77e15d8947f2096c87024"
+  },
+  "fixture": {
+    "path": "build/ui-port/color52-native-evidence/installed-fixture.jar",
+    "sha256": "00638ca77778e8d7f13a7b8612e32fd38ea3ce9f50ed7114d515d28612f2e9e3"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-color-v57-staging.zip",
+    "sha256": "d4f4089fbab5423eca277fa2cc6950f5396f249f67a6d0367046b9577d8a57ca",
+    "bytes": 121864591,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": "build/ui-port/ui52-color-table-source.json",
+  "audit": "build/ui-port/ui52-color-table-byte-audit.json",
+  "nativeReceipt": "build/ui-port/color52-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/color52-native-evidence/visual-review.json",
+  "pixelReview": "build/ui-port/ui52-color-table-pixel-review.json",
+  "junit": {
+    "tests": 541,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeScreenshots": 82,
+  "reviewedScreenshots": 7,
+  "scope": "Original color panel art, eight-column grayscale layout, hover/preview/text and source coordinate reversal; left/right/Escape/outside/draft/apply/cancel/persistence/default source gray and actual caption color; GUI2/4 and existing selection/line/custom-skill regression. Full KGUI focus/audio and all remaining original UI are not accepted by this scoped result.",
+  "installation": "embedded-in-mod-jar",
+  "fullHeadTopSettingsComplete": false,
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

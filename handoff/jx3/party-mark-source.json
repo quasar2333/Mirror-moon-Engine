@@ -1,0 +1,192 @@
+{
+  "enumSha256": "a89ab78ffa10b7c3ddf59e1acf2e658f6c52d56b7233d8c418fe84c5e22c746f",
+  "luaExecuted": false,
+  "instructionRanges": {
+    "PARTY_MARK_ICON_PATH": [
+      92,
+      92
+    ],
+    "PARTY_MARK_ICON_FRAME_LIST": [
+      93,
+      105
+    ]
+  },
+  "atlas": "ui\\Image\\button\\FrendNPartyButton.UITex",
+  "atlasSha256": "e531bf3e7deafe93c3e9831f4ccd113dde4a91295c04d966a8b7a71b1b5ad751",
+  "texture": "FrendNPartyButton.Tga",
+  "marks": [
+    {
+      "index": 1,
+      "frame": 66,
+      "rect": [
+        294,
+        0,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 2,
+      "frame": 67,
+      "rect": [
+        332,
+        0,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 3,
+      "frame": 73,
+      "rect": [
+        256,
+        38,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 4,
+      "frame": 74,
+      "rect": [
+        332,
+        76,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 5,
+      "frame": 75,
+      "rect": [
+        332,
+        38,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 6,
+      "frame": 76,
+      "rect": [
+        256,
+        0,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 7,
+      "frame": 77,
+      "rect": [
+        256,
+        114,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 8,
+      "frame": 78,
+      "rect": [
+        294,
+        38,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 9,
+      "frame": 81,
+      "rect": [
+        256,
+        76,
+        36,
+        36
+      ]
+    },
+    {
+      "index": 10,
+      "frame": 82,
+      "rect": [
+        294,
+        76,
+        36,
+        36
+      ]
+    }
+  ],
+  "textureSha256": "ebb61d90fcd51f4a2fe342c433e97a834d21c538e09300860c2340dc8bf3df9c",
+  "pngSha256": "5e1396939a8860ef12590860cc6377298d5c0e1d76d96166fc56bb6541d46af2",
+  "width": 368,
+  "height": 352,
+  "rgbaPixelsPreserved": true,
+  "strings": {
+    "source": "UI/String/String.lua",
+    "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+    "bytes": 910010,
+    "luaExecuted": false,
+    "fields": {
+      "STR_MARK_TARGET": "标记目标",
+      "STR_MARK_TARGET_NONE": "  无  "
+    },
+    "instructionRanges": {
+      "STR_MARK_TARGET": [
+        5971,
+        5973
+      ],
+      "STR_MARK_TARGET_NONE": [
+        5974,
+        5976
+      ]
+    }
+  },
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "sourceReadReport": {
+    "snapshot": "Z:\\snapshot",
+    "apiDirectory": "Z:\\jx3-api",
+    "pathEncoding": "gbk",
+    "apiSource": "https://github.com/jx3pak/PakV4-Extract",
+    "files": [
+      {
+        "path": "ui/Image/button/FrendNPartyButton.UITex",
+        "hash": 2360494533,
+        "exists": true,
+        "outputPath": "files/9335db5fd713781f95597eca0fab5d2da2234273dd7252a7d37d4184f6365fdc.bin",
+        "packageEntryExists": true,
+        "packageState": 0,
+        "packageDirectoryEntryExists": true,
+        "packageDirectoryHeader": "400b0000000000000b406b2cec0b0000c4010000020a",
+        "bytes": 3052,
+        "sha256": "e531bf3e7deafe93c3e9831f4ccd113dde4a91295c04d966a8b7a71b1b5ad751"
+      },
+      {
+        "path": "ui/Image/button/FrendNPartyButton.Tga",
+        "hash": 124501726,
+        "exists": true,
+        "outputPath": "files/0ef40f5852c32a937e3097a86b1f064f8fba0349d2eb62152c33b745e50419c6.bin",
+        "packageEntryExists": true,
+        "packageState": 0,
+        "packageDirectoryEntryExists": true,
+        "packageDirectoryHeader": "400b0000000000000b6f692c12e807007bca0100020a",
+        "bytes": 518162,
+        "sha256": "ebb61d90fcd51f4a2fe342c433e97a834d21c538e09300860c2340dc8bf3df9c"
+      },
+      {
+        "path": "ui/Image/button/FrendNPartyButton.dds",
+        "hash": 129854408,
+        "exists": false,
+        "outputPath": "files/4b9c72d4e87656ec1a5d7003cb5eb53ea34d6eba5624085bc686bd999c4d5082.bin",
+        "packageEntryExists": false,
+        "packageState": null,
+        "packageDirectoryEntryExists": false,
+        "packageDirectoryHeader": null
+      }
+    ]
+  },
+  "sourceMenu": "UI/Config/Default/PopupMenuPanel.lua InsertMarkMenu 756–782; InsertTargetMenu 2069–2208",
+  "sourceMenuLayout": "UI/Script/PopupMenu.lua AppendChildMenu 244–566, ICON_CENTER",
+  "sourceDisplay": "Target.UpdateTargetMark 303–320; Player.UpdatePlayerMark 633–650; Teammate.UpdatePartyMark 585–615; RaidPanel.UpdateMemberMark 2109–2140",
+  "adapter": "Minecraft server bounds range to 64 blocks, uses UUID+dimension and ten unique transient mark slots. Native server SetTeamMark implementation unavailable. Overhead uses the same original 2D bitmap on a depth-tested world quad; original title-effect 7–16 particles remain a separate fidelity gap."
+}

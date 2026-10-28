@@ -25,6 +25,9 @@ public final class RpgClient {
     public static int rulesRevision=1;
     public static int rulesAcknowledged;
     public static JsonObject state=new JsonObject();
+    public static JsonObject refiningResult=new JsonObject();
+    public static JsonObject talentResult=new JsonObject();
+    public static JsonObject talentPlanView=new JsonObject();
     public static boolean editable,ready;
     public static long stateReceived;
     public static String message="";
@@ -35,6 +38,7 @@ public final class RpgClient {
     public static final Map<Integer,JsonObject> WATCHED=new HashMap<>();
     public static final List<JsonObject> PARTY=new ArrayList<>();
     public static long partyReceived;
+    public static JsonObject partyState=new JsonObject();
     private static final Map<Integer,UUID> PROTECTED_MOUNTS=new HashMap<>();
     public static long watchedReceived;
     private RpgClient() {}
@@ -50,16 +54,23 @@ public final class RpgClient {
                 ||watched!=null&&watched.has("protectedMount")&&watched.get("protectedMount").getAsBoolean();
     }
     public static void forgetMount(int entity){PROTECTED_MOUNTS.remove(entity);}
+    public static JsonObject recipeView=new JsonObject();
     public static void receive(RpgNetwork.Sync packet) {
         var json=JsonParser.parseString(packet.json()).getAsJsonObject();
         switch(packet.kind()) {
-            case "library_start" -> { LIBRARY.clear();REVISIONS.clear();ready=false;libraryChanges++;editable=json.get("editable").getAsBoolean();rules=SkillCodec.GSON.fromJson(json.get("rules"),RpgRules.class);ruleDocument=RuleDocument.decode(json.get("ruleDocument").toString());rulesRevision=json.get("rulesRevision").getAsInt(); }
+            case "recipe_view" -> recipeView=json;
+            case "refine_result" -> refiningResult=json;
+            case "talent_result" -> talentResult=json;
+            case "talent_plan_view" -> talentPlanView=json;
+            case "library_start" -> { recipeView=new JsonObject(); talentPlanView=new JsonObject();LIBRARY.clear();REVISIONS.clear();ready=false;libraryChanges++;editable=json.get("editable").getAsBoolean();rules=SkillCodec.GSON.fromJson(json.get("rules"),RpgRules.class);ruleDocument=RuleDocument.decode(json.get("ruleDocument").toString());rulesRevision=json.get("rulesRevision").getAsInt(); }
             case "skill" -> { var skill=SkillCodec.decode(json.get("skill").toString());LIBRARY.put(skill.id,skill);REVISIONS.put(skill.id,json.get("revision").getAsInt());libraryChanges++; }
             case "library_deleted" -> json.entrySet().forEach(entry->REVISIONS.put(entry.getKey(),entry.getValue().getAsInt()));
             case "skill_deleted" -> {String id=json.get("id").getAsString();LIBRARY.remove(id);REVISIONS.put(id,json.get("revision").getAsInt());PUBLISH_ACK.remove(id);libraryChanges++;}
             case "delete_ack" -> DELETE_ACK.put(json.get("id").getAsString(),json.get("success").getAsBoolean());
             case "library_end" -> {PlayerCastSettings.get();ready=true;}
-            case "state" -> {state=json;stateReceived=System.nanoTime();LightfootClient.sync(json.getAsJsonObject("lightfoot"));}
+            case "state" -> {state=json;stateReceived=System.nanoTime();LightfootClient.sync(json.getAsJsonObject("lightfoot"));Jx3KungfuBars.sync(json);}
+            case "shop" -> {var p=Minecraft.getInstance().player;if(p!=null&&p.containerMenu instanceof com.ultimate_kevin.mirror_moon_engine.rpg.runtime.RpgShopMenu shop
+                    &&shop.containerId==json.get("menu").getAsInt())shop.snapshot=json;}
             case "lightfoot" -> LightfootClient.sync(json);
             case "mount_meta" -> PROTECTED_MOUNTS.put(json.get("entity").getAsInt(),UUID.fromString(json.get("uuid").getAsString()));
             case "auto_target" -> {
@@ -70,7 +81,13 @@ public final class RpgClient {
                 }
             }
             case "watched" -> {WATCHED.clear();watchedReceived=System.nanoTime();for(var v:json.getAsJsonArray("targets")){var s=v.getAsJsonObject();WATCHED.put(s.get("entity").getAsInt(),s);}}
-            case "party" -> {PARTY.clear();partyReceived=System.nanoTime();for(var member:json.getAsJsonArray("members"))PARTY.add(member.getAsJsonObject());}
+            case "map_ping" -> Jx3Minimap.receive(json);
+            case "map_flags" -> Jx3MapFlags.receive(json);
+            case "map_guide" -> Jx3MapGuide.receive(json);
+            case "book" -> { var screen=Minecraft.getInstance().screen;
+                if(screen instanceof Jx3DesktopScreen<?> desktop)screen=desktop.window(com.ultimate_kevin.mirror_moon_engine.rpg.runtime.RpgDesktopMenu.BAG);
+                if(screen instanceof Jx3BackpackScreen<?> bag)bag.openBook(json.get("menu").getAsInt(),json.get("slot").getAsInt(),json.get("fingerprint").getAsInt()); }
+            case "party" -> {partyState=json;PARTY.clear();partyReceived=System.nanoTime();for(var member:json.getAsJsonArray("members"))PARTY.add(member.getAsJsonObject());Jx3PartyUi.sync();}
             case "motion" -> PlayerAnimations.receive(json);
             case "movement_start" -> ClientTravel.start(json);
             case "movement_stop" -> ClientTravel.stop(json);
@@ -90,8 +107,17 @@ public final class RpgClient {
         if(!state.has("slots")||slot<0||slot>=state.getAsJsonArray("slots").size())return null;
         return LIBRARY.get(state.getAsJsonArray("slots").get(slot).getAsJsonObject().get("id").getAsString());
     }
+    private static boolean objectShortcut(int slot) {
+        if(!state.has("slots")||slot<0||slot>=state.getAsJsonArray("slots").size())return false;
+        var object=state.getAsJsonArray("slots").get(slot).getAsJsonObject();
+        return object.has("item")||object.has("lifeCraft");
+    }
     public static void castSlot(int slot) {
+        Jx3WorldMarkUi.cancelAim();
         var mc=Minecraft.getInstance();var s=slot(slot);
+        if(connected()&&mc.player!=null&&objectShortcut(slot)) {
+            sendCast(slot,mc.player.position());return;
+        }
         if(!connected()||s==null||mc.player==null) { notify("请连接安装了镜月引擎的服务器，并先装备招式",false);return; }
         if(s.targetMode==SkillDefinition.TargetMode.GROUND) {
             if(PlayerCastSettings.quickGroundCast(s.id)){
@@ -106,20 +132,22 @@ public final class RpgClient {
         }
         sendCast(slot,mc.player.position());
     }
+    public static boolean originalBackpackActive() { return ready && state.has("backpackActive") && state.get("backpackActive").getAsBoolean(); }
     public static void sendCast(int slot,Vec3 point) {
         sendCast(slot,point,RpgNetwork.GroundIntent.MOUSE_POINT);
     }
     public static HitResult groundHit(){var mc=Minecraft.getInstance();return Mod.isCameraActive(mc)?Mod.groundTarget:mc.player==null?null:mc.player.pick(128,1,false);}
     private static void sendCast(int slot,Vec3 point,RpgNetwork.GroundIntent intent) {
         var mc=Minecraft.getInstance();if(mc.player==null||!connected())return;
-        var s=slot(slot);if(s==null)return;
+        var s=slot(slot);
+        if(s==null&&!objectShortcut(slot))return;
         var target=Mod.lockOnTarget;
-        if(s.targetMode==SkillDefinition.TargetMode.ALLY&&target==null)target=mc.player;
-        if(target!=null&&s.targetMode==SkillDefinition.TargetMode.ENEMY) {
+        if(s!=null&&s.targetMode==SkillDefinition.TargetMode.ALLY&&target==null)target=mc.player;
+        if(s!=null&&target!=null&&s.targetMode==SkillDefinition.TargetMode.ENEMY) {
             CharacterFacing.faceAction(mc.player,target.getBoundingBox().getCenter());
             mc.player.connection.send(new ServerboundMovePlayerPacket.Rot(mc.player.getYRot(),mc.player.getXRot(),mc.player.onGround()));
         }
-        RpgNetwork.CHANNEL.sendToServer(new RpgNetwork.Cast(slot,target==null?-1:target.getId(),point.x,point.y,point.z,intent));
+        Jx3SkillAssistant.submitted();RpgNetwork.CHANNEL.sendToServer(new RpgNetwork.Cast(slot,target==null?-1:target.getId(),point.x,point.y,point.z,intent));
         aimingSlot=-1;
     }
     public static boolean worldClick(int button,HitResult hit) {
@@ -128,5 +156,5 @@ public final class RpgClient {
         if(button==0) {var point=hit instanceof BlockHitResult?hit:groundHit();if(point instanceof BlockHitResult&&point.getType()==HitResult.Type.BLOCK)sendCast(aimingSlot,point.getLocation());else notify("请选择可见的地面",false);return true;}
         return false;
     }
-    public static void clear() { LIBRARY.clear();REVISIONS.clear();PUBLISH_ACK.clear();DELETE_ACK.clear();libraryChanges++;WATCHED.clear();PARTY.clear();partyReceived=0;PROTECTED_MOUNTS.clear();ClientTravel.clear();LightfootClient.clear();PlayerAnimations.clear();CombatJournal.clear();RpgChat.clear();focusId=-1;state=new JsonObject();ready=editable=false;rulesAcknowledged=0;ruleDocument=new RuleDocument();rules=ruleDocument.combat;rulesRevision=1;aimingSlot=-1;SkillEffects.clear();ClientAssets.clear(); }
+    public static void clear() { Jx3MapGuide.clear();Jx3MapFlags.clear();Jx3Glass.clear();Jx3SkillAssistant.stop();LIBRARY.clear();REVISIONS.clear();PUBLISH_ACK.clear();DELETE_ACK.clear();libraryChanges++;WATCHED.clear();PARTY.clear();partyState=new JsonObject();Jx3PartyUi.clear();Jx3WorldMarkUi.clear();partyReceived=0;PROTECTED_MOUNTS.clear();ClientTravel.clear();LightfootClient.clear();Jx3KungfuBars.reset();PlayerAnimations.clear();CombatJournal.clear();RpgChat.clear();focusId=-1;state=new JsonObject();talentResult=new JsonObject();talentPlanView=new JsonObject();ready=editable=false;rulesAcknowledged=0;ruleDocument=new RuleDocument();rules=ruleDocument.combat;rulesRevision=1;aimingSlot=-1;SkillEffects.clear();ClientAssets.clear(); }
 }

@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T03:39:10.242245+08:00",
+  "developmentOnly": true,
+  "status": "combined-presets-now-use-per-heart-books-and-source-change-fees; full UI incomplete",
+  "originalSource": {
+    "source": "UI/Config/Default/ActionBarBind.lua",
+    "bytes": 22937,
+    "sha256": "6469bc426bdb9c9b3ec5fea28cb9fa3c4f5fb684dcbd7a89001a1a6f7d266dfd",
+    "executed": false,
+    "GetDisableSet": [
+      {
+        "source": null,
+        "firstLine": 189,
+        "lastLine": 200,
+        "instructions": 14,
+        "depth": 1,
+        "upvalues": 0,
+        "definition": "GetDisableSet",
+        "globalReads": [
+          "GetChangeTalentLevelLimit",
+          "GetClientPlayer"
+        ],
+        "globalWrites": [],
+        "methodReferences": [],
+        "stringConstants": [
+          "GetClientPlayer",
+          "GetChangeTalentLevelLimit",
+          "nLevel"
+        ],
+        "numberConstants": [],
+        "literalTableAssignments": [],
+        "literalGlobalTables": {}
+      }
+    ]
+  },
+  "originalRulesReference": "handoff/jx3/talent-plan-rules-9976-reference.json",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "newArtOrFonts": false,
+  "semantics": [
+    "Restore target heart current plan before calculating fee to explicitly requested number; unspecified0 restores its own current and charges no plan change.",
+    "Existing five native plan numbers may reference empty selections; original desktop80 gate applies to numbered references.",
+    "Validate heart/pool membership, complete mixed choices, rank/level, wallet and prepared state before equipment/heart/page commit.",
+    "Preserve other hearts legacy plans before rewriting shared old-number maps; retain unknown references and refuse unresolved activation.",
+    "Original popup shows server-computed talent cost/failure; existing messages26-28 and all packet layouts/identifiers unchanged."
+  ],
+  "junit": {
+    "tests": 636,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildLog": "build/ui-port/preset-heart52-isolated-build.log",
+  "forge": {
+    "presetTests": 8,
+    "kungfuPlanRecommendationTests": 10,
+    "logs": [
+      "build/ui-port/preset-heart52-guard-forge.log",
+      "build/ui-port/preset-heart52-kungfu-forge.log"
+    ],
+    "baselineRerun": false
+  },
+  "native": {
+    "receipt": "build/ui-port/preset-heart52-native-final-evidence/receipt.json",
+    "modes": {
+      "nativePresets": 17,
+      "nativeTalentPlan": 8,
+      "nativeTalentApply": 7
+    },
+    "reviewed": 5,
+    "visualReview": "build/ui-port/preset-heart52-native-final-evidence/visual-review.json",
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true,
+    "fullWindowRegressionRerun": false,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false
+  },
+  "runtime": {
+    "evidenceCopy": "build/ui-port/preset-heart52-native-final-evidence/development-runtime.jar",
+    "bytes": 141491606,
+    "sha256": "61e913f1828f7fb8bb6f33c0b81f87beb0bfcc1d5edc3fb217a2807eb9dd58c7",
+    "fixtureSha256": "78db94b6e529e8bc4f0baa3fbad57da61200b719420f048dd0622699eccc0eff",
+    "productionClasses": 800,
+    "assetAndDataFiles": 37373,
+    "allRuntimeBytesMatchFixture": true,
+    "allPreviousAssetFilesUnchanged": true,
+    "runtimeByteExactToPreCleanupFixtureRun": true,
+    "byteAudit": "build/ui-port/preset-heart52-native-final-evidence/byte-audit.json",
+    "externalResourcePackRequired": false
+  },
+  "initialFailure": {
+    "receipt": "build/ui-port/preset-heart52-native-evidence/receipt.json",
+    "diagnosis": "build/ui-port/preset-heart52-native-evidence/nativeTalentApply/diagnosis.json",
+    "duplicateBindings": "build/ui-port/preset-heart52-native-evidence/nativeTalentApply/duplicate-native-bindings.json",
+    "fix": "Excluded native fixture restores temporary definition/character, deletes alternate and verifies cleanup; production unique-binding guard preserved. All three final native modes rerun.",
+    "productionRuntimeChangedForFix": false
+  },
+  "remaining": [
+    "Unify original point fees in ordinary selection, mixed, recommendation and legacy message15; current recommendation learning27/learned0 remains the earlier adapter.",
+    "Migrate old skill/qixue/mixed native drivers from legacy save/immediate switch to numbered preview and enable; full window regression not rerun.",
+    "Complete original point/choice level, color and quest bindings; keep the custom skill backend authoritative.",
+    "Recover/verify current original HLSL and glass capture/alpha/radius; continue all font, scaling and layout fidelity.",
+    "Finish remaining major backpack lifecycle, containers, party/social/trade/quest, vanilla/mod windows and related features.",
+    "Verify physical input/IME and current externalTCP; continue full native/visual acceptance.",
+    "Models parked; keep single embedded-resource JAR, original art/fonts, custom skills and optional line. Deliver through QQ to 春一大盆 only when the requested whole build is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false,
+  "previousGoalTurnClassification": "progress: MessageBox original-mask/filter adapter and focused native evidence",
+  "currentGoalTurnClassification": "progress: authoritative per-heart combined presets, native change fee and legacy preservation implemented;636JUnit,18Forge,three native modes verified"
+}

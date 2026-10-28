@@ -1,0 +1,204 @@
+{
+  "version": "1.5.0.9976",
+  "files": [
+    {
+      "path": "UI/Config/Default/BuffList.lua",
+      "sha256": "b304532f4364bfdcb0a724ec265d1edfbe82f276263695da669d9980b60ce46f",
+      "bytes": 8859,
+      "prototypes": [
+        {
+          "index": 18,
+          "definition": "Init",
+          "firstLine": 173,
+          "lastLine": 211,
+          "instructions": 104
+        }
+      ]
+    },
+    {
+      "path": "UI/Config/Default/DeBuffList.lua",
+      "sha256": "b2fa1f5883327b829568848be837d43efb3fd3ebbce98a926061b1a875d07ddd",
+      "bytes": 7991,
+      "prototypes": [
+        {
+          "index": 7,
+          "definition": "Init",
+          "firstLine": 93,
+          "lastLine": 131,
+          "instructions": 101
+        }
+      ]
+    },
+    {
+      "path": "UI/Config/Default/TargetBuff.lua",
+      "sha256": "e05bce2f4317267d90f3a79a53705a8fa6acaaeeca2cdc4814d961e6a6626225",
+      "bytes": 9602,
+      "prototypes": [
+        {
+          "index": 14,
+          "definition": "Init",
+          "firstLine": 125,
+          "lastLine": 169,
+          "instructions": 123
+        }
+      ]
+    },
+    {
+      "path": "UI/Config/Default/TargetDeBuff.lua",
+      "sha256": "9f94b8907d058470574415929ba011e7e6e41cb3cf04a23ca52cb24c8daf9ba4",
+      "bytes": 8669,
+      "prototypes": [
+        {
+          "index": 8,
+          "definition": "Init",
+          "firstLine": 82,
+          "lastLine": 126,
+          "instructions": 121
+        }
+      ]
+    },
+    {
+      "path": "UI/Config/Default/bufflist.ini",
+      "sha256": "d13617960f2d1226b5e06bdb3e74a494d5113f1d5b09694e87f8897ac80f726d",
+      "bytes": 2849
+    },
+    {
+      "path": "UI/Config/Default/debufflist.ini",
+      "sha256": "8a8264df95257e5991455b4084e5356affa884a868ef068ac59913f759b86510",
+      "bytes": 1926
+    },
+    {
+      "path": "UI/Config/Default/TargetBuff.ini",
+      "sha256": "6ada5e714ec014f25a9f91ed1d20f59321f7dc6e1b47ac85be830bab5db7fc56",
+      "bytes": 2604
+    },
+    {
+      "path": "UI/Config/Default/TargetDebuff.ini",
+      "sha256": "a4c46ce4adfe04cce73e4ee2526427aa97cca1fc9f15db5aaf0e06a43d958c0e",
+      "bytes": 1562
+    },
+    {
+      "path": "UI/Script/BuffMgr.lua",
+      "sha256": "5f4f7c4d97a92e889a28f6a47d41f6b3e7654db380c7df3b0c9be8801ef7fc2b",
+      "bytes": 19558,
+      "prototypes": [
+        {
+          "index": 7,
+          "definition": "FormatBoxListPos",
+          "firstLine": 117,
+          "lastLine": 150,
+          "instructions": 63
+        },
+        {
+          "index": 8,
+          "definition": "GetBox",
+          "firstLine": 152,
+          "lastLine": 211,
+          "instructions": 179
+        },
+        {
+          "index": 11,
+          "definition": "UpdateBuff",
+          "firstLine": 297,
+          "lastLine": 387,
+          "instructions": 242
+        },
+        {
+          "index": 16,
+          "definition": "UpdateTime",
+          "firstLine": 489,
+          "lastLine": 503,
+          "instructions": 37
+        },
+        {
+          "index": 24,
+          "definition": "Init",
+          "firstLine": 718,
+          "lastLine": 780,
+          "instructions": 143
+        }
+      ]
+    },
+    {
+      "path": "UI/Script/buff.lua",
+      "sha256": "e88b9d10147e75fab6239135e7797572fb2d788583374e81c2afc18a0dd898e6",
+      "bytes": 8691,
+      "prototypes": []
+    },
+    {
+      "path": "UI/Script/time_lib.lua",
+      "sha256": "591ac6eebdfe299b8bfac6a9e49188018b1862823d6cd77aa53ff70160c2e039",
+      "bytes": 10015,
+      "prototypes": [
+        {
+          "index": 11,
+          "definition": "Time_GetTextData",
+          "firstLine": 102,
+          "lastLine": 147,
+          "instructions": 103
+        }
+      ]
+    },
+    {
+      "path": "UI/Script/Box.lua",
+      "sha256": "67d7d9e87674c44d8fb63105d2e3ed7f06c0d6ab28dfded70a0fa193ec921468",
+      "bytes": 47665,
+      "prototypes": [
+        {
+          "index": 13,
+          "definition": "OnItemRButtonClick",
+          "firstLine": 591,
+          "lastLine": 624,
+          "instructions": 110
+        },
+        {
+          "index": 52,
+          "definition": "UpdateBuffObject",
+          "firstLine": 910,
+          "lastLine": 921,
+          "instructions": 27
+        }
+      ]
+    },
+    {
+      "path": "UI/Image/Common/Box.UITex",
+      "sha256": "e6827a502cc7944e8a10afaab21d1af84a34e1cbbfecf07866499e6696929044",
+      "bytes": 3228
+    }
+  ],
+  "executedOriginalCode": false,
+  "desktopDefaults": {
+    "ownIconPixels": 40,
+    "targetIconPixels": 35,
+    "gapPixels": 2,
+    "columns": 16,
+    "stackFont": 15,
+    "hourFont": 162,
+    "minuteFont": 163,
+    "secondFont": 166,
+    "timeBottomCenterOffset": [
+      0,
+      19
+    ],
+    "sourceHighlightFrame": 125
+  },
+  "adaptation": {
+    "renderScale": 0.5,
+    "rowPitch": "icon height plus source window 20px countdown allowance per row",
+    "columns": "at most16, fit viewport and neighboring original-anchored list",
+    "negativeList": "move below positive content only while both keep original anchors",
+    "cancellation": "server-authoritative sender-only custom beneficial whitelist and native beneficial category; skill author may disable"
+  },
+  "publicReferences": [
+    {
+      "url": "https://jx3.xoyo.com/show-3790-142-1.html",
+      "date": "2018-07-04",
+      "imagesViewedInBrowser": [
+        "https://static-strategy.jx3.xoyo.com/1524663318631_image.png%21strategy",
+        "https://static-strategy.jx3.xoyo.com/1524663595180_image.png%21strategy"
+      ],
+      "scope": "Separate beneficial/negative rows and below-icon timers; old published version, not a pixel oracle for9976"
+    }
+  ],
+  "fullGoalComplete": false
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 from jx3_ui_formats import read_layout, read_uitex, state_frame
 
 
-def mapping(root, relative, version):
+def mapping(root, relative, version, prefix='backpack'):
     root = Path(root).resolve()
     files = {p.relative_to(root).as_posix().lower(): p for p in root.rglob('*') if p.is_file()}
     source = files[relative.replace('\\', '/').lower()]
@@ -46,7 +46,7 @@ def mapping(root, relative, version):
                     raise ValueError('Unknown original frame')
                 if atlas['frames'][index][2] == 0 or atlas['frames'][index][3] == 0:
                     continue  # Original placeholder frame, intentionally invisible.
-                key = 'backpack/' + name.lower() + state
+                key = prefix + '/' + name.lower() + state
                 sprites[key] = {'source': texture_path.relative_to(root).as_posix(),
                                 'rect': atlas['frames'][index], 'originalAtlas': image,
                                 'originalFrame': index, 'originalSection': name,
@@ -65,9 +65,10 @@ def main():
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--layout', default='ui/config/default/bigbagpanel.ini')
     parser.add_argument('--version', required=True)
+    parser.add_argument('--prefix', default='backpack', help='原窗口在资源清单中的名称')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = mapping(args.source, args.layout, args.version)
+    result = mapping(args.source, args.layout, args.version, args.prefix)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({'sprites': len(result['sprites']), 'originalLayouts': len(result['layouts']),
                       'unresolved': result['unresolvedOptionalReferences']}, ensure_ascii=False, indent=2))

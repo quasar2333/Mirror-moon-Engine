@@ -43,7 +43,8 @@ public final class Mod {
     }
 
     public static boolean isCameraControlHeld() {
-        return WorldMouseInput.isDragging() || isMiddleCameraHeld();
+        return WorldMouseInput.isDragging() || isMiddleCameraHeld()
+                || com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.dragging();
     }
 
     public static boolean isMiddleCameraHeld() {

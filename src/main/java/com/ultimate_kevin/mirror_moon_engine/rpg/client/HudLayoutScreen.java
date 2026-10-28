@@ -14,7 +14,9 @@ public final class HudLayoutScreen extends Screen {
     private double dragX,dragY;private int toolbar;
     public HudLayoutScreen(){this(null);}
     public HudLayoutScreen(Screen parent){super(Component.literal("镜月 · 自定义战斗界面"));this.parent=parent;original=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(HudSettings.get()),HudLayout.class);layout=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(original),HudLayout.class);}
-    @Override protected void init(){font=UiFonts.get();toolbar=Math.max(6,width/2-146);
+    @Override protected void init(){
+        if(Jx3UiSkin.hudReady()){minecraft.setScreen(new Jx3HudLayoutScreen(parent));return;}
+        font=UiFonts.get();toolbar=Math.max(6,width/2-146);
         addRenderableWidget(button(toolbar,7,58,20,"保存布局",true,()->{HudSettings.set(layout);if(!HudSettings.save())return;minecraft.setScreen(parent);RpgClient.notify("界面布局已保存",true);}));
         addRenderableWidget(button(toolbar+62,7,42,20,"取消",false,this::onClose));addRenderableWidget(button(toolbar+108,7,58,20,"恢复默认",false,()->{layout=new HudLayout();rebuildWidgets();}));
         addRenderableWidget(button(toolbar+170,7,62,20,"主题 · "+switch(layout.theme){case "GOLD"->"鎏金";case "INK"->"水墨";default->"青玉";},false,()->{layout.theme=switch(layout.theme){case "JADE"->"GOLD";case "GOLD"->"INK";default->"JADE";};rebuildWidgets();}));

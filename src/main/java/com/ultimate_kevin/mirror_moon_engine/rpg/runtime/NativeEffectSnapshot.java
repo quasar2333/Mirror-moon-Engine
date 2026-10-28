@@ -17,6 +17,7 @@ public final class NativeEffectSnapshot {
             value.put("key","vanilla:"+id);value.put("nativeEffect",id);value.put("translationKey",type.getDescriptionId());
             value.put("name",type.getDisplayName().getString());value.put("type",SkillDefinition.EffectType.BUFF);
             value.put("remaining",Math.max(0,effect.getDuration()));value.put("stacks",effect.getAmplifier()+1);
+            value.put("cancelable",type.getCategory()==net.minecraft.world.effect.MobEffectCategory.BENEFICIAL);
             value.put("value",0);value.put("persistent",effect.isInfiniteDuration());value.put("negative",type.getCategory()==net.minecraft.world.effect.MobEffectCategory.HARMFUL);
             result.add(value);
         }

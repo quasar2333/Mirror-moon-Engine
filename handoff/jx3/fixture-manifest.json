@@ -17,6 +17,11 @@
       "sha256": "6a400cc2f48b2c3aed2cad295362ce77362a6be5b6fa1421c9a2f61c44261f86"
     },
     {
+      "destination": "examples/acceptance/jx3-original-facing-60.pss",
+      "source": "data/source/other/hd特效/其他/pss/J_角色箭头面向.pss",
+      "sha256": "4045a9e2307b3ce030112b7b5dde30a003f5e6530566f1556b5e53e8cc7fa4e1"
+    },
+    {
       "destination": "examples/acceptance/jx3-original-target-brackets.dds",
       "source": "data/source/other/特效/贴图/qt_其他/x_选中角色位置提示3_1.dds",
       "sha256": "d69b0d5aa957c0c1d3a17afe0012bb9441d2b6d496a328c3bddc6616ff5113ee"

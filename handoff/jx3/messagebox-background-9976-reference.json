@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "ordinary-MessageBox-source-slicing-and-ornaments-restored;ImageType16-compositor-and-full-UI-incomplete",
+  "updatedAt": "2026-10-18T02:48:45.543359+08:00",
+  "sourceFiles": [
+    {
+      "source": "UI/Config/Default/MessageBox/MessageBox.ini",
+      "bytes": 9863,
+      "sha256": "744abda3239be9348b996603107647302fd407c81009b05c1235fea73170de1b"
+    },
+    {
+      "source": "UI/Config/Default/MessageBox.lua",
+      "bytes": 15277,
+      "sha256": "6de9e3c0fdfcc267c12b0e5ad21079b8f4dacd20aa068814acd034a4e7885ef1"
+    }
+  ],
+  "frames": {
+    "Image_Bg": {
+      "texture": "mirror_moon_engine:textures/gui/jx3/a46c2c32a119cc20852cf31bb79d32d6baf9ab615126505c8e29ff97836259b5.png",
+      "u": 0,
+      "v": 85,
+      "width": 256,
+      "height": 75,
+      "embeddedPngSha256": "a46c2c32a119cc20852cf31bb79d32d6baf9ab615126505c8e29ff97836259b5"
+    },
+    "Image_Bg_OrnamentCenterUp": {
+      "texture": "mirror_moon_engine:textures/gui/jx3/633e522d9f06c249e71ca904cb0d26a5709ab7aa2465dedb975cd6a868bc0b9f.png",
+      "u": 0,
+      "v": 0,
+      "width": 104,
+      "height": 16,
+      "embeddedPngSha256": "633e522d9f06c249e71ca904cb0d26a5709ab7aa2465dedb975cd6a868bc0b9f"
+    },
+    "Image_Bg_OrnamentCenterDown": {
+      "texture": "mirror_moon_engine:textures/gui/jx3/633e522d9f06c249e71ca904cb0d26a5709ab7aa2465dedb975cd6a868bc0b9f.png",
+      "u": 0,
+      "v": 18,
+      "width": 340,
+      "height": 28,
+      "embeddedPngSha256": "633e522d9f06c249e71ca904cb0d26a5709ab7aa2465dedb975cd6a868bc0b9f"
+    }
+  },
+  "sourceSemantics": {
+    "backgroundImageType": 10,
+    "backgroundAlpha": 255,
+    "extraWidth": 56,
+    "parentX": -28,
+    "totalExtraHeight": 20,
+    "sourceThirds": "KGUI 0x18011842c ->0x1801187e0; fractional thirds and min(target/3,source*scale/3).",
+    "ornaments": "AutoSize uses104x16 and340x28 atlas frames before sibling anchoring; original MessageBox checks both corners of each ornament using four PtInItem calls before Show.",
+    "glass": "Separate ImageType16 mask/compositor remains pending; not drawn as an ordinary white bitmap."
+  },
+  "junit": {
+    "tests": 622,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 3,
+    "log": "build/ui-port/message-bg52-source-checks.log",
+    "file": "scripts/test_jx3_message_background.py"
+  },
+  "native": {
+    "receipt": "build/ui-port/message-bg52-native-evidence/receipt.json",
+    "modes": {
+      "nativeTalentPlan": 8,
+      "nativeTalentApply": 7
+    },
+    "reviewed": 4,
+    "review": "build/ui-port/message-bg52-native-evidence/visual-review.json",
+    "ordinaryBackgroundScopeAccepted": true,
+    "completeTransparencyProblemResolved": false,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false,
+    "fullWindowRegressionRerun": false,
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true
+  },
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "evidenceCopy": "build/ui-port/message-bg52-native-evidence/development-runtime.jar",
+    "bytes": 141469169,
+    "sha256": "986222c5e4513c2a3f0cdad41bdfb0dc61fc01dd9b9186b736fd48ff665ebe67",
+    "productionClasses": 793,
+    "resourceFiles": 37270,
+    "allRuntimeBytesMatchFixture": true,
+    "allAssetsUnchangedFromPlanPhase": true,
+    "unchangedServerModelNetworkClasses": 434,
+    "byteAudit": "build/ui-port/message-bg52-native-evidence/byte-audit.json"
+  },
+  "originalGlassResearch": {
+    "implemented": false,
+    "binary": "KG3DEngineDX11EX64.dll",
+    "bytes": 41492920,
+    "sha256": "9b499b434259c3e0e88946ebe430edf18294d02a2a3fd6239be6825ad89eaa99",
+    "exports": "build/ui-port/ui52-engine-ui-blur-exports.json",
+    "kgui": "build/ui-port/ui52-kgui-blur-static-bindings.json",
+    "constants": "build/ui-port/ui52-engine-ui-blur-constants.json",
+    "disassembly": [
+      "build/ui-port/ui52-kgui-done-draw-blur.asm",
+      "build/ui-port/ui52-engine-ui-blur-copy-full.asm",
+      "build/ui-port/ui52-engine-ui-blur-draw.asm",
+      "build/ui-port/ui52-engine-ui-blur-filter-constants.asm"
+    ],
+    "findings": [
+      "KGUI DoneDrawBlurImage entry0x180200420 queues blur vertices using a distinct engine interface.",
+      "Original DrawUIBlur entry0x180a80450 invokes CopyFrameBufferPrepareForUIBlur entry0x180a80020; the copy function spans multiple unwind fragments.",
+      "Filter-constant generator0x180a7fa60 is called with observed float sigma3.0 and multiplier1.2000000476837158. Full pass/kernel interpretation and render integration are not accepted."
+    ],
+    "originalExecuted": false
+  },
+  "remaining": [
+    "Complete original ImageType16 framebuffer capture, filtering and alpha-mask compositing; verify capture timing and exact native filter constants before adding a renderer. Ordinary slicing alone did not fully remove underlying labels.",
+    "Continue full font/alignment/scaling and all major UI fidelity; source ImageType16 is shared by other panels too.",
+    "Unify original point fees across individual selection, mixed pools, recommendation, legacy packet15 and combined presets; the newly connected native plan operation does not complete these older routes.",
+    "Use per-heart plan books in combined preset APIs and migrate old skill/qixue/mixed native callback drivers to preview and enable at the original desktop level gate. Full window regression has not been rerun on protocol40.",
+    "Apply complete native point/choice level, color and quest conditions through accurate authored bindings; retain the existing custom skill authority.",
+    "Continue the remaining major backpack, party, chat, map, vanilla/mod screens and related functionality. Full native window regression, current externalTCP and physical/IME acceptance remain.",
+    "Deliver the full requested build through QQ only when ready; current2.3.52 is unsent and 3D work stays parked."
+  ],
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "previousGoalTurnClassification": "progress; native plan UI and actual per-heart controllers were connected and verified",
+  "currentGoalTurnClassification": "progress; restored source ordinary background/AutoSize/containment and collected native plus original-renderer evidence",
+  "legacyDriverNote": "The recommendation driver's old result text says plan preview/enable is pending within that driver. The separate nativeTalentPlan mode covers it; the original result text is preserved."
+}

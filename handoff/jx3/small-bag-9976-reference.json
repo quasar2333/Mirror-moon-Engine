@@ -1,0 +1,178 @@
+{
+  "developmentOnly": true,
+  "fullGoalComplete": false,
+  "protocol": 36,
+  "ordinarySmallBagConnected": true,
+  "searchFocusAndMovementVerified": true,
+  "materialDragAndCancelVerified": true,
+  "quantityDefaultOneVerified": true,
+  "wheelAndThumbVerified": true,
+  "actualBaseCell29Address": 1474,
+  "junit": {
+    "tests": 447,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newUnitTests": 6,
+  "python": 31,
+  "unchangedServerForgeTests": 44,
+  "serverClassesUnchanged": 375,
+  "nativeScreenshots": 60,
+  "nativeReceipt": "build/ui-port/refining52-smallbag-address-native-evidence/receipt.json",
+  "byteAudit": "build/ui-port/ui52-smallbag-address-byte-audit.json",
+  "restoredPreferencesByteExact": true,
+  "qqSentThisVersion": false,
+  "completedAt": "2026-10-17T07:07:04.376139+08:00",
+  "next": "Complete native Hand routing/edge mask/gray/announcement behavior, colored stones and source conditions, enchant/socket score, and all remaining UI/fidelity/full native/externalTCP validation.",
+  "clientVersion": "1.5.0.9976",
+  "sources": [
+    {
+      "path": "UI/Config/Default/SmallBagPanel.ini",
+      "bytes": 12408,
+      "sha256": "dd78db5d1f4a9a2c19225c34bcb1fd4f9eeb428b2883ccf0b2a1fc7ff4fb3e96"
+    },
+    {
+      "path": "UI/Config/Default/SmallBagPanel.lua",
+      "bytes": 20480,
+      "sha256": "577802aecd1ce6590117c375dd23591f3a8867a5b72d40841a8bc89e5ff5e557"
+    },
+    {
+      "path": "UI/Image/JYPlay/BigBagPanel/BigBagPanel01.Tga",
+      "bytes": 966674,
+      "sha256": "8236f7f40486db70928820d57e345cfcf5d46aa7bf7f0265fdc692cb456407f1"
+    },
+    {
+      "path": "ui/Image/JYPlay/BigBagPanel/BigBagPanel01.Tga",
+      "sha256": "8236f7f40486db70928820d57e345cfcf5d46aa7bf7f0265fdc692cb456407f1",
+      "bytes": 966674
+    },
+    {
+      "path": "UI/Image/JYPlay/BigBagPanel/BigBagPanel01.UITex",
+      "bytes": 1100,
+      "sha256": "7e42b6216faab5c6bfc9ba5f68d96d1dbbed740a339fd82f9c3a24f5bc31e3cf"
+    },
+    {
+      "path": "ui/Image/JYPlay/BigBagPanel/BigBagPanel01.UITex",
+      "sha256": "7e42b6216faab5c6bfc9ba5f68d96d1dbbed740a339fd82f9c3a24f5bc31e3cf",
+      "bytes": 1100
+    },
+    {
+      "path": "UI/Image/UICommon/ActivityList1.Tga",
+      "bytes": 3312594,
+      "sha256": "aacfd5d124503bb5f8e09718f6a40e1493632e3fa2e328de72a18a137e24e041"
+    },
+    {
+      "path": "UI/Image/UICommon/ActivityList1.UITex",
+      "bytes": 2244,
+      "sha256": "b11348a6982b3e65db5ad92dd14c13778b9ecbbd86c243330b77007591ef0b23"
+    },
+    {
+      "path": "UI/Image/UICommon/CommonPanel.Tga",
+      "bytes": 2853484,
+      "sha256": "1eec0f2a8b8fa0307b82cafe4e2de772a3f0cb3c6047cf58b09d9085bc2a22c1"
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel.Tga",
+      "sha256": "1eec0f2a8b8fa0307b82cafe4e2de772a3f0cb3c6047cf58b09d9085bc2a22c1",
+      "bytes": 2853484
+    },
+    {
+      "path": "UI/Image/UICommon/CommonPanel.UITex",
+      "bytes": 6128,
+      "sha256": "5daaa0fdc072837627dcaa78b653f206f22b23d73784f8e93eca48e9e8a5543b"
+    },
+    {
+      "path": "ui/Image/UICommon/CommonPanel.UITex",
+      "sha256": "5daaa0fdc072837627dcaa78b653f206f22b23d73784f8e93eca48e9e8a5543b",
+      "bytes": 6128
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Button.Tga",
+      "bytes": 1180626,
+      "sha256": "0b7aa093d8db23cde3d5b5cb7701b46a6dd1e3c361334ef2a8141ad2f14882de"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button.Tga",
+      "sha256": "0b7aa093d8db23cde3d5b5cb7701b46a6dd1e3c361334ef2a8141ad2f14882de",
+      "bytes": 1180626
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Button.UITex",
+      "bytes": 5776,
+      "sha256": "4ab9203fb08aaa212955cfad3e006e76a969a8c32f39d93a2bc0ae598ff73036"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button.UITex",
+      "sha256": "4ab9203fb08aaa212955cfad3e006e76a969a8c32f39d93a2bc0ae598ff73036",
+      "bytes": 5776
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Button4.Tga",
+      "bytes": 959122,
+      "sha256": "223c865c6d10be71620f901e723f09ba948ccfe2311fd6a3f452b9944f0de51a"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button4.Tga",
+      "sha256": "223c865c6d10be71620f901e723f09ba948ccfe2311fd6a3f452b9944f0de51a",
+      "bytes": 959122
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Button4.UITex",
+      "bytes": 2244,
+      "sha256": "e1f1023d0684713bc6f0f78e04c86120614cd8e4e4ebf25dc198ca7c1c43561d"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Button4.UITex",
+      "sha256": "e1f1023d0684713bc6f0f78e04c86120614cd8e4e4ebf25dc198ca7c1c43561d",
+      "bytes": 2244
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Common.Tga",
+      "bytes": 1040402,
+      "sha256": "841732c35643d8390cd322b6264d7452a53f05ddb6e9826cf0725dd4878e2d50"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Common.Tga",
+      "sha256": "841732c35643d8390cd322b6264d7452a53f05ddb6e9826cf0725dd4878e2d50",
+      "bytes": 1040402
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Common.UITex",
+      "bytes": 1320,
+      "sha256": "1d614591cde9b846b93e1b196afbc182997bf2a34f3b574d5086d1ce9027bbbe"
+    },
+    {
+      "path": "ui/Image/UItimate/UICommon/Common.UITex",
+      "sha256": "1d614591cde9b846b93e1b196afbc182997bf2a34f3b574d5086d1ce9027bbbe",
+      "bytes": 1320
+    }
+  ],
+  "sourceProvenance": "Existing extraction reports checked before adding4 new records",
+  "mapping": "build/ui-port/ui52-small-bag-window-mapping.json",
+  "originalExamples": [
+    24423,
+    24424,
+    24425,
+    24426,
+    24427,
+    24428,
+    24429,
+    24430
+  ],
+  "nativeFunctions": [
+    "RefinePanel.OutputSlotBag/OutputDiamndBag/GetUnBindDiamon",
+    "SmallBagPanel.Init/InitFilter/AdjustBagSize/GetFrameAbsPos/GetListHeight/SearchEditorInputChanged"
+  ],
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "scope": "Ordinary refining/socket material picker only; full generic SmallBag/Hand/native pixel fidelity remain incomplete.",
+  "remaining": [
+    "Full native Hand routing, edge mask/gray/announcement and scrolling details",
+    "Colored stone conditions/bindings, enchant and native socket score",
+    "All remaining Wnd/Handle/AutoSize/glass/fonts/windows/social/trade/quest/old editors",
+    "Current36 external TCP/full UI validation and native fee/vigor lifecycle",
+    "Parked original character/equipment meshes/materials/animations"
+  ],
+  "supplementalFlowReference": "https://jx3.17173.com/content/08272025/005257639.shtml"
+}

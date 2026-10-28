@@ -23,11 +23,13 @@ public final class Jx3ChatPane {
     public static boolean ready(){return Jx3UiSkin.layout("chat")!=null&&Jx3UiSkin.layout("chat_input")!=null
             &&Jx3UiSkin.has("chat/image_titlebg")&&Jx3UiSkin.has("chat_input/image_bgc");}
     private static int px(int value){return (int)Math.round(value*.5);}
+    private static int lineHeight(){return Math.max(1,(int)Math.ceil(Jx3UiSkin.fontHeight(HudSettings.get().chatFontScheme)));}
     public static void setSearchVisible(boolean value){searching=value;}
+    private static String sourceKey(String name){return name.equals("chat")&&RpgChat.selected().equals("最近")&&Jx3UiSkin.layout("chat_recent")!=null?"chat_recent":name;}
     private static Jx3Layout source(String name) {
-        var original=Jx3UiSkin.layout(name);var defaults=Jx3UiSkin.runtimeDefault("chat");
+        var original=Jx3UiSkin.layout(sourceKey(name));var defaults=Jx3UiSkin.runtimeDefault("chat");
         if(defaults==null||!name.equals("chat")&&!name.equals("chat_input"))return original;
-        var chat=Jx3UiSkin.layout("chat");
+        var chat=Jx3UiSkin.layout(sourceKey("chat"));
         if(chat!=cachedSource||defaults!=cachedDefault) {
             cachedSource=chat;cachedDefault=defaults;
             cachedNormal=Jx3ChatGeometry.resize(chat,defaults.width,defaults.height,false);
@@ -43,12 +45,18 @@ public final class Jx3ChatPane {
     public static int designWidth(){return px(source("chat").width());}
     public static int designHeight(){return px(source("chat").height());}
     public static Jx3Layout.Rect box(String layout,String section){
-        var skin=source(layout);var sprite=Jx3UiSkin.sprite(layout+"/"+section.toLowerCase(Locale.ROOT));
+        var skin=source(layout);var sprite=Jx3UiSkin.sprite(sourceKey(layout)+"/"+section.toLowerCase(Locale.ROOT));
         var r=skin.rectangle(section,sprite==null?0:sprite.width,sprite==null?0:sprite.height);
         return new Jx3Layout.Rect(px(r.x()),px(r.y()),px(r.width()),px(r.height()));
     }
     public static HudLayout.Rect inputRectangle(HudLayout layout,int width,int height){
-        var chat=Jx3Hud.rectangle(layout,HudLayout.Part.CHAT,width,height);var source=source("chat_input");
+        return inputRectangle(layout,width,height,false);
+    }
+    public static HudLayout.Rect inputRectangleDesign(HudLayout layout,int width,int height){
+        return inputRectangle(layout,width,height,true);
+    }
+    private static HudLayout.Rect inputRectangle(HudLayout layout,int width,int height,boolean design){
+        var chat=design?Jx3Hud.rectangleDesign(layout,HudLayout.Part.CHAT,width,height):Jx3Hud.rectangle(layout,HudLayout.Part.CHAT,width,height);var source=source("chat_input");
         int baseWidth=px(source.width()),baseHeight=inputDesignHeight();
         float scale=Math.min(chat.scale(),width/(float)Math.max(1,baseWidth));
         int w=(int)Math.ceil(baseWidth*scale),h=(int)Math.ceil(baseHeight*scale);
@@ -65,8 +73,14 @@ public final class Jx3ChatPane {
     }
     public static int reserveDesignHeight(){return inputDesignHeight()+inputGap();}
     public static void image(GuiGraphics g,String layout,String section,String state){
-        var r=box(layout,section);g.setColor(1,1,1,Jx3UiSkin.layout(layout).number(section,"Alpha",255)/255f);
-        Jx3UiSkin.drawState(g,layout+"/"+section.toLowerCase(Locale.ROOT),state,r.x(),r.y(),r.width(),r.height());g.setColor(1,1,1,1);
+        var r=box(layout,section);g.setColor(1,1,1,source(layout).number(section,"Alpha",255)/255f);
+        Jx3UiSkin.drawState(g,sourceKey(layout)+"/"+section.toLowerCase(Locale.ROOT),state,r.x(),r.y(),r.width(),r.height());g.setColor(1,1,1,1);
+    }
+    public static Jx3Layout.Rect tabBox(int index){
+        var title=box("chat","CheckBox_Title");
+        // Source-sized tabs shrink together when their total would cover the search control.
+        int width=Math.max(1,Math.min(title.width(),(box("chat","CheckBox_Search").x()-title.x()-1)/RpgChat.channels().size()));
+        return new Jx3Layout.Rect(title.x()+index*width,title.y(),width,title.height());
     }
     private static boolean inside(Jx3Layout.Rect r,double x,double y){return x>=r.x()&&x<r.x()+r.width()&&y>=r.y()&&y<r.y()+r.height();}
     public static void resetScroll(){scroll=0;hits.clear();dragging=false;}
@@ -81,73 +95,88 @@ public final class Jx3ChatPane {
         int travel=Math.max(0,track.height()-thumb.height()),max=Math.max(0,totalLines-visibleLines);
         return new Jx3Layout.Rect(thumb.x(),track.y()+Math.round(travel*(max==0?1:1-scroll/(float)max)),thumb.width(),thumb.height());}
     private static List<Line> refreshRows(){
-        var font=Jx3UiSkin.backpackFont(Minecraft.getInstance().font);var area=box("chat","Handle_Message");
-        var rows=new ArrayList<Line>();String selected=RpgChat.selected(),search=query.toLowerCase(Locale.ROOT);matchedMessages=0;
+        var font=Jx3UiSkin.font(HudSettings.get().chatFontScheme);var area=box("chat","Handle_Message");
+        var rows=new ArrayList<Line>();String search=searching?query.toLowerCase(Locale.ROOT):"";matchedMessages=0;
+        if(RpgChat.selected().equals("最近")&&RpgChat.selectedContact()==null)RpgChat.contacts().stream().findFirst().ifPresent(contact->RpgChat.chooseContact(contact.key()));
         for(var entry:RpgChat.nativeMessages()){
-            if(!selected.equals("全部")&&!selected.equals(entry.channel()))continue;
+            if(!RpgChat.accepts(entry))continue;
             if(!search.isEmpty()&&!entry.message().content().getString().toLowerCase(Locale.ROOT).contains(search))continue;
             matchedMessages++;var lines=font.split(entry.message().content(),Math.max(1,area.width()));
             for(int i=lines.size()-1;i>=0;i--)rows.add(new Line(lines.get(i),entry.channel()));
         }
-        int spacing=Math.max(1,font.lineHeight+px(Jx3UiSkin.layout("chat").number("Handle_Message","RowSpacing",3)));
+        int spacing=Math.max(1,lineHeight()+px(source("chat").number("Handle_Message","RowSpacing",3)));
         totalLines=rows.size();visibleLines=Math.max(1,area.height()/spacing);scroll=Math.max(0,Math.min(scroll,Math.max(0,totalLines-visibleLines)));return rows;
     }
     public static void render(GuiGraphics g,boolean edit){
-        if(!ready())return;var source=Jx3UiSkin.layout("chat");var font=Jx3UiSkin.backpackFont(Minecraft.getInstance().font);
+        if(!ready())return;var source=source("chat");var font=Jx3UiSkin.font(HudSettings.get().chatFontScheme);
         var background=box("chat","Shadow_Back");int alpha=source.number("Shadow_Back","ShadowAlpha",64)*source.number("Shadow_Back","Alpha",255)/255;
         int color=alpha<<24;var defaults=Jx3UiSkin.runtimeDefault("chat");
         if(defaults!=null&&defaults.background!=null) {
             var rgba=defaults.background;color=rgba[3]<<24|rgba[0]<<16|rgba[1]<<8|rgba[2];
         }
-        if(defaults==null||defaults.background==null||defaults.showBackground)
+        var settings=HudSettings.get();if(settings.chatSettingsOverride)color=settings.chatBackgroundAlpha<<24;
+        if(settings.chatSettingsOverride?settings.chatBackgroundShown:defaults==null||defaults.background==null||defaults.showBackground)
             g.fill(background.x(),background.y(),background.x()+background.width(),background.y()+background.height(),color);
         image(g,"chat","Image_TitleBg","normal");
-        var title=box("chat","CheckBox_Title");var channels=RpgChat.channels();
+        var mc=Minecraft.getInstance();var window=mc.getWindow();var pointer=local(mc.mouseHandler.xpos()*window.getGuiScaledWidth()/window.getScreenWidth(),mc.mouseHandler.ypos()*window.getGuiScaledHeight()/window.getScreenHeight());
+        image(g,"chat","Btn_ChatSetting",inside(box("chat","Btn_ChatSetting"),pointer[0],pointer[1])?"hover":"normal");
+        var channels=RpgChat.channels();
         for(int i=0;i<channels.size();i++){
-            int x=title.x()+i*title.width();String label=channels.get(i);
-            Jx3UiSkin.drawState(g,"chat/checkbox_title",RpgChat.selected().equals(label)?"checked":"normal",x,title.y(),title.width(),title.height());
-            g.drawString(font,label,x+(title.width()-font.width(label))/2,title.y()+(title.height()-font.lineHeight)/2,0xFFFFFFFF,false);
+            var title=tabBox(i);int x=title.x();String label=channels.get(i);boolean hover=inside(title,pointer[0],pointer[1]);
+            Jx3UiSkin.drawState(g,sourceKey("chat")+"/checkbox_title",RpgChat.selected().equals(label)?hover?"checked_hover":"checked":hover?"hover":"normal",x,title.y(),title.width(),title.height());
+            var titleFont=Jx3UiSkin.font(source.number("Text_TitleName","FontScheme",18));
+            String visible=titleFont.plainSubstrByWidth(label,Math.max(1,title.width()-2));
+            g.drawString(titleFont,visible,x+(title.width()-titleFont.width(visible))/2,title.y()+(title.height()-(int)Math.ceil(Jx3UiSkin.fontHeight(source.number("Text_TitleName","FontScheme",18))))/2,0xFFFFFFFF,false);
         }
         for(String button:List.of("Btn_Home","Btn_PageUp","Btn_PageDown","Btn_End"))image(g,"chat",button,"normal");
-        image(g,"chat","Image_ScrollBg","normal");image(g,"chat","CheckBox_Search",query.isEmpty()?"normal":"checked");
+        image(g,"chat","Image_ScrollBg","normal");
+        boolean searchHover=inside(box("chat","CheckBox_Search"),pointer[0],pointer[1]);
+        image(g,"chat","CheckBox_Search",searching?searchHover?"checked_hover":"checked":searchHover?"hover":"normal");
         var area=box("chat","Handle_Message");var rows=refreshRows();
-        int spacing=Math.max(1,font.lineHeight+px(source.number("Handle_Message","RowSpacing",3)));
+        int spacing=Math.max(1,lineHeight()+px(source.number("Handle_Message","RowSpacing",3)));
         hits.clear();
-        var thumb=thumb();Jx3UiSkin.drawState(g,"chat/btn_scroll",dragging?"down":"normal",thumb.x(),thumb.y(),thumb.width(),thumb.height());
+        var thumb=thumb();Jx3UiSkin.drawState(g,sourceKey("chat")+"/btn_scroll",dragging?"pressed":"normal",thumb.x(),thumb.y(),thumb.width(),thumb.height());
         var start=g.pose().last().pose().transformPosition(new org.joml.Vector3f(area.x(),area.y(),0));
         var end=g.pose().last().pose().transformPosition(new org.joml.Vector3f(area.x()+area.width(),area.y()+area.height(),0));
         g.enableScissor((int)Math.floor(start.x),(int)Math.floor(start.y),(int)Math.ceil(end.x),(int)Math.ceil(end.y));
         for(int row=0;row<visibleLines&&row+scroll<rows.size();row++){
-            var line=rows.get(row+scroll);int y=area.y()+area.height()-font.lineHeight-row*spacing;
+            var line=rows.get(row+scroll);int y=area.y()+area.height()-lineHeight()-row*spacing;
             g.drawString(font,line.text(),area.x(),y,line.channel().equals("战斗")?0xFFB3E5CF:0xFFFFFFFF,false);
             var matrix=g.pose().last().pose();var at=matrix.transformPosition(new org.joml.Vector3f(area.x(),y,0));float scale=matrix.m00();
-            hits.add(new Hit(at.x(),at.y(),font.width(line.text())*scale,font.lineHeight*scale,scale,line.text()));
+            hits.add(new Hit(at.x(),at.y(),font.width(line.text())*scale,lineHeight()*scale,scale,line.text()));
         }
         g.disableScissor();
     }
     public static Style styleAt(double mx,double my){
-        var font=Jx3UiSkin.backpackFont(Minecraft.getInstance().font);
+        var font=Jx3UiSkin.font(HudSettings.get().chatFontScheme);
         for(var hit:hits)if(mx>=hit.x&&mx<hit.x+hit.width&&my>=hit.y&&my<hit.y+hit.height)
             return font.getSplitter().componentStyleAtWidth(hit.text,(int)((mx-hit.x)/hit.scale));
         return null;
     }
     public static boolean click(double mx,double my,int button){
-        if(!ready()||button!=0)return false;var mc=Minecraft.getInstance();
+        if(!ready()||button!=0&&button!=1)return false;var mc=Minecraft.getInstance();
         if(mc.screen==null&&!HudSettings.get().parts.get(HudLayout.Part.CHAT).visible)return false;
         var pos=local(mx,my);double x=pos[0],y=pos[1];
         refreshRows();
-        var thumb=thumb();if(inside(thumb,x,y)){dragging=true;dragOffset=y-thumb.y();return true;}
-        var title=box("chat","CheckBox_Title");
-        if(y>=title.y()&&y<title.y()+title.height()&&x>=title.x()&&x<title.x()+title.width()*RpgChat.channels().size()){
-            RpgChat.choose(RpgChat.channels().get((int)((x-title.x())/title.width())));return true;
+        for(int index=0;index<RpgChat.channels().size();index++)if(inside(tabBox(index),x,y)){
+            String page=RpgChat.channels().get(index);RpgChat.choose(page);
+            if(mc.screen instanceof Jx3ChatScreen screen)screen.pageChanged(page);
+            if(button==1&&(page.equals("最近")||page.equals("常用"))){
+                if(!(mc.screen instanceof Jx3ChatScreen))mc.setScreen(new Jx3ChatScreen(""));
+                if(page.equals("最近"))((Jx3ChatScreen)mc.screen).showContacts();else ((Jx3ChatScreen)mc.screen).showCommonFilter();
+            }
+            return true;
         }
+        if(button!=0)return false;
+        if(inside(box("chat","Btn_ChatSetting"),x,y)){mc.setScreen(new Jx3ChatSettingsScreen(mc.screen));return true;}
+        var thumb=thumb();if(inside(thumb,x,y)){dragging=true;dragOffset=y-thumb.y();return true;}
         for(String name:List.of("Btn_Home","Btn_PageUp","Btn_PageDown","Btn_End"))if(inside(box("chat",name),x,y)){
             scroll=switch(name){case "Btn_Home"->Math.max(0,totalLines-visibleLines);case "Btn_End"->0;case "Btn_PageUp"->Math.min(Math.max(0,totalLines-visibleLines),scroll+visibleLines);default->Math.max(0,scroll-visibleLines);};return true;
         }
         if(inside(box("chat","CheckBox_Search"),x,y)){
             if(!(mc.screen instanceof Jx3ChatScreen))mc.setScreen(new Jx3ChatScreen(""));((Jx3ChatScreen)mc.screen).toggleSearch();return true;
         }
-        if(mc.screen==null&&inside(box("chat","Handle_Message"),x,y)){mc.setScreen(new Jx3ChatScreen(RpgChat.selected().equals("队伍")?"/teammsg ":""));return true;}
+        if(mc.screen==null&&inside(box("chat","Handle_Message"),x,y)){mc.setScreen(new Jx3ChatScreen(""));return true;}
         return false;
     }
     public static boolean scroll(double mx,double my,double amount){

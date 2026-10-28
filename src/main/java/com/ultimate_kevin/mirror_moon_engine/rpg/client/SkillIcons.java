@@ -21,8 +21,12 @@ public final class SkillIcons {
     private static void original(GuiGraphics g,SkillDefinition skill,int x,int y,int size){
         if(skill==null){Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);return;}
         if(Jx3UiSkin.draw(g,"skill/"+skill.id,x,y,size,size))return;
-        String id=switch(skill.visual.shape){case HEAL_WISP,LOTUS->"327";case SHIELD,DOME->"325";case TRAIL->"22";case THRUST,SWORD_RAIN,ICE_SPIKE,ROCK_SPIRE->"18";case FIREBALL,METEOR,LIGHTNING,CHAIN->"13";default->"17";};
-        if(Jx3UiSkin.draw(g,"icon/"+id,x,y,size,size))return;
+        if(skill.ui.iconId>0&&(Jx3UiSkin.draw(g,"icon/"+skill.ui.iconId,x,y,size,size)
+                ||Jx3UiSkin.draw(g,"guide_icon/"+skill.ui.iconId,x,y,size,size)))return;
+        if(!skill.icon.isEmpty()){
+            var icon=ClientAssets.getIcon(skill.icon);
+            if(icon!=null){g.blit(icon.texture(),x,y,size,size,0,0,icon.icon().width(),icon.icon().height(),icon.icon().width(),icon.icon().height());return;}
+        }
         Jx3UiSkin.draw(g,"actionbar/slot_background",x,y,size,size);
         var font=Jx3UiSkin.backpackFont(net.minecraft.client.Minecraft.getInstance().font);
         g.drawCenteredString(font,font.plainSubstrByWidth(skill.name,size-2),x+size/2,y+(size-9)/2,0xFFE6DFBE);
@@ -47,6 +51,11 @@ public final class SkillIcons {
     }
     public static void tile(GuiGraphics g,int index,int x,int y,int size){int n=Math.floorMod(index,16);g.blit(ATLAS,x,y,size,size,n%4*256f,n/4*256f,256,256,1024,1024);}
     public static void statusIcon(GuiGraphics g,com.google.gson.JsonObject status,int x,int y,int size){
+        if(status.has("skill")&&!status.get("skill").getAsString().isEmpty()){
+            var skill=new SkillDefinition();skill.id=status.get("skill").getAsString();skill.name=ServerDisplayNames.effect(status);
+            skill.icon=status.has("icon")?status.get("icon").getAsString():"";skill.ui.iconId=status.has("iconId")?status.get("iconId").getAsInt():0;
+            draw(g,skill,x,y,size);return;
+        }
         if(!status.has("nativeEffect")){effectIcon(g,status.get("type").getAsString(),x,y,size);return;}
         String name="effect/native_"+status.get("nativeEffect").getAsString().replace(':','_').replace('/','_');
         if(Jx3UiSkin.draw(g,name,x,y,size,size))return;

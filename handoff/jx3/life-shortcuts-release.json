@@ -1,0 +1,87 @@
+{
+  "version": "2.3.79",
+  "protocol": 58,
+  "release": "handoff/releases/mirror_moon_engine-2.3.79-ui-life-shortcuts-20261020.jar",
+  "bytes": 145635198,
+  "sha256": "c7ee58f033900c7c2bb36ad5dc948fde308abb2517371128d1352e1540b64e7f",
+  "source": "handoff/jx3/life-shortcuts-source.json",
+  "nativeEvidence": "build/ui-port/life-shortcuts-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/life-shortcuts-native-evidence/visual-review.json",
+  "artifactAudit": "build/ui-port/life-shortcuts-artifact-audit.json",
+  "fixtureSha256": "b6e05e392ede1cdad533c877870961ae07dc27e0ee8e466d3dc67c69e2d6b37d",
+  "productionClasses": 964,
+  "assetsAndData": 37467,
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "pixelAudit": "build/ui-port/life-shortcuts-pixel-audit.json",
+  "buildRuns": 5,
+  "productionBuilds": 3,
+  "unitTests": 4,
+  "fullUnitSuiteRepeated": false,
+  "unitEvidence": "build/ui-port/life-shortcuts-native-evidence/LifeCraftBindingsTest.xml",
+  "nativeRuns": 5,
+  "successfulNativeRuns": 1,
+  "screenshotsReviewed": [
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-bound-hud.png",
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-craft-skill-swapped.png",
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-drag-over-bag.png",
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-mouse-opens-forging.png",
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-overview-drag-gui2.png",
+    "build/ui-port/life-shortcuts-native-evidence-attempt4/nativeLifeShortcuts/failure-screenshots/jx3-life-shortcuts-overview-drag-gui4-ui125.png",
+    "build/ui-port/life-shortcuts-native-evidence/nativeLifeShortcuts/screenshots/jx3-life-shortcuts-hud-craft-drag.png"
+  ],
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T03:14:17.232491+08:00",
+  "limits": [
+    "Only manufacturing life-craft entries are enabled; gathering/common actions remain incomplete",
+    "Manufacturing still uses Minecraft recipe adapter; JX3 original recipes, growth and energy remain",
+    "Controlled native callbacks; physical Shift, IME, Windows and external TCP are not verified"
+  ],
+  "failedAttempt": {
+    "evidence": "build/ui-port/life-shortcuts-native-evidence-attempt1/receipt.json",
+    "failure": "Release cleared drag state before hit-testing; empty destination disappeared",
+    "fix": "Hit-test destination while drag state still exposes empty cells; then clear drag",
+    "packagingFix": "Exclude new validation class from production JAR",
+    "unitTestsRerun": false,
+    "correctionAudit": "build/ui-port/life-shortcuts-correction-audit.json"
+  },
+  "failedActivationAttempt": {
+    "evidence": "build/ui-port/life-shortcuts-native-evidence-attempt2/receipt.json",
+    "failure": "Cast entry accepted lifeCraft, but inner sendCast rejected every non-skill object except items",
+    "fix": "Use the same objectShortcut predicate for both entry and send path",
+    "unitTestsRerun": false
+  },
+  "failedFixtureAttempt": {
+    "evidence": "build/ui-port/life-shortcuts-native-evidence-attempt3/receipt.json",
+    "failure": "GUI4/UI1.25 source panel obscured the fixture target cell; production correctly refused dropping through its own panel",
+    "fix": "Move the overview upward through native title drag before testing an exposed destination",
+    "productionChanged": false
+  },
+  "acceptanceScope": {
+    "core": "build/ui-port/life-shortcuts-native-evidence-attempt4/receipt.json",
+    "coreStoppedAt": "A second fixture drop targeted a cell behind the backpack, after activation, swaps, scaled drag, guards and replacement checks passed",
+    "tail": "build/ui-port/life-shortcuts-native-evidence/receipt.json",
+    "tailPassed": "Medicine binding, HUD drag out deletion and Escape cancellation; earlier steps deliberately not repeated",
+    "sameProductionJar": true,
+    "fullSingleRunAccepted": false
+  },
+  "sourceFiles": {
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/RpgNetwork.java": "4a459d26de2dab2118afd523df84b9e8ca7b4db10533bb6af42d33b455a6dccb",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/InventoryOrganizer.java": "c67df1103b08b74e3f9d17e2741b3c3de393f67e690637fd4bd35fc5638c2f73",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/LifeCraftBindings.java": "ea0f1aefb4e50620385b83d803a2798b121125068bfdabf2291b34eeef199ccd",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/PlayerProgress.java": "0e67ece7c99d559fa67845a8f8dfa4a4bc7f5e1a48573b5dd8194b6274448769",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgServer.java": "2f0324a92e49ecf182c04934ec456946aff816c0fca98e0a16ba47948c36d5cc",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3LifeCraftAction.java": "e73f7f5d7b78bfb7baa36149a5fcb22086abb933fe65ee3a653fba88ff7368b3",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBarDragging.java": "db2bb15d654424331a0fa5e0f7c552908097d39f79c2bfd3b01292b6cb17eaa3",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3LifeShortcutValidation.java": "36f1ac5a31003b31345dc25af54357a52f0f658253b2e08bd68cd13d8a04fca7",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars.java": "9798be10ac05c951945e7f64d73ac82ae4963636cf6fdf76448a732ef7db2a87",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3LifeCraftCatalog.java": "bdab77a35f8ad647915de09b8919f1f106ea4ca290c3403141527682197465dc",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3DesktopScreen.java": "7b4602ab0df323f877f255b815e592fc2e73538250b42ed7933c63cd26247e10",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/RpgClient.java": "cefcccfcb10cbec82e5eb4d69fda5e1fc3f72056702d730f53a373d413ab21a1",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3LifeCraftScreen.java": "c1074685aa333896588940d6f3644d36b61b40b2b915750d0545392d5d1a1340",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.java": "b08a2f228a2e998f2f0a8f39cc33d914bdf2b03e8d8f6e1cf46ec2c57bcd6ada"
+  }
+}

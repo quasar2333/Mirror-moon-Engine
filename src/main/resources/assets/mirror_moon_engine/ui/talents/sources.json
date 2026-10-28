@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "files": [
+    {
+      "source": "settings/skill/TenExtraPoint.tab",
+      "resource": "ten_extra_point.tab",
+      "bytes": 45365,
+      "sha256": "97bc706780a6adb63cdd221f1ef8b18563ced5ca42cda96094e1cd8814819eca"
+    },
+    {
+      "source": "settings/skill_mobile/TenExtraPoint.tab",
+      "resource": "mobile_ten_extra_point.tab",
+      "bytes": 7929,
+      "sha256": "5e31c40c27ca6e7bbfe1ec37c69d8ace6c5b2b175dd15cb6555b4db8101054ac"
+    },
+    {
+      "source": "UI/Scheme/Case/MainKungfuInfo.tab",
+      "resource": "main_kungfu_info.tab",
+      "bytes": 525,
+      "sha256": "cb326e063b16da65b6105a7e269da89e684a4b1190ec0e46ccd347d2af5eddba"
+    },
+    {
+      "source": "settings/GameWorldConstList.ini",
+      "resource": "game_world_constants.ini",
+      "bytes": 23694,
+      "sha256": "d0dcf5e6e59932d7295531d09ad82ab2cdf7dab5940e5e8463e46927c89df09b"
+    }
+  ],
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "readerReceipt": "build/ui-port/ui52-talent-plan-source-flat-original/extraction-ui52-talent-plan-source-paths.json",
+  "binaryBindings": "build/ui-port/ui52-talent-plan-binary-bindings.json",
+  "binary": {
+    "source": "bin/zhcn_hd/bin64/JX3ClientX64.exe",
+    "bytes": 11349432,
+    "sha256": "95a651d8b1dc7984d64f410bfa04a06a71f450ef7e3577f2fffd1ba746d8f153",
+    "imageBase": "0x140000000",
+    "luaCostBinding": "0x140401210",
+    "costFunction": "0x14034efe0",
+    "permissionFunction": "0x14034d5c0",
+    "loaderFunction": "0x140262440",
+    "originalFormula": "For each nonzero target index: regular points charge when their current index differs; mixed points charge when the target index is absent from the current mixed index set. Charge CostTrain only when CostNothing is zero. Permissions are separate.",
+    "loaderFields": {
+      "CostTrain": "0x0c",
+      "CostNothing": "0x10",
+      "PointRequireLevel": "0x14",
+      "Type": "0x18"
+    },
+    "originalExecuted": false
+  }
+}

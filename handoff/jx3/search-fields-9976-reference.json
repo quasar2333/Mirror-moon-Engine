@@ -1,0 +1,67 @@
+{
+  "originalSources": {
+    "UI/Config/Default/BigBankPanel.ini": {
+      "sha256": "12b8028ec7de16703e127b9cbb516f2b921d51b9f95d46849f7cc31f974d68dd",
+      "bytes": 31973,
+      "embedded": true
+    },
+    "UI/Config/Default/NewShop.ini": {
+      "sha256": "1bf9e452a74c7b24267e7fb55566c0078521c0caeff0f6e85fe7b3a7e7514b13",
+      "bytes": 44744,
+      "embedded": true
+    },
+    "UI/Config/Default/ChatPanel/ChatPanel_Normal.ini": {
+      "sha256": "3657fefa76cdd266ef876b800897daf8082f72957c365a5e4bbb19aca619ba40",
+      "bytes": 11723,
+      "embedded": true
+    },
+    "KGUIX64.dll": {
+      "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+      "readOnly": true,
+      "backgroundColorLoad": "0x1800d05f2..0x1800d0723",
+      "missingSelectionColorZero": "0x1800d0609/0x1800d0610 -> 0x1800d06e7",
+      "explicitAlphaOverride": "0x1800d070a..0x1800d0723",
+      "fontColorNotInherited": true
+    },
+    "UI/Config/Default/BigBankPanel.lua": {
+      "sha256": "70fbae3b703767742efc8b68d2c8273944bc72a72fc83ee78a59a0078d14afc0",
+      "bytes": 47879,
+      "originalLuaExecuted": false
+    },
+    "UI/Config/Default/NormalShop.lua": {
+      "sha256": "f18671c8285e1a124ee0b7f8a779e64f94bbcde933fae61aa9384ae640551cfe",
+      "bytes": 26494,
+      "originalLuaExecuted": false
+    },
+    "UI/Config/Default/ChatPanel/ChatPanel_Normal.lua": {
+      "sha256": "3914ca77d8bf32fad535c001a70c80a27fce5319185d1eb491d3d69bfd8e74e1",
+      "bytes": 23234,
+      "originalLuaExecuted": false
+    },
+    "UI/Scheme/Case/String.txt": {
+      "sha256": "4973622c12638013272931ca4468a9b44b2d16e4e95aba07a3a9ca1c7e7ca94f",
+      "bytes": 151701,
+      "originalLuaExecuted": false
+    }
+  },
+  "currentDevelopmentRuntime": {
+    "path": "build/ui-port/search52-repaired-native-evidence/development-runtime.jar",
+    "bytes": 125850130,
+    "sha256": "9b6625708a27b7d10b4ba8f72c78a36d8ef6bce75783d8f63915c49dadfcd1a3"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v49-box-state-staging.zip",
+    "sha256": "45799b86c4f8af8fb0536f55223619d74b60cbe33b6c863c0791292f5980e1e7",
+    "bytes": 113740721,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "audit": "build/ui-port/ui52-search-fields-byte-audit.json",
+  "receipt": "build/ui-port/search52-repaired-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/search52-repaired-native-evidence/visual-review.json",
+  "fullOriginalUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

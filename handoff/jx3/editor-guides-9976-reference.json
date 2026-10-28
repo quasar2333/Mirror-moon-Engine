@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52 development only",
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/editor52-guides-native-evidence/development-runtime.jar",
+    "bytes": 133998136,
+    "sha256": "311a0eb1c70f2b746684a3e0f55e6ba5c3e20022db5871670746e6f74c7cccce"
+  },
+  "archivedRuntime": {
+    "path": "build/ui-port/editor52-guides-native-evidence/development-runtime.jar",
+    "bytes": 133998136,
+    "sha256": "311a0eb1c70f2b746684a3e0f55e6ba5c3e20022db5871670746e6f74c7cccce"
+  },
+  "fixture": {
+    "path": "build/libs/mirror_moon_validation-2.3.52.jar",
+    "bytes": 134559324,
+    "sha256": "d0d4dad28bdc2c6904f2a475255809d0cf00a0b7b55409160d45821c02fe7b39"
+  },
+  "audit": {
+    "path": "build/ui-port/ui52-editor-guides-byte-audit.json",
+    "bytes": 2122,
+    "sha256": "faff50fe94f8aa16b26445bddb9afce15f1b2cb12aa026615de1837714391637"
+  },
+  "nativeReceipt": {
+    "path": "build/ui-port/editor52-guides-native-evidence/receipt.json",
+    "bytes": 1363,
+    "sha256": "f630cca6b9763d8c841007b4f3cf4cf48ae3c027856512ad2801ce7dfdb2d12b"
+  },
+  "visualReview": {
+    "path": "build/ui-port/editor52-guides-native-evidence/visual-review.json",
+    "bytes": 1585,
+    "sha256": "ce3c4136adfb5eaee66fb19d511e8a4eed88ec6ef5dad0d6a30288b0315cfd42"
+  },
+  "junit": {
+    "tests": 534,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeScreenshots": 61,
+  "reviewedScreenshots": 4,
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/HudLayoutScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3HudLayoutScreen.class"
+  ],
+  "runtimeAssetsUnchanged": 34670,
+  "installation": "embedded-in-mod-jar",
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

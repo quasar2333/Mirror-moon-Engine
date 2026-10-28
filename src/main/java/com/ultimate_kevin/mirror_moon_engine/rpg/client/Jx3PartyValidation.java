@@ -109,7 +109,7 @@ public final class Jx3PartyValidation {
             check(equipSource>=9&&mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty(),"Right-click armor fixture did not synchronize");
             mc.setScreen(RpgInventoryScreen.create(mc.player));var s=(Jx3BackpackScreen)mc.screen;
             var slot=s.getMenu().slots.stream().filter(v->v.container==mc.player.getInventory()&&v.getContainerSlot()==equipSource).findFirst().orElseThrow();
-            double x=s.getGuiLeft()+slot.x+8,y=s.getGuiTop()+slot.y+8;s.mouseClicked(x,y,1);s.mouseReleased(x,y,1);
+            double x=s.screenCoordinate(s.getGuiLeft()+slot.x+8),y=s.screenCoordinate(s.getGuiTop()+slot.y+8);s.mouseClicked(x,y,1);s.mouseReleased(x,y,1);
         }
         if(tick==1590){
             check(mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(net.minecraft.world.item.Items.IRON_CHESTPLATE)

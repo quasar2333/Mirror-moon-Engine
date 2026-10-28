@@ -1,0 +1,109 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "scope": "Ordinary socket UI, actual material transaction/save/sync, native derived attributes and existing skill/tooltip integration. Full original UI still incomplete.",
+  "implementationStatus": "Included in protocol36 development52; focused44screens passed after text-flow correction; not a full release.",
+  "sourceBinaries": [
+    {
+      "path": "SO3ItemHouseX64.dll",
+      "bytes": 338360,
+      "sha256": "57c372f2a4d9d62e24529e46e4416783d779e3d392b63f09eefaf342718d88a4"
+    },
+    {
+      "path": "JX3ClientX64.exe",
+      "bytes": 11349432,
+      "sha256": "95a651d8b1dc7984d64f410bfa04a06a71f450ef7e3577f2fffd1ba746d8f153"
+    }
+  ],
+  "originalTables": [
+    {
+      "path": "settings/item/Enchant.tab",
+      "resource": "socket_enchants.tab",
+      "bytes": 2068814,
+      "sha256": "748a0645e68674689fe9b0c2245e9d733939c2ce000fd43c6afb65c6ab200e17"
+    },
+    {
+      "path": "settings/item/DiamondSlotAttrChange.tab",
+      "resource": "socket_attribute_changes.tab",
+      "bytes": 7892,
+      "sha256": "f0a2d33d0617825c67e2c327feaf83e12afa42b54b28e6cddcb646cfab7bcdc1"
+    }
+  ],
+  "nativeFunctions": {
+    "attributeScaling": "SO3ItemHouse 0x180020700",
+    "infoGetSlotAttrib": "0x180033060 ->0x18003314e calls attributeScaling",
+    "itemGetSlotAttrib": "0x180030a50; 0x180030b29 dispatches virtual+0x150",
+    "itemScalingDelegate": "Vtable0x18003f0d0+0x150 points0x180003440 -> attributeScaling. Assignments confirmed at0x1800053c7 and0x180007fde.",
+    "sharedFlagsLoader": "0x18002541b loads StrengthableAttrib.tab;0x180025595 stores map+0x108",
+    "sharedFlagColumns": {
+      "0x180041230": "AttribType",
+      "0x180041268": "Value1Strable",
+      "0x180041278": "Value2Strable"
+    },
+    "diamondEnchantLookup": "JX3Client0x1401c4740 -> ItemHouse virtual+0xa8 ->0x180008540 ->0x180023370 map+0x1a0",
+    "diamondEnchantMapLoad": "ItemHouse LoadOther0x18002b758..0x18002b790"
+  },
+  "scalingConstants": {
+    "0x1800433f8": 0.195,
+    "0x18003ef38": 0.65,
+    "0x18003ef48": 3.2,
+    "0x18003ef40": 1.3,
+    "0x18003ef78": 43900.0,
+    "0x18003ef70": 27800.0
+  },
+  "formula": "coefficient=level<=6 ? level*0.195 : (level*0.65-3.2)*1.3; each flagged parameter truncates(value*coefficient*43900/27800).",
+  "nativeUiSource": "UI/Config/Default/RefinePanel.lua: GetSlotBoxInfo,DrawSlotWnd,JudgeCanMountDiamond,StartMountDiamondBox",
+  "replacementPolicy": "Reject same/lower level only when old saved quality>=current slot quality. Preserve lower-level renewal for old quality.",
+  "identityBoundary": "All106 ordinary Other.EnchantID joins are unique and present in Enchant.tab. Level derives from Other.DetailType, never Enchant.Name. In source6211 is named second-level while Other24423 has DetailType1.",
+  "sourceControls": "build/ui-port/ui52-socket-controls.json",
+  "sourceStrings": "build/ui-port/ui52-socket-original-strings.json",
+  "readerReports": [
+    "build/ui-port/ui52-socket-flat-original/extraction-ui52-socket-paths.json",
+    "build/ui-port/ui52-socket-attributes-flat-original/extraction-ui52-socket-attributes-paths.json"
+  ],
+  "staticEvidence": [
+    "build/ui-port/ui52-socket-itemhouse.asm",
+    "build/ui-port/ui52-socket-attrib-scale.asm",
+    "build/ui-port/ui52-socket-item-get-attrib.asm",
+    "build/ui-port/ui52-socket-info-get-attrib.asm",
+    "build/ui-port/ui52-socket-from-enchant.asm"
+  ],
+  "tests": {
+    "newSocketUnitTests": 19,
+    "allJunit": 441,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "forge": 44,
+    "newSocketForgeTests": 6,
+    "currentRelatedPython": 30,
+    "sourcePreparationPython": 33
+  },
+  "pending": [
+    "Original SmallBag and full material drag-drop; colored stones/conditions, native socket score and enchant UI",
+    "Full original Wnd/Handle/AutoSize/glass/per-window font fidelity and all remaining windows",
+    "Current protocol36 external TCP and full UI regression; native failure fee/vigor lifecycle",
+    "Social/trade/quest/old editors in doc/JX3_MIGRATION_STATUS.md",
+    "Parked original character/equipment meshes/materials/animations"
+  ],
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "originalAttributeCodeExecuted": false,
+  "fullGoalComplete": false,
+  "sourceReceipt": "build/ui-port/socket52-source-evidence/receipt.json",
+  "existingCaptionRegression": "build/ui-port/ui52-socket-existing-caption-regression.json",
+  "sourceFilesVerified": 23517,
+  "protocol": 36,
+  "sourcePreparationReceipt": "build/ui-port/socket52-source-evidence/receipt.json",
+  "nativeReceipt": "build/ui-port/refining52-socket-alignment-native-evidence/receipt.json",
+  "byteAudit": "build/ui-port/ui52-socket-alignment-byte-audit.json",
+  "runtimeAdapter": "Native UI sends one OnMountDiamondBox per prepared hole; Minecraft commits one validated confirmation as an atomic server batch. Original server handler was not available.",
+  "textFlow": {
+    "source": "KGUIX64.dll",
+    "jumpTable": "0x180108998",
+    "index9": "0x180108894",
+    "rule": "Previous right edge, previous/current vertical center; ignore stored Left/Top",
+    "countNumberLeft": 208,
+    "levelNumberLeft": 291
+  },
+  "sharedSwordTitle": "RefinePanel.UpdateDiamondEqName aliases BIG_SWORD to MELEE_WEAPON before the role-list lookup."
+}

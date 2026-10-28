@@ -246,5 +246,176 @@
     "serverGameTests": "not rerun; latest72 are stage10 history, server/protocol unchanged",
     "consumables": "stage10 evidence retained; not rerun in this stage",
     "originalResourcesUploaded": false
-  }
+  },
+  "latestUiDevelopment": {
+    "updatedAt": "2026-10-28T19:11:26.865645+08:00",
+    "version": "2.3.81",
+    "scope": "Original CraftIntroduce independent window: twelve entries, three categories, illustrations/product descriptions/related links, source transition timings and overview rich descriptions. Embedded v93 single JAR; protocol58.",
+    "reference": "handoff/jx3/action-dock-release.json",
+    "modelsParked": true,
+    "next": "Continue actual life-craft gameplay, other major UI gaps and source-faithful rendering; all migration remains incomplete.",
+    "modalTooltip": {
+      "reference": "handoff/jx3/modal-tooltip-9976-reference.json",
+      "status": "scoped-modal-underlay-routing-and-existing-skill-tip-regression-passed",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "actionBox": {
+      "reference": "handoff/jx3/action-box-9976-reference.json",
+      "scope": "Original44px action-box geometry/46px advance, source key/count/cooldown text templates and image timer, existing server skill clocks, pointer states and stable item drag size",
+      "fullUiComplete": false,
+      "modelsParked": true,
+      "qqSent": false
+    },
+    "previousSummaryBeforeTeamMarks": {
+      "updatedAt": "2026-10-17T20:38:29.860940+08:00",
+      "version": "2.3.52 unsent",
+      "scope": "Restored original NewSkillPanel cultivation background/proportional UV crop, current/max and original tooltip; source monster hide/Jianghu restore. Long custom-backend values reflow within the original bar without touching the reserved label area.551JUnit+3source tests pass; nativeCultivation12 and nativeFeedback90screenshots,6cultivation samples reviewed.743production classes/34700assets match fixture.140runtime/network classes unchanged; existing rule methods semantically match after static cap constant extraction. Single embeddedv60; fullUI incomplete,3D parked,52unsent.",
+      "reference": "handoff/jx3/martial-cultivation-9976-reference.json",
+      "next": "UI only. Correct original martial button purposes and labels: Btn_skillGuild should open original guidance, Btn_SkillGrand original overview; current custom quick-cast/learning substitutions differ from original. Read ChangeQixueSet source popup semantics before altering plan behavior. Evidence: build/ui-port/ui52-martial-next-controls-source.json. Continue full backpack, martial/talent, party/chat and other major UI/business restoration, head-top presets/distance/LOD/fade/HP styles, font projection149/FontScale232-233/mixed text and native popup/Hand/AutoSize/CorrectPos fidelity. Full visual, physical input/IME and current externalTCP acceptance remain. Character/equipment3D parked; one embedded-resource mod; existing skills and optional line retained;52unsent."
+    },
+    "teamMarks": {
+      "reference": "handoff/jx3/team-mark-release.json",
+      "source": "handoff/jx3/party-mark-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "worldMarks": {
+      "reference": "handoff/jx3/world-mark-release.json",
+      "source": "handoff/jx3/world-mark-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "mapFlags": {
+      "reference": "handoff/jx3/map-flags-release.json",
+      "source": "handoff/jx3/map-flag-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "mapGuide": {
+      "reference": "handoff/jx3/map-guide-release.json",
+      "source": "handoff/jx3/map-guide-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "guideMotion": {
+      "reference": "handoff/jx3/guide-motion-release.json",
+      "source": "handoff/jx3/guide-motion-source.json",
+      "effectsSource": "handoff/jx3/guide-effects-source-audit.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "actionLayout": {
+      "reference": "handoff/jx3/action-layout-release.json",
+      "source": "handoff/jx3/action-layout-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "actionGrid": {
+      "reference": "handoff/jx3/action-grid-release.json",
+      "source": "handoff/jx3/action-grid-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "actionDock": {
+      "reference": "handoff/jx3/action-dock-release.json",
+      "source": "handoff/jx3/action-dock-source.json",
+      "fullUiComplete": false,
+      "qqSent": false
+    },
+    "crafting": {
+      "report": "handoff/jx3/crafting-release.json",
+      "source": "handoff/jx3/crafting-source.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.74",
+      "protocol": 55,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.74-ui-crafting-20261020.jar",
+      "sha256": "4dc1b37863e53c4b035be6877826c82089c2079451283a2428df73b293257811",
+      "native": "PASS",
+      "screenshots": 5,
+      "fullGoalComplete": false
+    },
+    "craftingDesktop": {
+      "report": "handoff/jx3/crafting-desktop-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.75",
+      "protocol": 56,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.75-ui-crafting-desktop-20261020.jar",
+      "sha256": "4e3c3182789648f4aeb75967fafcea78ddd444d6580c52bdf70c171279e44b98",
+      "native": "PASS",
+      "screenshots": 10,
+      "fullGoalComplete": false
+    },
+    "craftProfessions": {
+      "report": "handoff/jx3/craft-professions-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.76",
+      "protocol": 56,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.76-ui-craft-professions-20261020.jar",
+      "sha256": "d281a97ef1deca65ad62496c9a637ad2377b4e5643f487002bacd33e0ba7ca53",
+      "native": "PASS",
+      "screenshots": 14,
+      "fullGoalComplete": false
+    },
+    "craftGroups": {
+      "report": "handoff/jx3/craft-groups-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.77",
+      "protocol": 56,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.77-ui-craft-groups-20261020.jar",
+      "sha256": "3b469abc8a7390ecbe9e96c88a852f1f79da95ceadfb1558e0675d65b0d9b422",
+      "native": "PASS",
+      "screenshots": 21,
+      "fullGoalComplete": false
+    },
+    "lifeCraft": {
+      "report": "handoff/jx3/life-craft-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.78",
+      "protocol": 57,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.78-ui-life-craft-20261020.jar",
+      "sha256": "25807f558765a8d0064828c65be426f1dca855c24e1683a66086b34e26e44489",
+      "native": "PASS",
+      "screenshots": 27,
+      "fullGoalComplete": false
+    },
+    "lifeShortcuts": {
+      "report": "handoff/jx3/life-shortcuts-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.79",
+      "protocol": 58,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.79-ui-life-shortcuts-20261020.jar",
+      "sha256": "c7ee58f033900c7c2bb36ad5dc948fde308abb2517371128d1352e1540b64e7f",
+      "native": "COVERED_BY_CORE_AND_TAIL",
+      "screenshots": 7,
+      "fullGoalComplete": false
+    },
+    "facingVariants": {
+      "report": "handoff/jx3/facing-variants-release.json",
+      "document": "doc/JX3_TARGET_FACING.md",
+      "version": "2.3.80",
+      "protocol": 58,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.80-ui-facing-variants-20261020.jar",
+      "sha256": "d84411b26924adb4b7da0138928338863e4fa90239c16b0d131cf484cbcebcd9",
+      "native": "CORE_AND_MENU_PASS",
+      "screenshots": 12,
+      "fullGoalComplete": false
+    },
+    "craftIntroduction": {
+      "report": "handoff/jx3/craft-intro-release.json",
+      "document": "doc/JX3_CRAFTING.md",
+      "version": "2.3.81",
+      "protocol": 58,
+      "jar": "handoff/releases/mirror_moon_engine-2.3.81-ui-craft-intro-20261028.jar",
+      "sha256": "91b9f67103dfeee4437f1d87c1c771f218551df0965e07a9b1b20f6d29580fc9",
+      "native": "PASS",
+      "screenshots": 8,
+      "fullGoalComplete": false
+    }
+  },
+  "latestDevelopmentUiEvidence": "handoff/jx3/action-dock-release.json",
+  "fullUiMigrationComplete": false,
+  "modelsPaused": true,
+  "currentDevelopmentSent": false,
+  "currentReleaseVersion": "2.3.81"
 }

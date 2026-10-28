@@ -1,0 +1,92 @@
+{
+  "version": "2.3.79",
+  "clientVersion": "1.5.0.9976",
+  "originalFiles": [
+    {
+      "path": "UI/Config/Default/CraftPanel.lua",
+      "sha256": "dc33fd663f0a5340de57aea0ebe9b7898cf0d2371a008228813e2a42c92241b4"
+    },
+    {
+      "path": "UI/Config/Default/CraftPanel.ini",
+      "sha256": "1ff8f2e35e54ce0551284e00e8c65d3210b93d3fcb5cf85e865a73ce0c9bdc55"
+    },
+    {
+      "path": "UI/Config/Default/ActionBar.lua",
+      "sha256": "a2fa30e8aec809ea8c13744d1410f5d4926a4044317ee9bc326244943b158e55"
+    },
+    {
+      "path": "UI/Scheme/Case/craft.txt",
+      "sha256": "d66d97d639356a212795cf7882236e3420c0937bf8002ccb708e2edc8036bc85"
+    },
+    {
+      "path": "UI/Scheme/Case/icon.txt",
+      "sha256": "57c14850fff04d71a684cfcb78d54fccc173abe88251bbe00b018d40c5dc44a5"
+    }
+  ],
+  "staticCodeEvidence": {
+    "CraftPanel.lua": "OnItemLButtonDrag uses bCanOperate, empty Hand and Hand_Pick(Box_CraftIcon); box is UI_OBJECT_CRAFT, icon selected via Table_GetCraftIconID",
+    "Table.lua": "Table_GetCraftIconID searches original Craft table profession/craft and returns dwIconID",
+    "ActionBar.lua": "UI_OBJECT_CRAFT restores profession/branch/craft object and Table_GetCraftIconID; clears item count text"
+  },
+  "readReceipt": "build/ui-port/life-shortcuts-flat-original/extraction-life-shortcuts-paths.json",
+  "embedded": {
+    "archive": "local-jx3/jx3-ui-9976-life-shortcuts-v91-staging.zip",
+    "bytes": 132743041,
+    "sha256": "87954a8e3115f8d68c527ed989ce08c07281c9c76b394feea93fb91bac7133ba",
+    "sprites": {
+      "life_craft/shortcut_6222": {
+        "source": "UI/Image/Icon/System/System/SHJN_07_14_79.dds",
+        "rect": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "originalAtlas": "UI/Image/Icon/System/System/SHJN_07_14_79.UITex",
+        "originalFrame": 0
+      },
+      "life_craft/shortcut_6228": {
+        "source": "UI/Image/Icon/System/System/SHJN_07_14_85.dds",
+        "rect": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "originalAtlas": "UI/Image/Icon/System/System/SHJN_07_14_85.UITex",
+        "originalFrame": 0
+      },
+      "life_craft/shortcut_6230": {
+        "source": "UI/Image/Icon/System/System/SHJN_07_14_87.dds",
+        "rect": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "originalAtlas": "UI/Image/Icon/System/System/SHJN_07_14_87.UITex",
+        "originalFrame": 0
+      },
+      "life_craft/shortcut_6232": {
+        "source": "UI/Image/Icon/System/System/SHJN_07_14_89.dds",
+        "rect": [
+          0,
+          0,
+          48,
+          48
+        ],
+        "originalAtlas": "UI/Image/Icon/System/System/SHJN_07_14_89.UITex",
+        "originalFrame": 0
+      }
+    },
+    "originalLuaExecuted": false
+  },
+  "rgbaAudit": "build/ui-port/life-shortcuts-pixel-audit.json",
+  "originalLuaExecuted": false,
+  "jx3Launched": false,
+  "limits": [
+    "Only the five currently implemented manufacturing entries can be bound; gathering/common life skills remain disabled",
+    "These shortcut objects open the current manufacturing window; original recipe/progression/energy backend remains incomplete",
+    "Original shortcut object is a square44px Box distinct from the overview illustration; its carried size stays fixed during a drag"
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "sourceBinary": {
+    "path": "JX3ClientX64.exe",
+    "bytes": 11349432,
+    "sha256": "95a651d8b1dc7984d64f410bfa04a06a71f450ef7e3577f2fffd1ba746d8f153"
+  },
+  "originalTables": [
+    {
+      "path": "settings/item/EquipBoxStrengthInfo.tab",
+      "resource": "equip_box_strength.tab",
+      "sha256": "125dda76a797662c705926f0bab2e9489f81cb34c4107ffd381f4f345b93c26c",
+      "bytes": 265
+    },
+    {
+      "path": "settings/item/EquipBoxEnchantInfo.tab",
+      "resource": "equip_box_enchant.tab",
+      "sha256": "1ad6e341cde368e9347157ded8ec4e790c82c01a8212753de2c23754e778d85f",
+      "bytes": 390
+    },
+    {
+      "path": "settings/item/StrengthableAttrib.tab",
+      "resource": "strengthable_attrib.tab",
+      "sha256": "b0f6603c4bf7f6a837adafb6372eb1f08a34a1a33bbad0b305207c71e2f1d456",
+      "bytes": 1656
+    },
+    {
+      "path": "settings/GameWorldConstList.ini",
+      "resource": "game_world_constants.ini",
+      "sha256": "d0dcf5e6e59932d7295531d09ad82ab2cdf7dab5940e5e8463e46927c89df09b",
+      "bytes": 23694
+    }
+  ],
+  "nativeFunctions": {
+    "cost": "0x14039c2e0",
+    "trainingCostDll": "0x18021eec0",
+    "chance": "0x14039c890",
+    "singleStoneChance": "0x14039cc70",
+    "qualityCurve": "0x14039a220",
+    "orangeRateMultiplier": "0x14039a420",
+    "managerInit": "0x14039e6b0"
+  },
+  "settingsOwner": {
+    "worldMemberOffset": "0x2c8",
+    "verifiedCall": "0x140175316",
+    "loadObject": "0x140387660",
+    "loadConstants": "0x140231c70"
+  },
+  "costFieldNames": {
+    "manager+0x68": "EquipCommissionCof",
+    "manager+0x70": "ExchangeCoef",
+    "manager+0x78": "ExchangeTrainCof",
+    "manager+0x80": "ExchangeTrainBase"
+  },
+  "probabilityUnits": 1048576,
+  "omittedIniDefault": {
+    "StrengthEquipDiscountCof": 1.0
+  },
+  "discountScript": {
+    "path": "scripts/player/include/NewPlayerStrength.lua",
+    "sha256": "d99b8b463ba183464e29e01791307d4f43e8bd86b4702af241931ffcd6b1e602",
+    "requiresBuffId": 31036,
+    "requiresBuffLevel": 1,
+    "createdAtLeast": 1713999600,
+    "remoteBitArray": 1162,
+    "recordedLevelLessThan": 6
+  },
+  "correctedEarlierAnnotation": "DLL 0x18021ec00 is copper cost, not probability. DLL 0x18021f1b0 is probability; DLL 0x18021eec0 is training cost.",
+  "implementationScope": "Refinement and extraction quote/return/UI with atomic server adapters; socketing/enchanting and complete original UI still pending.",
+  "originalCodeExecuted": false,
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "secondarySourceBinaries": [
+    {
+      "path": "JX3LogicEditOperationX64.dll",
+      "bytes": 10718136,
+      "sha256": "cb34b0ee46fbb0662d6e6f436bd4052cfec1c708670939e6dc4505f96d7b37c9"
+    },
+    {
+      "path": "SO3ItemHouseX64.dll",
+      "bytes": 338360,
+      "sha256": "57c372f2a4d9d62e24529e46e4416783d779e3d392b63f09eefaf342718d88a4"
+    },
+    {
+      "path": "KGUIX64.dll",
+      "bytes": 7056304,
+      "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4"
+    }
+  ],
+  "materialNativeFunctions": {
+    "loadOther": "0x18002b3f0",
+    "loadCommonFields": "0x1800290c0",
+    "canStackItem": "0x180001750"
+  },
+  "materials": {
+    "table": "settings/item/Other.tab",
+    "genre": 10,
+    "selectedRows": 106,
+    "nativeDefaultRow": 0,
+    "displayTable": "UI/Scheme/Case/Item.txt",
+    "selectedDisplayRows": 61,
+    "originalIconIds": 53,
+    "manifest": "assets/mirror_moon_engine/ui/refining/stones.json",
+    "maximumStackSource": "MaxDurability; native CanStackItem compares the current quantity against the original item-info field",
+    "defaultsSource": "LoadOther reads ID 0 into the common default structure, reused by subsequent material rows",
+    "serverRefiningTransactionsConnected": true
+  },
+  "attributeRuntime": {
+    "nativeMagicGetter": "0x1800235b0",
+    "luaMagicGetter": "0x180030c40",
+    "coefficientTable": "0x180040550",
+    "coefficients": [
+      0,
+      0.005,
+      0.013,
+      0.024,
+      0.038,
+      0.055,
+      0.075,
+      0.098,
+      0.124
+    ],
+    "arithmetic": "signed trunc(value*coefficient+0.5)+value, independently selected first/second parameter flags; Magic1-16 only",
+    "strengthScore": "0x180001540",
+    "strengthScoreExpression": "unrounded subtype*quality*itemLevel*(.003*level+.007)*level*.5+.5, then signed truncation",
+    "separateLegacyFunction": "0x180020700 uses different coefficients and truncation; not used as the actual item magic-attribute path",
+    "slotSelection": "RefinePanel.GetStrength aliases BIG_SWORD to MELEE_WEAPON, compares saved slot quality to item level, and clamps slot level to item maximum",
+    "uiMaterialLimit": {
+      "ordinary": 16,
+      "expanded": 128,
+      "expansion": "maximum slot level is8, and effective level>=6 or melee effective level==5",
+      "closureCaptures": "RefinePanel.lua root closure PC274; captures root registers28,9,11,10; latter values6,5,8"
+    },
+    "tooltip": {
+      "defaultStrengthExpression": "attribute.txt atInvalid StrengthValue={D2-D0}",
+      "extraFormat": "String.lua STR_ADD_VALUE2=(+<D0>)",
+      "fontScheme": 192
+    },
+    "evidence": [
+      "build/ui-port/ui52-native-magic-strength-call.asm",
+      "build/ui-port/ui52-native-magic-strength-merge.asm",
+      "build/ui-port/ui52-native-strength-attribute-callers.json",
+      "build/ui-port/ui52-ItemTip-decompiled.lua",
+      "build/ui-port/ui52-Table-decompiled.lua"
+    ]
+  },
+  "transactionRuntime": {
+    "protocol": 34,
+    "packetIdentifiers": {
+      "32": "OpenRefining",
+      "33": "RefineAttempt"
+    },
+    "authority": "Server reads actual source stacks, quote, balances and RNG; client supplies only menu, slot, revision, source address/count/NBT fingerprint",
+    "materialConsumption": "Both success and failure; original SURE_STRING2 in UI/String/String.lua",
+    "vigorTraining": "Success only; original SURE_STRING2",
+    "copperFailureTiming": "Current adaptation charges every accepted attempt. Original server-only failure timing has not been proven.",
+    "initialVigor": {
+      "source": "settings/GameWorldConstList.ini [MISC] NewPlayerStamina",
+      "value": 3000,
+      "migration": "One grant for each character lacking vigorInitialized, including migrated characters; flag persists after depletion. Original regeneration/acquisition/cap lifecycle is not implemented."
+    },
+    "newPlayerDiscount": "Not granted until original date/buff31036/slot-flag eligibility is implemented",
+    "slotEntryCaption": "UI/Scheme/Case/string_CharacterPanel.txt STR_STRENGTHEN_1",
+    "pending": [
+      "Full native Wnd/Handle/AutoSize, glass/inherited alpha and per-window fidelity",
+      "Other3 reinforcement tabs",
+      "Original failure copper timing and vigor lifecycle",
+      "Current34 external TCP and full native regression"
+    ]
+  },
+  "imageRuntime": {
+    "binary": "KGUIX64.dll",
+    "imageTypeField": "KItemImage+0x410; LuaItemImage_SetImageType at0x180198bb0",
+    "dispatch": "0x18011842c, table0x18011858c",
+    "functions": {
+      "10": "0x1801187e0",
+      "11": "0x180119190",
+      "12": "0x1801195d0"
+    },
+    "type10Geometry": "Source rectangle split equally in both axes; target edge min(target extent/3, source extent*globalScale/3); preserve fractional cuts",
+    "type11Geometry": "Three horizontal source/target strips, full vertical extent",
+    "nativeDivisor": {
+      "address": "0x1805e6188",
+      "float": 3.0
+    },
+    "nativeInstructions": [
+      "0x180118a2e target width /3",
+      "0x180118ac0 source width*scale /3",
+      "0x180118aff min destination/source width third",
+      "0x180118b28 min destination/source height third",
+      "0x180119340 and0x1801193bb horizontal thirds;0x1801193d8 min"
+    ],
+    "evidence": [
+      "build/ui-port/ui52-kgui-nine-slice.asm",
+      "build/ui-port/ui52-kgui-horizontal-slice.asm",
+      "build/ui-port/ui52-kgui-vertical-slice.asm"
+    ],
+    "scope": "RefinePanel and expanded material row source ImageType10/11/12 and per-image Alpha only. ImageType16/native glass, inherited alpha and every other window still pending.",
+    "visualReferences": [
+      {
+        "page": "https://jx3.17173.com/content/02252024/162642603.shtml",
+        "date": "2024-02-25",
+        "images": [
+          "https://i.17173cdn.com/2fhnvk/YWxqaGBf/cms3/QPbfsNbrxnbkBic.png!a-3-854x.png",
+          "https://i.17173cdn.com/2fhnvk/YWxqaGBf/cms3/ITTibqbrxnbkBik.png!a-3-854x.png"
+        ],
+        "observedInBrowser": true,
+        "scope": "Historical actual PC equipment/refine/upgrade three-panel structure only. Uses older artwork; not proof of current9976 appearance or source server formulas."
+      }
+    ]
+  },
+  "expandedMaterials": {
+    "source": "UI/Config/Default/RefinePanel.ini and RefinePanel.lua",
+    "template": "Wnd_Special_Level54px; WndContainer_Special_Level Top56 Height166",
+    "controls": [
+      "Edit_StoneN MaxLen4 TextMaxNum128",
+      "Btn_Reduce subtract1",
+      "Btn_Increase add1",
+      "Btn_Delete remove the native material across source stacks"
+    ],
+    "sourceEvents": [
+      "OnEditChanged->ChangeRefineDiamond",
+      "OnLButtonClick Btn_Reduce->ReduceRefineDiamond",
+      "OnLButtonClick Btn_Increase->AddRefineDiamond",
+      "OnLButtonClick Btn_Delete->DeleteRefineDiamond"
+    ],
+    "uiState": "Client numeric draft and source addresses; no item mutation until server-confirmed transaction",
+    "grouping": "Matching native material NBT groups across active bag addresses, source fingerprints preserved; server still receives each actual source address/count separately",
+    "layoutAdapter": "Alternate WndScroll viewport is anchored to Handle_BarExpend material region, retaining original56px add area and54px rows. Current Java hierarchy otherwise double-counted page offsets and overlapped cost controls; full native Wnd/Handle layout engine remains pending."
+  },
+  "slotSelector": {
+    "sources": [
+      {
+        "path": "UI/Config/Default/CharacterPanel.ini",
+        "bytes": 197799,
+        "sha256": "2921356837a13da0dddd5e93bda630cba4e0d147c5f81a302abedaaeb07e00d8"
+      },
+      {
+        "path": "UI/Config/Default/CharacterPanel.lua",
+        "bytes": 107341,
+        "sha256": "57612c52c8b2f2d7eeff4afbb17c5eab6d8e29167eea2b62b41564837cfc88dd"
+      }
+    ],
+    "mapping": "CharacterPanel.lua GetStrengthenHandle/GetStrengthenItem and UpdateStrengthenSelect/UpdateStrengthenItem;12 normal or13 Cangjian visible slots, no arrow; physical light/heavy selection distinct, native refining slot0 shared",
+    "layoutSource": "Page_StrengthenPage/Wnd_Strengthen; Handle_AllStrengthen, Wnd_WeaponSt or Wnd_CangJianSt",
+    "positionType10": {
+      "binary": "KGUIX64.dll",
+      "field": "KItemNull+0x220 (LuaItemNull_SetPosType0x1801921b0; store0x18019224d)",
+      "dispatch": "0x180108776 switch table0x180108998, index10=0x1801088be",
+      "rule": "Keep preceding item X, add preceding height to Y; ignore stored Left/Top. Native jump0x1801088f5 performs Y addition.",
+      "evidence": "build/ui-port/ui52-kgui-position-types.asm"
+    },
+    "progressText": "Original STR_NEW_PQ_TYPE2 and slot FontScheme; raw stored level/current maximum; original IsMaxRefine uses threshold6 and current-season quality equality for white/green(0,200,72)/yellow(255,255,0)",
+    "sourceSlotsReadOnly": true,
+    "tooltipScope": "Real menu worn stacks; manual tooltip passes scoped physical slot context so identical left/right rings retain independent saved levels",
+    "runtimeAdaptations": [
+      "Source AutoSize hand handles use their original50px normal-frame dimensions; zero light-sword object box uses native48px sibling extent. Full native AutoSize/invisible-child measurement remains pending.",
+      "Existing Minecraft actor preview retained; original character model rendering remains parked.",
+      "Selector docks to original376px body edge and translates with refinement pane; backpack stays separately movable."
+    ],
+    "remaining": [
+      "Full original actor/auto-size/glass/layout engine and source detail validation",
+      "Other3 reinforcement tabs and native automatic material planner/rich text/bound captions",
+      "Current protocol34 external TCP and full native regression"
+    ]
+  },
+  "automaticFill": {
+    "sources": [
+      {
+        "path": "UI/Config/Default/AutoSelectDiamond.lua",
+        "bytes": 4111,
+        "sha256": "94cbcf2fef66b3689daa225a3d66692cb0995a7109d0fbfab7b6c79341a2804c"
+      },
+      {
+        "path": "UI/Scheme/Case/DiamondCost.txt",
+        "bytes": 102,
+        "sha256": "fb64f2a5837d9aa6357a73e9a80052aec5041c69ac3dcee49b39911ba6513226"
+      }
+    ],
+    "scriptLevelCount": 6,
+    "limits": [
+      16,
+      128
+    ],
+    "costs": [
+      0.8,
+      3.2,
+      12.5,
+      50,
+      120,
+      550
+    ],
+    "functions": [
+      "FindDiamondInBag",
+      "GetSingleDiamondValue",
+      "GetDiamondInfo",
+      "CheckValuable",
+      "DFS",
+      "Start"
+    ],
+    "rootClosures": {
+      "FindDiamondInBag": {
+        "pc": 53,
+        "levelCountRegister": 6
+      },
+      "GetDiamondInfo": {
+        "pc": 66,
+        "captures": [
+          4,
+          8,
+          5,
+          3,
+          2,
+          1,
+          6,
+          13,
+          14,
+          12
+        ]
+      },
+      "DFS": {
+        "pc": 78,
+        "captures": [
+          9,
+          3,
+          7,
+          6,
+          10,
+          11,
+          12
+        ]
+      },
+      "Start": {
+        "pc": 94,
+        "captures": [
+          6,
+          10,
+          13
+        ]
+      }
+    },
+    "unitValue": "Sum a single level up to capacity, remove units while capped at1048576 and count>1, then fixedPoint/count*100/1048576; applied eligible enabled discount only",
+    "search": "DFS levels6 down to1, counts ascending; minimize strict DiamondCost sum for value>=100; highest-level-first fallback if insufficient",
+    "sourceOrder": "Within each level: bound first, smaller stacks first, then original bag/cell order. Fixed Minecraft addresses use displayed bag/cell order.",
+    "draft": "RefinePanel.AutoFillDiamond clears/replaces existing selection for nonempty plans; empty plan warns and preserves previous draft. Fill enable uses selected count<capacity, even at100percent.",
+    "grouping": "GetRefineDiamondPlan key=2*level-(bound?1:0), ascending; same level/binding may combine different original material identities; per-source fingerprints retained for server commit",
+    "captions": [
+      "STR_DAIMOND_TITLE",
+      "STR_NUMBER.1..10",
+      "STR_DAIMOND_BIND",
+      "STR_AUTO_FILL_DIAMOND_NOT_ENOUGH",
+      "STR_AUTO_FILL_DIAMOND_FAILED"
+    ],
+    "bindingSource": {
+      "binary": "JX3ClientX64.exe",
+      "NEVER_BIND": {
+        "nameVA": "0x1407d4820",
+        "pairFileOffset": "0x9f3910",
+        "value": 1
+      },
+      "BIND_ON_PICKED": {
+        "nameVA": "0x1407d4848",
+        "pairFileOffset": "0x9f3930",
+        "value": 3
+      }
+    },
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "nativeResourceReaderUsed": true,
+    "physicalInputVerified": false,
+    "costNumberRepresentation": {
+      "binary": "KGUIX64.dll",
+      "load": "KG_Table.Load0x18018a7b0",
+      "getRow": "0x18018afc0->rowPush0x18018b5a0",
+      "typeDispatch": "0x18018b66f reads char; f-0x52 at0x18018b7a8 selects index2, jump table0x18018b794 ->0x18018b6b0",
+      "rule": "movss float at0x18018b6b0; cvtps2pd at0x18018b6b7; Lua number push0x180233ae0",
+      "java": "Float.parseFloat then double promotion, matching native fCost",
+      "evidence": "build/ui-port/ui52-kgtable-pushrow.asm"
+    },
+    "focusedNative": "build/ui-port/refining52-autofill-native-evidence/receipt.json",
+    "acceptance": "Development functional subset only; full objective remains incomplete"
+  },
+  "extraction": {
+    "scope": "Original RefinePanel extract page, native saved-level/quality quote and ValueToDiamond returns; server transaction adapter. Development52 only.",
+    "nativeFunctions": {
+      "costWrapper": "JX3ClientX64 0x1401d4410",
+      "cost": "0x14039e470",
+      "returnValue": "0x14039d1d0",
+      "baseValue": "0x14039cea0",
+      "qualityCurve": "0x14039a360",
+      "returnConversion": "0x14039aa20",
+      "ceilingLookup": "0x14039e5f0",
+      "previewOnly": "0x14039f8a0",
+      "displayMaterials": "0x14039ac10"
+    },
+    "formulaNotes": [
+      "Extraction retains the original two-piece quality curve separately from current refinement chance.",
+      "Raw saved level and quality are used; level7/8 use OrangeEquipLevel22000.",
+      "Return rate0.6 and optional script discount0.3 are native floats promoted to double; steps6+ use double0.83.",
+      "Fees use the untruncated return value,7500 and0.01, capped2617500. Material lookup truncates the value and uses ordered-map ceiling, including the unsorted source4370 row.",
+      "Duplicate returned levels in a row merge. ItemHouse canonical bound-level maps exclude SubType0 and MaxExistAmount nonzero."
+    ],
+    "sourceTable": {
+      "path": "settings/item/ValueToDiamond.tab",
+      "bytes": 12249,
+      "sha256": "0a75732d853a44b1c5b726c775af20280d758c65a5b74770ab8bcf6fe031ebd5"
+    },
+    "boundCanonicalIds": [
+      24442,
+      24443,
+      24444,
+      24445,
+      24446,
+      24447,
+      24448,
+      24449
+    ],
+    "faultyMaterial": {
+      "table": 5,
+      "id": 6413,
+      "genre": 3,
+      "name": "破损的五行石",
+      "icon": 2311,
+      "maximumStack": 200,
+      "refinable": false,
+      "readerReport": "build/ui-port/ui52-extraction-art-flat-original/extraction-ui52-extraction-art-paths.json"
+    },
+    "ui": [
+      "Original376-wide extraction page and sixteen return boxes; separate backpack and source equipment selector.",
+      "Twelve source String.lua slot/label/frame triples plus RefinePanel heavy-sword frame2; source parsing proof ui52-extraction-slot-proof.json.",
+      "Orange level above6 adds original Font196 warning and five-second delayed positive option. MessageBox countdown label uses original MSG_BRACKET.",
+      "Native INI Text_Making_EQ resolves STR_ITEMBOX_LOOT; the placeholder-looking caption is retained from the read source, visual confirmation against a current original desktop screenshot remains pending."
+    ],
+    "serverAdapter": {
+      "message": 34,
+      "protocol": 35,
+      "previousMessageIdsPreserved": "0..33",
+      "checks": [
+        "owner/menu",
+        "alive/spectator",
+        "combat",
+        "empty cursor",
+        "progress revision",
+        "money",
+        "complete return capacity"
+      ],
+      "mutation": "Preflight all materials, then reset slot progress to0/0, deduct quoted fee and insert complete returns once; preserve vigor/training/worn gear/skills.",
+      "nativeServerResetImplementationRead": false,
+      "boundary": "The source client exposes only cost/return preview and RemoteCallToServer OnUnStrengthEquipbox. The atomic server reset/delivery is a Minecraft implementation; it is not recovered original server code."
+    },
+    "verified": {
+      "junit": 422,
+      "forge": 38,
+      "targetedPython": 8,
+      "nativeReceipt": "build/ui-port/refining52-extraction-native-evidence/receipt.json",
+      "nativeStatus": "PASS32screens controlled callbacks; actual34 integrated connection; full externalTCP/UI pending",
+      "byteAudit": "build/ui-port/ui52-extraction-byte-audit-final.json",
+      "targetedImportPython": 30,
+      "completedAt": "2026-10-17T05:43:55.006698+08:00",
+      "preferencesByteExact": true
+    },
+    "originalLuaExecuted": false,
+    "originalGameStarted": false,
+    "remaining": [
+      "Other socket/enchant pages",
+      "Original discount qualification and vigor/failure-fee lifecycle",
+      "Current35 external TCP and complete native suite",
+      "All original Wnd/Handle/AutoSize/glass/per-window font fidelity"
+    ],
+    "referenceArticle": {
+      "url": "https://jx3.17173.com/content/02252024/162642603.shtml",
+      "usage": "Supplemental historical description of equipment-box refinement/selection; not used to replace9976 native formula or claim a current matching screenshot."
+    },
+    "runtimeArtifacts": {
+      "local-jx3/jx3-ui-9976-runtime-font-v43-extraction-staging.zip": {
+        "bytes": 112239665,
+        "sha256": "bb0bd03bb19d687a9ffc3c99860a4bee43ea57d799085e7e8f50ca1fe4621e79"
+      },
+      "build/libs/mirror_moon_engine-2.3.52.jar": {
+        "bytes": 123806905,
+        "sha256": "a4947da5b25f0af7ffd8df56445594993973b94eade97a7fcd86b78a5679c02d"
+      },
+      "build/libs/mirror_moon_validation-2.3.52.jar": {
+        "bytes": 124316168,
+        "sha256": "7819e25fc752557433defe4780dcf0560f8b21c282114dd399c784df76065cd3"
+      }
+    }
+  }
+}

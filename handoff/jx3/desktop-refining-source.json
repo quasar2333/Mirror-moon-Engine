@@ -1,0 +1,6 @@
+{
+  "source": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RefinePanel.ini",
+  "sha256": "2c90b71f9c0a32a70f68db4ee8fe10eb3c1767b49d58a5decfb19597c53064ab",
+  "frameHeader": "RefinePanel]\r\n._WndType=WndFrame\r\n._Parent=Normal\r\nLeft=170\r\nTop=100\r\nWidth=636\r\nHeight=501\r\nMinWidth=0\r\nMinHeight=0\r\nMaxWidth=0\r\nMaxHeight=0\r\nDragAreaLeft=0\r\nDragAreaTop=0\r\nDragAreaRight=310\r\nDragAreaBottom=30\r\nAnimateStartPosX=0\r\nAnimateStartPosY=0\r\nAnimateEndPosX=0\r\nAnimateEndPosY=0\r\nAnimateTimeSpace=0\r\nAnimateMoveSpeed=0\r\nScriptFile=ui\\Config\\Default\\CraftPanel.lua\r\nIsCustomDragable=0\r\nDragAreaWidth=962\r\nDragAreaHeight=58\r\nMoveable=1\r\nViewMutexKey=\r\nStringTable=ui\\Scheme\\Case\\string_CastingPanel.txt\r\nAutoSize=1\r\nLockShowAndHide=0\r\n\r\n",
+  "adaptation": "Original RefinePanel uses shared authoritative bag/equipment container; material selection remains a draft until server transaction."
+}

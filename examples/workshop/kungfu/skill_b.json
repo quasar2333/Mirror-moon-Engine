@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "example:heart_skill_b",
+  "name": "自定义心法招式B",
+  "description": "使用现有技能引擎的伤害/治疗示例；仅在所属心法启用时可释放。",
+  "ui": {
+    "schoolId": 1,
+    "mountKungfuId": 10062,
+    "kungfuId": 10017,
+    "iconId": 632
+  },
+  "kungfu": {
+    "required": "example:heart_b"
+  },
+  "targetMode": "SELF",
+  "cooldownTicks": 40,
+  "effects": [
+    {
+      "type": "HEAL",
+      "recipient": "CASTER",
+      "amount": 4,
+      "coefficient": 0,
+      "canCrit": false
+    }
+  ]
+}

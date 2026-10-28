@@ -1,0 +1,32 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "originalGroupTable": "UI/Scheme/Case/CraftBelongName.txt",
+  "sourceSha256": "581a5a36ad9b531ab876cf79a58f7056eb31305ff75df13082df7c8a7819baf3",
+  "originalGroups": 58,
+  "originalLuaExecuted": false,
+  "sourceFunctions": [
+    "GetRecipeTable/UpdateList: group by recipe.szBelong, title via Table_GetCraftBelongName",
+    "SelectTitle: exclusive expansion, select first child",
+    "UpdateParentStatus: Button2 frame21/22; Button frame63/67/68",
+    "UpdateSearchList: flat matching results, first result selected; empty results hide details"
+  ],
+  "sourceLayout": "UI/Config/Default/CraftManagePanelnew.ini",
+  "headerHeight": 36,
+  "itemHeight": 28,
+  "scrollStep": 10,
+  "viewportHeight": 306,
+  "resourceReceipt": "build/ui-port/craft-groups-flat-original/extraction-craft-groups-paths.json",
+  "archive": "local-jx3/jx3-ui-9976-craft-groups-v89-staging.zip",
+  "archiveSha256": "f73e887f5720f6eb7b2a5454e35e552421900e2e680670c01a625960c48aae08",
+  "nextRecipeCatalogEvidence": "build/ui-port/craft-recipe-catalog-flat-original/extraction-craft-recipe-catalog-paths.json",
+  "recipeCatalogLimit": "Recovered UICraft recipe text tables contain names, levels, tips and visibility only, not ingredient/energy/server crafting definitions.",
+  "minecraftAdapter": "Workstation outputs map to existing original group IDs by use. No original JX3 recipe/progression rules are claimed.",
+  "fullGoalComplete": false,
+  "sourceHashes": {
+    "UI/Config/Default/CraftManagePanelnew.ini": "cb05657bcbe2f407154265a7b0ef4111400d8321a5082890cff390dbb95dc435",
+    "UI/Config/Default/CraftManagePanelnew.lua": "077b4b7f3994aacb9681f403a42139f9663ef6cd495a8409ff1a80d5c2e5e464",
+    "UI/Scheme/Case/CraftBelongName.txt": "581a5a36ad9b531ab876cf79a58f7056eb31305ff75df13082df7c8a7819baf3",
+    "UI/Image/UItimate/UICommon/Button.UITex": "4ab9203fb08aaa212955cfad3e006e76a969a8c32f39d93a2bc0ae598ff73036",
+    "UI/Image/UItimate/UICommon/Button2.UITex": "4bc94fcf38250f396a6a957ffd491be45e1490ba6a2fb242b4a2672834404869"
+  }
+}

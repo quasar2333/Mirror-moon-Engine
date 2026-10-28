@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "scoped-modal-underlay-routing-and-existing-skill-tip-regression-passed",
+  "fullUiComplete": false,
+  "fullOriginalTooltipSemanticsComplete": false,
+  "allHeldSkillToModalTransitionsVerified": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141555135,
+    "sha256": "790599fc50b234b2f3d377708f37be1cf32adf76ee99590aa0186a74774cc4be"
+  },
+  "finalFixtureSha256": "e6578dd3d2323268bf59f187facb644b0f0ba4841651a1b6794110f0d907894c",
+  "embeddedArchive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "installation": "embedded-in-one-mod-jar"
+  },
+  "sourceEvidence": "build/ui-port/modal-tooltip52-source-evidence.json",
+  "sources": {
+    "message": {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/MessageBox.lua",
+      "bytes": 15277,
+      "sha256": "6de9e3c0fdfcc267c12b0e5ad21079b8f4dacd20aa068814acd034a4e7885ef1"
+    },
+    "number": {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/GetNumberPanel.lua",
+      "bytes": 5718,
+      "sha256": "3468a7fcb2d192dcc681c54df4ffa89aff79c2144d9872adfa7a45e7a036c1c9"
+    },
+    "refine": {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RefinePanel.lua",
+      "bytes": 105669,
+      "sha256": "c259dc6314931f484d9c145fbf25921be765e7eeeb87a5d662c7bab4a2c939cc"
+    },
+    "tip": {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Script/Tip.lua",
+      "bytes": 33459,
+      "sha256": "258415fc1651772356c2aa34f783d95762364086695aed68eadec1ded13d7277"
+    }
+  },
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "sourceInterpretation": "Original bModal and HideTip references are static evidence, not proof of a constructor HideTip call. This repairs observed Minecraft client tooltip routing.",
+  "junit": {
+    "tests": 668,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildLog": "build/ui-port/modal-tooltip52-page-build.log",
+  "native": {
+    "refiningActions": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-corrected-native-evidence/refiningActions",
+      "screenshots": 111,
+      "nativeExit": 0,
+      "runtimeSha256": "742de946b444aefa51b9e0a5186e93455d920e89119b387a56b256ab78f9f758",
+      "fixtureSha256": "4dca602f59a1a8691cb471de0f8b2d2880f660b563147d2b506c8f7025bac76f",
+      "passed": true
+    },
+    "nativeShop": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-corrected-native-evidence/nativeShop",
+      "screenshots": 19,
+      "nativeExit": 0,
+      "runtimeSha256": "742de946b444aefa51b9e0a5186e93455d920e89119b387a56b256ab78f9f758",
+      "fixtureSha256": "4dca602f59a1a8691cb471de0f8b2d2880f660b563147d2b506c8f7025bac76f",
+      "passed": true
+    },
+    "nativeBoxes": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-corrected-native-evidence/nativeBoxes",
+      "screenshots": 12,
+      "nativeExit": 0,
+      "runtimeSha256": "742de946b444aefa51b9e0a5186e93455d920e89119b387a56b256ab78f9f758",
+      "fixtureSha256": "4dca602f59a1a8691cb471de0f8b2d2880f660b563147d2b506c8f7025bac76f",
+      "passed": true
+    },
+    "nativeBank": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-traced-native-evidence/nativeBank",
+      "screenshots": 13,
+      "nativeExit": 0,
+      "runtimeSha256": "f312670f0b48eea9d308f97ff8bf77eb0d28eb4749f3d79e8ccbdac8a8ca02cb",
+      "fixtureSha256": "091cbe80123777248472c24d9ebf4d6c8b2ef8807a53eb236ed2bf41df38dd21",
+      "passed": true
+    },
+    "nativeFeedback": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-traced-native-evidence/nativeFeedback",
+      "screenshots": 98,
+      "nativeExit": 0,
+      "runtimeSha256": "f312670f0b48eea9d308f97ff8bf77eb0d28eb4749f3d79e8ccbdac8a8ca02cb",
+      "fixtureSha256": "091cbe80123777248472c24d9ebf4d6c8b2ef8807a53eb236ed2bf41df38dd21",
+      "passed": true
+    },
+    "nativeContainer": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-traced-native-evidence/nativeContainer",
+      "screenshots": 6,
+      "nativeExit": 0,
+      "runtimeSha256": "f312670f0b48eea9d308f97ff8bf77eb0d28eb4749f3d79e8ccbdac8a8ca02cb",
+      "fixtureSha256": "091cbe80123777248472c24d9ebf4d6c8b2ef8807a53eb236ed2bf41df38dd21",
+      "passed": true
+    },
+    "nativeTipStay": {
+      "evidenceRoot": "build/ui-port/modal-tooltip52-page-native-evidence/nativeTipStay",
+      "screenshots": 25,
+      "nativeExit": 0,
+      "runtimeSha256": "790599fc50b234b2f3d377708f37be1cf32adf76ee99590aa0186a74774cc4be",
+      "fixtureSha256": "e6578dd3d2323268bf59f187facb644b0f0ba4841651a1b6794110f0d907894c",
+      "passed": true
+    }
+  },
+  "screenshots": 284,
+  "manuallyViewedSelectedSamples": 9,
+  "classResourceAudit": "build/ui-port/modal-tooltip52-page-native-evidence/class-resource-audit.json",
+  "productionClasses": 826,
+  "assetsAndData": 37377,
+  "changedClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ConfirmDialog.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageDialog.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3NumberDialog$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3NumberDialog.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3RefiningScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ShopPurchaseDialog.class"
+  ],
+  "backendClassesUnchanged": 444,
+  "selectedFontTextClassesUnchanged": 32,
+  "coreTooltipStateRendererUnchanged": true,
+  "guiGraphicsUnchanged": true,
+  "mixinConfigsUnchanged": true,
+  "productionArchiveEntryContentsEqualAcrossAcceptedModes": true,
+  "productionArchiveContinuityAudits": [
+    "build/ui-port/modal-tooltip52-production-continuation-audit.json",
+    "build/ui-port/modal-tooltip52-traced-production-audit.json",
+    "build/ui-port/modal-tooltip52-page-production-audit.json"
+  ],
+  "restoration": [
+    {
+      "root": "build/ui-port/modal-tooltip52-corrected-native-evidence",
+      "childExitedBeforeRestore": true,
+      "worldByteExact": true,
+      "preferencesByteExact": true,
+      "parentFailurePreserved": "nativeTipStay: FAIL tick=1010: java.lang.IllegalStateException: Skill ShiftStay lost or replaced its snapshot"
+    },
+    {
+      "root": "build/ui-port/modal-tooltip52-traced-native-evidence",
+      "childExitedBeforeRestore": true,
+      "worldByteExact": true,
+      "preferencesByteExact": true,
+      "parentFailurePreserved": "nativeTipStay: FAIL tick=1000: java.lang.IllegalStateException: Actual HUD skill tip did not use the shared renderer; see world pointer metrics"
+    },
+    {
+      "root": "build/ui-port/modal-tooltip52-page-native-evidence",
+      "childExitedBeforeRestore": true,
+      "worldByteExact": true,
+      "preferencesByteExact": true,
+      "parentFailurePreserved": null
+    }
+  ],
+  "failureHistory": [
+    "build/ui-port/modal-tooltip52-native-evidence/receipt.json",
+    "build/ui-port/modal-tooltip52-corrected-native-evidence/receipt.json",
+    "build/ui-port/modal-tooltip52-final-native-evidence/receipt.json",
+    "build/ui-port/modal-tooltip52-traced-native-evidence/receipt.json"
+  ],
+  "forgeHistoricalTestsNotRerun": 337,
+  "scopeLimits": [
+    "Full KGUI event distribution and all held-skill-to-new-modal transitions",
+    "Original item source/copy/preview ShiftStay eligibility",
+    "Bank group caption/background and currency rich-text layout",
+    "FontScale232/233, remaining rich text/DPI/layout/glass fidelity",
+    "Remaining major UI, original gameplay bindings, all-window input, physical keyboard/mouse/IME and external TCP acceptance"
+  ],
+  "nextSourceEvidence": "build/ui-port/bank-group52-source-evidence.json",
+  "currencySourceProbe": "build/ui-port/currency52-reader-status.json"
+}

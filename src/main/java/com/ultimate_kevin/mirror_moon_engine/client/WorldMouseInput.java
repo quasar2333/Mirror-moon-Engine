@@ -24,6 +24,8 @@ public final class WorldMouseInput {
     private WorldMouseInput() {}
 
     public static void button(Minecraft client, int button, boolean pressed) {
+        if (com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Tooltip.worldButton(client, button, pressed)) return;
+        if(pressed?com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ActionBarDragging.press(client,button):com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ActionBarDragging.release(client,button))return;
         if(pressed?com.ultimate_kevin.mirror_moon_engine.rpg.client.HudDragging.press(client,button):com.ultimate_kevin.mirror_moon_engine.rpg.client.HudDragging.release(client,button))return;
         long now = Util.getMillis();
         if (pressed) {
@@ -35,6 +37,7 @@ public final class WorldMouseInput {
                 && !Mod.isMiddleCameraHeld()) {
             CursorTargeting.update(client, 1.0F);
             if(TargetContextOverlay.click(client,button)||com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgHud.click(client,button)
+                    ||com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3WorldMarkUi.worldClick(button)
                     ||com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.worldClick(button,Mod.crosshairTarget)) {
                 cameraMoved();return;
             }
@@ -45,12 +48,14 @@ public final class WorldMouseInput {
     }
 
     public static void move(double x, double y) {
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ActionBarDragging.move(x,y))return;
         if(com.ultimate_kevin.mirror_moon_engine.rpg.client.HudDragging.move(x,y))return;
         GESTURES.move(x, y, Util.getMillis());
         cameraMoved();
     }
 
     public static void advanceTime() {
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ActionBarDragging.checkContext();
         com.ultimate_kevin.mirror_moon_engine.rpg.client.HudDragging.checkContext();
         GESTURES.advanceTime(Util.getMillis());
         if (Mod.isMiddleCameraHeld()) {
@@ -105,7 +110,14 @@ public final class WorldMouseInput {
     }
 
     public static void reset() {
-        TargetContextOverlay.close();
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ActionBarDragging.cancel();
+        var mc = Minecraft.getInstance();
+        // This also runs every frame behind a Screen. A movable JX3 window owns its
+        // popup independently of world gestures, so clearing gestures must not dismiss it.
+        if (mc.screen == null || !mc.isWindowActive() || mc.isPaused() || !Mod.isCameraActive(mc)
+                || !com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.allows(mc)) {
+            TargetContextOverlay.close();
+        }
         com.ultimate_kevin.mirror_moon_engine.rpg.client.HudDragging.cancel();
         GESTURES.reset();
         CLICKS.clear();

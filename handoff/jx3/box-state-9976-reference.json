@@ -1,0 +1,118 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "scope": "Source rectangular Box in-use loop and pointer/pressed/disabled states in material/mini-plan pickers; native release selection and outside cancellation. Full original UI incomplete.",
+  "sources": [
+    {
+      "path": "UI/Config/jx3_box.xml",
+      "bytes": 2158,
+      "sha256": "86acd70d7744299d6ec05c58cc27a3815a35961dafadf5fee8f54fbb337e48ba"
+    },
+    {
+      "path": "UI/filepath.txt",
+      "bytes": 1803,
+      "sha256": "81f486ea4ccba574192da3fdee54fdb7bbffb46ec9dbfe23bcdd57a35aa71de0"
+    },
+    {
+      "path": "UI/Script/Box.lua",
+      "bytes": 47665,
+      "sha256": "67d7d9e87674c44d8fb63105d2e3ed7f06c0d6ab28dfded70a0fa193ec921468"
+    },
+    {
+      "path": "UI/Config/Default/RefinePanel.lua",
+      "bytes": 105669,
+      "sha256": "c259dc6314931f484d9c145fbf25921be765e7eeeb87a5d662c7bab4a2c939cc"
+    },
+    {
+      "path": "UI/Config/Default/SmallBag_Min.ini",
+      "bytes": 11223,
+      "sha256": "d22908ae7bdc51d30f830f4fede7293cd6317747358742ab2c67493604376538"
+    },
+    {
+      "path": "UI/Image/Common/Animate.UITex",
+      "bytes": 1596,
+      "sha256": "7d10ea1eebf4a3323801af8f3afaf5181a995845440e5abb9bfd9cb67a0c7647"
+    },
+    {
+      "path": "UI/Image/Common/Box.UITex",
+      "bytes": 3228,
+      "sha256": "e6827a502cc7944e8a10afaab21d1af84a34e1cbbfecf07866499e6696929044"
+    }
+  ],
+  "sourceRead": "build/ui-port/ui52-box-state-flat-original/extraction-ui52-box-state-paths.json",
+  "nativeSourceProof": "build/ui-port/ui52-kgui-box-in-use-findings.json",
+  "rawAnimationFrameExtent": [
+    48,
+    48
+  ],
+  "originalMiniBoxExtent": [
+    34,
+    34
+  ],
+  "inUseFrames": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    18
+  ],
+  "durationMillis": 900,
+  "originalStateIndices": {
+    "disabled": 1,
+    "pressed": 7,
+    "mouseOver": 6,
+    "inUse": 8
+  },
+  "originalStateOrder": [
+    "disabled",
+    "pressed",
+    "mouseOver",
+    "inUse"
+  ],
+  "protocol": 38,
+  "messagesUnchanged": "0..38",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v49-box-state-staging.zip",
+    "sha256": "45799b86c4f8af8fb0536f55223619d74b60cbe33b6c863c0791292f5980e1e7",
+    "bytes": 113740721,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "runtime": {
+    "bytes": 125849382,
+    "sha256": "8d6d736ee194ea86ad102c5a1d91b879d4a56fd1b151f2424cffdd8ed1990e05",
+    "pathAtBuild": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "archiveAvailability": "Historical path was reused; original archive not resolved by the current receipt index."
+  },
+  "artworkAndFontsUnchangedFromV48": true,
+  "modelsParked": true,
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "verifiedAt": "2026-10-17T09:22:43.366944+08:00",
+  "verified": {
+    "junit": {
+      "tests": 468,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python": 42,
+    "unchangedServerForgeTests": 55,
+    "unchangedServerModelNetworkClasses": 393,
+    "controlledNativeScreenshots": 109,
+    "receipt": "build/ui-port/refining52-box-state-native-evidence/receipt.json",
+    "byteAudit": "build/ui-port/ui52-box-state-byte-audit.json"
+  },
+  "firstSourceTestFailure": "Expected32px natural frame size, actual original UITex is48px; corrected the source contract and retained failed log.",
+  "firstSourceTestLog": "build/ui-port/ui52-box-state-source-tests.log",
+  "finalSourceTestLog": "build/ui-port/ui52-box-state-source-tests-final.log",
+  "physicalHardwareValidated": false,
+  "externalTcpValidated": false,
+  "fullOriginalUiComplete": false,
+  "qqSent": false
+}

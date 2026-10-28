@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/font-density52-native-evidence/development-runtime.jar",
+    "bytes": 141595380,
+    "sha256": "e3e35cffe2c54f1a1ff5ec1153fc5f0ed61ce80a46537388016adb10f4968f49"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-backpack-max-v71-staging.zip",
+    "sha256": "ae17c2984c413e7c647dd5a4e492c4b63122f33e95c80f44e484935bbe6b68d0",
+    "bytes": 129061125,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "javaTests": {
+    "tests": 692,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/font-density52-build.log"
+  },
+  "native": {
+    "modes": {
+      "nativeFontDensity": {
+        "receipt": "build/ui-port/font-density52-native-evidence/receipt.json",
+        "screenshots": 5
+      },
+      "nativeText": {
+        "receipt": "build/ui-port/font-density52-native-evidence/receipt.json",
+        "screenshots": 22
+      },
+      "nativeFeedback": {
+        "receipt": "build/ui-port/font-density52-shared-native-evidence/receipt.json",
+        "screenshots": 98
+      },
+      "nativeTalentPlan": {
+        "receipt": "build/ui-port/font-density52-shared-native-evidence/receipt.json",
+        "screenshots": 11
+      },
+      "nativeBagMax": {
+        "receipt": "build/ui-port/font-density52-shared-native-evidence/receipt.json",
+        "screenshots": 15
+      }
+    },
+    "screenshots": 151,
+    "firstParentReceiptRemainsFailed": true,
+    "reason": "Obsolete constant4 assertion in fixture,not removed from history"
+  },
+  "negative": {
+    "receipt": "build/ui-port/font-density52-negative-native-evidence/receipt.json",
+    "failure": "nativeFontDensity: FAIL tick=75: java.lang.IllegalStateException: Original glyph raster is undersampled: scheme0, density4.0 < framebuffer5.0",
+    "metrics": "build/ui-port/font-density52-negative-native-evidence/font-density-native-metrics.json"
+  },
+  "layoutIdentity": "build/ui-port/font-density52-native-evidence/layout-identity.json",
+  "classResourceAudit": "build/ui-port/font-density52-native-evidence/class-resource-audit.json",
+  "fixtureContinuationAudit": "build/ui-port/font-density52-shared-native-evidence/production-continuation-audit.json",
+  "visualReview": "build/ui-port/font-density52-native-evidence/visual-review.json",
+  "restoration": {
+    "nativeChildrenExitedBeforeRestoration": true,
+    "ownedWorldByteExact": true,
+    "preferencesByteExact": true,
+    "independentlyRehashedCurrentState": true,
+    "ownedJvms": 0
+  },
+  "remaining": [
+    "Independent source FontScale232/233 and complete rich font handling",
+    "Full parent/DPI equivalence,monitor changes,minimized reload and large atlas limits",
+    "Per-window alignment/scaling and remaining major UI/business functions",
+    "Physical input/IME and current external TCP acceptance"
+  ]
+}

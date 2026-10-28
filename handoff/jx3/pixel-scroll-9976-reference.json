@@ -1,0 +1,72 @@
+{
+  "originalSources": {
+    "UI/Config/Default/PopupMenuPanel/PopupMenuPanel.ini": {
+      "sha256": "d4502d3346f5e00e020c5a009da0b47eda106a0a4b2fe3dfa57b1f055a677ea8",
+      "bytes": 9218,
+      "embedded": true
+    },
+    "KGUIX64.dll": {
+      "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+      "readOnly": true,
+      "backgroundColorLoad": "0x1800d05f2..0x1800d0723",
+      "missingSelectionColorZero": "0x1800d0609/0x1800d0610 -> 0x1800d06e7",
+      "explicitAlphaOverride": "0x1800d070a..0x1800d0723",
+      "fontColorNotInherited": true
+    },
+    "UI/Script/PopupMenu.lua": {
+      "sha256": "90ded1bf47dc148ca147a320e3b3c7c8047e9d58ae87efafb2a4fd1e68d9f23e",
+      "bytes": 12218,
+      "originalLuaExecuted": false
+    }
+  },
+  "binaryEvidence": "build/ui-port/ui52-pixel-scroll-binary",
+  "staticRules": {
+    "constructor": "0x1800d77ef: vertical stride10;0x1800d785f: smooth-wheel flag0",
+    "verticalStepField": "WndScroll+0xa34",
+    "range": "0x18013d0c0..0x18013d0dd: ceilf((contentHeight - viewportHeight) / stepLength)",
+    "offset": "0x18013cec9..0x18013cee2: -position * stepLength",
+    "handlePixelFloor": "0x1801064c6..0x1801064f2: runtime Handle flag0x10 applies floorf; binding from INI PixelScroll to this flag is not yet proven.",
+    "mathImports": {
+      "0x1804e7f70": "ceilf",
+      "0x1804e7f18": "floorf"
+    },
+    "pageStepsSource": 8,
+    "sourceRowHeight": 24,
+    "sourceToDesignScale": 0.5,
+    "lastStepRemainder": "Original ceiling may leave less than10 source pixels of empty tail.",
+    "handlePixelScrollFlagBindingVerified": false,
+    "menuScriptsOverrideStepLength": false
+  },
+  "implementation": {
+    "candidatePixelSteps": true,
+    "partialRowPaintingAndHit": true,
+    "sourcePage8AndProportionalThumb": true,
+    "nativeKeyboardReveal": true,
+    "partialHoverPreservesOffset": true,
+    "fractionalPlatformWheelAccumulation": true,
+    "nativeBackendAndActualReplacementPreserved": true,
+    "allOriginalScrollSurfacesComplete": false,
+    "fullOriginalUiComplete": false
+  },
+  "runtime": {
+    "path": "build/ui-port/popup52-pixel-scroll-native-evidence/development-runtime.jar",
+    "bytes": 125869538,
+    "sha256": "1870ffc6194d8672d3695d8f7193a2fbe0f032e823e8b6bbcd8294ffdf6bd373"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v49-box-state-staging.zip",
+    "sha256": "45799b86c4f8af8fb0536f55223619d74b60cbe33b6c863c0791292f5980e1e7",
+    "bytes": 113740721,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "audit": "build/ui-port/ui52-pixel-scroll-byte-audit.json",
+  "receipt": "build/ui-port/popup52-pixel-scroll-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/popup52-pixel-scroll-native-evidence/visual-review.json",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "modelsParked": true,
+  "qqSent": false
+}

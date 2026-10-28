@@ -1,0 +1,159 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T07:44:31.476255+08:00",
+  "developmentOnly": true,
+  "status": "Glyph-local coverage sampling scoped verified; complete font/UI fidelity remains incomplete",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "archive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "externalResourcePackRequired": false
+  },
+  "implementation": "Own OpenGL150 glyph-local texelFetch interpolation with integer atlas origin; coverage alpha only; original render states delegated. No claim of recovered current JX3 HLSL.",
+  "junit": {
+    "tests": 657,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildLog": "build/ui-port/glyph-atlas52-feedback-page-build.log",
+  "native": {
+    "modes": {
+      "nativeTalentPlan": {
+        "screenshots": 11,
+        "receipt": "build/ui-port/glyph-atlas52-local-evidence/receipt.json",
+        "wholeReceiptAccepted": true,
+        "caseAccepted": true
+      },
+      "nativeText": {
+        "screenshots": 22,
+        "receipt": "build/ui-port/glyph-atlas52-broad-final-evidence/receipt.json",
+        "wholeReceiptAccepted": false,
+        "caseAccepted": true
+      },
+      "nativeFeedback": {
+        "screenshots": 90,
+        "receipt": "build/ui-port/glyph-atlas52-page-fixed-evidence/receipt.json",
+        "wholeReceiptAccepted": true,
+        "caseAccepted": true
+      },
+      "refiningActions": {
+        "screenshots": 109,
+        "receipt": "build/ui-port/glyph-atlas52-page-fixed-evidence/receipt.json",
+        "wholeReceiptAccepted": true,
+        "caseAccepted": true
+      }
+    },
+    "screenshots": 232,
+    "reviewed": 8,
+    "visualReview": "build/ui-port/glyph-atlas52-page-fixed-evidence/visual-review.json",
+    "reloadPixelComparison": {
+      "region": [
+        100,
+        240,
+        2780,
+        440
+      ],
+      "comparedPixels": 536000,
+      "differentPixels": 0,
+      "maxChannelDelta": 0,
+      "differentForegroundPixels": 0
+    },
+    "atlasComparison": "build/ui-port/glyph-atlas52-local-evidence/atlas-comparison.json",
+    "dragMetrics": "build/ui-port/glyph-atlas52-page-fixed-evidence/nativeFeedback/ui-port/feedback-drag-native-metrics.json",
+    "allClientsExited": true,
+    "ownedWorldAndPreferencesRestoredByteExact": true,
+    "physicalHardwareAndImeAccepted": false,
+    "externalTcpAccepted": false
+  },
+  "runtime": {
+    "productionClasses": 816,
+    "assetAndDataFiles": 37377,
+    "allRuntimeBytesMatchFixture": true,
+    "sameProductionEntriesAsLocalNative": true,
+    "unchangedBackendClasses": 444,
+    "allBackendClassesUnchanged": true,
+    "allExistingResourceBytesUnchanged": true,
+    "changedEntries": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3FreeTypeGlyphProvider$1$1.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3FreeTypeGlyphProvider$1.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3FreeTypeGlyphProvider.class",
+      "mirror_moon_engine.mixins.json",
+      "mirror_moon_engine.refmap.json"
+    ],
+    "addedEntries": [
+      "assets/mirror_moon_engine/shaders/core/jx3_glyph.fsh",
+      "assets/mirror_moon_engine/shaders/core/jx3_glyph.json",
+      "assets/mirror_moon_engine/shaders/core/jx3_glyph.vsh",
+      "com/ultimate_kevin/mirror_moon_engine/mixin/OriginalFontTextureMixin.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3BakedGlyph.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3FreeTypeGlyphProvider$OriginalSheet.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3GlyphCoordinates.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/font/Jx3GlyphShader.class"
+    ],
+    "developmentRuntimeBytes": 141524144,
+    "developmentRuntimeSha256": "9f085214cc598afeef26a3dce2e95969def11e51e86758cbe66cafda18d10024",
+    "fixtureSha256": "ec19ac462f7068fca93467d3cd160ede296eabcec364c86662f8757cb58208dc",
+    "externalResourcePackRequired": false,
+    "fullUiComplete": false,
+    "byteAudit": "build/ui-port/glyph-atlas52-page-fixed-evidence/byte-audit.json",
+    "evidenceCopy": "build/ui-port/glyph-atlas52-page-fixed-evidence/development-runtime.jar"
+  },
+  "historicalFailures": {
+    "baselineReloadPixels": {
+      "receipt": "build/ui-port/glyph-atlas52-trace-evidence/receipt.json",
+      "differentPixels": 11,
+      "maxChannelDelta": 104,
+      "foregroundDifferences": 5
+    },
+    "linearSamplerAttempt": {
+      "receipt": "build/ui-port/glyph-atlas52-linear-evidence/receipt.json",
+      "differentPixels": 23,
+      "maxChannelDelta": 21,
+      "foregroundDifferences": 1,
+      "finalImplementation": false
+    },
+    "excludedFixtureMigrations": [
+      {
+        "receipt": "build/ui-port/glyph-atlas52-broad-evidence/receipt.json",
+        "cause": "Old Esc after already-closed choice popup closed martial screen."
+      },
+      {
+        "receipt": "build/ui-port/glyph-atlas52-broad-final-evidence/receipt.json",
+        "cause": "New required heart not prepared by old feedback fixture."
+      },
+      {
+        "receipt": "build/ui-port/glyph-atlas52-feedback-fixed-evidence/receipt.json",
+        "cause": "Previous equipment fixture left level1 below heart minimum10; saved failure state retained."
+      },
+      {
+        "receipt": "build/ui-port/glyph-atlas52-level-fixed-evidence/receipt.json",
+        "cause": "Old drag assertion assumed absolute slot0 while restored page5 uses64."
+      }
+    ]
+  },
+  "serverTests": {
+    "rerunThisPhase": false,
+    "previousTests": 337,
+    "previousReceipt": "build/ui-port/talent-fees52-headless-verified-evidence/receipt.json",
+    "all444BackendClassesByteExact": true
+  },
+  "backpackNextSource": "build/ui-port/glyph-atlas52-backpack-filter-bytecode.json",
+  "remaining": [
+    "Restore backpack category/button text and native checkbox/container AutoSize/FormatAllContentPos instead of manual centering; source BagBase.lua/BigBagPanel.ini statically inspected.",
+    "Complete independent FontScale232/233, DPI, rich markup/batch order and all actual window font/alignment/scaling fidelity.",
+    "Full original point/choice-level, color and quest permission bindings; remaining skill recipes, monitoring, macros and Hand/routing.",
+    "Migrate remaining legacy skill/qixue/mixed native drivers; complete full-window and current external TCP regression.",
+    "Finish remaining backpack acquisition/lifecycle, containers, party/social/trade/quest and all remaining major vanilla/mod UI/functions.",
+    "Complete original glass/feather edge appearance and full visual references, actual keyboard/mouse/IME acceptance.",
+    "Models remain parked; one embedded-resource mod, original art/fonts, existing custom skills and optional target line remain required. Deliver via QQ to 春一大盆 when the requested build is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

@@ -1,0 +1,754 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "source": "already-downloaded client and verified bounded official CDN ranges",
+  "luaExecuted": false,
+  "gameLaunched": false,
+  "productionEffectsImplemented": false,
+  "pss": [
+    {
+      "source": "data/source/other/HD特效/其他/Pss/ui_追踪03.pss",
+      "sha256": "b8a56ac2bea896cc3eac85b6d57ff05abb1b7957234f7aff20f686bb29203e8e",
+      "bytes": 5521,
+      "primaryBytes": 3509,
+      "editorXmlSha256": "1a20fb03caa0e88aec3446dbdcdce2b9f92731233d7fb7370d24026a15d88647",
+      "editorXmlBytes": 31024,
+      "editorEmitterCount": 1,
+      "compiledEmitterCount": 1,
+      "resourceReferences": [
+        {
+          "offset": 201,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 765,
+          "source": "data/source/other/特效/贴图/gx_光效/g_光点.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/HD特效/其他/Pss/ui_追踪01.pss",
+      "sha256": "c5a1cb80afac52428fdf1598bb19f8191e222f82ea38b9fa829cdc4af4dd20a8",
+      "bytes": 33546,
+      "primaryBytes": 26057,
+      "editorXmlSha256": "22a012fb8f19529bcb82f74551c3c9b0416ab5889efbbbe8561b03996e7f0e21",
+      "editorXmlBytes": 293049,
+      "editorEmitterCount": 9,
+      "compiledEmitterCount": 9,
+      "resourceReferences": [
+        {
+          "offset": 393,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 957,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球04_通道.tga"
+        },
+        {
+          "offset": 1381,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 1945,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球04_通道.tga"
+        },
+        {
+          "offset": 2369,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 2933,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球04_通道.tga"
+        },
+        {
+          "offset": 3357,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 3921,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪02.tga"
+        },
+        {
+          "offset": 4609,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 5173,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪02.tga"
+        },
+        {
+          "offset": 5861,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 6425,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪02.tga"
+        },
+        {
+          "offset": 6945,
+          "source": "data/source/other/特效/贴图/gx_光效/a_alpha10.tga"
+        },
+        {
+          "offset": 8169,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 8733,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪02.tga"
+        },
+        {
+          "offset": 9253,
+          "source": "data/source/other/特效/贴图/gx_光效/a_alpha10.tga"
+        },
+        {
+          "offset": 10477,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 11041,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_新追踪点01.tga"
+        },
+        {
+          "offset": 11729,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 12293,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_新追踪点01.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/HD特效/其他/Pss/ui_追踪02.pss",
+      "sha256": "46a6bad4ae87676cc00363b8116b5b408ffa5ba02b71e1e66b22aef738f20897",
+      "bytes": 31063,
+      "primaryBytes": 23797,
+      "editorXmlSha256": "5ad918805e0fbdb52dabb94ed6d91bfd5a4de1fa445a1f86e4dcf44869e5488f",
+      "editorXmlBytes": 287889,
+      "editorEmitterCount": 9,
+      "compiledEmitterCount": 9,
+      "resourceReferences": [
+        {
+          "offset": 393,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 957,
+          "source": "data/source/other/特效/贴图/gx_光效/g_光晕007hd.tga"
+        },
+        {
+          "offset": 1381,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 1945,
+          "source": "data/source/other/特效/贴图/gx_光效/g_光点.tga"
+        },
+        {
+          "offset": 2369,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 2933,
+          "source": "data/source/other/特效/贴图/gx_光效/g_光点.tga"
+        },
+        {
+          "offset": 3357,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 3921,
+          "source": "data/source/other/特效/贴图/gx_光效/g_光点.tga"
+        },
+        {
+          "offset": 4345,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 4909,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球01.tga"
+        },
+        {
+          "offset": 5597,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 6161,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪01.tga"
+        },
+        {
+          "offset": 6849,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 7413,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪01.tga"
+        },
+        {
+          "offset": 8101,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 8665,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪03.tga"
+        },
+        {
+          "offset": 9353,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 9917,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_追踪03.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/HD特效/其他/Pss/ui_追踪05.pss",
+      "sha256": "ed37488a5717559aae8d76bdfee63d3d197a9c6b5290dbb722f1ab28ba80d527",
+      "bytes": 10553,
+      "primaryBytes": 7517,
+      "editorXmlSha256": "df677b139a6a99546454ac8697a1c607c910cd90b04ab23e831b077580ed7ab9",
+      "editorXmlBytes": 69642,
+      "editorEmitterCount": 2,
+      "compiledEmitterCount": 2,
+      "resourceReferences": [
+        {
+          "offset": 225,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 789,
+          "source": "data/source/other/特效/贴图/qt_其他/ui_铃铛扩散.tga"
+        },
+        {
+          "offset": 1477,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 2041,
+          "source": "data/source/other/特效/贴图/gx_光效/gx_圈光004.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/HD特效/其他/Pss/M_目标拖尾.pss",
+      "sha256": "ba9c693e3e6fd59f590131c9faaab482d52136eaa5a8a1d89bfe5d5fd76a3fd5",
+      "bytes": 18108,
+      "primaryBytes": 9965,
+      "editorXmlSha256": "909242b556e8ed9338ed07a197813572aa5178165dd59655d199addeee0f1edc",
+      "editorXmlBytes": 239637,
+      "editorEmitterCount": 4,
+      "compiledEmitterCount": 4,
+      "resourceReferences": [
+        {
+          "offset": 273,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 837,
+          "source": "data/source/other/特效/贴图/gx_光效/dg_刀光11.tga"
+        },
+        {
+          "offset": 1525,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 2089,
+          "source": "data/source/other/特效/贴图/gx_光效/dg_刀光11.tga"
+        },
+        {
+          "offset": 2777,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 3341,
+          "source": "data/source/other/特效/贴图/gx_光效/dg_刀光11.tga"
+        },
+        {
+          "offset": 3861,
+          "source": "data/source/other/特效/贴图/gx_光效/b_波纹01.tga"
+        },
+        {
+          "offset": 5085,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 5649,
+          "source": "data/source/other/特效/贴图/gx_光效/dg_刀光11.tga"
+        },
+        {
+          "offset": 6169,
+          "source": "data/source/other/特效/贴图/gx_光效/b_波纹01.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/新特效/其他/Pss/z_指引特效02.pss",
+      "sha256": "d941b93d64a87f44f1c01c99b26a1b79f2eb6cc821fc4b1f9a978bafb6b4b583",
+      "bytes": 25383,
+      "primaryBytes": 12649,
+      "editorXmlSha256": "998a55d713fde9686da9d8fb06d842cab77fcc90a5e7094102bedf93e230a3d5",
+      "editorXmlBytes": 362253,
+      "editorEmitterCount": 11,
+      "compiledEmitterCount": 5,
+      "resourceReferences": [
+        {
+          "offset": 297,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 861,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_方框流光.tga"
+        },
+        {
+          "offset": 1381,
+          "source": "data/source/other/特效/贴图/gx_光效/a_alpha01_3.dds"
+        },
+        {
+          "offset": 2265,
+          "source": "data/source/player/F2/部件/F2裸体模型/facemeta/F2_meta睫毛_007a.tga"
+        },
+        {
+          "offset": 2605,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 3169,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_方框流光.tga"
+        },
+        {
+          "offset": 3593,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 4157,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_方框流光.tga"
+        },
+        {
+          "offset": 4845,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 5409,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_方框流光.tga"
+        },
+        {
+          "offset": 5833,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 6397,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_方框流光.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/新特效/其他/Pss/z_指引特效.pss",
+      "sha256": "cc0d66a6542ba1bcaffdcabe8ba4c3dbb172fadc608069b9ba0e21730bbe4981",
+      "bytes": 13370,
+      "primaryBytes": 9581,
+      "editorXmlSha256": "b2143fbf8f2583268e2775d50809380cd56f7b8bb1adfd02da2dfc4e6b4ec1ec",
+      "editorXmlBytes": 99066,
+      "editorEmitterCount": 3,
+      "compiledEmitterCount": 2,
+      "resourceReferences": [
+        {
+          "offset": 225,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 789,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_黄标.tga"
+        },
+        {
+          "offset": 1309,
+          "source": "data/source/other/特效/贴图/gx_光效/a_alpha04tga.tga"
+        },
+        {
+          "offset": 2533,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 3097,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_黄标.tga"
+        },
+        {
+          "offset": 3617,
+          "source": "data/source/other/特效/贴图/gx_光效/a_alpha04tga.tga"
+        }
+      ]
+    },
+    {
+      "source": "data/source/other/HD特效/其他/Pss/M_目标出现.pss",
+      "sha256": "8b04ef5a4ad249a3e24d28c1ef60542f0a6df3917e126899a2ac0e5f06e5d38f",
+      "bytes": 54590,
+      "primaryBytes": 39825,
+      "editorXmlSha256": "bfea50e546e12d2d40f031021be4b6e6293a6e05f395be7bd65e03ed0f0496a4",
+      "editorXmlBytes": 599458,
+      "editorEmitterCount": 19,
+      "compiledEmitterCount": 12,
+      "resourceReferences": [
+        {
+          "offset": 465,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 1029,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光圈12.tga"
+        },
+        {
+          "offset": 1453,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 2017,
+          "source": "data/source/other/特效/贴图/gx_光效/gh_光环002_k.tga"
+        },
+        {
+          "offset": 2705,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准双层.jsondef"
+        },
+        {
+          "offset": 3269,
+          "source": "data/source/other/特效/贴图/gx_光效/光.tga"
+        },
+        {
+          "offset": 3789,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球04_通道.tga"
+        },
+        {
+          "offset": 5013,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 5577,
+          "source": "data/source/other/特效/贴图/gx_光效/gh_光环002_khd.tga"
+        },
+        {
+          "offset": 6001,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 6565,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_中心方块.tga"
+        },
+        {
+          "offset": 6989,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 7553,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_中心方块.tga"
+        },
+        {
+          "offset": 7977,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 8541,
+          "source": "data/source/other/特效/贴图/qt_其他/ui头像框/ui_指引_中心方块.tga"
+        },
+        {
+          "offset": 8965,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 9529,
+          "source": "data/source/other/特效/贴图/gx_光效/z_爆点01.tga"
+        },
+        {
+          "offset": 9953,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 10517,
+          "source": "data/source/other/特效/贴图/gx_光效/z_爆点01.tga"
+        },
+        {
+          "offset": 10941,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 11505,
+          "source": "data/source/other/特效/贴图/gx_光效/z_爆点01.tga"
+        },
+        {
+          "offset": 11929,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 12493,
+          "source": "data/source/other/特效/贴图/gx_光效/z_爆点01.tga"
+        },
+        {
+          "offset": 12917,
+          "source": "data/source/other/hd特效/材质/ui材质/ui_标准材质.jsondef"
+        },
+        {
+          "offset": 13481,
+          "source": "data/source/other/特效/贴图/gx_光效/gq_光球_淡蓝.tga"
+        }
+      ]
+    }
+  ],
+  "streamReads": [
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/a_alpha01_3.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.7617/999/000.dat",
+      "rangeStart": 0,
+      "rangeBytes": 1792,
+      "bytes": 1591,
+      "sha256": "6b5c668678c25ec64af75ce06f772acaacdf42d920a7f002ba565c5785b00148",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2190,
+      "contentVersion": 2190,
+      "contentVersionTag": "1.0.0.7617",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/player/F2/部件/F2裸体模型/facemeta/F2_meta睫毛_007a.tga",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.5.0.9706/17890/000.dat",
+      "rangeStart": 79616,
+      "rangeBytes": 34816,
+      "bytes": 262188,
+      "sha256": "4a9aadd92d46c9b23e893cf6f54bc3792ebdc45f7d4fe5dd1c26fae3ec1255a9",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 3674,
+      "contentVersion": 3674,
+      "contentVersionTag": "1.5.0.9706",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/g_光点.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705734400,
+      "rangeBytes": 2560,
+      "bytes": 2306,
+      "sha256": "8f0088290d0a59b4faf35b44be63929bfccaca172e70a1ee636e003a3b0afa4c",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gq_光球04_通道.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705801472,
+      "rangeBytes": 2560,
+      "bytes": 2326,
+      "sha256": "13c18f2beafd859ff3a28b0058c6a926b323b04326c034d8ce044ed08f008105",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/a_alpha10.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.8347/999/000.dat",
+      "rangeStart": 512,
+      "rangeBytes": 512,
+      "bytes": 407,
+      "sha256": "b3f6c7760c03c642c6c99a511ebff31ca122d3758bca255ed8d4194a82e3ae5c",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2520,
+      "contentVersion": 2520,
+      "contentVersionTag": "1.0.0.8347",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/g_光晕007hd.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 333064704,
+      "rangeBytes": 2560,
+      "bytes": 2326,
+      "sha256": "7036488240e0913476dc8eea43d4a1b04fef3ad76392334000b3a741b7ac78b3",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gq_光球01.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705785600,
+      "rangeBytes": 2560,
+      "bytes": 2438,
+      "sha256": "68b0dd59efb72d1af0802d5ae5cc92443e9b5ceb1e19cac6c09f2bc9b8ec1cb8",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/ui_铃铛扩散.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.8719/999/000.dat",
+      "rangeStart": 5268992,
+      "rangeBytes": 1792,
+      "bytes": 1623,
+      "sha256": "90df387b5d65fbcbfcd451ac293434abbe4b43ac231c766d69fbf949a706a50c",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2778,
+      "contentVersion": 2778,
+      "contentVersionTag": "1.0.0.8719",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gx_圈光004.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705867264,
+      "rangeBytes": 3072,
+      "bytes": 2967,
+      "sha256": "ff5fc636bf2011f1c6dcad304f9fe0f772e6301b112813b41b3b430bb4f4d45a",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/dg_刀光11.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 331630848,
+      "rangeBytes": 2560,
+      "bytes": 2386,
+      "sha256": "53a5b5a20c5173147563a722c91cdce3abd4d01d9fcc7bec5e3a7cdaedbb6f0d",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/b_波纹01.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705696256,
+      "rangeBytes": 3328,
+      "bytes": 3037,
+      "sha256": "9f9ed145564d2aa21b6043151bdb380af088cae1c61ca92fd9eff150a213d35e",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/a_alpha04tga.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.8347/999/000.dat",
+      "rangeStart": 1024,
+      "rangeBytes": 512,
+      "bytes": 459,
+      "sha256": "d82b44bd216be1dee5f1db1d3e7a050ffc66154b36d8118599c48d584dd277c2",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2520,
+      "contentVersion": 2520,
+      "contentVersionTag": "1.0.0.8347",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gq_光圈12.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705810688,
+      "rangeBytes": 2816,
+      "bytes": 2564,
+      "sha256": "14911838d8a0ba7f71386f00a173e1d3a218ed31f717753e0aedce8db1522801",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gh_光环002_k.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 334041344,
+      "rangeBytes": 2816,
+      "bytes": 2760,
+      "sha256": "3720cdc8518b6f92102ff790e4740164fb87b3bfdfb1659f40ef0a46d573bcc1",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/光.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 345501952,
+      "rangeBytes": 3072,
+      "bytes": 2902,
+      "sha256": "a75c1e13d0d920084de10eed7213306f2b3abc86f2ead37cd801955785d77825",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gh_光环002_khd.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 334058496,
+      "rangeBytes": 2816,
+      "bytes": 2660,
+      "sha256": "5fb0f37effc0e388389f22147ac109b0036b7a54ebbe39cc37e85e70ed81fdd0",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/z_爆点01.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2260/999/001.dat",
+      "rangeStart": 344672000,
+      "rangeBytes": 2560,
+      "bytes": 2281,
+      "sha256": "1aa8ee61686a1c540e8fd71f167eb3890cdb3df35a7492610b1b8da9d52edb2a",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 399,
+      "contentVersion": 399,
+      "contentVersionTag": "1.0.0.2260",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/gx_光效/gq_光球_淡蓝.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3000/999/000.dat",
+      "rangeStart": 705783040,
+      "rangeBytes": 2560,
+      "bytes": 2298,
+      "sha256": "3eb4ac6d96717fac089ecb38c56864f9982f2f342949b0efd9d2c1177e9a61d9",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 627,
+      "contentVersion": 627,
+      "contentVersionTag": "1.0.0.3000",
+      "contentMD5Verified": true
+    }
+  ],
+  "editorArchive": "PACK trailer + ZIP single PSEF entry; XML read as data only",
+  "unknown": [
+    "Native UI shader source .fx is absent from readable package records; jsondef is available.",
+    "PSEF hidden emitter templates must be excluded.",
+    "Emitter spawn fields, scheduling, Bezier curve time units and all material transforms still need compiled-data correlation.",
+    "Trail requires separate ribbon geometry; do not substitute a generic glow."
+  ]
+}

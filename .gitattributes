@@ -1,0 +1,7 @@
+local-jx3/jx3-ui-9976-craft-intro-v93-staging.zip filter=lfs diff=lfs merge=lfs -text
+
+# Original reference files retain their source encoding, line endings and trailing table cells.
+examples/acceptance/jx3-original-* -text -whitespace
+src/main/resources/assets/mirror_moon_engine/ui/refining/*.tab -text -whitespace
+src/main/resources/assets/mirror_moon_engine/ui/refining/*.txt -text -whitespace
+src/main/resources/assets/mirror_moon_engine/ui/talents/*.tab -text -whitespace

@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52 development only",
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/font52-borders-native-evidence/development-runtime.jar",
+    "bytes": 134006917,
+    "sha256": "8fd149fa43b8cdf46dd11b30c4d4f6cfa501d36b41d7860fce97b44735e9d1ba"
+  },
+  "archivedRuntime": {
+    "path": "build/ui-port/font52-borders-native-evidence/development-runtime.jar",
+    "bytes": 134006917,
+    "sha256": "8fd149fa43b8cdf46dd11b30c4d4f6cfa501d36b41d7860fce97b44735e9d1ba"
+  },
+  "fixture": {
+    "path": "build/libs/mirror_moon_validation-2.3.52.jar",
+    "bytes": 134571358,
+    "sha256": "fdc0cb721e452994f5e9b3062efa1e70f56c889c071389f9133ab1f13b9be377"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v55-borders-staging.zip",
+    "sha256": "39ce687f128058e6b4fdcbc309683d820ef6a6a9f4bf772f66af3fc7a850c6c9",
+    "bytes": 121831207,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "path": "build/ui-port/ui52-font-borders-source.json",
+    "bytes": 1901,
+    "sha256": "3e7953f836dadf8082b0b9343bf6814aa22e44bd1fe514e3bcd75787d115f2a5"
+  },
+  "packDelta": {
+    "path": "build/ui-port/ui52-font-borders-pack.json",
+    "bytes": 10166,
+    "sha256": "6980ad90db82d51e159426ba7d7eee85aa60eb9a155c823d613618aff582936e"
+  },
+  "audit": {
+    "path": "build/ui-port/ui52-font-borders-byte-audit.json",
+    "bytes": 6565,
+    "sha256": "3f801a0ba71a579ccaa5c01ae2175ad9bd75c2561466578231a7aa87c6232923"
+  },
+  "nativeReceipt": {
+    "path": "build/ui-port/font52-borders-native-evidence/receipt.json",
+    "bytes": 10579,
+    "sha256": "b752096d8d5f1017d85e836ab97d94716556fa25506933fdc2a8ce84b97e74bd"
+  },
+  "visualReview": {
+    "path": "build/ui-port/font52-borders-native-evidence/visual-review.json",
+    "bytes": 3386,
+    "sha256": "948a555164227b001458bb5eebfa7fd1817aa0e18fa549b227f9ee6846401679"
+  },
+  "pixelCheck": {
+    "path": "build/ui-port/ui52-font-borders-pixel-check.json",
+    "bytes": 2235,
+    "sha256": "bf7947e08becfb63c91fcc7246392882ce35047b9a68ab6d1d3ea3642eb11ea1"
+  },
+  "junit": {
+    "tests": 535,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "currentSourceTests": 3,
+  "sourceBorderSchemes": 83,
+  "newOutlineProviders": 17,
+  "nativeFontReload": {
+    "liveFontsBefore": 45,
+    "liveFontsAfter": 45,
+    "actualUiLatinAdvance": 23.5
+  },
+  "nativeScreenshots": 258,
+  "reviewedScreenshots": 10,
+  "scope": "Original configured borders in common 2D UI renderer; original TTF and true stroke masks, preserved advances, scheme identity and parent opacity. Projection, direct world text, complete rich styles, FontScale and complete engine equivalence remain pending.",
+  "installation": "embedded-in-mod-jar",
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

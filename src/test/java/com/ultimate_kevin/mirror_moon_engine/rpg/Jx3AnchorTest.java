@@ -21,8 +21,12 @@ class Jx3AnchorTest {
         assertEquals(new Jx3Anchor.Position(0,138),bottom.position(420,240,188,83,19,.5));
     }
     @Test void unverifiedNamesInvalidCountsAndUnboundedCoordinatesAreRejected() {
-        assertThrows(IllegalArgumentException.class,()->Jx3Anchor.parse("CENTER,CENTER,0,0"));
+        assertThrows(IllegalArgumentException.class,()->Jx3Anchor.parse("UNKNOWN,CENTER,0,0"));
         assertThrows(IllegalArgumentException.class,()->Jx3Anchor.parse("TOPLEFT,TOPLEFT,1"));
         assertThrows(IllegalArgumentException.class,()->Jx3Anchor.parse("TOPLEFT,TOPLEFT,2147483647,0"));
+    }
+    @Test void originalCenteredAndCornerDecorationsUseRelativeEdges() {
+        assertEquals(new Jx3Anchor.Position(625,426),Jx3Anchor.parse("BOTTOMRIGHT,BOTTOMRIGHT,0,0").relativePosition(770,500,145,74,1));
+        assertEquals(new Jx3Anchor.Position(210,0),Jx3Anchor.parse("TOPCENTER,TOPCENTER,80,0").relativePosition(350,144,90,26,1));
     }
 }

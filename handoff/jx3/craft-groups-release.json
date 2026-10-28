@@ -1,0 +1,69 @@
+{
+  "version": "2.3.77",
+  "protocol": 56,
+  "release": "handoff/releases/mirror_moon_engine-2.3.77-ui-craft-groups-20261020.jar",
+  "bytes": 145068553,
+  "sha256": "3b469abc8a7390ecbe9e96c88a852f1f79da95ceadfb1558e0675d65b0d9b422",
+  "source": "handoff/jx3/craft-groups-source.json",
+  "nativeEvidence": "build/ui-port/craft-groups-native-evidence/receipt.json",
+  "artifactAudit": "build/ui-port/craft-groups-artifact-audit.json",
+  "fixtureSha256": "0db55aa3fae266c5d05920fb82ddb01a09851b7e857075896451f1cadaffe779",
+  "productionClasses": 955,
+  "assetsAndData": 37448,
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "serverModelNetworkByteIdenticalTo": "2.3.76",
+  "buildRuns": 1,
+  "junitRepeated": false,
+  "nativeRuns": 1,
+  "screenshotsReviewed": [
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui2.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui4-ui125.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-category-scroll.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-craft-closed-peers-retained.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-distant-workstation-peers-retained.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-group-initial.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-group-products.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-group-remembered.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-groups-collapsed.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-groups-no-materials.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-groups-search-cleared.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-groups-search.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-make-all-complete.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-planks-gui2.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-0.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-1.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-2.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-3.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-no-space.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-success.png",
+    "build/ui-port/craft-groups-native-evidence/nativeCrafting/screenshots/jx3-crafting-shared-windows.png"
+  ],
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T02:22:17.526469+08:00",
+  "limits": [
+    "Minecraft workstation recipes routed into original manufacturing professions; not JX3 original recipe/progression/energy rules",
+    "Life-skills overview, gathering, success effects and other processing menus remain",
+    "Controlled native callbacks; not physical input/IME, Windows or external TCP acceptance"
+  ],
+  "sourceFiles": {
+    "rpg/client/Jx3CraftProfessions.java": "cd1dcf86255015b0e063b3336b87dcb088ccb224c2349fa0023411bcb8f55298",
+    "rpg/client/Jx3CraftingScreen.java": "a1e9b83e2806efbeea0e37ff1c863b0bb700a1cf0c2a2ad953d16754fb258fbb",
+    "rpg/model/Jx3ScrollGroup.java": "cee5fa90198464039c6b3e669d5ddda83e12fb6c1a02987660489e9ac4abf972",
+    "rpg/client/Jx3CraftingValidation.java": "d0508ef9508b88af8944b755e132b39ae8442e372cf0534aa5d69e835f37b345"
+  },
+  "recipeCoverage": {
+    "total": 822,
+    "counts": {
+      "4": 12,
+      "5": 116,
+      "6": 48,
+      "7": 9,
+      "15": 637
+    },
+    "phase": "profession-coverage"
+  }
+}

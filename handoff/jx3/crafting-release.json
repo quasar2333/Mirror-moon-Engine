@@ -1,0 +1,52 @@
+{
+  "version": "2.3.74",
+  "protocol": 55,
+  "release": "handoff/releases/mirror_moon_engine-2.3.74-ui-crafting-20261020.jar",
+  "bytes": 143946909,
+  "sha256": "4dc1b37863e53c4b035be6877826c82089c2079451283a2428df73b293257811",
+  "source": "handoff/jx3/crafting-source.json",
+  "sourceFiles": {
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3CraftingScreen.java": "866c499e44409fbe7467cbde9fc1f5d25db3aa95d795048ffe06d3daea494191",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgCraftingMenu.java": "f1bb8b6f3314fdc76e2808ec88ef4eab4551979fc404606d53b2a52e7f221a19",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3CraftAllocation.java": "2a7e2cc1f28cbcab15fd857c056e8e425d2ba56e105b2bf46b75e8082e866812",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/network/RpgNetwork.java": "b6aa72bf30e57241614b8a7669c4eb01a821c6cd52d11e9a46c321e9a8e835d1",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgBagRegistry.java": "b2106b6700cdfb54881905a081e3268c2210dbd5d1e8b79a2109454e3ac1f614",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/ClientInit.java": "fc39e0bec37a37b6291de06a27e9661dc356a860539c428faa38c81d6d7fbace",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/mixin/ServerStorageMenuMixin.java": "7aef3298222d11a872151d83489f21af4dab871beb8051e0955ef7d3e9fb2ef1",
+    "scripts/embed_jx3_crafting.py": "d749c05c80328dfd330a6399a6381aa093f460a9e512a5073c7acde3e4e90c30",
+    "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3CraftingValidation.java": "2452d20efbea62c8255c1af33367c8dd06aade8b18510bdbe66f4d1674358501"
+  },
+  "nativeEvidence": "build/ui-port/crafting-native-evidence/receipt.json",
+  "artifactAudit": "build/ui-port/crafting-artifact-audit.json",
+  "fixtureSha256": "1caf37345a9fc4f945aef2b6d631537e8486a4d678906b84375612a9d1435c3a",
+  "productionClasses": 949,
+  "assetsAndData": 37439,
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "focusedJUnit": {
+    "tests": 4,
+    "failures": 0,
+    "runs": 1
+  },
+  "nativeAcceptedRuns": 1,
+  "rejectedFixtureRuns": 1,
+  "rejectedReason": "Query oak_planks matches both dark_oak_planks and oak_planks; fixture selected the first. Fixed to minecraft:oak_planks. No production change and no repeated unit suite.",
+  "screenshotsReviewed": [
+    "build/ui-port/crafting-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui2.png",
+    "build/ui-port/crafting-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui4-ui125.png",
+    "build/ui-port/crafting-native-evidence/nativeCrafting/screenshots/jx3-crafting-planks-gui2.png",
+    "build/ui-port/crafting-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-no-space.png",
+    "build/ui-port/crafting-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-success.png"
+  ],
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T01:29:51.371166+08:00",
+  "limits": [
+    "Workstation crafting only; other processing windows remain",
+    "Flat recipe list, default original cooking artwork, no profession category/level system yet",
+    "Source material text/effects and shared desktop multiwindow composition incomplete",
+    "No physical input/IME, Windows or external TCP acceptance in this batch"
+  ]
+}

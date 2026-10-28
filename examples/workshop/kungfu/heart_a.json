@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "example:heart_a",
+  "name": "傲血战意",
+  "description": "心法启用配置示例；不是原游戏属性、解锁任务或被动效果。",
+  "ui": {
+    "schoolId": 1,
+    "mountKungfuId": 10026,
+    "iconId": 633
+  },
+  "kungfu": {
+    "mountId": 10026
+  },
+  "targetMode": "SELF",
+  "participatesInGcd": false,
+  "cooldownTicks": 100,
+  "effects": []
+}

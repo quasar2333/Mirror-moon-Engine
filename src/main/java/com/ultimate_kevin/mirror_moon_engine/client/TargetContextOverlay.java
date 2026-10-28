@@ -17,10 +17,11 @@ public final class TargetContextOverlay {
     private static int x,y;
     private static final int WIDTH=174,ROW=23,HEADER=38;
     private TargetContextOverlay() {}
-    public static boolean open(){return target!=null;}
-    public static void close(){target=null;}
+    public static boolean open(){return target!=null||com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3PartyUi.worldTargetOpen();}
+    public static void close(){target=null;com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3PartyUi.closeWorldTarget();com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.close();}
     public static void show(Entity entity){
         var mc=Minecraft.getInstance();target=entity;
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.ready())com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.show(entity);
         x=(int)(mc.mouseHandler.xpos()*mc.getWindow().getGuiScaledWidth()/mc.getWindow().getScreenWidth());
         y=(int)(mc.mouseHandler.ypos()*mc.getWindow().getGuiScaledHeight()/mc.getWindow().getScreenHeight());
         clamp();
@@ -31,6 +32,7 @@ public final class TargetContextOverlay {
     public static void tick(){var mc=Minecraft.getInstance();if(target!=null&&(mc.screen!=null||!Mod.isCameraActive(mc)||!WorldMouseInput.isSelectable(mc,target)))close();}
     private static boolean reachable(){return CursorTargeting.interactionHit(Minecraft.getInstance(),new EntityHitResult(target,target.getBoundingBox().getCenter())) instanceof EntityHitResult;}
     public static boolean click(Minecraft mc,int button){
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.ready())return com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.click(button);
         if(target==null)return false;clamp();
         double mx=mc.mouseHandler.xpos()*mc.getWindow().getGuiScaledWidth()/mc.getWindow().getScreenWidth(),my=mc.mouseHandler.ypos()*mc.getWindow().getGuiScaledHeight()/mc.getWindow().getScreenHeight();
         if(mx<x||mx>=x+WIDTH||my<y||my>=y+height()){close();return false;}
@@ -43,6 +45,7 @@ public final class TargetContextOverlay {
         close();return true;
     }
     public static void render(GuiGraphics g){
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.ready()){com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TargetContextMenu.render(g);return;}
         if(target==null)return;clamp();var mc=Minecraft.getInstance();
         double mx=mc.mouseHandler.xpos()*g.guiWidth()/mc.getWindow().getScreenWidth(),my=mc.mouseHandler.ypos()*g.guiHeight()/mc.getWindow().getScreenHeight();
         g.pose().pushPose();g.pose().translate(0,0,550);panel(g,x,y,WIDTH,height());

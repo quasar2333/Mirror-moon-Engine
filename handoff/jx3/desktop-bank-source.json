@@ -1,0 +1,11 @@
+{
+  "source": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/BigBankPanel.ini",
+  "sha256": "12b8028ec7de16703e127b9cbb516f2b921d51b9f95d46849f7cc31f974d68dd",
+  "frame": "BigBankPanel",
+  "parent": "Normal",
+  "viewMutexKey": "",
+  "isCustomDragable": 1,
+  "dragAreaWidth": 796,
+  "dragAreaHeight": 40,
+  "adaptation": "Independent bank window in the shared desktop; existing original sprites and text retained; Minecraft server inventory transactions remain authoritative."
+}

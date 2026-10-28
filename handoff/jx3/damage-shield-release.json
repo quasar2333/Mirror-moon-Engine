@@ -1,0 +1,25 @@
+{
+  "artifact": "handoff/releases/mirror_moon_engine-2.3.52-ui-shield-20261019.jar",
+  "sha256": "63dd49230314bf7284dbe49e59bfbf6472aedf92cb838a3493810e3a82622a8f",
+  "bytes": 141664519,
+  "version": "2.3.52",
+  "protocol": 40,
+  "resourcesEmbedded": true,
+  "externalResourcePackRequired": false,
+  "tests": {
+    "tests": 734,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeReceipt": "build/ui-port/damage-shield-watch-native-evidence/receipt.json",
+  "framebufferComparisons": 378408,
+  "framebufferMismatches": 0,
+  "screenshots": 11,
+  "visuallyReviewedPositive": 5,
+  "audit": "build/ui-port/damage-shield-artifact-audit.json",
+  "fullGoalComplete": false,
+  "sentToQQ": false,
+  "furtherSending": "User explicitly cancelled QQ sending. Do not send.",
+  "remaining": "Full original status layout, therapy/rechargeable shields and remaining major UI; Windows/physical input/real TCP multiplayer not accepted."
+}

@@ -1,0 +1,184 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "sourceFiles": {
+    "UI/Config/Default/CraftIntroduce.ini": "241e38d1dc828198cbd12f8af734c4b0ebe21480d0b1ec70a189070a34e89937",
+    "UI/Config/Default/CraftIntroduce.lua": "b949fb1d9a04b0a2ed47179c29c31c068e2f14dcc5ef442b0c4833c0eab2186e",
+    "UI/Image/CraftIntroduce/CraftIntroduce1.UITex": "cf2b5e528c7e6b46f43fa59e59563d6326d7522e7122352cc26ca5a7b6fed6a5",
+    "UI/Image/CraftIntroduce/CraftIntroduce2.UITex": "5ebf80cea42de662b5b6c22bba06dfa96f4c4a8a1e5acb2d03376c78e60ebb66",
+    "UI/Image/CraftIntroduce/CraftIntroduce3.UITex": "81e10be5a499aa76f22d4e60ac5c596750cf0ae7633d63dd362cc9ffb1c620a3",
+    "UI/Image/CraftIntroduce/CraftIntroduceBg3.UITex": "246f634c73d7176f962737e2f24401b4d7f6a953a3f8288ad7ff88ad17a1a3a9",
+    "UI/Image/CraftIntroduce/ditu/caijie.UITex": "fb53f8f64f9c434e81779e03213040d98d940a4846100f656058f1966ee48024",
+    "UI/Image/CraftIntroduce/ditu/caijin.UITex": "d37850920f5616b5223f23ce2e89a04461e94ceecf870486660ed6f7428d46e3",
+    "UI/Image/CraftIntroduce/ditu/dunzhao.UITex": "4d51252f7f4313edd2f6bf870cf2ef0a1eb04c72a7476dfb04c2a7a11c0e8608",
+    "UI/Image/CraftIntroduce/ditu/fengren.UITex": "8740ef1fec59219642560867562661ddc39bc9f0b448e097fd0f5464ceb8ce8f",
+    "UI/Image/CraftIntroduce/ditu/gongjiang.UITex": "1f97ab9341da531976cea3fe0d59b65d8e6356a213993e67eeb4e6fcfedbf209",
+    "UI/Image/CraftIntroduce/ditu/paoding.UITex": "634242bcc25ef049a843e7af82e03db3d91ae5db113b03ccaafae688dee92484",
+    "UI/Image/CraftIntroduce/ditu/pengren.UITex": "941b3a72b3831e93d14e4d98bdfc2199d50635cf5aa23621563f8423826cad11",
+    "UI/Image/CraftIntroduce/ditu/shennong.UITex": "d42b0e9221e6c258b6befa52b7549be634e5c9bbc0c51e5169ae115e40d4e3eb",
+    "UI/Image/CraftIntroduce/ditu/xunbao.UITex": "81d08879145a9ccfb526e89cd7cd514b941d0e3daa6f59ad59347f5f221b0ead",
+    "UI/Image/CraftIntroduce/ditu/xunyang.UITex": "633dd4800348cd204e241cd4cf479af201ad9eebf6f3026e0a3f3b845c2e4e03",
+    "UI/Image/CraftIntroduce/ditu/zhiyao.UITex": "bf75091765134f55940f897e45b2e2f692a4cd9e2ae4959a963ebf6502203070",
+    "UI/Image/CraftIntroduce/ditu/zuoqi.UITex": "d2a7841ddddf729812e7cbf45931c4309f9fa420306e75d67d73069d34fc7836",
+    "UI/Image/JYPlay/HouseFastPanel.UITex": "ecc88ad35622e0ab7ff5cda9e17d073bf344e04cb59fe050585066d3c5f6b5b9",
+    "UI/Image/UICommon/HorsePanel3.UITex": "b0ae15d96831b92c593fd6774c1cf909f5df9c054a3257471f5ccb5a3e484ea7",
+    "UI/Image/UICommon/NewCraft1.UITex": "9ce49bceadc9055e2b1797d9d910d8fe0ab8c807fc6fe084d4a0a66f8a44b5e6",
+    "UI/Image/UICommon/VH1.UITex": "24bc63ee1e1a8232db658e94f3ee7a677b607885a5554743a754b5a7c2bc3d65",
+    "UI/Image/UItimate/UICommon/Button.UITex": "4ab9203fb08aaa212955cfad3e006e76a969a8c32f39d93a2bc0ae598ff73036",
+    "UI/Image/UItimate/UICommon/PanelBg.UITex": "125b023514f65c6901cfb1a1d193cd3631afab1ba11105e7aca38a857b2a19a8",
+    "UI/Scheme/Case/CraftIntroduce.txt": "7dc7394745d89c7224cfc6441553ad10654698be90abab218545e5eadd1825f9",
+    "UI/Scheme/Case/craft.txt": "d66d97d639356a212795cf7882236e3420c0937bf8002ccb708e2edc8036bc85",
+    "UI/Scheme/Case/string_TeachingPanel.txt": "b59b50e2ca2317277a09fde406a7d95dcee4856fbdb4d3556b3bee269891dc14"
+  },
+  "textures": {
+    "UI/Image/UItimate/UICommon/PanelBg.Tga": {
+      "sha256": "bd422ff66e25ac56a506f349315ba775143c4bb3e9ef50cce600da505981fe54",
+      "width": 776,
+      "height": 672,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/dunzhao.dds": {
+      "sha256": "461c9fdf220eeed22c7ea5c18e20da9f934c910b95de5004da6985a4bcfb4d21",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/CraftIntroduceBg3.Tga": {
+      "sha256": "2bea890f914df258fd88384fb516fb94daab60d15a853d54b5dd4e0e19ba61b1",
+      "width": 552,
+      "height": 516,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/CraftIntroduce1.Tga": {
+      "sha256": "68436e599ec86551b145252a989bc2788c775fdd840267d6f53e2ada29006de7",
+      "width": 504,
+      "height": 384,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/JYPlay/HouseFastPanel.Tga": {
+      "sha256": "98ccad9ae95ac7d8f39953c55841e8aac9faca65d1752485e701a07e29e459ea",
+      "width": 508,
+      "height": 308,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/CraftIntroduce2.Tga": {
+      "sha256": "e8285734b05cbc811024dac6a39c28231c4ae195c9701412e1c2f1ef0bc21042",
+      "width": 480,
+      "height": 380,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/CraftIntroduce3.Tga": {
+      "sha256": "b662d1815dab3e069bb258625fb05ef15b367084f800906b0df3371e964431c7",
+      "width": 476,
+      "height": 280,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/UICommon/NewCraft1.Tga": {
+      "sha256": "f193842b1a2d9d3bfdffc05bbc8487b2949dcc11eed30bbfdb3eb50f2362cb70",
+      "width": 1000,
+      "height": 576,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/UItimate/UICommon/Button.Tga": {
+      "sha256": "0b7aa093d8db23cde3d5b5cb7701b46a6dd1e3c361334ef2a8141ad2f14882de",
+      "width": 572,
+      "height": 516,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/UICommon/VH1.Tga": {
+      "sha256": "15fd3aec57d5ca339c6ea4b363afe0074fed8992704c4b996722cc494a72e7b4",
+      "width": 528,
+      "height": 512,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/caijin.dds": {
+      "sha256": "0af3e8d07d8a1d91fe7ea0bbe9a8bd699d9d77d2982659b2e61f291783e0ef79",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/shennong.dds": {
+      "sha256": "6246a333603fb3a61dfb16a7abc4e72b4327a15756ad59b0f8dac8a84885731f",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/paoding.dds": {
+      "sha256": "92ca8aac7effd003ae189324e59ed30b768402274388c7e5900316f93fb00e98",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/zhiyao.dds": {
+      "sha256": "ed5bb43be8ca22c8cc11fa04b31cf2da868baaba107992881d5afdd37536518a",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/pengren.dds": {
+      "sha256": "eac1bcf13fb517331d6470326cc45e6719157d9ac95503a7525fdb757202aa4d",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/fengren.dds": {
+      "sha256": "6599e2b17df4da6f50218a8eab76064973dbb11ed31ce27643998fbf03a01753",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/gongjiang.dds": {
+      "sha256": "6318143913119d5742561419a30c9784abcb618a8de18f71efdb5823e63fde3e",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/xunbao.dds": {
+      "sha256": "d0b6b44bc587a0c9e573e668c6cb945ab700a9dd64172547fe0230e0319883a4",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/xunyang.dds": {
+      "sha256": "f5d86eeff4f49c8f726855cbf977642c62a537960b6b0e722856e44f7c8719b5",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/caijie.dds": {
+      "sha256": "694c672d054c758a9ce7952e867c339887774b90a7215d5f1dd17916177f5040",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/CraftIntroduce/ditu/zuoqi.dds": {
+      "sha256": "d3ce53bf5f1d6b53b62cbafa5faba6b653d185f93f8747d51bbeb3558d5e3831",
+      "width": 596,
+      "height": 500,
+      "rgbaPixelsPreserved": true
+    },
+    "UI/Image/UICommon/HorsePanel3.Tga": {
+      "sha256": "97da7f26de51d60d4346f93cb41680bf484a356f93238f44119d63c53c318ce9",
+      "width": 552,
+      "height": 644,
+      "rgbaPixelsPreserved": true
+    }
+  },
+  "originalLuaExecuted": false,
+  "helpEntryAdapter": "The source Btn_Help has zero dimensions; source-position24px normal-state art supplies visible bounds",
+  "previousAssetsPreservedByteExact": true,
+  "sourceAliases": [
+    {
+      "helpId": 300,
+      "craftId": 250,
+      "reason": "unique original Name match"
+    }
+  ],
+  "reference": "https://jx3.xoyo.com/zl/new-shjy.html",
+  "readReceipts": [
+    "build/ui-port/craft-intro-flat-original/extraction-craft-intro-paths.json",
+    "build/ui-port/craft-intro-data-flat-original/extraction-craft-intro-data-paths.json",
+    "build/ui-port/craft-intro-pixels-flat-original/extraction-craft-intro-pixels-paths.json"
+  ],
+  "streamReceipt": "build/ui-port/craft-intro-stream-verified.json",
+  "staticLua": "build/ui-port/craft-intro-decompiled.lua"
+}

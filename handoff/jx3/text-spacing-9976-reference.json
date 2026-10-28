@@ -1,0 +1,166 @@
+{
+  "checkedAt": "2026-10-17T14:39:21.287825+08:00",
+  "clientVersion": "1.5.0.9976",
+  "runtime": {
+    "path": "build/ui-port/text52-spacing-native-evidence/development-runtime.jar",
+    "bytes": 125844321,
+    "sha256": "c8155a0ce706b031270f7f5e54f9d36d6698b120400ea6b48c4a85031754fb1e"
+  },
+  "fixtureSHA256": "760d42442341c595a6e78778a8e58284e654ea3acaf2f78fcaef96de4f1532ad",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "checkedAt": "2026-10-17T14:31:55.886291+08:00",
+    "binary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+    "binarySHA256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+    "engineBinary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KG3DEngineDX11EX64.dll",
+    "engineBinarySHA256": "9b499b434259c3e0e88946ebe430edf18294d02a2a3fd6239be6825ad89eaa99",
+    "identity": "KG3D_TextFormat::GetTextExtent",
+    "identityAddress": "0x1821f3e28",
+    "extentEntry": "0x180b90930",
+    "secondAndLaterGlyphGapBranch": "0x180b90ae5",
+    "gapAccumulation": [
+      "0x180b90ae9",
+      "0x180b90aee"
+    ],
+    "overflowBeforePrefixCommit": "0x180b90b2e",
+    "acceptedPrefixCommit": [
+      "0x180b90b36",
+      "0x180b90b3a"
+    ],
+    "fontSpacingDescriptor": "0x5cc",
+    "fontSpacingInstance": "0x2f4",
+    "sourceFieldScale": "0x18011e632",
+    "horizontalSpacingRound": "floor(rawScaledGap+0.5)",
+    "horizontalDesignGap": "floor(sourceGap+0.5)/2",
+    "gapCount": "max(0,visibleGlyphCount-1)",
+    "staticReadOnly": true,
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "evidence": {
+      "ui52-font-dx11-extent-xrefs.json": "21f2299093cc8243b3ffdee0211d4f6d865c23ee2ea8c4d4fcb2ad212f5e4f23",
+      "ui52-font-dx11-text-extent.asm": "113f7a244ca19e5ac80eec8e3772e9aa2c9e3bb56d5dc2aa466e690577793b0d",
+      "ui52-kgui-text-control-load.asm": "7d8c06fad1f6e4ee630cce0bf0404a60d24fa8cce074b4fcfc00329ac3f75257",
+      "ui52-kgui-text-multiline-horizontal.asm": "ac43a948cd5295163612591ac2fa5cd130b4dc9b4d6141ad4e0632b2ccbe4f57"
+    },
+    "sourceFiles": {
+      "UI/Config/Default/NewSkillPanel.ini": "5506e99419479b1fa628427540a27671119d3940c213592fd64b78dddb76330d",
+      "UI/Scheme/Elem/font.ini": "5da09a0a9ff267653a6910404f096b70de5cf52e2f29fe643a422c0a2c0489b2",
+      "UI/Scheme/Elem/fontlist.ini": "d63e25d0492c98c423be8f6830a5302e98b8f16e6f000f1f72567cf7772c71d6"
+    },
+    "implementationScope": {
+      "horizontalNonzeroFontSpacing": true,
+      "measurementFittingAndPaintingShareGap": true,
+      "existingInlineMinecraftFormattingPreserved": true,
+      "nativeVerticalOrientationComplete": false,
+      "sourceFontVerticalMetadataPreserved": false,
+      "fullParentPointScaleDpiEquivalenceProven": false,
+      "fullNativeFontBackendRoutingProven": false,
+      "fullRichShapingComplete": false,
+      "fullOriginalUiComplete": false
+    },
+    "exploratoryAbiBoundary": "ui52-font-interface-vtables.json contains candidate RTTI tables including out-of-table values; it does not prove KGUI runtime font-interface routing. Do not treat those slot candidates as accepted method identities."
+  },
+  "junit": {
+    "tests": 522,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 49,
+  "nativeModes": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 15
+    },
+    "nativeBook": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 5
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 109
+    }
+  },
+  "screenshots": 129,
+  "productionClassesMatchedFixture": 711,
+  "unchangedServerClassesVerified": 392,
+  "lastUnchangedServerForgeChecks": 55,
+  "embeddedUiAssetsUnchanged": 34493,
+  "allRuntimeAssetsUnchanged": 34657,
+  "reviewedImages": [
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/nativeText/screenshots/jx3-text-multiline-scale075-gui2.png",
+      "sha256": "b50621b791c8108aee3a1b9b1019379f84cda2092565f3f250f8a01b727dc958",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/nativeText/screenshots/jx3-text-multiline-scale125-gui4.png",
+      "sha256": "996257c2fcbf72345761a74a4e3b96d13b31b98c91855d50473354f3f9d2b9ee",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/nativeText/screenshots/jx3-text-martial-fullname-tip-scale075-gui2.png",
+      "sha256": "8f1f2f0f5916c4e9aedc5f1e8f2dc9444a1e264bdf8b90656117a4a5874ca16a",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-first.png",
+      "sha256": "1e0aca978cadf11615310673a3ec60fb46727d45b69d6836bbc3ca1faeda356c",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-scale4.png",
+      "sha256": "477d2020bb37185b1268d494b0c3627e126b91d6d40aed0cc8bf7bd56e16f091",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/refiningActions/screenshots/jx3-refining-actions-selected-gui2.png",
+      "sha256": "bcc1d47fae4dfbf04e6c86bade934d7583b333fc8f786e55c4864b95839cc9da",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-spacing-native-evidence/refiningActions/screenshots/jx3-refining-actions-expanded128-gui4.png",
+      "sha256": "871f782d50942f90e3164850157d84549c016092a19e56c03334144fa6b392cb",
+      "width": 2880,
+      "height": 1638
+    }
+  ],
+  "audit": "build/ui-port/ui52-text-spacing-byte-audit.json",
+  "receipt": "build/ui-port/text52-spacing-native-evidence/receipt.json",
+  "protocol": 38,
+  "restoredPreferencesByteExact": true,
+  "fullOriginalUiComplete": false,
+  "fullVisualAcceptance": false,
+  "physicalInputOrImeAcceptance": false,
+  "currentExternalTcpValidated": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "implementationScope": {
+    "horizontalNonzeroFontSpacing": true,
+    "measurementFittingAndPaintingShareGap": true,
+    "existingInlineMinecraftFormattingPreserved": true,
+    "nativeVerticalOrientationComplete": false,
+    "sourceFontVerticalMetadataPreserved": false,
+    "fullParentPointScaleDpiEquivalenceProven": false,
+    "fullNativeFontBackendRoutingProven": false,
+    "fullRichShapingComplete": false,
+    "fullOriginalUiComplete": false
+  }
+}

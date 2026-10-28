@@ -1,0 +1,162 @@
+{
+  "checkedAt": "2026-10-17T14:05:51.854475+08:00",
+  "clientVersion": "1.5.0.9976",
+  "runtime": {
+    "path": "build/ui-port/text52-flow-native-evidence/development-runtime.jar",
+    "bytes": 125841446,
+    "sha256": "77dcf000cbd63cc7255588033eae62f4f56ca7e1d0ad9c46501bcc7960a5cdad"
+  },
+  "fixtureSHA256": "d8d6fa9ead9d955c99e0f1df12f3701fb8a0bbed4dde6d5e12e044858a957ff3",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "checkedAt": "2026-10-17T13:57:19.526820+08:00",
+    "binary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+    "binarySHA256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+    "staticReadOnly": true,
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "horizontalFunction": "0x1801207b0",
+    "identityLiteralAddress": "0x1805b4858",
+    "identityLiteral": "UI::KItemText::FormatMultiLineHorizontal",
+    "rowSpacingRound": "floor(rawScaledRowSpacing+0.5)",
+    "lineHeightRound": "floor(nativeFontHeight+0.5)",
+    "lineWidthRound": "floor(nativeMeasuredWidth+0.5)",
+    "alignment": "align whole block height without final row gap; align each rounded line width; floor source origins",
+    "showAllHeightLimitBypass": true,
+    "postAppendHeightCheckRawTolerance": 0.1,
+    "newlineDelimiter": "U+000A",
+    "oneClosingPunctuationPulledIntoPreviousRow": true,
+    "pulledPunctuationDoesNotConsumeFollowingLfInSameIteration": true,
+    "lastRowEllipsisReplacesOneGlyphAndKeepsPrefixAlignment": true,
+    "emptyLfRowCanReceiveEllipsis": true,
+    "narrowMartialCategory": {
+      "width": 17,
+      "height": 81,
+      "fontScheme": 328,
+      "rowSpacing": -2,
+      "fontSpacing": 0,
+      "multiLine": 1,
+      "vertical": 0
+    },
+    "evidence": {
+      "ui52-kgui-text-multiline-horizontal.asm": "ac43a948cd5295163612591ac2fa5cd130b4dc9b4d6141ad4e0632b2ccbe4f57",
+      "ui52-kgui-text-multiline-vertical.asm": "acccb5fa5692e4e8f315c72d5924546b59b26a9fa2873c4e055999925eaf45a3",
+      "ui52-kgui-text-punctuation.asm": "55ee2af62a10c64d13a5fa10912165f92975a0b20e80c392e2019dd29f9489ae",
+      "ui52-kgui-text-line-height.asm": "6409396f2e952e4946f33f6310db7006e26b7569629a2ea2b903702d09d3bfe2",
+      "ui52-kgui-text-control-load.asm": "7d8c06fad1f6e4ee630cce0bf0404a60d24fa8cce074b4fcfc00329ac3f75257"
+    },
+    "sourceFiles": {
+      "NewSkillPanel.ini": "5506e99419479b1fa628427540a27671119d3940c213592fd64b78dddb76330d",
+      "RefinePanel.ini": "2c90b71f9c0a32a70f68db4ee8fe10eb3c1767b49d58a5decfb19597c53064ab",
+      "CraftReaderPanel.ini": "f173ce3f1ffbe0161df6033e15c47246cfec121c4f748497a135c89fed665c7a"
+    },
+    "scope": {
+      "horizontalMultilineZeroGlyphSpacing": true,
+      "nativeVerticalOrientationComplete": false,
+      "nonzeroGlyphSpacingComplete": false,
+      "nativeFontBackendExactEquivalenceProven": false,
+      "richShapingComplete": false,
+      "fullOriginalTextLayoutComplete": false,
+      "fullOriginalUiComplete": false
+    }
+  },
+  "verticalBindingInvestigation": "build/ui-port/ui52-text-vertical-binding.json",
+  "junit": {
+    "tests": 516,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 44,
+  "nativeModes": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 15
+    },
+    "nativeBook": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 5
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 109
+    }
+  },
+  "screenshots": 129,
+  "productionClassesMatchedFixture": 710,
+  "unchangedServerClassesVerified": 392,
+  "lastUnchangedServerForgeChecks": 55,
+  "embeddedUiAssetsUnchanged": 34493,
+  "allRuntimeAssetsUnchanged": 34657,
+  "reviewedImages": [
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/nativeText/screenshots/jx3-text-multiline-scale075-gui2.png",
+      "sha256": "8e637a038f7996a8c4f95f9fc33c9e53c391d2949eefd060471c6ac5c53d35d0",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/nativeText/screenshots/jx3-text-multiline-scale125-gui4.png",
+      "sha256": "9189a71d4d2f669518963c6ee19dff3234a7e55d042f2d239237b71bed8c8bdc",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/nativeText/screenshots/jx3-martial-tiance-original-backgrounds.png",
+      "sha256": "e0abe7a6387007c1c4a1f1b925d904d1b0565da3d7333f0f3733092c22de3769",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-first.png",
+      "sha256": "148f6bd3eee25ce11096afe9959a3ebae10405ecc7f8133d010a3f71625dc8d5",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-scale4.png",
+      "sha256": "ba3fc48187a9fc4026537cda025a7429b1f1e61819beb88a26ecd286e71662d3",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/refiningActions/screenshots/jx3-refining-actions-selected-gui2.png",
+      "sha256": "3ef5841492f3cc3bd2a17506dfe410bbea13e035a56b49e8405ec62e31e233d6",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-flow-native-evidence/refiningActions/screenshots/jx3-refining-actions-expanded128-gui4.png",
+      "sha256": "a60feecebb5ac9368df60eaf61b5ac548bb9e86cdb7f805dc2ed54ae006d1250",
+      "width": 2880,
+      "height": 1638
+    }
+  ],
+  "audit": "build/ui-port/ui52-text-flow-byte-audit.json",
+  "receipt": "build/ui-port/text52-flow-native-evidence/receipt.json",
+  "protocol": 38,
+  "horizontalMultilineZeroGlyphSpacing": true,
+  "nativeVerticalOrientationComplete": false,
+  "nonzeroGlyphSpacingComplete": false,
+  "nativeFontBackendExactEquivalenceProven": false,
+  "richShapingComplete": false,
+  "generalOriginalTextLayoutComplete": false,
+  "restoredPreferencesByteExact": true,
+  "fullOriginalUiComplete": false,
+  "fullVisualAcceptance": false,
+  "physicalInputOrImeAcceptance": false,
+  "currentExternalTcpValidated": false,
+  "modelsParked": true,
+  "qqSent": false
+}

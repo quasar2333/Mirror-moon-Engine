@@ -1,0 +1,63 @@
+{
+  "version": "2.3.76",
+  "protocol": 56,
+  "release": "handoff/releases/mirror_moon_engine-2.3.76-ui-craft-professions-20261020.jar",
+  "bytes": 145059252,
+  "sha256": "d281a97ef1deca65ad62496c9a637ad2377b4e5643f487002bacd33e0ba7ca53",
+  "source": "handoff/jx3/craft-professions-source.json",
+  "nativeEvidence": "build/ui-port/craft-professions-native-evidence/receipt.json",
+  "artifactAudit": "build/ui-port/craft-professions-artifact-audit.json",
+  "pixelAudit": "build/ui-port/craft-professions-pixel-audit.json",
+  "fixtureSha256": "ba944693a3e4c34556abbd3209573122a83094a48b8d8d294d09351a5a1997b7",
+  "productionClasses": 952,
+  "assetsAndData": 37446,
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "serverModelNetworkByteIdenticalTo": "2.3.75",
+  "buildRuns": 1,
+  "junitRepeated": false,
+  "nativeRuns": 1,
+  "screenshotsReviewed": [
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui2.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui4-ui125.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-category-scroll.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-craft-closed-peers-retained.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-distant-workstation-peers-retained.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-make-all-complete.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-planks-gui2.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-0.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-1.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-2.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-profession-3.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-no-space.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-success.png",
+    "build/ui-port/craft-professions-native-evidence/nativeCrafting/screenshots/jx3-crafting-shared-windows.png"
+  ],
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T02:04:43.516249+08:00",
+  "limits": [
+    "Minecraft workstation recipes routed into original manufacturing professions; not JX3 original recipe/progression/energy rules",
+    "Gathering window, folded recipe groups, success effects and other processing menus remain",
+    "Controlled native callbacks; not physical input/IME, Windows or external TCP acceptance"
+  ],
+  "sourceFiles": {
+    "rpg/client/Jx3CraftProfessions.java": "06a73b4b06966a159a475352d42630d97716bc95731d60b9585db4023d4cb28f",
+    "rpg/client/Jx3CraftingScreen.java": "1ec831a2e282d34dfb2f40ca3a8b119bcac7fb8d0e31a09b5c95e133403cf004",
+    "rpg/client/Jx3UiSkin.java": "bfc2d2ec60441605398a53c816a2c102c22fed60352e17d08f207fe4445272be",
+    "rpg/client/Jx3CraftingValidation.java": "35054271b0e175ecad3277150a71398257cad2bf3c0b21a0f7fd2f4805769251"
+  },
+  "recipeCoverage": {
+    "counts": {
+      "4": 12,
+      "5": 116,
+      "6": 48,
+      "7": 9,
+      "15": 637
+    },
+    "total": 822,
+    "phase": "profession-coverage"
+  }
+}

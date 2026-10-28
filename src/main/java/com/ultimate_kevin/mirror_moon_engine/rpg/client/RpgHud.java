@@ -24,8 +24,8 @@ public final class RpgHud {
 
     public static boolean shown(){var mc=Minecraft.getInstance();return RpgClient.ready&&RpgClient.connected()&&mc.player!=null&&!mc.options.hideGui&&mc.screen==null;}
     private static double elapsed(){return Math.max(0,Math.min(20,(System.nanoTime()-RpgClient.stateReceived)/1e9*20));}
-    public static String partName(HudLayout.Part part){return switch(part){case PLAYER->"角色头像";case TARGET->"目标头像";case FOCUS->"焦点目标";case PRIMARY->"主技能栏";case SECONDARY->"副技能栏";case CAST->"运功进度";case BUFFS->"自身状态";case ENEMIES->"附近敌人";case FEED->"战斗统计";case PARTY->"队伍 / 团队";case CHAT->"聊天频道";case GCD->"角色公共冷却";case MOUNT_RESOURCE->"坐骑气力";case RESOURCES,RESOURCE2,RESOURCE3,RESOURCE4->resourceName(part);};}
-    public static void render(GuiGraphics g,float partial){var mc=Minecraft.getInstance();if(Jx3UiSkin.hudReady()&&RpgClient.ready&&RpgClient.connected()&&mc.player!=null&&!mc.options.hideGui){Jx3Hud.render(g,partial,HudSettings.get(),false);return;}if(shown())render(g,partial,HudSettings.get(),false);}
+    public static String partName(HudLayout.Part part){return switch(part){case PLAYER->"角色头像";case TARGET->"目标头像";case FOCUS->"焦点目标";case PRIMARY->"主技能栏";case SECONDARY->"副技能栏";case CUSTOM1->"自定义快捷栏一";case CUSTOM2->"自定义快捷栏二";case CAST->"运功进度";case BUFFS->"自身增益";case DEBUFFS->"自身负面效果";case TARGET_BUFFS->"目标增益";case TARGET_DEBUFFS->"目标负面效果";case ENEMIES->"附近敌人";case FEED->"战斗统计";case PARTY->"队伍 / 团队";case CHAT->"聊天频道";case GCD->"角色公共冷却";case MOUNT_RESOURCE->"坐骑气力";case MINIMAP->"小地图";case RESOURCES,RESOURCE2,RESOURCE3,RESOURCE4->resourceName(part);};}
+    public static void render(GuiGraphics g,float partial){var mc=Minecraft.getInstance();if(mc.screen instanceof Jx3HudLayoutScreen||mc.screen instanceof HudLayoutScreen)return;if(Jx3UiSkin.hudReady()&&RpgClient.ready&&RpgClient.connected()&&mc.player!=null&&!mc.options.hideGui){Jx3Hud.render(g,partial,HudSettings.get(),false);return;}if(shown())render(g,partial,HudSettings.get(),false);}
     public static void render(GuiGraphics g,float partial,HudLayout layout,boolean edit){
         if(Jx3UiSkin.hudReady()){Jx3Hud.render(g,partial,layout,edit);return;}var mc=Minecraft.getInstance();if(mc.player==null)return;accent=switch(layout.theme){case "GOLD"->GOLD;case "INK"->0xFFB6CBD3;default->JADE;};trim=switch(layout.theme){case "GOLD"->0xFFAF8B4D;case "INK"->0xFF657D89;default->BRONZE;};
         for(var part:HudLayout.Part.values()){
@@ -73,6 +73,7 @@ public final class RpgHud {
     private static String resourceName(HudLayout.Part part){String key=resourceKey(part);return key.isEmpty()?"自定义能量条 "+(part==RESOURCES?1:part==RESOURCE2?2:part==RESOURCE3?3:4):RpgClient.rules.resources.get(key).name()+" · 独立能量条";}
     public static boolean partActive(HudLayout.Part part){var mc=Minecraft.getInstance();return switch(part){
         case RESOURCES,RESOURCE2,RESOURCE3,RESOURCE4->!resourceKey(part).isEmpty();
+        case MINIMAP->Jx3Minimap.ready();
         case MOUNT_RESOURCE->mc.player!=null&&mc.player.isPassenger()&&RpgClient.rules.resources.containsKey(resourceKey(part));
         case TARGET->Mod.lockOnTarget instanceof LivingEntity target&&target.isAlive();
         case FOCUS->mc.level!=null&&mc.level.getEntity(RpgClient.focusId) instanceof LivingEntity target&&target.isAlive();
@@ -141,7 +142,7 @@ public final class RpgHud {
         };
         return context.level()>=skill.growth.minimumLevel&&(skill.forbidsBuff.isEmpty()||context.buffStacks(skill.forbidsBuff)==0)&&skill.castRequirements.matches(context);
     }
-    public static String binding(int slot){var b=ClientInit.skills[slot];if(b==null)return ""+(slot%8+1);String key=b.getKey().getDisplayName().getString();if(b.getKeyModifier()!=net.minecraftforge.client.settings.KeyModifier.NONE)key=b.getKeyModifier().name().substring(0,1)+"+"+key;return key;}
+    public static String binding(int slot){int keySlot=Jx3ActionBars.expanded()&&slot>=80?slot-64:slot;if(keySlot<0||keySlot>=ClientInit.skills.length)return "";var b=ClientInit.skills[keySlot];if(b==null||b.isUnbound())return "";String key=b.getKey().getDisplayName().getString();if(b.getKeyModifier()!=net.minecraftforge.client.settings.KeyModifier.NONE)key=b.getKeyModifier().name().substring(0,1)+"+"+key;return key;}
     private static boolean cast(GuiGraphics g,JsonObject cast,int w,double elapsed){if(cast==null||!cast.has("total"))return false;hudPanel(g,0,0,w,29);var skill=cast.has("id")?RpgClient.LIBRARY.get(cast.get("id").getAsString()):null;SkillIcons.draw(g,skill,3,3,23);double total=cast.get("total").getAsDouble(),remaining=Math.max(0,total-cast.get("elapsed").getAsDouble()-elapsed),fraction=1-remaining/Math.max(1,total);if(cast.get("channel").getAsBoolean())fraction=1-fraction;meter(g,31,17,w-38,7,fraction,accent);text(g,UiFonts.get().plainSubstrByWidth(ServerDisplayNames.cast(cast),w-74),32,5,TEXT);text(g,String.format(Locale.ROOT,"%.1fs",remaining/20),w-33,5,GOLD);return true;}
     private static boolean persistent(JsonObject buff){return buff.has("persistent")&&buff.get("persistent").getAsBoolean();}
     private static void buffs(GuiGraphics g,JsonArray buffs,int x,int y,int columns,boolean edit){
@@ -166,9 +167,13 @@ public final class RpgHud {
     }
     private static void popup(GuiGraphics g,List<String> lines,int mx,int my){var f=UiFonts.get();int w=Math.min(g.guiWidth()-10,lines.stream().mapToInt(f::width).max().orElse(90)+18),h=lines.size()*13+14,x=Math.max(4,Math.min(g.guiWidth()-w-4,mx-w/2)),y=Math.max(4,my-h-6);g.pose().pushPose();g.pose().translate(0,0,500);panel(g,x,y,w,h);for(int i=0;i<lines.size();i++)text(g,f.plainSubstrByWidth(lines.get(i),w-16),x+8,y+8+i*13,i==0?GOLD:TEXT);g.pose().popPose();}
     public static int slotAt(HudLayout layout,double mx,double my,int w,int h){if(Jx3UiSkin.hudReady())return Jx3Hud.slotAt(layout,mx,my,w,h);for(var part:List.of(PRIMARY,SECONDARY)){if(!layout.parts.get(part).visible||part==SECONDARY&&!layout.showSecondBar)continue;var r=layout.rect(part,w,h);double x=(mx-r.x())/r.scale(),y=(my-r.y())/r.scale();if(y>=3&&y<31&&x>=8&&x<253){int i=(int)((x-8)/31);if(i<8&&x<8+i*31+28)return i+(part==SECONDARY?8:0);}}return -1;}
-    public static boolean click(Minecraft mc,int button){if(button!=0||!shown())return false;double mx=mc.mouseHandler.xpos()*mc.getWindow().getGuiScaledWidth()/mc.getWindow().getScreenWidth(),my=mc.mouseHandler.ypos()*mc.getWindow().getGuiScaledHeight()/mc.getWindow().getScreenHeight();
+    public static boolean click(Minecraft mc,int button){if(!shown())return false;double mx=mc.mouseHandler.xpos()*mc.getWindow().getGuiScaledWidth()/mc.getWindow().getScreenWidth(),my=mc.mouseHandler.ypos()*mc.getWindow().getGuiScaledHeight()/mc.getWindow().getScreenHeight();
+        if(Jx3UiSkin.hudReady()&&Jx3PartyFrames.click(mc,mx,my,button))return true;
+        if(Jx3UiSkin.hudReady()&&Jx3Buffs.click(mc,mx,my,button))return true;
+        if(button!=0)return Jx3UiSkin.hudReady()&&(Jx3Hud.clickUnits(mc,mx,my,button)||Jx3ActionBars.clickControls(mc,mx,my,button));
         // The raid frame must receive clicks before covered action-bar cells.
-        if(Jx3UiSkin.hudReady()&&Jx3PartyFrames.click(mc,mx,my))return true;
+        if(Jx3UiSkin.hudReady()&&Jx3Minimap.click(mc,mx,my))return true;
+        if(Jx3UiSkin.hudReady()&&Jx3ActionBars.clickControls(mc,mx,my))return true;
         int slot=slotAt(HudSettings.get(),mx,my,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());if(slot>=0){RpgClient.castSlot(slot);return true;}
         if(Jx3UiSkin.hudReady())return Jx3Hud.clickUnits(mc,mx,my)||Jx3ChatPane.click(mx,my,button);if(PartyFrames.click(mc,mx,my)||RpgChat.click(mc,mx,my))return true;
         var r=HudSettings.get().rect(ENEMIES,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());if(HudSettings.get().parts.get(ENEMIES).visible&&r.contains(mx,my)){var targets=CombatViewCache.enemies();double row=(my-r.y())/r.scale()-22;int i=(int)(row/17);if(row>=0&&row<85&&i>=0&&i<targets.size()){Mod.lockOnTarget=targets.get(i);return true;}}

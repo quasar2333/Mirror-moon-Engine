@@ -1,0 +1,342 @@
+{
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-action-layout-v85-staging.zip",
+    "sha256": "29835f0227d06a68dc13c4953a90bf769957998b8b13a1e678fc786369e6de30",
+    "bytes": 129721949,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "spriteMapping": {
+    "clientVersion": "1.5.0.9976",
+    "sprites": {
+      "settings/image_a3raw": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          22,
+          0,
+          48,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 1,
+        "originalSection": "Image_A3Raw"
+      },
+      "settings/btn_a3raw": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          210,
+          78,
+          124,
+          24
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 24,
+        "originalSection": "Btn_A3Raw"
+      },
+      "settings/btn_a3raw_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          182,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 83,
+        "originalSection": "Btn_A3Raw"
+      },
+      "settings/btn_a3raw_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          196,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_A3Raw"
+      },
+      "settings/btn_a3raw_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          210,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 85,
+        "originalSection": "Btn_A3Raw"
+      },
+      "settings/btn_a3raw_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          226,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 86,
+        "originalSection": "Btn_A3Raw"
+      },
+      "settings/image_a3box": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          22,
+          0,
+          48,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 1,
+        "originalSection": "Image_A3Box"
+      },
+      "settings/btn_a3box": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          210,
+          78,
+          124,
+          24
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 24,
+        "originalSection": "Btn_A3Box"
+      },
+      "settings/btn_a3box_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          182,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 83,
+        "originalSection": "Btn_A3Box"
+      },
+      "settings/btn_a3box_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          196,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_A3Box"
+      },
+      "settings/btn_a3box_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          210,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 85,
+        "originalSection": "Btn_A3Box"
+      },
+      "settings/btn_a3box_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          226,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 86,
+        "originalSection": "Btn_A3Box"
+      },
+      "settings/image_a4raw": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          22,
+          0,
+          48,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 1,
+        "originalSection": "Image_A4Raw"
+      },
+      "settings/btn_a4raw": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          210,
+          78,
+          124,
+          24
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 24,
+        "originalSection": "Btn_A4Raw"
+      },
+      "settings/btn_a4raw_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          182,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 83,
+        "originalSection": "Btn_A4Raw"
+      },
+      "settings/btn_a4raw_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          196,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_A4Raw"
+      },
+      "settings/btn_a4raw_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          210,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 85,
+        "originalSection": "Btn_A4Raw"
+      },
+      "settings/btn_a4raw_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          226,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 86,
+        "originalSection": "Btn_A4Raw"
+      },
+      "settings/image_a4box": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          22,
+          0,
+          48,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 1,
+        "originalSection": "Image_A4Box"
+      },
+      "settings/btn_a4box": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          210,
+          78,
+          124,
+          24
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 24,
+        "originalSection": "Btn_A4Box"
+      },
+      "settings/btn_a4box_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          182,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 83,
+        "originalSection": "Btn_A4Box"
+      },
+      "settings/btn_a4box_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          196,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_A4Box"
+      },
+      "settings/btn_a4box_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          210,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 85,
+        "originalSection": "Btn_A4Box"
+      },
+      "settings/btn_a4box_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          318,
+          226,
+          40,
+          12
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 86,
+        "originalSection": "Btn_A4Box"
+      }
+    },
+    "layouts": [
+      "UI/Config/Default/UISetting_ActionBar.lua",
+      "UI/Image/UItimate/UICommon/Common.UITex",
+      "UI/Image/UItimate/UICommon/Button.UITex"
+    ]
+  },
+  "newAssetPaths": [
+    "assets/mirror_moon_engine/ui/source_layouts/546eededb5f6a48ab0e3873301586771fe0428d1a55386187d0593b7b137e8ed.lua"
+  ],
+  "luaExecuted": false,
+  "sourceHashes": {
+    "UI/Config/Default/actionbar.lua": "a2fa30e8aec809ea8c13744d1410f5d4926a4044317ee9bc326244943b158e55",
+    "UI/Config/Default/UISetting.ini": "6b5fb709c54b54d386bcc37efd7a3d05e39b76dc642a9a2eaf67b35d3b1f77cc",
+    "UI/Config/Default/UISetting_ActionBar.lua": "546eededb5f6a48ab0e3873301586771fe0428d1a55386187d0593b7b137e8ed"
+  },
+  "geometry": {
+    "sizeRange": [
+      1,
+      16
+    ],
+    "lineRange": [
+      1,
+      16
+    ],
+    "defaultSize": 16,
+    "defaultLines": 1,
+    "columns": "ceil(Size/Line)",
+    "actualRows": "ceil(Size/columns)",
+    "fillOrder": "row-major",
+    "sourceStepX": 46,
+    "sourceStepY": 48,
+    "sourceCaps": 2
+  },
+  "notes": [
+    "UISetting_ActionBar source setters affect Size and Line independently. Reducing visible Size does not clear server bindings.",
+    "Last row receives a right cap immediately after its last real cell; no phantom cells fill the remainder.",
+    "Both custom settings containers use original ContainerType1 child order, placing Raw at104 and Box at162.",
+    "Chinese labels 行数/格子数量 are adapter translations for STR_UISET_A3RAW/A3BOX; the referenced original localized table values were not found in currently extracted string chunks."
+  ]
+}

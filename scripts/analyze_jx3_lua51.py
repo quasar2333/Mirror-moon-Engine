@@ -12,10 +12,11 @@ import struct
 
 
 class Reader:
-    def __init__(self, data):
+    def __init__(self, data, string_encoding=None):
         if len(data) > 4 * 1024 * 1024 or data[:12] != b'\x1bLua\x51\x00\x01\x04\x04\x04\x08\x00':
             raise ValueError('Only verified little-endian Lua 5.1 client chunks are supported')
         self.data, self.offset = data, 12
+        self.string_encoding = string_encoding
         self.prototypes = []
         self.bytecode = []
 
@@ -36,6 +37,8 @@ class Reader:
         raw = self.take(length)
         if raw[-1] != 0: raise ValueError('Invalid terminated string')
         raw = raw[:-1]
+        if self.string_encoding is not None:
+            return raw.decode(self.string_encoding)
         try: return raw.decode('utf-8')
         except UnicodeError: return raw.decode('gb18030', errors='replace')
 

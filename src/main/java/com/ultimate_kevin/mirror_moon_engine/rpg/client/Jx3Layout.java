@@ -5,7 +5,14 @@ import java.util.*;
 
 /** Original INI hierarchy. Coordinates stay in client pixels until rendering. */
 public final class Jx3Layout {
-    public record Rect(int x, int y, int width, int height) {}
+    public record Rect(int x, int y, int width, int height) {
+        public boolean contains(double px,double py){return px>=x&&px<x+width&&py>=y&&py<y+height;}
+        public Rect scaled(double factor){
+            if(!Double.isFinite(factor)||factor<=0)throw new IllegalArgumentException("原布局缩放无效");
+            int left=(int)Math.round(x*factor),top=(int)Math.round(y*factor);
+            return new Rect(left,top,(int)Math.round((x+width)*factor)-left,(int)Math.round((y+height)*factor)-top);
+        }
+    }
     private final Map<String, Map<String, String>> sections;
     private final String root;
 
@@ -46,7 +53,16 @@ public final class Jx3Layout {
         return result;
     }
 
+    public double decimal(String section, String field, double fallback) {
+        String value = value(section, field, "");
+        double result = value.isBlank() ? fallback : Double.parseDouble(value);
+        if (!Double.isFinite(result) || Math.abs(result) > 8192)
+            throw new IllegalArgumentException("Invalid original layout decimal");
+        return result;
+    }
+
     public boolean contains(String section) { return sections.containsKey(section); }
+    public Set<String> names(){return Collections.unmodifiableSet(sections.keySet());}
     public int width() { return number(root, "Width", 0); }
     public int height() { return number(root, "Height", 0); }
     public String root() { return root; }
@@ -68,15 +84,36 @@ public final class Jx3Layout {
         return new Jx3Layout(adjusted,root);
     }
 
+    public Jx3Layout withFontScheme(String section,int scheme) {
+        if(!contains(section)||scheme<0||scheme>1023)throw new IllegalArgumentException("Invalid original text font override");
+        var adjusted=new LinkedHashMap<>(sections);
+        var fields=new LinkedHashMap<>(sections.get(section));
+        fields.put("FontScheme",Integer.toString(scheme));adjusted.put(section,fields);
+        return new Jx3Layout(adjusted,root);
+    }
+
     public Rect rectangle(String section, int fallbackWidth, int fallbackHeight) {
-        int x=0, y=0;
-        String cursor = section;
-        var seen = new HashSet<String>();
-        while (sections.containsKey(cursor) && !cursor.equals(root)) {
-            if (!seen.add(cursor)) throw new IllegalArgumentException("原布局父子关系成环");
-            x += number(cursor, "Left", 0);
-            y += number(cursor, "Top", 0);
-            cursor = value(cursor, "._Parent", "");
+        return rectangle(section,fallbackWidth,fallbackHeight,new HashSet<>());
+    }
+    private Rect rectangle(String section,int fallbackWidth,int fallbackHeight,Set<String> anchors) {
+        if(!anchors.add(section))throw new IllegalArgumentException("原布局锚点成环");
+        String destination=value(section,"AnchorDst","");
+        String arguments=value(section,"AnchorArgs","");
+        if(!section.equals(root)&&destination.startsWith("../")&&!arguments.isBlank()) {
+            String sibling=destination.substring(3);
+            if(sections.containsKey(sibling)) {
+                var anchor=com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3Anchor.parse(arguments);
+                var relative=rectangle(sibling,0,0,anchors);
+                int width=number(section,"Width",fallbackWidth),height=number(section,"Height",fallbackHeight);
+                var at=anchor.relativePosition(relative.width(),relative.height(),width,height,1);
+                return new Rect(relative.x()+at.x(),relative.y()+at.y(),width,height);
+            }
+        }
+        int x=0,y=0;
+        if(!section.equals(root)&&sections.containsKey(section)) {
+            String parent=value(section,"._Parent","");
+            var origin=sections.containsKey(parent)?rectangle(parent,0,0,anchors):new Rect(0,0,0,0);
+            x=origin.x()+number(section,"Left",0);y=origin.y()+number(section,"Top",0);
         }
         if (Math.abs((long)x)>16384 || Math.abs((long)y)>16384) throw new IllegalArgumentException("原布局层级坐标越界");
         return new Rect(x, y, number(section, "Width", fallbackWidth), number(section, "Height", fallbackHeight));

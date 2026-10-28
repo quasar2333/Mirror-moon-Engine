@@ -1,0 +1,20 @@
+{
+  "id": "mirror_moon_engine:recipe_healing_example",
+  "name": "调息研习",
+  "description": "自定义技能的秘籍接入示例。领悟秘籍后，最多同时装备四本。",
+  "category": "江湖研习",
+  "ui": { "iconId": 632 },
+  "targetMode": "SELF",
+  "durationTicks": 1,
+  "cooldownTicks": 100,
+  "costs": { "mana": 10 },
+  "effects": [{ "type": "HEAL", "recipient": "CASTER", "amount": 4, "coefficient": 0, "canCrit": false }],
+  "recipes": [
+    { "id": "healing", "name": "调息研习·治疗残页", "group": "治疗成效", "learnCost": 100, "healingBonus": 0.5 },
+    { "id": "cooldown", "name": "调息研习·调息残页", "group": "调息时间", "learnCost": 100, "cooldownReduction": 20 },
+    { "id": "cost", "name": "调息研习·消耗残页", "group": "资源消耗", "learnCost": 100, "costReduction": 0.5 },
+    { "id": "range", "name": "调息研习·距离残页", "group": "施展距离", "learnCost": 100, "rangeBonus": 2 },
+    { "id": "healing_extra", "name": "调息研习·治疗断篇", "group": "治疗成效", "learnCost": 100, "healingBonus": 0.2 },
+    { "id": "cooldown_extra", "name": "调息研习·调息断篇", "group": "调息时间", "learnCost": 100, "cooldownReduction": 10 }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": "2.3.65",
+  "protocol": 50,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.65-ui-party-authority-20261019.jar",
+  "bytes": 141855498,
+  "sha256": "e34cc9c8ca39dd04675683d4aa9c647da39cb9f3f7bd9a7e5d9511b13d37e3c9",
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/party-authority-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-party-authority-v79-staging.zip",
+    "sha256": "512eb5069ae26a88c86446f63e4b33d53ae6962c471068de932825085af7fcaf",
+    "bytes": 129133189,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceReference": "handoff/jx3/party-authority-source.json",
+  "qqSent": false,
+  "fullUiComplete": false,
+  "validation": "Focused native party authority workflow. No JUnit/full suite; see evidence receipt for accepted attempt and reviewed screenshots.",
+  "productionClasses": 907,
+  "embeddedAssetsAndData": 37404,
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3CompactParty.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PartyFrames.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PartyUi.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/network/RpgNetwork.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties$Action.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties$Invitation.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties$Party.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties$ReadyCheck.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgParties.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgServer$Action.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgServer$Travel.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/runtime/RpgServer.class"
+  ],
+  "removedProductionClasses": [],
+  "allProductionClassesMatchNativeFixture": true,
+  "onlyResourceChange": "Four extracted authority strings in jx3_skin.json",
+  "allOriginalTexturesAndFontsIdenticalToPrevious": true,
+  "validationClassesInRelease": 0
+}

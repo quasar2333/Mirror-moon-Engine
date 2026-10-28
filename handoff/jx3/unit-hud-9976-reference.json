@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/unit-hud52-boundary-native-evidence/development-runtime.jar",
+    "bytes": 141595536,
+    "sha256": "81d193e1d85ef30005da209c337d20974c059c5cb09ea0e74afdf6b28d37b1fa"
+  },
+  "fixtureSha256": "2cf6061266ba79fa8e9e7c4779f1c92a32d26fafa86288cf5314b6d76ed2a66f",
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-backpack-max-v71-staging.zip",
+    "sha256": "ae17c2984c413e7c647dd5a4e492c4b63122f33e95c80f44e484935bbe6b68d0",
+    "bytes": 129061125,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "originalFiles": [
+    {
+      "name": "Player.ini",
+      "bytes": 18175,
+      "sha256": "ba6c40f908235b114bdd4f2b68f98a0ec68620c05e5b63505baa21e560afcdb9"
+    },
+    {
+      "name": "Player.lua",
+      "bytes": 28615,
+      "sha256": "90a9f86f9d644ccba910ff703d64f409c78b32e176f17a56e5acfa37927abeb1"
+    },
+    {
+      "name": "Target12.ini",
+      "bytes": 12548,
+      "sha256": "595129d72f35d68d11908cd7e191375c7399ac596c2146d91aaef31b4f8af4fe"
+    },
+    {
+      "name": "Target.lua",
+      "bytes": 45705,
+      "sha256": "2f6d9cc06ea58e84cb25e02004d86b4dd156f374c41cfc0d5163789a03416c60"
+    }
+  ],
+  "originalLuaExecuted": false,
+  "officialGameStarted": false,
+  "sourceInvestigation": "build/ui-port/unit-caption52-source-investigation.json",
+  "sourceAssembly": "build/ui-port/unit-caption52-original.asm",
+  "implemented": [
+    "Text_Player original child16,190x17,ShowAll0/AutoEtc1;dynamic source force color and special name flow remain pending",
+    "Unit source image float coordinates retain raw half pixel positions",
+    "Actual health/mana percentage quads retain fractional destination and UV boundaries"
+  ],
+  "javaTests": {
+    "tests": 692,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/unit-hud52-build.log"
+  },
+  "sourceTests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/unit-hud52-source-tests.log"
+  },
+  "native": {
+    "receipt": "build/ui-port/unit-hud52-boundary-native-evidence/receipt.json",
+    "modes": {
+      "nativeUnitHud": {
+        "screenshots": 4,
+        "nativeExit": 0,
+        "accepted": true
+      },
+      "nativeFeedback": {
+        "screenshots": 98,
+        "nativeExit": 0,
+        "accepted": true
+      },
+      "nativeBagMax": {
+        "screenshots": 15,
+        "nativeExit": 0,
+        "accepted": true
+      }
+    },
+    "screenshots": 117,
+    "metrics": "build/ui-port/unit-hud52-boundary-native-evidence/nativeUnitHud/ui-port/unit-hud-native-metrics.json"
+  },
+  "initialDriverFailure": {
+    "receipt": "build/ui-port/unit-hud52-native-evidence/receipt.json",
+    "failure": "nativeUnitHud: FAIL tick=185: java.lang.OutOfMemoryError: Out of stack space.",
+    "cause": "Validation MemoryStack pixel buffer exceeded stack capacity at UI1.25;replaced by memAlloc/memFree in finally",
+    "runtimeBytesUnchanged": true,
+    "failureMetrics": "build/ui-port/unit-hud52-native-evidence/nativeUnitHud/failure-metrics.json"
+  },
+  "classResourceAudit": "build/ui-port/unit-hud52-boundary-native-evidence/class-resource-audit.json",
+  "visualReview": "build/ui-port/unit-hud52-boundary-native-evidence/visual-review.json",
+  "restoration": {
+    "nativeChildrenExitedBeforeRestoration": true,
+    "ownedWorldByteExact": true,
+    "preferencesByteExact": true,
+    "independentlyRehashedCurrentState": true,
+    "ownedJvms": 0
+  },
+  "remaining": [
+    "Target Text_Target implicit extent/HandleType3/FormatAllItemPos;GetForceFontColor,cloud/group/shield name states and target avatar",
+    "Complete HUD/window/source layout,font,rich text,DPI/parent geometry and major UI/business flows",
+    "Physical keyboard/mouse/IME and current external TCP acceptance"
+  ]
+}

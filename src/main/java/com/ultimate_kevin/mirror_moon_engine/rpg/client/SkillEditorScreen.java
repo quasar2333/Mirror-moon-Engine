@@ -226,6 +226,7 @@ public final class SkillEditorScreen extends Screen {
                 addRenderableWidget(button(x,y+198,w,27,fx.style==null?"独立表现 · 从招式复制":"编辑此事件的独立表现",true,()->minecraft.setScreen(new VisualEditorScreen(this,fx.style==null?draft.visual:fx.style,v->{checkpoint();fx.style=v;fx.visual=v.shape;}))));
                 addRenderableWidget(button(x,y+231,w,22,"使用招式的整体表现",false,()->{checkpoint();fx.style=null;rebuildWidgets();}));
                 if(fx.type==EffectType.COMMAND){field(x,y+265,w,"服务器指令（不带 /）",fx.command,256,v->fx.command=v);labels.add(new Label("{target} UUID；{x} {y} {z} 命中坐标",x,y+311));}
+                else if(fx.damageKind==DamageKind.SPELL||fx.type==EffectType.HEAL||fx.type==EffectType.HOT){cycle(x,y+267,w,"内功类型",fx.magicSchool,MagicSchool.values(),v->fx.magicSchool=v);labels.add(new Label("按对应内功装备属性计算。",x,y+303));}
                 else{labels.add(new Label(fx.trigger==Trigger.ON_ARRIVE?"抵达后事件仅在位移完成时触发。":"命中后事件仅在实际伤害成功时触发。",x,y+272));labels.add(new Label("独立表现可设置颜色、轨迹与缩放变化。",x,y+294));}
                 return;
             }
@@ -287,8 +288,15 @@ public final class SkillEditorScreen extends Screen {
             number(x,y+195,110,"重复时长 / 秒",fx.repeatFor/20.0,v->fx.repeatFor=ticks(v));
             number(x+126,y+195,110,"叠层上限",fx.maxStacks,v->fx.maxStacks=(int)v);
             field(x,y+238,w,"状态 / 资源 / 技能标识",fx.key,96,v->fx.key=v);
-            toggle(x,y+281,114,"允许会心",fx.canCrit,v->fx.canCrit=v);
-            toggle(x+122,y+281,114,"刷新时长",fx.refreshDuration,v->fx.refreshDuration=v);
+            boolean beneficial=switch(fx.type){case HOT,SPEED,SHIELD,RESISTANCE,INVULNERABLE,CONTROL_IMMUNITY,BUFF->true;default->false;};
+            if(beneficial){
+                toggle(x,y+281,74,"允许会心",fx.canCrit,v->fx.canCrit=v);
+                toggle(x+81,y+281,74,"刷新时长",fx.refreshDuration,v->fx.refreshDuration=v);
+                toggle(x+162,y+281,74,"允许取消",fx.cancelable,v->fx.cancelable=v);
+            }else{
+                toggle(x,y+281,114,"允许会心",fx.canCrit,v->fx.canCrit=v);
+                toggle(x+122,y+281,114,"刷新时长",fx.refreshDuration,v->fx.refreshDuration=v);
+            }
             }
             addRenderableWidget(button(x,y+314,114,23,"复制效果",false,()->{checkpoint();draft.effects.add(SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(fx),Effect.class));selectedEffect=draft.effects.size()-1;rebuildWidgets();}));
             addRenderableWidget(button(x+122,y+314,114,23,"移除效果",false,()->{checkpoint();draft.effects.remove(selectedEffect);selectedEffect=Math.max(0,selectedEffect-1);rebuildWidgets();}));
@@ -352,7 +360,7 @@ public final class SkillEditorScreen extends Screen {
         }));
     }
     private void toggle(int x,int y,int w,String label,boolean value,Consumer<Boolean> setter){addRenderableWidget(button(x,y,w,22,label+" · "+(value?"开":"关"),false,()->{checkpoint();setter.accept(!value);rebuildWidgets();}));}
-    public static String label(Enum<?> v){if(v==null)return "未选择";if(v instanceof GroundCast)return v==GroundCast.MANUAL?"手动选落点":"快捷 · 目标脚下";if(v instanceof MountPolicy)return switch((MountPolicy)v){case ALLOW->"步行 / 坐骑均可";case ON_FOOT->"仅步行";case MOUNTED->"仅坐骑";};if(v instanceof TravelDirection)return switch((TravelDirection)v){case HORIZONTAL->"水平面";case TARGET->"三维 · 朝目标";case AIM->"三维 · 朝视线";};if(v instanceof TravelTiming)return v==TravelTiming.SPEED?"恒定速度":"固定时长 / 曲线";return switch(v.name()){
+    public static String label(Enum<?> v){if(v==null)return "未选择";if(v instanceof GroundCast)return v==GroundCast.MANUAL?"手动选落点":"快捷 · 目标脚下";if(v instanceof MagicSchool)return switch((MagicSchool)v){case GENERIC->"通用内功";case SOLAR->"阳性";case NEUTRAL->"混元";case LUNAR->"阴性";case POISON->"毒性";};if(v instanceof MountPolicy)return switch((MountPolicy)v){case ALLOW->"步行 / 坐骑均可";case ON_FOOT->"仅步行";case MOUNTED->"仅坐骑";};if(v instanceof TravelDirection)return switch((TravelDirection)v){case HORIZONTAL->"水平面";case TARGET->"三维 · 朝目标";case AIM->"三维 · 朝视线";};if(v instanceof TravelTiming)return v==TravelTiming.SPEED?"恒定速度":"固定时长 / 曲线";return switch(v.name()){
         case "ALL"->"全部满足";case "ANY"->"任一满足";case "LEVEL"->"角色等级";case "SKILL_RANK"->"招式重数";case "TAG"->"实体标签";case "HELD_ITEM"->"手持物品";case "HEALTH"->"生命百分比";case "DISTANCE"->"目标距离";case "INSTANT"->"瞬发";case "CAST"->"读条";case "CHANNEL"->"引导";case "ENEMY"->"敌方";case "ALLY"->"友方";case "SELF","CASTER"->"自身";case "GROUND"->"地面";case "DIRECTION"->"面向";
         case "SINGLE"->"单体";case "SPHERE"->"圆形";case "CONE"->"扇形";case "LINE"->"直线";case "BONE"->"骨骼";case "NORMAL"->"普通";case "MOVEMENT"->"轻功";case "NONE"->"独立";case "TARGETS"->"命中目标";
         case "PHYSICAL"->"外功";case "SPELL"->"内功";case "FIXED"->"固定";case "DAMAGE"->"伤害";case "HEAL"->"治疗";case "DOT"->"持续伤害";case "HOT"->"持续治疗";

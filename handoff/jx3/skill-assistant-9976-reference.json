@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "updatedAt": "2026-10-17T21:27:10.615494+08:00",
+  "version": "2.3.52 development only",
+  "scope": "Original thirteen-slot martial assistant configuration",
+  "source": "build/ui-port/ui52-assistant-config-source.json",
+  "byteAudit": "build/ui-port/ui52-assistant-config-byte-audit.json",
+  "runtime": {
+    "path": "build/ui-port/assistant52-config-native-evidence/development-runtime.jar",
+    "bytes": 134106816,
+    "sha256": "abd48f9a36756b11b45c061c6f7431dc39c7c748ca22e003d0c17dfdaa995f4d"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-assistant-v61-staging.zip",
+    "sha256": "af74c63139cad602bf33db125ba5bdc410c2c3ed5df60f4c0c48e0580146eddc",
+    "bytes": 121882045,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "focusedTests": {
+    "junit": {
+      "tests": 556,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "source": 3,
+    "nativeScreenshots": 103,
+    "reviewedAssistantSamples": 7
+  },
+  "nativeReceipt": "build/ui-port/assistant52-config-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/assistant52-config-native-evidence/visual-review.json",
+  "implemented": [
+    "Original Btn_SkillGrand label and config panel",
+    "13 local cells; authored-skill drag, replacement hand, discard and close compaction",
+    "Checkbox source mode saved per character/server; queue key adds actual heart and talent plan",
+    "GUI2/4 bounds, title drag, close/Escape and existing quick-ground/server loadout preservation"
+  ],
+  "nativeActiveHeartTested": false,
+  "automaticPlaybackImplemented": false,
+  "fullUiComplete": false,
+  "physicalOrImeAcceptance": false,
+  "currentExternalTcpAcceptance": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "next": "UI only. Finish original assistant start/stop/playback, default skill priority and server-authoritative use of existing skills; retain current quick-ground preferences and target-cycle key. Recover/restore original 武学指导 and talent-plan popup semantics. Full native Hand/window independence, rich TIPS3, AutoSize/glass, native active-heart profile switch and physical/IME remain pending. Continue remaining major backpack/martial/party/chat/menus and font/scale acceptance. Character/equipment 3D parked; one embedded-resource mod;52unsent."
+}

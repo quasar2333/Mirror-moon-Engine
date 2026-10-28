@@ -26,7 +26,7 @@ import static com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillDefinition.*;
 public final class RpgServer {
     private static final Map<MinecraftServer,RpgServer> SERVERS=new IdentityHashMap<>();
     private static final UUID SPEED_ID=UUID.nameUUIDFromBytes("mirror_moon_engine:speed".getBytes(java.nio.charset.StandardCharsets.UTF_8));
-    private static final UUID HEALTH_ID=UUID.nameUUIDFromBytes("mirror_moon_engine:health".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    private static final UUID HEALTH_ID=RpgAttributeLimits.HEALTH_ID;
     private static final TagKey<EntityType<?>> BOSSES=TagKey.create(Registries.ENTITY_TYPE,new ResourceLocation("mirror_moon_engine","bosses"));
     public final MinecraftServer server;
     public final SkillLibrary library;
@@ -37,6 +37,7 @@ public final class RpgServer {
     private final java.nio.file.Path rulesFile;
     public int rulesRevision=1;
     private final PlayerProgress progress;
+    private final Jx3TalentRules talentRules;
     private final Map<UUID,Combatant> fighters=new HashMap<>();
     private final List<Action> actions=new ArrayList<>();
     private final Map<UUID,int[]> watching=new HashMap<>();
@@ -44,16 +45,26 @@ public final class RpgServer {
     private long visualSequence;
     public final NpcAbilities npcs=new NpcAbilities(this);
     public final InventoryConsumables consumables=new InventoryConsumables(this);
+    public final RpgBags bags=new RpgBags(this);
+    public final RpgBanks banks=new RpgBanks();
+    public final RpgEquipmentExtras equipmentExtras=new RpgEquipmentExtras();
+    public final RpgShops shops;
+    public final RpgParties parties;
+    public final RpgMapFlags mapFlags;
 
     private RpgServer(MinecraftServer server) {
         this.server=server;
+        try{talentRules=Jx3TalentRules.bundled();}catch(java.io.IOException invalid){throw new IllegalStateException("内置奇穴规则无法读取",invalid);}
         rulesFile=server.getWorldPath(LevelResource.ROOT).resolve("mirror_moon_engine/rules.json");
         try{ruleDocument=RuleDocument.load(rulesFile);}catch(Exception ex){LogUtils.getLogger().error("RPG rules invalid; using example defaults without overwriting the file",ex);}
         rules=ruleDocument.combat;
         progress=server.overworld().getDataStorage().computeIfAbsent(PlayerProgress::load,PlayerProgress::new,PlayerProgress.KEY);
         mounts=server.overworld().getDataStorage().computeIfAbsent(RpgMounts::load,RpgMounts::new,RpgMounts.KEY);
+        parties=server.overworld().getDataStorage().computeIfAbsent(RpgParties::load,RpgParties::new,RpgParties.KEY);
+        mapFlags=server.overworld().getDataStorage().computeIfAbsent(RpgMapFlags::load,RpgMapFlags::new,RpgMapFlags.KEY);
         library=new SkillLibrary(server.getWorldPath(LevelResource.ROOT).resolve("mirror_moon_engine/skills"));
         assets=new ServerAssets(server.getWorldPath(LevelResource.ROOT).resolve("mirror_moon_engine/assets"),this);
+        shops=new RpgShops(this,server.getWorldPath(LevelResource.ROOT).resolve("mirror_moon_engine/shops"));
         reload();
     }
     public static RpgServer get(MinecraftServer server) { return SERVERS.computeIfAbsent(server,RpgServer::new); }
@@ -69,10 +80,63 @@ public final class RpgServer {
     public static void reloadIfRunning() { for(var value:SERVERS.values()) value.server.execute(value::reload); }
     public long now() { return server.overworld().getGameTime(); }
     public boolean reload() {
-        try { library.load(); for(var p:server.getPlayerList().getPlayers()) sendLibraryNow(p); return true; }
+        try { shops.reload(); library.load(); for(var p:server.getPlayerList().getPlayers()) sendLibraryNow(p); return true; }
         catch(Exception ex) { LogUtils.getLogger().error("Cannot load RPG library; previous definitions retained",ex); return false; }
     }
-    public PlayerProgress.Character character(ServerPlayer player) { return progress.character(player.getUUID(),rules); }
+    public PlayerProgress.Character character(ServerPlayer player) {
+        var c=progress.character(player.getUUID(),rules);
+        if(!c.activeKungfu.isEmpty()){
+            var heart=library.get(c.activeKungfu);
+            if(heart==null||!heart.kungfu.heart()||SkillLearning.rank(c,heart)<1||c.stats.level<heart.growth.minimumLevel){c.activeKungfu="";progress.setDirty();}
+        }
+        return c;
+    }
+    public void syncProgress(ServerPlayer player){progress.setDirty();sendState(player);}
+    public void openBackpack(ServerPlayer player) {
+        var f = fighter(player); if (now() - f.lastInventory < 3) return; f.lastInventory = now();
+        try { bags.open(player); progress.setDirty(); sendState(player); }
+        catch (RuntimeException failure) { LogUtils.getLogger().error("Cannot open RPG bag for {}", player.getUUID(), failure); result(player, false, "背包数据无法读取，原数据已保留"); }
+    }
+    public void openDesktop(ServerPlayer player,int windows) {
+        if(windows<1||(windows&~RpgDesktopMenu.PERSONAL_WINDOWS)!=0||!player.isAlive()||player.isSpectator()||!RpgInventoryAccess.menuAllowed(player)
+                ||!player.containerMenu.getCarried().isEmpty()||!player.inventoryMenu.getCarried().isEmpty())return;
+        var f=fighter(player);if(now()-f.lastInventory<3)return;f.lastInventory=now();
+        try{
+            RpgEquipmentSets.active(player);var storage=bags.initialize(player);
+            net.minecraftforge.network.NetworkHooks.openScreen(player,new net.minecraft.world.SimpleMenuProvider(
+                    (id,inventory,ignored)->new RpgDesktopMenu(id,inventory,storage,windows),net.minecraft.network.chat.Component.literal("江湖")),
+                    buffer->buffer.writeVarInt(windows));
+            progress.setDirty();sendState(player);
+        }catch(RuntimeException failure){LogUtils.getLogger().error("Cannot open RPG windows for {}",player.getUUID(),failure);result(player,false,"界面数据无法读取，原数据已保留");}
+    }
+    public void openCrafting(ServerPlayer player, int profession) {
+        if (!Jx3LifeCraftAction.manufacturing(profession) || !player.isAlive() || player.isSpectator()
+                || !RpgInventoryAccess.menuAllowed(player) || !player.containerMenu.getCarried().isEmpty()
+                || !player.inventoryMenu.getCarried().isEmpty()
+                || player.containerMenu instanceof RpgCraftingMenu craft && craft.remaining() > 0) return;
+        var f = fighter(player); if (now() - f.lastInventory < 3) return; f.lastInventory = now();
+        try {
+            RpgEquipmentSets.active(player); var storage = bags.initialize(player);
+            net.minecraftforge.network.NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
+                    (id, inventory, ignored) -> new RpgCraftingMenu(id, inventory, storage, profession),
+                    net.minecraft.network.chat.Component.literal("制造")), buffer -> buffer.writeVarInt(profession));
+            progress.setDirty(); sendState(player);
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().error("Cannot open manufacturing for {}", player.getUUID(), failure);
+            result(player, false, "制造界面无法打开，原数据已保留");
+        }
+    }
+    public void openCharacter(ServerPlayer player) {
+        var f = fighter(player); if (now() - f.lastInventory < 3) return; f.lastInventory = now();
+        if (!player.isAlive() || player.isSpectator() || !RpgInventoryAccess.menuAllowed(player)
+                || !player.containerMenu.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return;
+        try {
+            RpgEquipmentSets.active(player); var storage = bags.initialize(player);
+            net.minecraftforge.network.NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
+                    (id, inventory, ignored) -> new RpgCharacterMenu(id, inventory, storage), net.minecraft.network.chat.Component.literal("角色")));
+            progress.setDirty(); sendState(player);
+        } catch (IllegalArgumentException invalid) {result(player, false, "装备数据无法读取，原数据已保留");}
+    }
     private Combatant fighter(LivingEntity entity) {
         var f=fighters.get(entity.getUUID());
         if(f==null) {
@@ -82,9 +146,16 @@ public final class RpgServer {
             fighters.put(entity.getUUID(),f);
         }
         f.entity=entity;
+        if(entity instanceof ServerPlayer player){
+            var c=character(player);var heart=library.get(c.activeKungfu);int mount=heart!=null&&heart.kungfu.heart()?heart.kungfu.mountId:0;
+            var next=RpgEquipmentStats.refresh(this,player,c.stats,mount,f.equipmentStats);
+            if(next!=f.equipmentStats){f.equipmentStats=next;f.stats=next.bonuses.stats();}
+            updateModifiers(f);
+        }
         return f;
     }
     public void login(ServerPlayer player) {
+        parties.login(this,player);
         var c=character(player);
         if(c.loadout.stream().allMatch(String::isEmpty)) {
             String[] defaults={"four_symbols","two_forms","sword_vortex","sleeve_heal","taiji_field","charge","cloud_step","mind_shield","healing_dance","flowing_lotus","bleeding_spear","sword_finish","interrupt","last_stand"};
@@ -97,6 +168,7 @@ public final class RpgServer {
         var f=fighter(player);if(now()-f.lastLibrary<40)return;f.lastLibrary=now();sendLibraryNow(player);
     }
     private void sendLibraryNow(ServerPlayer player) {
+        mapFlags.sync(player);
         RpgNetwork.send(player,"library_start",Map.of("editable",player.hasPermissions(2),"rules",rules,"ruleDocument",ruleDocument,"rulesRevision",rulesRevision));
         for(var s:library.all()) RpgNetwork.send(player,"skill",Map.of("skill",s,"revision",library.revision(s.id)));
         RpgNetwork.send(player,"library_deleted",library.deletedRevisions());
@@ -158,6 +230,9 @@ public final class RpgServer {
         if(bone&&!model.bones.containsKey(box.bone))throw new IllegalArgumentException("命中骨骼不存在");
     }
     public SkillRequirements.Context requirementContext(LivingEntity entity,double distance) {
+        return requirementContext(entity,distance,null);
+    }
+    private SkillRequirements.Context requirementContext(LivingEntity entity,double distance,String heldItem) {
         var f=fighter(entity);
         return new SkillRequirements.Context(){
             public int buffStacks(String key){if(CombatState.KEY.equals(key))return inCombat(entity)?1:0;if(RIDING_BUFF.equals(key))return entity.isPassenger()?1:0;var b=f.buffs.get(key);return b!=null&&b.expires>now()?b.stacks:0;}
@@ -166,51 +241,277 @@ public final class RpgServer {
             public int level(){return f.stats.level;}
             public int rank(String id){var skill=library.get(id);return skill!=null&&entity instanceof ServerPlayer p?SkillLearning.rank(character(p),skill):0;}
             public boolean tag(String key){return entity.getTags().contains(key);}
-            public String heldItem(){return net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(entity.getMainHandItem().getItem()).toString();}
+            public String heldItem(){return heldItem==null?net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(entity.getMainHandItem().getItem()).toString():heldItem;}
             public double distance(){return distance;}
         };
     }
     private void consumeBuffs(Combatant f,Map<String,Integer> costs){costs.forEach((key,count)->{var b=f.buffs.get(key);if(b!=null){b.stacks-=count;if(b.stacks<=0)f.buffs.remove(key);}});}
     public int skillRank(ServerPlayer p,String id){var s=library.get(id);return s==null?0:SkillLearning.rank(character(p),s);}
+    private String kungfuFailure(ServerPlayer player,PlayerProgress.Character c,SkillDefinition heart,Combatant f,long tick){
+        return kungfuFailure(player,c,heart,f,tick,requirementContext(player,0));
+    }
+    private String kungfuFailure(ServerPlayer player,PlayerProgress.Character c,SkillDefinition heart,Combatant f,long tick,SkillRequirements.Context context){
+        String failure=KungfuActivation.failure(c,heart,casting(player),inCombat(player),player.isAlive()&&!player.isSpectator(),heart==null?0:f.clock.recoveryRemaining(heart,tick));
+        if(!failure.isEmpty())return failure;
+        failure=heart.castRequirements.failure(context);
+        if(!failure.isEmpty())return failure;
+        return !heart.requiresBuff.isEmpty()&&context.buffStacks(heart.requiresBuff)<1||!heart.forbidsBuff.isEmpty()&&context.buffStacks(heart.forbidsBuff)>0?"当前状态不满足此心法条件":"";
+    }
+    public boolean activateKungfu(ServerPlayer player,RpgNetwork.ActivateKungfu request){
+        var c=character(player);var f=fighter(player);long tick=now();
+        if(tick-f.lastLearn<5)return false;f.lastLearn=tick;
+        var heart=library.get(request.skill());
+        String failure=!c.activeKungfu.equals(request.expected())?"当前心法已改变，请重新选择":
+                heart!=null&&library.revision(heart.id)!=request.revision()?"此心法已有新版本，请重新打开武学":
+                kungfuFailure(player,c,heart,f,tick);
+        if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        var context=requirementContext(player,0);
+        f.clock.commit(heart,tick,0);consumeBuffs(f,heart.castRequirements.consumedBuffs(context));
+        if(heart.consumeRequiredBuff&&!heart.requiresBuff.isEmpty())f.buffs.remove(heart.requiresBuff);
+        HeartTalentPlans.activate(c,heart.id,talentLibrary());c.clock=f.clock.snapshot();c.presetPage=0;
+        if(c.presetPageSequence<Long.MAX_VALUE)c.presetPageSequence++;
+        progress.setDirty();result(player,true,"已启用心法「"+heart.name+"」");sendState(player);return true;
+    }
+    public boolean bindKungfuPage(ServerPlayer player,RpgNetwork.BindKungfuPage request){
+        var fighter=fighter(player);long tick=now();
+        if(tick-fighter.lastKungfuBar<3)return false;fighter.lastKungfuBar=tick;
+        var character=character(player);var heart=library.get(request.skill());
+        String failure=heart!=null&&library.revision(heart.id)!=request.revision()?"此心法已有新版本，请重新打开列表":
+                KungfuBarBindings.bind(character,heart,request.expected(),request.page());
+        if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        if(character.activeKungfu.equals(request.skill())){character.presetPage=0;if(character.presetPageSequence<Long.MAX_VALUE)character.presetPageSequence++;}
+        progress.setDirty();
+        result(player,true,request.page()==0?"已取消此心法的主快捷栏绑定":"已绑定此心法到主快捷栏 "+request.page());
+        sendState(player);return true;
+    }
+    private String presetDefinitionFailure(PlayerProgress.Character character,CombatPreset preset,int heartRevision){
+        if(preset==null||!preset.valid())return "战斗预设无效";
+        if(!preset.heart().isEmpty()){
+            var heart=library.get(preset.heart());
+            if(heart==null||!heart.kungfu.heart())return "此心法定义已不存在";
+            if(library.revision(heart.id)!=heartRevision)return "此心法已有新版本，请重新打开";
+            if(SkillLearning.rank(character,heart)<1||character.stats.level<heart.growth.minimumLevel)return "尚未满足此心法的学习和等级条件";
+        }
+        if(preset.talent()>0){
+            return CombatPresetTalents.referenceFailure(character,preset.heart(),preset.talent(),talentLibrary(),talentRules);
+        }
+        return "";
+    }
+    public boolean saveCombatPreset(ServerPlayer player,int slot,long expected,CombatPreset preset,int heartRevision){
+        var fighter=fighter(player);long tick=now();
+        if(tick-fighter.lastPresets<3)return false;fighter.lastPresets=tick;
+        var character=character(player);
+        String failure=presetDefinitionFailure(character,preset,heartRevision);
+        if(failure.isEmpty())failure=CombatPresets.save(character,slot,expected,preset);
+        if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        progress.setDirty();result(player,true,preset.empty()?"战斗预设已删除":"战斗预设已保存");sendState(player);return true;
+    }
+    public boolean equipmentSet(ServerPlayer player,int target,int expected,long revision){
+        var fighter=fighter(player);long tick=now();
+        if(tick-fighter.lastPresets<3)return false;fighter.lastPresets=tick;
+        String failure=!character(player).enabled||casting(player)||inCombat(player)?"当前状态不能更换装备方案":"";
+        try{
+            var change=RpgEquipmentSets.prepare(player,target,expected,revision);
+            if(failure.isEmpty())failure=change.failure();
+            if(failure.isEmpty()){change.commit().run();result(player,true,"已切换装备方案 "+target);sendState(player);return true;}
+        }catch(IllegalArgumentException|IllegalStateException invalid){failure="备用装备数据已改变或无法读取，原数据已保留";}
+        result(player,false,failure);sendState(player);return false;
+    }
+    public boolean applyCombatPreset(ServerPlayer player,int slot,long expected,String expectedHeart,int heartRevision,long equipmentRevision){
+        var fighter=fighter(player);long tick=now();
+        if(tick-fighter.lastPresets<3)return false;fighter.lastPresets=tick;
+        var character=character(player);var preset=character.combatPresets.get(slot);
+        String failure=slot<1||slot>6||preset==null||preset.heart().isEmpty()?"此战斗预设尚未设置":
+                expected!=character.combatPresetRevision?"战斗预设已改变，请重新打开":
+                !character.activeKungfu.equals(expectedHeart)?"当前心法已改变，请重新选择":
+                !character.enabled||!player.isAlive()||player.isSpectator()||player.isPassenger()||casting(player)||inCombat(player)?"当前状态不能切换战斗预设":
+                presetDefinitionFailure(character,preset,heartRevision);
+        if(failure.isEmpty()&&character.presetPageSequence==Long.MAX_VALUE)failure="战斗预设版本已达上限";
+        var heart=preset==null?null:library.get(preset.heart());
+        boolean switchHeart=heart!=null&&!heart.id.equals(character.activeKungfu);
+        RpgEquipmentSets.Change equipment=null;
+        CombatPresetTalents.Prepared talents=null;
+        Runnable talentCommit=()->{};
+        Map<String,Integer> consumed=Map.of();
+        try{
+            if(failure.isEmpty()){
+                talents=CombatPresetTalents.prepare(character,heart.id,preset.talent(),talentLibrary(),talentRules);
+                failure=talents.failure();
+            }
+            if(failure.isEmpty()&&preset.equipment()>0){
+                equipment=RpgEquipmentSets.prepare(player,preset.equipment(),RpgEquipmentSets.active(player),equipmentRevision);
+                failure=equipment.failure();
+            }
+            if(failure.isEmpty()&&switchHeart){
+                if(tick-fighter.lastLearn<5)failure="请稍后再切换心法";
+                else{
+                    String held=equipment==null?null:net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(equipment.mainHand().getItem()).toString();
+                    var context=requirementContext(player,0,held);
+                    failure=kungfuFailure(player,character,heart,fighter,tick,context);
+                    if(failure.isEmpty())consumed=heart.castRequirements.consumedBuffs(context);
+                }
+            }
+            if(failure.isEmpty())talentCommit=talents.commitAction(character);
+            if(failure.isEmpty()&&equipment!=null)equipment.commit().run();
+        }catch(IllegalArgumentException|IllegalStateException invalid){failure="备用装备数据已改变或无法读取，原数据已保留";}
+        if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        if(switchHeart){
+            fighter.lastLearn=tick;fighter.clock.commit(heart,tick,0);consumeBuffs(fighter,consumed);
+            if(heart.consumeRequiredBuff&&!heart.requiresBuff.isEmpty())fighter.buffs.remove(heart.requiresBuff);
+            character.clock=fighter.clock.snapshot();
+        }
+        talentCommit.run();
+        character.presetPage=preset.page();character.presetPageSequence++;
+        progress.setDirty();result(player,true,"已切换战斗预设 "+slot);sendState(player);return true;
+    }
     public boolean learn(ServerPlayer player,String id,boolean select){
         var s=library.get(id);if(s==null)return false;var c=character(player);var f=fighter(player);
         if(now()-f.lastLearn<5)return false;f.lastLearn=now();
-        if(casting(player)){result(player,false,"运功期间不能改变武学方案");return false;}
-        if(select){
-            if(SkillLearning.rank(c,s)==0||s.growth.talentGroup.isEmpty()||c.stats.level<s.growth.minimumLevel){result(player,false,"请先满足等级并学习此奇穴");return false;}
-            c.talents.entrySet().removeIf(entry->entry.getValue().equals(s.id)&&!entry.getKey().equals(s.growth.talentKey()));c.talents.put(s.growth.talentKey(),s.id);result(player,true,"已启用奇穴「"+s.name+"」");
-        }else{
-            var context=requirementContext(player,0);String failure=SkillLearning.learnFailure(c,s,context);
-            if(!failure.isEmpty()){result(player,false,failure);return false;}
-            c.cultivation-=s.growth.costFor(SkillLearning.rank(c,s)+1);c.skillRanks.put(s.id,SkillLearning.rank(c,s)+1);
-            consumeBuffs(f,s.growth.unlock.consumedBuffs(context));
-            if(!s.growth.talentGroup.isEmpty()){c.talents.entrySet().removeIf(entry->entry.getValue().equals(s.id)&&!entry.getKey().equals(s.growth.talentKey()));c.talents.put(s.growth.talentKey(),s.id);}
-            result(player,true,"「"+s.name+"」已修至 "+SkillLearning.rank(c,s)+" 重");
-        }
-        progress.setDirty();sendState(player);return true;
+        String failure=select||!s.growth.talentGroup.isEmpty()?talentPlanFailure(player):casting(player)?"运功期间不能改变武学方案":"";
+        var definitions=talentLibrary();var prepared=TalentLearning.prepare(c,s,select,definitions,requirementContext(player,0),talentRules);
+        if(failure.isEmpty())failure=prepared.failure();
+        if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        HeartTalentPlans.capture(c,definitions);prepared.commit(c);HeartTalentPlans.capture(c,definitions);consumeBuffs(f,prepared.buffs());
+        progress.setDirty();result(player,true,select?"已启用奇穴「"+s.name+"」":"「"+s.name+"」已修至 "+SkillLearning.rank(c,s)+" 重");sendState(player);return true;
     }
     public boolean talentPlan(ServerPlayer p,int number,boolean save){
-        if(number<1||number>5||casting(p))return false;var f=fighter(p);if(now()-f.lastLearn<5)return false;f.lastLearn=now();var c=character(p);
-        if(save){var valid=new LinkedHashMap<String,String>();c.talents.forEach((key,id)->{var definition=library.get(id);if(definition!=null&&!definition.growth.talentGroup.isEmpty()&&definition.growth.talentKey().equals(key)&&SkillLearning.rank(c,definition)>0&&c.stats.level>=definition.growth.minimumLevel)valid.put(key,id);});c.talents.clear();c.talents.putAll(valid);c.talentPlans.put(number,valid);c.talentPlan=number;result(p,true,"奇穴方案 "+number+" 已保存");}
-        else{var plan=c.talentPlans.get(number);if(plan==null){result(p,false,"此方案尚未保存");return false;}
-            for(var entry:plan.entrySet()){var s=library.get(entry.getValue());if(s==null||!s.growth.talentKey().equals(entry.getKey())||SkillLearning.rank(c,s)<1||c.stats.level<s.growth.minimumLevel){result(p,false,"方案中有尚未学会或已变更的奇穴");return false;}}
-            c.talents.clear();c.talents.putAll(plan);c.talentPlan=number;result(p,true,"已切换奇穴方案 "+number);
-        }progress.setDirty();sendState(p);return true;
+        var f=fighter(p);if(now()-f.lastLearn<5)return false;f.lastLearn=now();var c=character(p);
+        String failure=talentPlanFailure(p);var prepared=LegacyTalentPlans.prepare(c,number,save,talentLibrary(),talentRules);
+        if(failure.isEmpty())failure=prepared.failure();
+        if(!failure.isEmpty()){result(p,false,failure);sendState(p);return false;}
+        prepared.commit(c);progress.setDirty();result(p,true,save?"奇穴方案 "+number+" 已保存":"已切换奇穴方案 "+number);sendState(p);return true;
+    }
+    private Map<String,SkillDefinition> talentLibrary(){var result=new LinkedHashMap<String,SkillDefinition>();for(var s:library.all())result.put(s.id,s);return result;}
+    private String talentPlanFailure(ServerPlayer player){
+        return !character(player).enabled||!player.isAlive()||player.isSpectator()||player.isPassenger()||casting(player)||inCombat(player)
+                ?"当前状态不能改变武学方案":"";
+    }
+    private String recipeFailure(ServerPlayer player){
+        return !character(player).enabled||!player.isAlive()||player.isSpectator()||casting(player)||inCombat(player)
+                ?"当前状态不能研读或更换秘籍":"";
+    }
+    String recipeReadingFailure(ServerPlayer player,SkillRecipes.Reading reading){
+        String blocked=!character(player).enabled||inCombat(player)||traveling(player)||player.isPassenger()?"当前状态不能研读秘籍":"";
+        return SkillRecipes.readingFailure(character(player),library.get(reading.skill()),library.revision(reading.skill()),reading,requirementContext(player,0),blocked);
+    }
+    void finishRecipeBook(ServerPlayer player,RpgInventoryAccess.Ref source,SkillRecipes.Reading reading){
+        var stack=source.get();var binding=RpgRecipeBookItem.binding(stack);
+        if(binding==null||!binding.skill().equals(reading.skill())||!binding.recipe().equals(reading.recipe()))return;
+        var skill=library.get(reading.skill());var context=requirementContext(player,0);
+        String failure=SkillRecipes.readBook(character(player),skill,library.revision(reading.skill()),reading,context,recipeFailure(player));
+        if(!failure.isEmpty()){result(player,false,failure+"，未消耗秘籍");return;}
+        var recipe=skill.recipes.stream().filter(r->r.id.equals(reading.recipe())).findFirst().orElseThrow();
+        stack.shrink(1);source.changed();RpgInventoryAccess.changed(player);
+        consumeBuffs(fighter(player),recipe.unlock.consumedBuffs(context));progress.setDirty();sendState(player);
+        result(player,true,"已领悟「"+recipe.name+"」，可在武学中装备");
+    }
+    public void previewRecipes(ServerPlayer player,UUID request,String skill){
+        sendRecipes(player,request,skill,true,"");
+    }
+    private void sendRecipes(ServerPlayer player,UUID request,String id,boolean accepted,String message){
+        var skill=library.get(id);var response=new LinkedHashMap<String,Object>();
+        if(skill!=null)response.putAll(SkillRecipes.view(character(player),skill,library.revision(id),requirementContext(player,0),recipeFailure(player)));
+        response.put("request",request.toString());response.put("skill",id);response.put("accepted",accepted&&skill!=null);
+        response.put("message",skill==null?"招式资料不存在":message);
+        RpgNetwork.send(player,"recipe_view",response);
+    }
+    public boolean changeRecipe(ServerPlayer player,SkillRecipeChange request){
+        var f=fighter(player);long tick=now();
+        String blocked=tick-f.lastLearn<5?"操作过于频繁，请稍候":recipeFailure(player);
+        f.lastLearn=tick;
+        var skill=library.get(request.skill());var context=requirementContext(player,0);
+        var recipe=skill==null?null:skill.recipes.stream().filter(r->r.id.equals(request.recipe())).findFirst().orElse(null);
+        var consumed=recipe!=null&&request.action()==SkillRecipeChange.Action.LEARN?recipe.unlock.consumedBuffs(context):Map.<String,Integer>of();
+        String failure=SkillRecipes.change(character(player),skill,library.revision(request.skill()),request,context,blocked);
+        boolean accepted=failure.isEmpty();
+        String message=accepted?switch(request.action()){case LEARN->"已研读秘籍";case ACTIVATE->"已装备秘籍";case DEACTIVATE->"已卸下秘籍";}:failure;
+        if(accepted){consumeBuffs(f,consumed);progress.setDirty();}
+        sendState(player);sendRecipes(player,request.request(),request.skill(),accepted,message);result(player,accepted,message);return accepted;
+    }
+    public void previewTalentPlan(ServerPlayer player,RpgNetwork.TalentPlanPreview request){
+        var c=character(player);var definitions=talentLibrary();var response=new LinkedHashMap<String,Object>();
+        response.put("request",request.request().toString());response.put("heart",request.heart());response.put("number",request.number());
+        response.put("current",TalentRecommendation.fingerprint(c.talents));
+        try{
+            var selections=HeartTalentPlans.preview(c,request.heart(),request.number(),definitions);
+            var quote=TalentPlanChanges.quote(c,request.heart(),request.number(),definitions,library::revision,talentRules);
+            String failure=quote.valid()?talentPlanFailure(player):quote.failure();
+            response.put("currentPlan",HeartTalentPlans.current(c,request.heart(),definitions));response.put("selections",selections);
+            response.put("target",TalentRecommendation.fingerprint(selections));response.put("cost",quote.cost());
+            response.put("revisions",quote.revisions());response.put("failure",failure);
+        }catch(IllegalArgumentException invalid){
+            response.put("currentPlan",1);response.put("selections",Map.of());response.put("target",TalentRecommendation.fingerprint(Map.of()));
+            response.put("cost",0);response.put("revisions",Map.of());response.put("failure",invalid.getMessage());
+        }
+        RpgNetwork.send(player,"talent_plan_view",response);
+    }
+    public boolean enableTalentPlan(ServerPlayer player,TalentPlanChange request){
+        var c=character(player);var f=fighter(player);long tick=now(),cost=0;
+        String failure=tick-f.lastLearn<5?"操作过于频繁，请稍候":talentPlanFailure(player);
+        if(failure.isEmpty()){
+            f.lastLearn=tick;
+            try{
+                var prepared=TalentPlanChanges.prepare(c,request,talentLibrary(),library::revision,talentRules);
+                failure=prepared.failure();
+                if(prepared.valid()){prepared.commit(c);cost=prepared.cost();progress.setDirty();}
+            }catch(IllegalArgumentException|IllegalStateException stale){failure="奇穴方案资料已改变，请重新确认";}
+        }
+        boolean accepted=failure.isEmpty();String message=accepted?"已启用奇穴方案 "+request.to():failure;
+        sendState(player);RpgNetwork.send(player,"talent_result",Map.of("request",request.requestId().toString(),"accepted",accepted,"cost",cost,"message",message));
+        result(player,accepted,message);return accepted;
+    }
+    public boolean recommendTalents(ServerPlayer player,TalentRecommendation request){
+        var f=fighter(player);var c=character(player);long tick=now();String failure="";
+        if(tick-f.lastLearn<5)failure="操作过于频繁，请稍候";
+        else{
+            f.lastLearn=tick;
+            failure=talentPlanFailure(player);
+        }
+        long cost=0;
+        if(failure.isEmpty()){
+            var definitions=talentLibrary();var prepared=TalentRecommendations.prepare(c,request,definitions,library::revision,requirementContext(player,0),talentRules);
+            failure=prepared.failure();
+            if(prepared.valid()){
+                HeartTalentPlans.capture(c,definitions);prepared.commit(c);HeartTalentPlans.capture(c,definitions);consumeBuffs(f,prepared.buffs());cost=prepared.cost();progress.setDirty();
+            }
+        }
+        boolean accepted=failure.isEmpty();String message=accepted?"已应用推荐奇穴":failure;
+        sendState(player);
+        RpgNetwork.send(player,"talent_result",Map.of("request",request.requestId().toString(),"accepted",accepted,"cost",cost,"message",message));
+        result(player,accepted,message);return accepted;
+    }
+    public boolean mixedTalents(ServerPlayer player,RpgNetwork.MixedTalents request){
+        var f=fighter(player);if(now()-f.lastLearn<5)return false;f.lastLearn=now();
+        String failure=talentPlanFailure(player);if(!failure.isEmpty()){result(player,false,failure);sendState(player);return false;}
+        var c=character(player);var definitions=talentLibrary();var prepared=TalentSelections.prepare(c,request.pool(),request.expected(),request.chosen(),definitions,requirementContext(player,0),talentRules);
+        if(!prepared.valid()){result(player,false,prepared.failure());sendState(player);return false;}
+        HeartTalentPlans.capture(c,definitions);prepared.commit(c);HeartTalentPlans.capture(c,definitions);consumeBuffs(f,prepared.buffs());progress.setDirty();result(player,true,"已应用混选奇穴");sendState(player);return true;
     }
     public void grantProgress(ServerPlayer player,long experience,long cultivation){
-        var c=character(player);c.experience=Math.min(1000000000L,c.experience+Math.max(0,experience));c.cultivation=Math.min(1000000000L,c.cultivation+Math.max(0,cultivation));
+        var c=character(player);c.experience=Math.min(1000000000L,c.experience+Math.max(0,experience));c.cultivation=Math.min(RpgRules.MAX_CULTIVATION,c.cultivation+Math.max(0,cultivation));
         while(c.stats.level<rules.maximumLevel&&c.experience>=rules.experienceForLevel(c.stats.level)){c.experience-=rules.experienceForLevel(c.stats.level);c.stats.level++;}
         progress.setDirty();sendState(player);
     }
     public void grantCurrency(ServerPlayer p,long delta){var c=character(p);long bounded=Math.max(-1000000000000L,Math.min(1000000000000L,delta));c.copper=Math.max(0,Math.min(1000000000000L,c.copper+bounded));progress.setDirty();sendState(p);}
+    public void grantCoin(ServerPlayer p,long delta){var c=character(p);long bounded=Math.max(-1000000000000L,Math.min(1000000000000L,delta));c.coin=Math.max(0,Math.min(1000000000000L,c.coin+bounded));progress.setDirty();sendState(p);}
     public void setRole(ServerPlayer p,String name,String icon){var c=character(p);c.role=name;c.roleIcon=icon;progress.setDirty();sendState(p);}
     public void inventory(ServerPlayer player,String action,int slot){var f=fighter(player);if(now()-f.lastInventory<3)return;f.lastInventory=now();InventoryOrganizer.request(this,player,action,slot);progress.setDirty();sendState(player);}
+    public void inventoryLocks(ServerPlayer player,RpgNetwork.InventoryLocks request){var f=fighter(player);if(now()-f.lastInventory<3)return;f.lastInventory=now();if(InventoryOrganizer.applyLocks(this,player,request.expected(),request.replacement()))progress.setDirty();sendState(player);}
+    public void inventorySplit(ServerPlayer player,RpgNetwork.InventorySplit request){var f=fighter(player);if(now()-f.lastInventory<3)return;f.lastInventory=now();InventoryOrganizer.split(this,player,request);sendState(player);}
+    public void inventoryContextUse(ServerPlayer player,RpgNetwork.InventoryContextUse request){var f=fighter(player);if(now()-f.lastInventory<3)return;f.lastInventory=now();if(InventoryOrganizer.contextUse(this,player,request))progress.setDirty();sendState(player);}
     public void equip(ServerPlayer player,RpgNetwork.Equip request) {
-        if(request.slot()<0||request.slot()>=16 || (!request.skill().isEmpty()&&library.get(request.skill())==null)) return;
+        if(request.slot()<0||request.slot()>=Jx3ActionBarSlots.TOTAL || (!request.skill().isEmpty()&&library.get(request.skill())==null)) return;
         if(!request.skill().isEmpty()) {String failure=SkillLearning.castFailure(character(player),library.get(request.skill()));if(!failure.isEmpty()){result(player,false,failure);return;}}
-        character(player).loadout.set(request.slot(),request.skill());progress.setDirty();sendState(player);
+        character(player).loadout.set(request.slot(),request.skill());character(player).itemShortcuts.remove(request.slot());character(player).lifeCraftShortcuts.remove(request.slot());progress.setDirty();sendState(player);
     }
-    public void swap(ServerPlayer player,int from,int to){if(from<0||from>=16||to<0||to>=16)return;Collections.swap(character(player).loadout,from,to);progress.setDirty();sendState(player);}
+    public void bindLifeCraft(ServerPlayer player, int slot, int profession) {
+        if (!player.isAlive() || player.isSpectator() || !RpgInventoryAccess.menuAllowed(player)
+                || !player.containerMenu.getCarried().isEmpty() || !player.inventoryMenu.getCarried().isEmpty()) return;
+        if (LifeCraftBindings.bind(character(player), slot, profession)) { progress.setDirty(); sendState(player); }
+    }
+    public void swap(ServerPlayer player, int from, int to) {
+        if (LifeCraftBindings.swap(character(player), from, to)) { progress.setDirty(); sendState(player); }
+    }
     public void publishRules(ServerPlayer player,RpgNetwork.RulesChange request) {
         if(!player.hasPermissions(2)){result(player,false,"发布规则需要管理员权限");return;}
         var f=fighter(player);if(now()-f.lastPublish<10)return;f.lastPublish=now();
@@ -226,12 +527,18 @@ public final class RpgServer {
         }catch(Exception ex){result(player,false,"规则发布失败："+ex.getMessage());}
     }
     public void logout(ServerPlayer player) {
+        mapFlags.logout(player);
+        parties.logout(this,player);
         consumables.cancel(player);
+        bags.forget(player);
+        equipmentExtras.forget(player);
+        banks.forget(player);
         var f=fighters.remove(player.getUUID());if(f!=null){character(player).clock=f.clock.snapshot();progress.setDirty();f.buffs.clear();updateModifiers(f);}
         removeActions(player);assets.logout(player.getUUID());
         watching.remove(player.getUUID());
     }
     public void transition(ServerPlayer player) {
+        mapFlags.logout(player);
         consumables.cancel(player);
         // A control anchor belongs to its original world/entity. Keep progression and cooldowns, not temporary effects.
         var f=fighter(player);f.buffs.clear();
@@ -239,7 +546,7 @@ public final class RpgServer {
         removeActions(player);
         updateModifiers(f);login(player);
     }
-    public void setStats(ServerPlayer player,CombatStats stats) {stats.validate();character(player).stats=stats;fighter(player).stats=stats;progress.setDirty();sendState(player);}
+    public void setStats(ServerPlayer player,CombatStats stats) {stats.validate();character(player).stats=stats;fighter(player);progress.setDirty();sendState(player);}
     public void trainingReset(ServerPlayer player) {
         consumables.cancel(player);
         var f=fighter(player);removeActions(player);f.buffs.clear();f.combat.clear();character(player).combatUntil=0;
@@ -249,11 +556,29 @@ public final class RpgServer {
         rules.resources.forEach((key,r)->f.resources.put(key,r.maximum()));player.setHealth(player.getMaxHealth());character(player).clock=f.clock.snapshot();progress.setDirty();sendState(player);
     }
     public void cast(ServerPlayer player,RpgNetwork.Cast request) {
-        if(request.slot()<0||request.slot()>=16)return;
+        if(request.slot()<0||request.slot()>=Jx3ActionBarSlots.TOTAL)return;
         var f=fighter(player);long tick=now();if(tick-f.lastRequest<2)return;f.lastRequest=tick;
+        var lifeCraft=character(player).lifeCraftShortcuts.get(request.slot());
+        if(lifeCraft!=null){openCrafting(player,lifeCraft);return;}
+        var item=character(player).itemShortcuts.get(request.slot());
+        if(item!=null){
+            if(!player.isAlive()||player.isSpectator())return;
+            for(int i=0;i<RpgInventoryAccess.size(player);i++)if(item.matches(RpgInventoryAccess.get(player,i))){InventoryOrganizer.request(this,player,"use",i);sendState(player);return;}
+            result(player,false,"背包中没有可使用的 "+item.name());return;
+        }
         castSkill(player,library.get(character(player).loadout.get(request.slot())),request);
     }
+    public void worldMark(ServerPlayer player,RpgNetwork.WorldMarkCast request){
+        var f=fighter(player);long tick=now();if(tick-f.lastRequest<2)return;f.lastRequest=tick;
+        if(!parties.worldMarkAllowed(this,player,request))return;
+        if(request.index()==WorldMarkSkills.CLEAR_GATHER){parties.worldMark(this,player,request,player.position());return;}
+        var cast=new RpgNetwork.Cast(0,-1,request.x(),request.y(),request.z(),RpgNetwork.GroundIntent.MOUSE_POINT);
+        castSkill(player,WorldMarkSkills.definition(request.index()),cast,point->parties.worldMark(this,player,request,point));
+    }
     private boolean castSkill(ServerPlayer player,SkillDefinition s,RpgNetwork.Cast request) {
+        return castSkill(player,s,request,null);
+    }
+    private boolean castSkill(ServerPlayer player,SkillDefinition s,RpgNetwork.Cast request,java.util.function.Consumer<Vec3> utility) {
         if(!player.isAlive()||player.isSpectator())return false;
         if(consumables.busy(player)){result(player,false,"正在使用物品，请先完成或取消");return false;}
         var f=fighter(player);long tick=now();
@@ -268,7 +593,7 @@ public final class RpgServer {
         if(traveling(player)&&s.effects.stream().anyMatch(fx->fx.type==EffectType.DASH&&!fx.movement.chain)){result(player,false,"正在位移，抵达后再施展下一段轻功");return false;}
         if(s.effects.stream().anyMatch(fx->fx.type==EffectType.DASH)&&player.isPassenger()&&player.getRootVehicle().getControllingPassenger()!=player){result(player,false,"需要由你驾驭坐骑才能位移");return false;}
         String growthFailure=SkillLearning.castFailure(character(player),s);if(!growthFailure.isEmpty()){result(player,false,growthFailure);return false;}
-        s=SkillGrowth.atRank(s,skillRank(player,s.id));
+        s=SkillRecipes.effective(character(player),s);
         if(player.isPassenger())s=rules.lightfoot.mountedCast(s);
         if(f.controlled()||f.has(EffectType.SILENCE)||f.has(EffectType.DISARM)) { result(player,false,"受控制期间无法施法");return false; }
         if(actions.stream().anyMatch(a->a.caster==player&&a.blocksCast(tick))) { result(player,false,"正在运功，先完成或取消当前招式");return false; }
@@ -307,6 +632,9 @@ public final class RpgServer {
         var requirements=requirementContext(player,target==null?player.position().distanceTo(point):player.distanceTo(target));
         String failure=s.castRequirements.failure(requirements);if(!failure.isEmpty()){result(player,false,failure);return false;}
         for(var effect:s.effects)if(effect.type==EffectType.MOUNT&&effect.at==0&&effect.trigger==Trigger.TIMELINE&&mountPreflightApplies(player,effect)){String reason=mounts.failure(player,effect.mount);if(!reason.isEmpty()){result(player,false,reason);return false;}}
+        // Trusted, instant, cost-free utility casts share all cast/ground checks above.
+        // They never enter the combat timeline, mutate a loadout, or emit combat visuals.
+        if(utility!=null){utility.accept(point);return true;}
         Map<String,Integer> consumed=s.castRequirements.consumedBuffs(requirements);
         // Commit only after every check; a rejected cast spends neither charges nor resources.
         s.costs.forEach((key,value)->f.resources.compute(key,(k,v)->(v==null?0:v)-value));
@@ -470,7 +798,7 @@ public final class RpgServer {
                     if(actions.stream().anyMatch(v->v.caster==target&&v.skill.interruptible&&v.blocksCast(now()))) cancel(target,"被打断");
                     if(target.isUsingItem())target.stopUsingItem();
                 }
-                default -> addBuff(t,a.caster,fx,a.skill.name,source.stats,a.skill.hasteAffectsPulses);
+                default -> addBuff(t,a.caster,fx,a.skill,source.stats,a.skill.hasteAffectsPulses);
             }
         }
         if((fx.type==EffectType.DAMAGE||fx.type==EffectType.HEAL)&&!recipients.isEmpty())for(var target:recipients)visual(a,fx.visual,Math.max(8,style.lifeTicks),"hit",style,target.position(),target,0,null);
@@ -675,7 +1003,7 @@ public final class RpgServer {
         for(var a:actions)if(a.caster.getUUID().equals(caster.getUUID())){stopTravel(a,false);a.finished=true;}
         if(!ticking)actions.removeIf(a->a.finished);
     }
-    private void addBuff(Combatant target,LivingEntity source,Effect effect,String name,CombatStats sourceStats,boolean hasteAffectsPulses) {
+    private void addBuff(Combatant target,LivingEntity source,Effect effect,SkillDefinition skill,CombatStats sourceStats,boolean hasteAffectsPulses) {
         boolean control=switch(effect.type){case STUN,SLOW,KNOCKDOWN,KNOCKBACK,SILENCE,DISARM->true;default->false;};
         if(control&&target.has(EffectType.CONTROL_IMMUNITY))return;
         String key=effect.key.isEmpty()?effect.type.name().toLowerCase(Locale.ROOT)+":"+source.getUUID():effect.key;
@@ -685,7 +1013,8 @@ public final class RpgServer {
         int interval=hasteAffectsPulses?rules.pulseInterval(effect.interval,sourceStats.haste):effect.interval;
         if(b==null||b.expires<=now()) { b=new Combatant.Buff();b.key=key;b.nextPulse=now()+interval; }
         b.pulseInterval=interval;
-        b.effect=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(effect),Effect.class);b.name=name;b.source=source.getUUID();b.stacks=stacks;
+        b.effect=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(effect),Effect.class);b.name=skill.name;b.source=source.getUUID();b.sourcePlayer=source instanceof net.minecraft.world.entity.player.Player;b.stacks=stacks;
+        b.skill=skill.id;b.icon=skill.icon;b.iconId=skill.ui.iconId;
         b.sourceStats=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(sourceStats),CombatStats.class);
         b.value=effect.amount;b.anchor=target.entity.position();
         if(effect.type==EffectType.SHIELD)b.value=effect.amount+sourceStats.power(DamageKind.SPELL,rules)*effect.coefficient;
@@ -816,6 +1145,8 @@ public final class RpgServer {
         for(var effect:skill.effects)if(effect.type==EffectType.SPEED||effect.type==EffectType.BUFF)state.sprintBuffs.add(effect.key.isEmpty()?effect.type.name().toLowerCase(Locale.ROOT)+":"+player.getUUID():effect.key);
     }
     public void tick() {
+        parties.tick(this);
+        mapFlags.tickGuides(this);
         assets.tick();mounts.tick(now());
         consumables.tick(now());
         long tick=now();npcs.tick(tick);ticking=true;
@@ -824,6 +1155,7 @@ public final class RpgServer {
             actions.removeIf(a->a.finished);
             for(var f:new ArrayList<>(fighters.values())) {
                 if(f.entity.isRemoved()||!f.entity.isAlive()) { if(!(f.entity instanceof ServerPlayer))fighters.remove(f.entity.getUUID());continue; }
+                if(f.entity instanceof ServerPlayer player)fighter(player);
                 for(var b:new ArrayList<>(f.buffs.values())) if((b.effect.type==EffectType.DOT||b.effect.type==EffectType.HOT)&&tick>=b.nextPulse&&tick<=b.expires) {
                     b.nextPulse=tick+b.pulseInterval;
                     var sourceFighter=fighters.get(b.source);
@@ -859,7 +1191,8 @@ public final class RpgServer {
         var root=f.entity.getRootVehicle();LivingEntity carrier=root!=f.entity&&root instanceof LivingEntity living&&root.getControllingPassenger()==f.entity?living:null;
         if(f.speedCarrier!=null&&f.speedCarrier!=carrier)modifier(f.speedCarrier.getAttribute(Attributes.MOVEMENT_SPEED),SPEED_ID,0,AttributeModifier.Operation.MULTIPLY_TOTAL);
         f.speedCarrier=carrier;if(carrier!=null)modifier(carrier.getAttribute(Attributes.MOVEMENT_SPEED),SPEED_ID,speed,AttributeModifier.Operation.MULTIPLY_TOTAL);
-        modifier(f.entity.getAttribute(Attributes.MAX_HEALTH),HEALTH_ID,Math.max(0,f.stats.constitution*rules.constitutionToHealth),AttributeModifier.Operation.ADDITION);
+        modifier(f.entity.getAttribute(Attributes.MAX_HEALTH),HEALTH_ID,f.stats.constitution*rules.constitutionToHealth+f.stats.maxHealthBonus,AttributeModifier.Operation.ADDITION);
+        if(f.entity.getHealth()>f.entity.getMaxHealth())f.entity.setHealth(f.entity.getMaxHealth());
     }
     private static void modifier(AttributeInstance attr,UUID id,double value,AttributeModifier.Operation operation) {
         if(attr==null)return;var old=attr.getModifier(id);
@@ -910,6 +1243,15 @@ public final class RpgServer {
         return true;
     }
     public void watch(ServerPlayer player,int target,int focus){watching.put(player.getUUID(),new int[]{target,focus});}
+    public boolean mapPing(ServerPlayer player,double x,double z){
+        if(!Double.isFinite(x)||!Double.isFinite(z)||!player.isAlive()||player.isSpectator()
+                ||Math.abs(x)>30000000||Math.abs(z)>30000000||Math.hypot(x-player.getX(),z-player.getZ())>1024
+                ||!player.level().getWorldBorder().isWithinBounds(BlockPos.containing(x,player.getY(),z)))return false;
+        var f=fighter(player);if(now()-f.lastMapPing<20)return false;f.lastMapPing=now();
+        var data=Map.of("x",x,"z",z,"dimension",player.level().dimension().location().toString(),"sender",player.getUUID().toString());
+        for(var recipient:player.serverLevel().players())if(recipient==player||player.getTeam()!=null&&player.getTeam()==recipient.getTeam())RpgNetwork.send(recipient,"map_ping",data);
+        return true;
+    }
     private void sendWatched(ServerPlayer viewer){
         List<Map<String,Object>> states=new ArrayList<>();var ids=new LinkedHashSet<Integer>();for(int id:watching.getOrDefault(viewer.getUUID(),new int[0]))ids.add(id);
         for(var p:viewer.serverLevel().players())if(ids.size()<27&&p!=viewer&&viewer.isAlliedTo(p)&&viewer.distanceToSqr(p)<64*64)ids.add(p.getId());
@@ -919,23 +1261,31 @@ public final class RpgServer {
             var target=living instanceof Mob mob?mob.getTarget():actions.stream().filter(a->a.caster==living&&!a.finished).map(a->a.target).filter(Objects::nonNull).findFirst().orElse(null);state.put("target",target==null?-1:target.getId());state.put("ally",living!=viewer&&viewer.isAlliedTo(living));state.put("health",living.getHealth());state.put("maxHealth",living.getMaxHealth());
             states.add(state);
         }RpgNetwork.send(viewer,"watched",Map.of("targets",states));
-        RpgNetwork.send(viewer,"party",partySnapshot(viewer));
+        sendParty(viewer);
     }
+
+    public void sendParty(ServerPlayer player){RpgNetwork.send(player,"party",partySnapshot(player));}
 
     /** A scoreboard team is the existing authoritative party, including distant/offline members. */
     public Map<String,Object> partySnapshot(ServerPlayer viewer) {
         var team=viewer.getTeam();
-        if(team==null)return Map.of("team","","members",List.of());
+        var result=new LinkedHashMap<String,Object>(parties.metadata(this,viewer));result.put("team",team==null?"":team.getName());
+        if(team==null){result.put("members",List.of());return result;}
         var online=new HashMap<String,ServerPlayer>();
         for(var level:server.getAllLevels())for(var player:level.players())online.put(player.getScoreboardName(),player);
         var members=new ArrayList<Map<String,Object>>();
-        for(String name:team.getPlayers().stream().sorted(String.CASE_INSENSITIVE_ORDER).toList()) {
+        for(String name:team.getPlayers().stream().sorted(Comparator.comparingInt((String name)->parties.memberSlot(viewer,name,Integer.MAX_VALUE)).thenComparing(String.CASE_INSENSITIVE_ORDER)).toList()) {
             var player=online.get(name);
             // Scoreboard teams may also contain mob UUIDs. They are not player party members.
             if(player==null&&!name.matches("[A-Za-z0-9_]{1,16}"))continue;
             var member=new LinkedHashMap<String,Object>();
             member.put("account",name);member.put("name",player==null?name:player.getDisplayName().getString());
-            member.put("online",player!=null);member.put("uuid",player==null?"":player.getUUID().toString());
+            var memberId=player==null?parties.memberId(viewer,name):player.getUUID();
+            member.put("online",player!=null);member.put("uuid",memberId==null?"":memberId.toString());
+            member.put("slot",parties.memberSlot(viewer,name,members.size()));member.put("leader",memberId!=null&&memberId.toString().equals(result.get("leader")));
+            member.put("distributor",memberId!=null&&memberId.toString().equals(result.get("distributor")));
+            member.put("marker",memberId!=null&&memberId.toString().equals(result.get("marker")));
+            member.put("readyState",parties.readyState(viewer,memberId));
             member.put("entity",player==null?-1:player.getId());
             if(player!=null) {
                 var f=fighter(player);var c=character(player);
@@ -943,39 +1293,98 @@ public final class RpgServer {
                 member.put("sameDimension",player.level()==viewer.level());member.put("alive",player.isAlive());
                 member.put("health",player.getHealth());member.put("maxHealth",player.getMaxHealth());
                 member.put("role",c.role);member.put("roleIcon",c.roleIcon);member.put("level",f.stats.level);
+                var heart=library.get(c.activeKungfu);
+                if(heart!=null&&heart.kungfu.heart())member.put("kungfu",Map.of("id",heart.id,"name",heart.name,"icon",heart.icon,"iconId",heart.ui.iconId));
                 member.put("resources",new LinkedHashMap<>(f.resources));member.put("buffs",buffSnapshot(f));
-                if(player.level()==viewer.level())member.put("distance",viewer.distanceTo(player));
+                if(player.level()==viewer.level()){member.put("distance",viewer.distanceTo(player));member.put("x",player.getX());member.put("z",player.getZ());}
             }
             members.add(member);
         }
-        return Map.of("team",team.getName(),"members",members);
+        result.put("members",members);return result;
     }
+    /** A request names a status on the sender only; clients never choose an entity or eligibility. */
+    public void cancelBuff(ServerPlayer player,String key){
+        if(!player.isAlive()||player.isSpectator()||key==null||key.isEmpty()||key.length()>128)return;
+        boolean removed=false;var f=fighter(player);
+        // Custom keys are looked up first so a skill named vanilla:... cannot cancel another effect.
+        var buff=f.buffs.get(key);
+        if(buff!=null){
+            if(buff.expires>now()&&BuffCancellation.allowed(buff.effect)){f.buffs.remove(key);updateModifiers(f);removed=true;}
+        }else if(key.startsWith("vanilla:")){
+            var id=ResourceLocation.tryParse(key.substring(8));
+            var type=id==null?null:net.minecraftforge.registries.ForgeRegistries.MOB_EFFECTS.getValue(id);
+            if(type!=null&&type.getCategory()==net.minecraft.world.effect.MobEffectCategory.BENEFICIAL&&player.hasEffect(type))removed=player.removeEffect(type);
+        }
+        if(removed)sendState(player);
+    }
+
     private List<Map<String,Object>> buffSnapshot(Combatant f){
         long tick=now();var buffs=new ArrayList<Map<String,Object>>();
         if(f.entity.isPassenger())buffs.add(Map.of("key",RIDING_BUFF,"name","骑乘状态","type",EffectType.MOUNT,"remaining",0,"stacks",1,"value",0,"persistent",true));
         if(f.combat.active(tick))buffs.add(Map.of("key",CombatState.KEY,"name","战斗状态","type",EffectType.BUFF,"remaining",f.combat.remaining(tick),"stacks",1,"value",0));
-        f.buffs.values().stream().filter(b->b.expires>tick&&!RIDING_BUFF.equals(b.key)&&!CombatState.KEY.equals(b.key)).forEach(b->buffs.add(Map.of("key",b.key,"name",b.name,"type",b.effect.type,"remaining",Math.max(0,b.expires-tick),"stacks",b.stacks,"value",b.value)));
+        f.buffs.values().stream().filter(b->b.expires>tick&&!RIDING_BUFF.equals(b.key)&&!CombatState.KEY.equals(b.key)).forEach(b->{
+            var snapshot=new LinkedHashMap<String,Object>();snapshot.put("key",b.key);snapshot.put("name",b.name);snapshot.put("type",b.effect.type);
+            snapshot.put("remaining",Math.max(0,b.expires-tick));snapshot.put("stacks",b.stacks);snapshot.put("value",b.value);
+            snapshot.put("skill",b.skill);snapshot.put("icon",b.icon);snapshot.put("iconId",b.iconId);snapshot.put("source",b.source.toString());snapshot.put("sourcePlayer",b.sourcePlayer);snapshot.put("cancelable",BuffCancellation.allowed(b.effect));
+            buffs.add(snapshot);
+        });
         buffs.addAll(NativeEffectSnapshot.read(f.entity));return buffs;
     }
     private Map<String,Object> castSnapshot(LivingEntity entity){long tick=now();var a=actions.stream().filter(v->v.caster==entity&&!v.finished&&v.blocksCast(tick)).findFirst().orElse(null);return a==null?entity instanceof ServerPlayer p?consumables.snapshot(p):Map.of():Map.of("name",a.skill.name,"id",a.skill.id,"channel",a.skill.castMode==CastMode.CHANNEL,"total",a.skill.castMode==CastMode.CAST?a.skill.castTicks:a.skill.durationTicks,"elapsed",tick-a.start);}
     private static String compactReason(String reason){return reason.length()>96?reason.substring(0,93)+"…":reason;}
     private void sendState(ServerPlayer player) {
         var f=fighter(player);long tick=now();var c=character(player);List<Map<String,Object>> slots=new ArrayList<>();
-        for(String id:c.loadout) {
-            var base=library.get(id);var s=base==null?null:SkillGrowth.atRank(base,skillRank(player,id));
-            slots.add(s==null?Map.of("id","","charges",0,"cooldown",0L,"gcd",0L,"gcdTotal",0):Map.of("id",id,"charges",f.clock.charges(s,tick),"cooldown",f.clock.recoveryRemaining(s,tick),"gcd",f.clock.gcdRemaining(s.cooldownGroup(),tick),"gcdTotal",s.cooldownGroup()==GcdGroup.NONE?0:rules.gcd(f.stats)));
+        for(int index=0;index<c.loadout.size();index++) {
+            String id=c.loadout.get(index);var item=c.itemShortcuts.get(index);
+            var lifeCraft=c.lifeCraftShortcuts.get(index);
+            if(lifeCraft!=null){slots.add(Map.of("id","","lifeCraft",lifeCraft,"charges",0,"cooldown",0L,"gcd",0L,"gcdTotal",0));continue;}
+            if(item!=null){
+                int count=0;for(int i=0;i<RpgInventoryAccess.size(player);i++)if(item.matches(RpgInventoryAccess.get(player,i)))count+=RpgInventoryAccess.get(player,i).getCount();
+                var shortcut=new LinkedHashMap<String,Object>();shortcut.put("id","");shortcut.put("item",item.item());shortcut.put("fingerprint",item.fingerprint());
+                shortcut.put("name",item.name());shortcut.put("count",count);shortcut.put("charges",count>0?1:0);shortcut.put("cooldown",0);shortcut.put("gcd",0);shortcut.put("gcdTotal",0);
+                slots.add(shortcut);continue;
+            }
+            var base=library.get(id);var s=base==null?null:SkillRecipes.effective(c,base);
+            slots.add(s==null?Map.of("id","","charges",0,"cooldown",0L,"gcd",0L,"gcdTotal",0):Map.of("id",id,"charges",f.clock.charges(s,tick),"cooldown",f.clock.recoveryRemaining(s,tick),"cooldownTotal",s.cooldownTicks,"maxCharges",s.charges,"gcd",f.clock.gcdRemaining(s.cooldownGroup(),tick),"gcdTotal",s.cooldownGroup()==GcdGroup.NONE?0:rules.gcd(f.stats)));
         }
         List<Map<String,Object>> buffs=buffSnapshot(f);
         var active=actions.stream().filter(a->a.caster==player&&!a.finished&&a.blocksCast(tick)).findFirst().orElse(null);
         Map<String,Object> state=new LinkedHashMap<>();state.put("tick",tick);state.put("slots",slots);state.put("resources",f.resources);state.put("buffs",buffs);state.put("stats",f.stats);
+        if(f.equipmentStats!=null)state.put("equipmentAttributes",f.equipmentStats.snapshot());
+        state.put("refining",c.refining.snapshot());
+        state.put("sockets",c.sockets.snapshot());
+        state.put("coloredStones",c.coloredStones.snapshot());
+        state.put("backpackActive", bags.active(player));
         state.put("gcd",Map.of("attack",f.clock.gcdRemaining(GcdGroup.NORMAL,tick),"movement",f.clock.gcdRemaining(GcdGroup.MOVEMENT,tick),"total",rules.gcd(f.stats)));
         state.put("lightfoot",Map.of("armed",f.lightfoot.armed,"stage",f.lightfoot.stage,"stages",rules.lightfoot.stages.size(),"mounted",player.isPassenger()));
         state.put("combat",f.combat.active(tick));state.put("combatRemaining",f.combat.remaining(tick));
         state.put("protectedVehicle",player.isPassenger()&&RpgMounts.protectedMount(player.getRootVehicle())?player.getRootVehicle().getId():-1);
-        state.put("copper",c.copper);state.put("cultivation",c.cultivation);state.put("experience",c.experience);state.put("nextLevelExperience",rules.experienceForLevel(c.stats.level));state.put("role",c.role);state.put("roleIcon",c.roleIcon);state.put("lockedInventory",c.lockedInventory);state.put("talentPlan",c.talentPlan);state.put("talentPlans",c.talentPlans.keySet());
+        state.put("copper",c.copper);state.put("coin",c.coin);state.put("cultivation",c.cultivation);state.put("experience",c.experience);state.put("nextLevelExperience",rules.experienceForLevel(c.stats.level));state.put("role",c.role);state.put("roleIcon",c.roleIcon);state.put("lockedInventory",c.lockedInventory);state.put("talentPlan",c.talentPlan);state.put("talentPlans",c.talentPlans.keySet());state.put("bankPackages",c.bankPackages);
+        state.put("talentSelections",c.talents);
+        state.put("recipeCapability",1);state.put("activeRecipes",c.recipes.snapshot(library.all(),c.stats.level));
+        state.put("recipeRevisions",c.recipes.books.entrySet().stream().collect(java.util.stream.Collectors.toMap(Map.Entry::getKey,e->e.getValue().revision)));
+        var planStamps=new LinkedHashMap<Integer,String>();var definitions=talentLibrary();
+        for(int number=1;number<=5;number++)planStamps.put(number,TalentRecommendation.fingerprint(HeartTalentPlans.preview(c,c.activeKungfu,number,definitions)));
+        state.put("talentPlanStamps",planStamps);state.put("talentPlanLevel",talentRules.desktopLevel());
+        state.put("tags",player.getTags());
+        state.put("equipmentSets",RpgEquipmentSets.snapshot(player));
+        var presetQuotes=new LinkedHashMap<Integer,Object>();
+        c.combatPresets.forEach((slot,preset)->{
+            var quote=CombatPresetTalents.quote(c,preset.heart(),preset.talent(),definitions,talentRules);
+            presetQuotes.put(slot,Map.of("cost",quote.cost(),"failure",quote.failure()));
+        });
+        state.put("combatPresets",Map.of("revision",c.combatPresetRevision,"plans",c.combatPresets,"quotes",presetQuotes));
+        state.put("presetPage",Map.of("sequence",c.presetPageSequence,"page",c.presetPage));
+        var hearts=new LinkedHashMap<String,Object>();
+        for(var heart:library.all())if(heart.kungfu.heart())hearts.put(heart.id,Map.of("mountId",heart.kungfu.mountId,"revision",library.revision(heart.id),"rank",SkillLearning.rank(c,heart),"cooldown",f.clock.recoveryRemaining(heart,tick),
+                "failure",kungfuFailure(player,c,heart,f,tick),"page",KungfuBarBindings.page(c,heart.id),"talentPlan",HeartTalentPlans.current(c,heart.id,definitions)));
+        state.put("kungfu",Map.of("active",c.activeKungfu,"page",KungfuBarBindings.page(c,c.activeKungfu),"hearts",hearts));
         Map<String,Object> learning=new LinkedHashMap<>();for(var skill:library.all()){
             int rank=SkillLearning.rank(c,skill);var context=requirementContext(player,0);
-            learning.put(skill.id,Map.of("rank",rank,"mastery",c.mastery.getOrDefault(skill.id,0),"active",SkillLearning.active(c,skill),"learnFailure",compactReason(SkillLearning.learnFailure(c,skill,context)),"castFailure",compactReason(SkillLearning.castFailure(c,skill))));
+            var learn=TalentLearning.quote(c,skill,false,definitions,context,talentRules);
+            var selected=TalentLearning.quote(c,skill,true,definitions,context,talentRules);
+            learning.put(skill.id,Map.of("rank",rank,"mastery",c.mastery.getOrDefault(skill.id,0),"selected",TalentSelections.active(c.talents,skill),"active",SkillLearning.active(c,skill),"learnFailure",compactReason(SkillLearning.learnFailure(c,skill,context)),"castFailure",compactReason(SkillLearning.castFailure(c,skill)),
+                    "learnTotalCost",learn.cost(),"talentLearnFailure",compactReason(learn.failure()),"selectCost",selected.cost(),"selectFailure",compactReason(selected.failure())));
         }state.put("learning",learning);
         state.put("cast",castSnapshot(player));
         RpgNetwork.send(player,"state",state);

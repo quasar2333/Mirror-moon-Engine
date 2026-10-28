@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 39,
+  "developmentOnly": true,
+  "status": "original-rules-and-data-preparation-only",
+  "originalResources": {
+    "format": 1,
+    "clientVersion": "1.5.0.9976",
+    "files": [
+      {
+        "source": "settings/skill/TenExtraPoint.tab",
+        "resource": "ten_extra_point.tab",
+        "bytes": 45365,
+        "sha256": "97bc706780a6adb63cdd221f1ef8b18563ced5ca42cda96094e1cd8814819eca"
+      },
+      {
+        "source": "settings/skill_mobile/TenExtraPoint.tab",
+        "resource": "mobile_ten_extra_point.tab",
+        "bytes": 7929,
+        "sha256": "5e31c40c27ca6e7bbfe1ec37c69d8ace6c5b2b175dd15cb6555b4db8101054ac"
+      },
+      {
+        "source": "UI/Scheme/Case/MainKungfuInfo.tab",
+        "resource": "main_kungfu_info.tab",
+        "bytes": 525,
+        "sha256": "cb326e063b16da65b6105a7e269da89e684a4b1190ec0e46ccd347d2af5eddba"
+      },
+      {
+        "source": "settings/GameWorldConstList.ini",
+        "resource": "game_world_constants.ini",
+        "bytes": 23694,
+        "sha256": "d0dcf5e6e59932d7295531d09ad82ab2cdf7dab5940e5e8463e46927c89df09b"
+      }
+    ],
+    "originalLuaExecuted": false,
+    "originalGameStarted": false,
+    "readerReceipt": "build/ui-port/ui52-talent-plan-source-flat-original/extraction-ui52-talent-plan-source-paths.json",
+    "binaryBindings": "build/ui-port/ui52-talent-plan-binary-bindings.json",
+    "binary": {
+      "source": "bin/zhcn_hd/bin64/JX3ClientX64.exe",
+      "bytes": 11349432,
+      "sha256": "95a651d8b1dc7984d64f410bfa04a06a71f450ef7e3577f2fffd1ba746d8f153",
+      "imageBase": "0x140000000",
+      "luaCostBinding": "0x140401210",
+      "costFunction": "0x14034efe0",
+      "permissionFunction": "0x14034d5c0",
+      "loaderFunction": "0x140262440",
+      "originalFormula": "For each nonzero target index: regular points charge when their current index differs; mixed points charge when the target index is absent from the current mixed index set. Charge CostTrain only when CostNothing is zero. Permissions are separate.",
+      "loaderFields": {
+        "CostTrain": "0x0c",
+        "CostNothing": "0x10",
+        "PointRequireLevel": "0x14",
+        "Type": "0x18"
+      },
+      "originalExecuted": false
+    }
+  },
+  "counts": {
+    "desktopHearts": 32,
+    "desktopPoints": 288,
+    "desktopChoices": 1920,
+    "mobilePoints": 132
+  },
+  "sourceFindings": {
+    "desktopPlanLevel": 80,
+    "mobilePlanLevel": 0,
+    "desktopCostTrain": 300,
+    "desktopCostNothingColumnAbsentDefaultsTo": 0,
+    "mobileCostTrain": 0,
+    "mobileCostNothing": 1,
+    "nativeOrdinaryFee": "Charge target nonzero point when its current index differs.",
+    "nativeMixedFee": "Collect all current mixed indices, then charge each nonzero target mixed point whose index is absent. Reordering existing indices is free.",
+    "freeFlag": "CostNothing!=0 suppresses that point fee.",
+    "nativeChoiceColors": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "unmappedTeachingHeartIds": [
+      10821
+    ]
+  },
+  "junit": {
+    "tests": 595,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/talent-plan52-rules-source-final-checks.log"
+  },
+  "binaryEvidence": [
+    "build/ui-port/ui52-talent-plan-binary-bindings.json",
+    "build/ui-port/ui52-talent-plan-lua-wrapper.asm",
+    "build/ui-port/ui52-talent-plan-cost.asm",
+    "build/ui-port/ui52-talent-plan-cost-tail.asm",
+    "build/ui-port/ui52-talent-plan-permission.asm",
+    "build/ui-port/ui52-talent-plan-loader.asm",
+    "build/ui-port/ui52-talent-plan-loader-callsite.asm",
+    "build/ui-port/ui52-talent-plan-loader-callers.json"
+  ],
+  "readReceipt": "build/ui-port/ui52-talent-plan-source-flat-original/extraction-ui52-talent-plan-source-paths.json",
+  "readerStopped": true,
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "sourceAheadOfValidatedRuntime": true,
+  "releaseRebuilt": false,
+  "nativeValidationThisTurn": false,
+  "currentAcceptedRuntimeUnchanged": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141400870,
+    "sha256": "0b1feb82cd47d894c115d12c9ef7a23361971c30cb89564e998a10eed81d0490"
+  },
+  "remaining": [
+    "Connect native fees to original scheme enable and revisit the existing learning-only recommendation fee adapter. Keep server-authored skill authority; original presentation IDs alone must not grant or silently redefine skill learning requirements.",
+    "Implement per-heart saved plans with compatible legacy data/preset APIs, preview-only numeric selection, enable confirmation and stale guards.",
+    "Apply source point/choice levels, colors and quest requirements with accurate native metadata binding; do not invent missing10821records.",
+    "Other main UI, recipes/monitor/Hand and full font/layout/physical/IME/current externalTCP acceptance remain."
+  ],
+  "initialCorrections": [
+    "Real source contains color4; initial parser0..3 bounds rejected four tests. Corrected to0..4 and pinned a source regression.",
+    "Static ordinary-comparison opcode is394704, not3b4704; final check now matches the actual bytes."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "updatedAt": "2026-10-18T03:12:21.603835+08:00",
+  "status": "OpenGL capture/filter/original-mask pipeline connected; exact native compositor and full visual equivalence unaccepted",
+  "sourceFiles": [
+    {
+      "source": "UI/Config/Default/MessageBox/MessageBox.ini",
+      "bytes": 9863,
+      "sha256": "744abda3239be9348b996603107647302fd407c81009b05c1235fea73170de1b"
+    },
+    {
+      "source": "UI/Config/Default/MessageBox.lua",
+      "bytes": 15277,
+      "sha256": "6de9e3c0fdfcc267c12b0e5ad21079b8f4dacd20aa068814acd034a4e7885ef1"
+    }
+  ],
+  "originalExecuted": false,
+  "originalLuaExecuted": false,
+  "binary": "KG3DEngineDX11EX64.dll",
+  "binarySha256": "9b499b434259c3e0e88946ebe430edf18294d02a2a3fd6239be6825ad89eaa99",
+  "sourceSemantics": {
+    "imageType": 16,
+    "diamondBuilder": "0x180a7f670, normalized13 taps, abs(x)+abs(y)<=2",
+    "gaussianBuilder": "0x180a7fa60, sigma3, gain1.2000000476837158, native positive8th tap and reserved center retained",
+    "uiQueue": "KGUI beginning blur queue calls 2D scene vtable+0x378; DrawBlur command9 and DrawTriangleBlurImage command11 are separate",
+    "currentImplementation": "Lazy main-target copy once per requested frame, normalized diamond13 then horizontal15/vertical15 twice, source atlas alpha mask. New GL adapter; current original HLSL mask equation not recovered."
+  },
+  "evidence": [
+    "build/ui-port/ui52-engine-ui-blur-box-constants.asm",
+    "build/ui-port/ui52-engine-ui-blur-filter-constants.asm",
+    "build/ui-port/ui52-engine-ui-blur-triangle.asm",
+    "build/ui-port/ui52-engine-ui-blur-triangle-bindings.json",
+    "build/ui-port/ui52-kgui-begin-blur-queue.asm",
+    "build/ui-port/ui52-engine-ui-blur-size.asm",
+    "build/ui-port/ui52-engine-ui-blur-draw.asm",
+    "build/ui-port/ui52-engine-ui-blur-constants.json"
+  ],
+  "junit": {
+    "tests": 626,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 3,
+    "log": "build/ui-port/glass52-source-checks.log"
+  },
+  "buildLog": "build/ui-port/glass52-build.log",
+  "native": {
+    "receipt": "build/ui-port/glass52-native-evidence/receipt.json",
+    "modes": {
+      "nativeTalentPlan": 8,
+      "nativeTalentApply": 7
+    },
+    "reviewed": 4,
+    "review": "build/ui-port/glass52-native-evidence/visual-review.json",
+    "counters": "build/ui-port/glass52-native-evidence/glass-counters.json",
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true,
+    "completeTransparencyProblemResolved": false,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false,
+    "fullWindowRegressionRerun": false
+  },
+  "runtime": {
+    "evidenceCopy": "build/ui-port/glass52-native-evidence/development-runtime.jar",
+    "sha256": "709f8b3c8a49b854d766be42b997121480a9605c6a1a390b8874307dd7af2b8b",
+    "productionClasses": 796,
+    "assetAndDataFiles": 37373,
+    "allRuntimeBytesMatchFixture": true,
+    "allPreviousAssetFilesUnchanged": true,
+    "unchangedPreviousServerModelNetworkClasses": 434,
+    "byteAudit": "build/ui-port/glass52-native-evidence/byte-audit.json"
+  },
+  "readerCleanup": {
+    "resourceContainersRemoved": true,
+    "colimaProfile": "jx3-resources",
+    "stopped": true,
+    "stopLog": "build/ui-port/ui52-glass-reader-stop.log",
+    "sourceReadFailuresPreserved": [
+      "build/ui-port/ui52-glass-source-read.log",
+      "build/ui-port/ui52-glass-path-read.log"
+    ],
+    "legacyShaderResourcesUsedForUi": false
+  },
+  "remaining": [
+    "Exact current native shader equations, capture order, brightness/radius/alpha and visual source comparison; edge labels still visible.",
+    "Other ImageType16 panels and full resize/reload/performance acceptance.",
+    "Continue full font/alignment/scaling and all major UI fidelity; source ImageType16 is shared by other panels too.",
+    "Unify original point fees across individual selection, mixed pools, recommendation, legacy packet15 and combined presets; the newly connected native plan operation does not complete these older routes.",
+    "Use per-heart plan books in combined preset APIs and migrate old skill/qixue/mixed native callback drivers to preview and enable at the original desktop level gate. Full window regression has not been rerun on protocol40.",
+    "Apply complete native point/choice level, color and quest conditions through accurate authored bindings; retain the existing custom skill authority.",
+    "Continue the remaining major backpack, party, chat, map, vanilla/mod screens and related functionality. Full native window regression, current externalTCP and physical/IME acceptance remain.",
+    "Deliver the full requested build through QQ only when ready; current2.3.52 is unsent and 3D work stays parked."
+  ],
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

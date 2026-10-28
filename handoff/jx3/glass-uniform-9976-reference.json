@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T05:30:10.787704+08:00",
+  "developmentOnly": true,
+  "status": "GPU upload shape fixed and scalar constants/pixel output verified; full visual/UI incomplete",
+  "rootCause": {
+    "json": "float/count64 maps to scalar glUniform1fv in current Minecraft1.20.1",
+    "beforeGlsl": "vec4 Taps[16]",
+    "gpuConstantsAllZero": true,
+    "mismatches": 30,
+    "glError": 1282,
+    "negativeReceipt": "build/ui-port/glass-uniform52-before-evidence/receipt.json",
+    "negativeGpuReadback": "build/ui-port/glass-uniform52-before-evidence/glass-uniform-native-metrics.json",
+    "restorationAfterJvmExit": "build/ui-port/glass-uniform52-before-evidence/restoration-after-jvm-exit.json"
+  },
+  "localMinecraftEvidence": [
+    {
+      "path": "build/ui-port/ui52-uniform-local-javap.txt",
+      "sha256": "a4eb3604b71d5c7971000d2e8a216406b62dc32d880eab760c2e847da435365e"
+    },
+    {
+      "path": "build/ui-port/ui52-shader-instance-local-javap.txt",
+      "sha256": "54dd53b9b7d8f50e4372c3677895ddfb643267dbf23b305cb03c5b1a65311894"
+    }
+  ],
+  "fix": "Declare scalar float Taps[64] and index the same packed x/y/weight slots. Keep original constants and draw path.",
+  "originalGlassReference": "handoff/jx3/glass-9976-reference.json",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "originalArtAndFontsUnchanged": true,
+  "archive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "externalResourcePackRequired": false
+  },
+  "junit": {
+    "tests": 649,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "buildLog": "build/ui-port/glass-uniform52-fixed-build.log",
+  "native": {
+    "receipt": "build/ui-port/glass-uniform52-fixed-evidence/receipt.json",
+    "modes": {
+      "nativeTalentApply": 14,
+      "nativeTalentPlan": 8,
+      "nativePresets": 17
+    },
+    "screenshots": 39,
+    "reviewed": 5,
+    "visualReview": "build/ui-port/glass-uniform52-fixed-evidence/visual-review.json",
+    "gpuReadback": "build/ui-port/glass-uniform52-fixed-evidence/gpu-readback.json",
+    "gpuSamples": [
+      {
+        "name": "confirm-300-gui2",
+        "all64ValuesMatch": true,
+        "components": 1,
+        "arrayLength": 64,
+        "mismatches": 0,
+        "glError": 0,
+        "pixelPoints": 8,
+        "maxPixelError": 0.0018855035,
+        "maxChannel": 0.654902
+      },
+      {
+        "name": "confirm-300-gui4",
+        "all64ValuesMatch": true,
+        "components": 1,
+        "arrayLength": 64,
+        "mismatches": 0,
+        "glError": 0,
+        "pixelPoints": 8,
+        "maxPixelError": 0.0019522905,
+        "maxChannel": 0.49019608
+      }
+    ],
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true,
+    "ownedWorldRestoredByteExact": true,
+    "nativeChildrenExitedBeforeRestoration": true,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false,
+    "fullWindowRegressionRerun": false
+  },
+  "runtime": {
+    "productionClasses": 806,
+    "assetAndDataFiles": 37374,
+    "allRuntimeBytesMatchFixture": true,
+    "allProductionClassesUnchanged": true,
+    "changedResources": [
+      "assets/mirror_moon_engine/shaders/core/jx3_ui_filter.fsh"
+    ],
+    "allOtherResourcesUnchanged": true,
+    "developmentRuntimeBytes": 141507525,
+    "developmentRuntimeSha256": "9fb2bf857ca74c041d7b537db4475f706c7c2f9e16f8b9f36548a8fdc6c35c56",
+    "fixtureSha256": "3c8137c88ba03ea2f220b472a13d9790924478bba368def2a0f8ec5ee0013da9",
+    "externalResourcePackRequired": false,
+    "fullUiComplete": false,
+    "evidenceCopy": "build/ui-port/glass-uniform52-fixed-evidence/development-runtime.jar",
+    "byteAudit": "build/ui-port/glass-uniform52-fixed-evidence/byte-audit.json"
+  },
+  "serverTests": {
+    "rerunThisPhase": false,
+    "previousTests": 337,
+    "previousReceipt": "build/ui-port/talent-fees52-headless-verified-evidence/receipt.json",
+    "productionClassesByteExactToPreviousTestedRuntime": true
+  },
+  "remaining": [
+    "Full original point/choice-level, color and quest permission bindings.",
+    "Migrate legacy skill/qixue/mixed native drivers to numbered preview and enable; complete full-window regression.",
+    "Complete original font, alignment, scaling, glass and layout fidelity against actual reference images.",
+    "Finish remaining major backpack lifecycle, containers, party/social/trade/quest, vanilla/mod windows and related functions.",
+    "Verify physical keyboard/mouse, IME and current external TCP; finish remaining skill recipes/monitoring/macros/Hand coverage.",
+    "Models parked. Keep one embedded-resource JAR, original art/fonts, existing custom skills and optional target line. Deliver via QQ to 春一大盆 when the requested build is ready."
+  ],
+  "remainingVisualIssue": "Feathered MessageBox edges still show recognizable underlying labels. Current original HLSL, final mask/alpha/radius/brightness and full font/layout/scaling fidelity remain unaccepted.",
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

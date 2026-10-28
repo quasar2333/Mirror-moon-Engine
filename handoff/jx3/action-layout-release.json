@@ -1,0 +1,69 @@
+{
+  "version": "2.3.71",
+  "protocol": 54,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.71-ui-action-layout-20261020.jar",
+  "bytes": 142540701,
+  "sha256": "3addffecc20f1522189fa73e87a48316aad3e46c48c596c9c224a62e4006031a",
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/action-drag-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-action-layout-v85-staging.zip",
+    "sha256": "29835f0227d06a68dc13c4953a90bf769957998b8b13a1e678fc786369e6de30",
+    "bytes": 129721949,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceReference": "handoff/jx3/action-layout-source.json",
+  "qqSent": false,
+  "fullUiComplete": false,
+  "validation": "7 focused geometry/hit bounds/preferences checks once; nativeActionLayout required two corrective retries for settings flow and hidden editor hit interception; layout workflow accepted and six frame-matched screenshots reviewed; one short follow-up verifies the sole subsequent preview-rendering change, with two additional screenshots. No full suite. Controlled callbacks do not prove physical hardware/IME behavior.",
+  "remaining": [
+    "top-edge docking; existing detached layouts need explicit reset to adopt native anchors",
+    "original PSS origin/direction/trail/completion effects and unverified shader parameters",
+    "remaining major UI and business flows",
+    "physical hardware/customer Windows/external TCP acceptance"
+  ],
+  "productionClasses": 940,
+  "embeddedAssetsAndData": 37426,
+  "newAssets": [],
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBarDragging.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBoxLayout.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud$ActionPaint.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3HudLayoutScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$2.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$3.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$4.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ActionBarGeometry.class"
+  ],
+  "removedProductionClasses": [],
+  "allProductionClassesMatchNativeFixture": true,
+  "existingTexturesAndFontsUnchanged": true,
+  "validationClassesInRelease": 0,
+  "serverAndNetworkByteIdenticalTo2370": true,
+  "rejectedNativeRuns": [
+    {
+      "receipt": "build/ui-port/action-layout-native-rejected-settings-overlap/receipt.json",
+      "reason": "Original action settings container flow was missing; labels and widgets overlapped."
+    },
+    {
+      "receipt": "build/ui-port/action-layout-native-rejected-hidden-hit/receipt.json",
+      "reason": "Hidden custom-bar placeholders intercepted visible secondary-bar dragging."
+    }
+  ],
+  "layoutNativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/action-layout-native-evidence/receipt.json",
+  "onlyProductionClassChangedAfterLayoutAcceptance": "Jx3ActionBarDragging",
+  "screenshotCapture": "Current completed framebuffer, before changing window state; earlier rejected-run deferred screenshots can show the following UI phase.",
+  "nativeArtifactCapture": {
+    "installedArtifactHashAfterExitBeforeRestoration": "2fe1a26807e310c2f66195e483a6ff64eb7cdcdde36185ab6cfcdca399b3dc67"
+  }
+}

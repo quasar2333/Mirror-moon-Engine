@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "mirror_moon_engine:basic_shop",
+  "name": "行囊商店",
+  "buybackLimit": 20,
+  "goods": [
+    {
+      "key": "small_bag",
+      "item": "mirror_moon_engine:small_bag",
+      "count": 1,
+      "copper": 300,
+      "coin": 0,
+      "stock": -1,
+      "minimumLevel": 1,
+      "category": "行囊",
+      "buyStep": 10,
+      "buyLimit": 9999
+    },
+    {
+      "key": "traveller_bag",
+      "item": "mirror_moon_engine:traveller_bag",
+      "count": 1,
+      "copper": 1000,
+      "coin": 0,
+      "stock": 10,
+      "minimumLevel": 1,
+      "category": "行囊",
+      "buyStep": 10,
+      "buyLimit": 9999
+    }
+  ],
+  "values": [
+    {
+      "item": "minecraft:iron_sword",
+      "sellCopper": 20,
+      "repairCopperPerDamage": 2,
+      "returnTicks": 0
+    },
+    {
+      "item": "minecraft:diamond",
+      "sellCopper": 100,
+      "returnTicks": 1200
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "sellCopper": 1,
+      "junk": true,
+      "returnTicks": 0
+    }
+  ]
+}

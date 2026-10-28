@@ -1,0 +1,87 @@
+{
+  "files": [
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RaidPanel.lua",
+      "sha256": "89aa853401d85096d12cfe1699634304031f69d2ba2ccba0ab512c461e5ff7f7",
+      "bytes": 93707
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RaidPanelItem.ini",
+      "sha256": "924d406952c10f76a3e393c86baadd44b68220b2c0389a67a4a6b4202be4cebe",
+      "bytes": 26817
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/String/String.lua",
+      "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+      "bytes": 910010
+    }
+  ],
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "stringExtraction": {
+    "source": "UI/String/String.lua",
+    "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+    "bytes": 910010,
+    "luaExecuted": false,
+    "fields": {
+      "STR_HOTKEY_SURE": "确定",
+      "STR_HOTKEY_CANCEL": "取消",
+      "STR_RAID_MENU_READY_CONFIRM": "团队就位确认",
+      "STR_RAID_READY_CONFIRM_START": "开始就位确认",
+      "STR_RAID_READY_CONFIRM_RESET": "重置就位确认",
+      "STR_RAID_MSG_READY_CONFIRM": "<text>text=\"[{D0}]发起就位确认，你已经准备好了吗？\n\" </text><text>text=\"(\" </text><text>text=\"收起非战斗宠物更利于秘境战斗\" font=70 </text><text>text=\")\" </text>",
+      "STR_RAID_MSG_START_READY_CONFIRM": "你是否要发起就位确认？",
+      "STR_HOTKEY_READY_OK": "准备好了",
+      "STR_HOTKEY_READY_NOT_YET": "还没有"
+    },
+    "instructionRanges": {
+      "STR_HOTKEY_SURE": [
+        1960,
+        1962
+      ],
+      "STR_HOTKEY_CANCEL": [
+        1963,
+        1965
+      ],
+      "STR_RAID_MENU_READY_CONFIRM": [
+        3194,
+        3196
+      ],
+      "STR_RAID_READY_CONFIRM_START": [
+        3197,
+        3199
+      ],
+      "STR_RAID_READY_CONFIRM_RESET": [
+        3200,
+        3202
+      ],
+      "STR_RAID_MSG_READY_CONFIRM": [
+        3335,
+        3337
+      ],
+      "STR_RAID_MSG_START_READY_CONFIRM": [
+        3338,
+        3340
+      ],
+      "STR_HOTKEY_READY_OK": [
+        3344,
+        3346
+      ],
+      "STR_HOTKEY_READY_NOT_YET": [
+        3347,
+        3349
+      ]
+    }
+  },
+  "semantics": {
+    "start": "SetConfirmState(0); initiating player state=1; OnStartRollCall",
+    "answer": "OnVerifyReady(starter,1) / OnVerifyReady(starter,2)",
+    "render": {
+      "0": "Show Image_Cover; Hide Image_Ready",
+      "1": "Hide Image_Cover; Hide Image_Ready",
+      "2": "Show Image_Cover; Show Image_Ready"
+    }
+  },
+  "staticBindingProof": "RaidPanel root registers L4=0, L5=1, L6=2; CLOSURE binding registers for StartReadyConfirm=[15,4,5], ConfirmReady=[37,5,6], UpdateMemberReady=[31,5,6,4]. Read from Lua 5.1 bytecode; decompiled code used as a navigation aid.",
+  "adapter": "Minecraft server owns session UUID, membership/revision/leader checks, sender-only response and transient lifetime. The original server RPC implementation is not present in the client. No inferred original server timing is claimed."
+}

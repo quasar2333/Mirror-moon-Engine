@@ -33,9 +33,35 @@ public abstract class MinecraftClientMixin {
     @Shadow private int rightClickDelay;
     @Shadow protected abstract void startUseItem();
 
+    @Redirect(method = "runTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;isPauseScreen()Z"))
+    private boolean mirrorMoon$keepWorldRunningBehindWindows(net.minecraft.client.gui.screens.Screen screen) {
+        return !com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.allows((Minecraft)(Object)this)
+                && screen.isPauseScreen();
+    }
+
+    @Inject(method = "setWindowActive", at = @At("HEAD"))
+    private void mirrorMoon$tipFocus(boolean active, CallbackInfo ci) {
+        if (!active) {
+            com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.cancel();
+            com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Tooltip.focusLost();
+            com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.focusLost();
+        }
+    }
+
+    @Inject(method = "setScreen", at = @At("HEAD"))
+    private void mirrorMoon$clearWindowCamera(net.minecraft.client.gui.screens.Screen screen, CallbackInfo ci) {
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.cancel();
+    }
+
+    @Redirect(method="handleKeybinds",at=@At(value="FIELD",target="Lnet/minecraft/world/entity/player/Inventory;selected:I",opcode=org.objectweb.asm.Opcodes.PUTFIELD))
+    private void mirrorMoon$keepRpgEquipment(net.minecraft.world.entity.player.Inventory inventory,int index) {
+        if (!com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.originalBackpackActive()) inventory.selected=index;
+    }
+
     @Inject(method = "tick", at = @At("HEAD"))
     private void updateCameraMode(CallbackInfo ci) {
         Minecraft client = (Minecraft) (Object) this;
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Tooltip.checkContext();
         if (mirrorMoonWorld != client.level) {
             Mod.reset(client);
             mirrorMoonWorld = client.level;
@@ -99,6 +125,10 @@ public abstract class MinecraftClientMixin {
     @Inject(method = "handleKeybinds", at = @At("HEAD"), cancellable = true)
     private void prepareSingleTarget(CallbackInfo ci) {
         Minecraft client = (Minecraft) (Object) this;
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgHud.shown()
+                &&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3UiSkin.hudReady()) {
+            for(var binding:client.options.keyHotbarSlots)while(binding.consumeClick()){}
+        }
         if (!Mod.enabled || client.player == null) {
             return;
         }

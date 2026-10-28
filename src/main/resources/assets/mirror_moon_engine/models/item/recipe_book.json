@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mirror_moon_engine:gui/jx3/fdd118ecfbffb45b0962462186b0fbbbbbed711e8fe635cdc009ddbf455b4e24"
+  }
+}

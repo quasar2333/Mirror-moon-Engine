@@ -1,0 +1,23 @@
+{
+  "productionClasses": 878,
+  "embeddedResources": 37446,
+  "originalImageAndFontFilesUnchanged": 12839,
+  "productionMatchesCurrentFixture": true,
+  "validationClassesInRelease": false,
+  "classChangesAfterNativeCheck": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BuffSettingsPage.class"
+  ],
+  "resourceChangesAfterNativeCheck": [],
+  "createdAt": "2026-10-19T17:40:47.481265+08:00",
+  "file": "handoff/releases/mirror_moon_engine-2.3.52-ui-buff-settings-20261019.jar",
+  "bytes": 141737061,
+  "sha256": "2fc0e66d59816b5f5b44ec58d6136a09e43f9976b3f4e11117090a99a9de331f",
+  "targetedJUnitTests": 9,
+  "nativeEvidence": "build/ui-port/buff-settings-final-native-evidence",
+  "nativeProductionSha256": "c21112cc61dc824a2205edde39620458ff9fe8c109e117dcb768c0d7420a6565",
+  "finalVisualDelta": "Bound the scrollbar to its actual original child node and omitted a hidden target-direction checkbox; compiled and asset-checked without another native launch.",
+  "screenshotsReviewed": 5,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "resourceInstallation": "embedded-in-mod-jar"
+}

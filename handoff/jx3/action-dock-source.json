@@ -1,0 +1,102 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "sourceHashes": {
+    "UI/Config/Default/mainbarpanel.lua": "9b5799ff3ad6e7e07f2f74bdfbeb90e8e5bb888f3733b14750fc06b21af6b695",
+    "UI/Config/Default/MainBarPanel.ini": "ae8cd306f43cba9259a9a19f6640fce3061a403a20945f45c6eefedaa6b7f25e",
+    "UI/Config/Default/actionbar.lua": "a2fa30e8aec809ea8c13744d1410f5d4926a4044317ee9bc326244943b158e55",
+    "UI/Config/Default/ActionBarBind.lua": "6469bc426bdb9c9b3ec5fea28cb9fa3c4f5fb684dcbd7a89001a1a6f7d266dfd",
+    "UI/Image/UItimate/UICommon/MainBarPanel.UITex": "5c28ecb4232bd1cd8b742059091d5133a25533e0bacdc7322c2654a9ed360d5c"
+  },
+  "luaExecuted": false,
+  "originalGameLaunched": false,
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-action-grid-v86-staging.zip",
+    "sha256": "82ef2d95d6d365e6bc2ff2cee7dcf356fc198a93a500f92b37e9e8c9b415a2fa",
+    "bytes": 129723676,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "assetChanges": null,
+  "geometry": {
+    "topPrimaryOffset": [
+      26,
+      10
+    ],
+    "topSecondaryOffset": [
+      26,
+      58
+    ],
+    "bottomPrimaryOffset": [
+      26,
+      -10
+    ],
+    "bottomSecondaryOffset": [
+      26,
+      -58
+    ],
+    "backgroundHandleTop": {
+      "top": 0,
+      "bottom": 52
+    },
+    "backgroundTopImageType": "FLIP_VERTICAL",
+    "backgroundTopPositionType": "RIGHT_TOP"
+  },
+  "topControls": {
+    "CheckBox_Lock": [
+      80,
+      0
+    ],
+    "CheckBox_UpDown": [
+      97,
+      37
+    ],
+    "Btn_PageUp": [
+      850,
+      7
+    ],
+    "Btn_PageDown": [
+      850,
+      30
+    ],
+    "Btn_setting": [
+      884,
+      7
+    ],
+    "Animate_KfAni": [
+      42,
+      12
+    ],
+    "Box_Kungfu": [
+      42,
+      13
+    ],
+    "Text_Kungfu": [
+      44,
+      12
+    ],
+    "Image_CD": [
+      44,
+      13
+    ],
+    "Image_KFBright": [
+      41,
+      12
+    ],
+    "Text_Page": [
+      857,
+      21
+    ]
+  },
+  "topExpandGroups": {
+    "normal": 8,
+    "checked": 12,
+    "hover": 9,
+    "checked_hover": 13
+  },
+  "bindingPopup": "ActionBarBind.OnCorrectPos: x=gear.x, y=gear.y when top; otherwise y=gear.y-current popup height. Viewport-fit clamping is supplied by Minecraft adapter.",
+  "edgeSelection": "Original Lua calls external GetFrameAnchorEdge(frame,VERTICAL), whose native implementation is not in extracted scripts. Adapter selects nearest vertical viewport edge from saved frame center, bottom on a tie. This threshold is an adapter assumption, not claimed as recovered native implementation.",
+  "detachedSecondary": "Preserve existing independently positioned secondary row. Main-attached secondary follows source top/bottom anchor.",
+  "onlineReferenceSearch": "No GetFrameAnchorEdge primary-source definition found; implementation constants and art come from downloaded original files, not third-party tutorials."
+}

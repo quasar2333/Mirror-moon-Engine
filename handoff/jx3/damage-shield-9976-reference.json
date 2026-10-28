@@ -1,0 +1,82 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "files": [
+    {
+      "path": "UI/Config/Default/Player.ini",
+      "sha256": "ba6c40f908235b114bdd4f2b68f98a0ec68620c05e5b63505baa21e560afcdb9"
+    },
+    {
+      "path": "UI/Config/Default/Player.lua",
+      "sha256": "90a9f86f9d644ccba910ff703d64f409c78b32e176f17a56e5acfa37927abeb1"
+    },
+    {
+      "path": "UI/Config/Default/Target12.ini",
+      "sha256": "595129d72f35d68d11908cd7e191375c7399ac596c2146d91aaef31b4f8af4fe"
+    },
+    {
+      "path": "UI/Config/Default/Target.lua",
+      "sha256": "2f6d9cc06ea58e84cb25e02004d86b4dd156f374c41cfc0d5163789a03416c60"
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Player.UITex",
+      "sha256": "69c7904c06ac22de7a1ace1533ee3fc794122cb9ade029c51c9901ee8a146b50"
+    }
+  ],
+  "functions": {
+    "Player.UpdateHFData": {
+      "lines": [
+        456,
+        610
+      ],
+      "shieldOpcodes": [
+        73,
+        118
+      ],
+      "healthOpcodes": [
+        195,
+        213
+      ]
+    },
+    "Target.UpdateLM": {
+      "lines": [
+        482,
+        730
+      ],
+      "shieldAndHealthOpcodes": [
+        118,
+        159
+      ]
+    }
+  },
+  "rules": {
+    "scale": "max(maxLife,currentLife+damageAbsorb)",
+    "health": "currentLife/scale",
+    "shieldFill": "(currentLife+damageAbsorb)/scale, drawn behind health",
+    "lightHandleShift": "-shieldWidth*(1-shieldFill)",
+    "playerLight": {
+      "left": 208,
+      "top": 7,
+      "alpha": 255
+    },
+    "target12Light": {
+      "left": 194,
+      "top": 5,
+      "alpha": 0
+    }
+  },
+  "art": {
+    "atlas": "UI/Image/UItimate/UICommon/Player.UITex",
+    "shieldFrame": 13,
+    "lightFrame": 16,
+    "alreadyEmbedded": true,
+    "newOrChangedResourceFiles": 0
+  },
+  "runtime": "Existing server buffs snapshot SHIELD.value, active entries only, sum each once without multiplying stacks. No packet or save format change.",
+  "limitations": [
+    "Original therapy absorption and rechargeable shield are distinct and not implemented by this change.",
+    "Vanilla absorption is not mapped by this change.",
+    "No matching public in-game shield screenshot obtained; original client source/art and native Minecraft framebuffer comparisons are the evidence.",
+    "Full UI migration remains incomplete."
+  ],
+  "delivery": "User cancelled further QQ sends; do not send."
+}

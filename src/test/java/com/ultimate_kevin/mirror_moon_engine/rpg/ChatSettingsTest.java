@@ -13,7 +13,7 @@ class ChatSettingsTest {
     @Test void selectedChannelAndPlacementSurviveSavedLayoutRoundTrip() {
         var original=new HudLayout();original.chatChannel="队伍";original.parts.get(HudLayout.Part.CHAT).x=.7;
         var restored=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(original),HudLayout.class);
-        restored.validate();assertEquals("队伍",restored.chatChannel);assertEquals(.7,restored.parts.get(HudLayout.Part.CHAT).x);
+        restored.validate();assertEquals("常用",restored.chatChannel);assertEquals(java.util.Set.of("队伍"),restored.chatCommonChannels);assertEquals(.7,restored.parts.get(HudLayout.Part.CHAT).x);
         restored.reset();assertEquals("全部",restored.chatChannel);
     }
     @Test void InvalidOrNullChannelsCannotReplaceSavedSettings() {

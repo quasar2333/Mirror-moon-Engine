@@ -1,6 +1,10 @@
-> [新电脑接手：先看这里](先看这里-新电脑接手.md)。本交接分支只含源码与资料，不上传剑网三下载资源。
+> 当前主分支：**2.3.81 / 协议 58**。源码与本版必需的 UI 构建素材一起保存；素材由 Git LFS 管理，构建后全部内置于单个模组 JAR。完整 UI 迁移仍在进行，范围与缺项见 [迁移状态](doc/JX3_MIGRATION_STATUS.md)。
 
 # Mirror Moon Engine
+
+拉取源码前安装 Git LFS；已有克隆先执行 `git lfs install`、`git lfs pull`，再使用 Java 17 运行 `./gradlew build`（Windows 使用 `gradlew.bat build`）。当前素材的 SHA-256 和大小由 [构建清单](handoff/jx3/embedded-ui-reference.json) 锁定，构建时自动校验。安装只需 `build/libs/mirror_moon_engine-2.3.81.jar`，不需要外置资源包；多人服客户端与服务器需同时更新。
+
+[新电脑接手资料](先看这里-新电脑接手.md)保留早期交接记录；其中“不上传素材”的历史说明已由本版 Git LFS 构建输入取代。以下版本说明保留历史内容。
 
 面向第三人称 RPG / MMO 的 Minecraft Java **1.20.1 / Forge** 引擎。包含独立镜头、摇杆 / 传统操作、目标选择、服务器技能判定，以及可导入模型动画的游戏内技能工坊。
 

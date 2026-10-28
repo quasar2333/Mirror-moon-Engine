@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "inventory-rectangular-box-states-scoped-pass",
+  "fullUiComplete": false,
+  "fullModalTooltipIsolationComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141554952,
+    "sha256": "cf4da52aab1f170bae5067cc4bb52ff121810ddfce279e264d84fe7eb32e63ee"
+  },
+  "fixtureSha256": "7bd36f30d65d69e00b4ca7d6241f017d44e3c5d5f729c67a6e5c4b7bda6c0fd9",
+  "embeddedArchive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "installation": "embedded-in-one-mod-jar"
+  },
+  "sourceEvidence": "build/ui-port/inventory-box52-source-evidence.json",
+  "sourceXmlSha256": "86acd70d7744299d6ec05c58cc27a3815a35961dafadf5fee8f54fbb337e48ba",
+  "sourceFrame3Extent": [
+    42,
+    42
+  ],
+  "sourceFrame4Extent": [
+    46,
+    46
+  ],
+  "sourceCellExtent": [
+    40,
+    40
+  ],
+  "sourceBagBoxExtent": [
+    44,
+    44
+  ],
+  "nativeHoverColor": 0,
+  "nativeQuickCraftFillSkipped": true,
+  "existingQuickCraftGestureStillAdapter": true,
+  "originalHandComplete": false,
+  "stateOrderBeforeQuantity": true,
+  "exactHalfOpenHitBounds": true,
+  "originalGameLuaDllExecutedThisStage": false,
+  "junit": {
+    "tests": 668,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "newJunitTests": 0,
+  "regressionChecks": "actual installed client state/edge/callback/transaction checks",
+  "buildLog": "build/ui-port/inventory-box52-modal-build.log",
+  "native": {
+    "receipt": "build/ui-port/inventory-box52-modal-native-evidence/receipt.json",
+    "modes": {
+      "nativeBoxes": 12,
+      "nativeBank": 13,
+      "nativeShop": 18,
+      "nativeFeedback": 98,
+      "nativeContainer": 6,
+      "refiningActions": 109
+    },
+    "screenshots": 256,
+    "fixtureLocale": "zh_cn",
+    "boxPaintMetrics": {
+      "nativeBoxes": {
+        "path": "build/ui-port/inventory-box52-modal-native-evidence/nativeBoxes/ui-port/inventory-box-native-metrics.json",
+        "stages": [
+          "outside-empty40",
+          "empty-gui2",
+          "occupied-gui2",
+          "pressed-origin",
+          "pressed-after-leave",
+          "drag-distribution-held",
+          "drag-distribution-applied",
+          "outside-bag44",
+          "bag-icon44",
+          "base-bag44",
+          "modal-blocked",
+          "occupied-125-gui4",
+          "held-resize-cleared"
+        ]
+      },
+      "nativeBank": {
+        "path": "build/ui-port/inventory-box52-modal-native-evidence/nativeBank/ui-port/inventory-box-native-metrics.json",
+        "stages": [
+          "bank-extended-base26",
+          "bank-bag-icon44"
+        ]
+      },
+      "nativeShop": {
+        "path": "build/ui-port/inventory-box52-modal-native-evidence/nativeShop/ui-port/inventory-box-native-metrics.json",
+        "stages": [
+          "shop-bag-cell40"
+        ]
+      }
+    },
+    "visualReview": "build/ui-port/inventory-box52-modal-native-evidence/visual-review.json",
+    "viewed": 8,
+    "positiveBoxVisualSamples": 7,
+    "negativeModalTooltipSample": 1,
+    "allClientsExited": true,
+    "worldAndPreferencesRestoredByteExact": true,
+    "fullUiAccepted": false,
+    "physicalInputImeAccepted": false,
+    "externalTcpAccepted": false
+  },
+  "identityAudit": "build/ui-port/inventory-box52-modal-native-evidence/class-resource-audit.json",
+  "productionClasses": 826,
+  "assetsAndData": 37377,
+  "allProductionClassResourceAndMixinBytesMatchFixture": true,
+  "allOriginalResourcesUnchanged": true,
+  "backendClassesUnchanged": 444,
+  "selectedFontTextClassesUnchanged": 29,
+  "guiGraphicsClassUnchanged": true,
+  "forge337Rerun": false,
+  "supersededBatches": [
+    "build/ui-port/inventory-box52-native-evidence/receipt.json",
+    "build/ui-port/inventory-box52-exact-hit-native-evidence/receipt.json"
+  ],
+  "remaining": [
+    "Fix confirmed refining confirmation underlying backpack tooltip: parent renderTooltip currently checks private bagModalOpen/exteriorPreview, so subclass-owned modals still allow the native tooltip call. Box states are already blocked; preserve popup-owned tooltips while fixing parent routing.",
+    "Recover exact original bank group caption layout and currency rich-image/Handle flow. No GetMoneyText definition in149 extracted Lua files;13 calling prototypes found, exact name absent from local KGUI/JX3Client binaries. Do not infer a native definition from absence; locate original global scripts/bindings.",
+    "Complete original Hand/CicleBox, remaining Box states/cooldowns/selection, character-owned slots, original skill/talent point/choice-level/color/quest bindings and recipes/monitoring/passives/macros with current skills.",
+    "Complete FontScale232/233, DPI, rich markup/parent/AutoSize/batch order and full original font/alignment/scaling/glass/visual fidelity across all windows.",
+    "Complete backpack acquisition/lifecycle and special containers, party/social/assist/distribution/trade/quest/NPC/map/workshop and every remaining vanilla/mod UI and major business flow.",
+    "Complete physical keyboard/mouse/IME and current external TCP plus full-window visual/function acceptance; keep one embedded-resource JAR, original art/fonts, existing custom skills and optional target line. Models parked. Send requested completed build to 春一大盆 via QQ when ready."
+  ],
+  "subsequentRefiningUnderlayTooltipFix": "handoff/jx3/modal-tooltip-9976-reference.json"
+}

@@ -1,0 +1,177 @@
+{
+  "checkedAt": "2026-10-17T13:43:14.869670+08:00",
+  "clientVersion": "1.5.0.9976",
+  "runtime": {
+    "path": "build/ui-port/text52-longcaption-native-evidence/development-runtime.jar",
+    "bytes": 125836603,
+    "sha256": "18c0e3bad4d934fbafb6ebd2ece39b0e8d49979dd69dfaf737e65fc7c86e2f08"
+  },
+  "fixtureSHA256": "9a19361be6d78bbc96686f9f35423a30a6fef88a647b47a62757f1b0152ba899",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "binary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+    "binarySHA256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+    "staticReadOnly": true,
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "rules": {
+      "showAllIniDefaultArgument": 1,
+      "autoEtcIniDefaultArgument": 0,
+      "horizontalCenterFlagBit": 16,
+      "horizontalRightFlagBit": 17,
+      "verticalMiddleFlagBit": 18,
+      "verticalBottomFlagBit": 19,
+      "multilineFlagBit": 21,
+      "autoEtcFlagBit": 26,
+      "showAllFlagBit": 27,
+      "ellipsisCodepoint": "U+2026",
+      "ellipsisGlyphCount": 1,
+      "ellipsisReplacesLastFittedGlyph": true,
+      "alignmentUsesFittedPrefixBeforeEllipsis": true,
+      "alignmentFloatGapThenFloorf": true,
+      "floorfImportAddress": "0x1804e7f18",
+      "engineSpecialModesUnmapped": true,
+      "allConstructorDefaultsProven": false
+    },
+    "evidence": {
+      "ui52-text-property-xrefs.json": "9d529646182763f0b458aafe0c186da78f83f1e653c22653f05ba07d4e7b1013",
+      "ui52-kgui-text-properties.asm": "ce09642920c0a0a9c21aa45fef9254574f23b344c1d98f3eda7a0af2cd51027d",
+      "ui52-kgui-text-showall-load.asm": "d264fa11b43071443ba386f31cf18014167f3f6bbcb04d2ae1f8d9c6bdeec12a",
+      "ui52-kgui-text-control-load.asm": "7d8c06fad1f6e4ee630cce0bf0404a60d24fa8cce074b4fcfc00329ac3f75257",
+      "ui52-kgui-text-layout-range.asm": "6610cc238f431d8eae4d9a1b4565538321e0e68531010da76173ea6d9c261b54",
+      "ui52-kgui-text-ellipsis.asm": "6587874b4b2f9783fdb022f753796b84ad72013833d11f3fd0b36821db104423"
+    },
+    "scope": {
+      "singleLineHorizontalOnly": true,
+      "multilineVerticalSpacingComplete": false,
+      "fullOriginalUiComplete": false
+    }
+  },
+  "customCaption": {
+    "investigation": "build/ui-port/ui52-long-caption-investigation.json",
+    "sourceFiles": {
+      "NewSkillPanel.ini": "5506e99419479b1fa628427540a27671119d3940c213592fd64b78dddb76330d",
+      "NewSkillPanel.lua": "edb811219cd31f71105566fb457c7476c21e5775ac34e288950927a7825d0278"
+    },
+    "cellWidthSourcePixels": 89,
+    "captionWidthSourcePixels": 83,
+    "explicitOriginalClippingAutoEtc": true,
+    "originalLuaEllipsisOverrideClaimed": false,
+    "fullAuthoredNamePreserved": true
+  },
+  "junit": {
+    "tests": 504,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 39,
+  "baselineSixModeAudit": "build/ui-port/ui52-text-line-byte-audit.json",
+  "captionFeedbackAudit": "build/ui-port/ui52-text-caption-byte-audit.json",
+  "overflowCaptionAudit": "build/ui-port/ui52-text-longcaption-byte-audit.json",
+  "overflowCaptionReceipt": "build/ui-port/text52-longcaption-native-evidence/receipt.json",
+  "priorSameProductionRuntimeNativeModes": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 13,
+      "result": "PASS\nActual existing martial learning/skills/talent callbacks; real original-font single-line ShowAll default, fractional clipping and last-visible-glyph U+2026 with prefix alignment; custom long skill/talent captions explicitly use original clipping/AutoEtc mode in fixed cells without changing authored names; actual native hover retains full-name skill tooltip at0.75/GUI2 and1.25/GUI4; original character frames and controlled source-flag probes at both scales. Probes exercise controlled text controls, not full original window business flows. Multiline, vertical, spacing and engine special modes remain pending; no physical input/IME or external TCP claim.\n"
+    },
+    "nativeFeedback": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 59,
+      "result": "PASS\nBuilt-in resources; original font glyph bounds/oversample, full actual backpack storage/scale/save, martial/target setup and custom skill actions, October14 movement/search/drag/map-opacity/180-degree feedback, window camera/capture/focus loss, and layout single-render/draft/save/cancel passed. This focused run does not prove full UI, physical keyboard/mouse/IME or external TCP acceptance.\n"
+    }
+  },
+  "freshOverflowCaptionMode": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 13,
+      "result": "PASS\nActual existing martial learning/skills/talent callbacks; real original-font single-line ShowAll default, fractional clipping and last-visible-glyph U+2026 with prefix alignment; custom long skill/talent captions explicitly use original clipping/AutoEtc mode in fixed cells without changing authored names; actual native hover retains full-name skill tooltip at0.75/GUI2 and1.25/GUI4; original character frames and controlled source-flag probes at both scales. Probes exercise controlled text controls, not full original window business flows. Multiline, vertical, spacing and engine special modes remain pending; no physical input/IME or external TCP claim.\n"
+    }
+  },
+  "productionRuntimeByteExactAfterFixtureStrengthening": true,
+  "productionClassesMatchedFixture": 708,
+  "unchangedServerClassesVerified": 392,
+  "lastUnchangedServerForgeChecks": 55,
+  "embeddedUiAssetsUnchanged": 34493,
+  "allRuntimeAssetsUnchanged": 34657,
+  "existingDefaultTextMethodsUnchanged": [
+    "private com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3OriginalText();",
+    "static com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3TextLine$Fitted line(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Layout, java.lang.String, java.lang.String, float);",
+    "public static void draw(net.minecraft.client.gui.GuiGraphics, com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Layout, java.lang.String, java.lang.String, int, int, int);",
+    "public static void drawBox(net.minecraft.client.gui.GuiGraphics, com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Layout, java.lang.String, java.lang.String, float, float, float, float, int);",
+    "private static java.lang.String lambda$line$0(net.minecraft.client.gui.Font, java.lang.String, int);"
+  ],
+  "reviewedImages": [
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-martial-longname-scale075-gui2.png",
+      "sha256": "96cc16664f98181094eed530a77f07724845e7bdc78fd454ad829e1bbf8d9c8c",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-martial-fullname-tip-scale075-gui2.png",
+      "sha256": "c9ccdcc2718a0452a4afd621d2bfe330c1b478d50276f9b2e57ae7dd472604a7",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-martial-fullname-tip-scale125-gui4.png",
+      "sha256": "94fd72e96d05022c115a05d326ede10aa85c774d63c067f64236c2a688322153",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-source-flags-scale075-gui2.png",
+      "sha256": "f152dceeea9c0b1b5d0df83be650335e53a37baf36631f5db60e75a1f5e71ff8",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-source-flags-scale125-gui4.png",
+      "sha256": "cb57760b73c251f557a59832a11f930dde5c2ec5fcd111691cedcd5ce4204f56",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-longcaption-native-evidence/nativeText/screenshots/jx3-text-character-scale125-gui4.png",
+      "sha256": "6f9da3b1b66e8864f90b056de3d3dffe24c7eb24161f86bb5c231cac44b1b14a",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-caption-native-evidence/nativeFeedback/screenshots/jx3-font-backpack-typography-gui4.png",
+      "sha256": "73da7ec377e2bc2983084a09d126c23f8236febbcd5ed10deab74a8ba28ca977",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-caption-native-evidence/nativeFeedback/screenshots/jx3-layout-draft-single-gui4.png",
+      "sha256": "db5a4ce3c8ecd19bdab33415ca781ba3c81c7dfc2160691bd0b89383e7ad20a8",
+      "width": 1920,
+      "height": 1200
+    }
+  ],
+  "restoredPreferencesByteExact": true,
+  "protocol": 38,
+  "singleLineHorizontalOnly": true,
+  "multilineVerticalSpacingComplete": false,
+  "engineSpecialModesComplete": false,
+  "fullOriginalUiComplete": false,
+  "fullVisualAcceptance": false,
+  "physicalInputOrImeAcceptance": false,
+  "currentExternalTcpValidated": false,
+  "modelsParked": true,
+  "qqSent": false
+}

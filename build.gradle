@@ -20,7 +20,31 @@ minecraft {
             mods { mirror_moon_engine { source sourceSets.main } }
         }
         client {
+            if (System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('mac')) jvmArgs '-XstartOnFirstThread'
             if(project.hasProperty('rpgPhysicalJx3'))property 'mirrorMoon.jx3Physical','true'
+            if(project.hasProperty('rpgPixelUiOnly'))property 'mirrorMoon.jx3PixelUiOnly','true'
+            if(project.hasProperty('rpgChatOnly'))property 'mirrorMoon.jx3ChatOnly','true'
+            if(project.hasProperty('rpgMartialOnly'))property 'mirrorMoon.jx3MartialOnly','true'
+            if(project.hasProperty('rpgEmbeddedOnly'))property 'mirrorMoon.jx3EmbeddedOnly','true'
+            if(project.hasProperty('rpgPixelUiRestartOnly')){property 'mirrorMoon.jx3PixelUiOnly','true';property 'mirrorMoon.jx3PixelUiRestart','true'}
+            if(project.hasProperty('rpgMapOnly'))property 'mirrorMoon.jx3MapOnly','true'
+            if(project.hasProperty('rpgTargetOnly'))property 'mirrorMoon.jx3TargetOnly','true'
+            if(project.hasProperty('rpgBookOnly'))property 'mirrorMoon.jx3BookOnly','true'
+            if(project.hasProperty('rpgStorageOnly'))property 'mirrorMoon.jx3StorageOnly','true'
+            if(project.hasProperty('rpgPersonalBankOnly'))property 'mirrorMoon.jx3PersonalBankOnly','true'
+            if(project.hasProperty('rpgTooltipOnly'))property 'mirrorMoon.jx3TooltipOnly','true'
+            if(project.hasProperty('rpgTooltipStayOnly'))property 'mirrorMoon.jx3TooltipStayOnly','true'
+            if(project.hasProperty('rpgBankWindowOnly'))property 'mirrorMoon.jx3BankWindowOnly','true'
+            if(project.hasProperty('rpgBankWindowRestartOnly')){property 'mirrorMoon.jx3BankWindowOnly','true';property 'mirrorMoon.jx3BankWindowRestart','true'}
+            if(project.hasProperty('rpgContainerOnly'))property 'mirrorMoon.jx3ContainerOnly','true'
+            if(project.hasProperty('rpgNetworkOnly'))property 'mirrorMoon.jx3NetworkOnly','true'
+            if(project.hasProperty('rpgChatNetwork'))property 'mirrorMoon.jx3ChatNetwork','true'
+            if(project.hasProperty('rpgNetworkHost'))property 'mirrorMoon.jx3Network','host'
+            if(project.hasProperty('rpgNetworkPeer')) {
+                workingDirectory project.file('run-jx3-peer')
+                property 'mirrorMoon.jx3Network','peer'
+                args '--username','Jx3Peer','--width','1260','--height','720'
+            }
             if (project.hasProperty("rpgForms")) {
                 property "mirrorMoon.forms", project.property("rpgForms")
                 args "--width", "1440", "--height", "900"
@@ -39,9 +63,9 @@ minecraft {
         }
         server { args '--nogui' }
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', project.hasProperty('rpgCustomerTests') ? 'mirror_moon_feedback' : 'mirror_moon_engine'
+            property 'forge.enabledGameTestNamespaces', project.hasProperty('rpgPartyTests') ? 'mirror_moon_party' : project.hasProperty('rpgEquipmentTests') ? 'mirror_moon_equipment' : project.hasProperty('rpgPresetTests') ? 'mirror_moon_presets' : project.hasProperty('rpgKungfuTests') ? 'mirror_moon_kungfu' : project.hasProperty('rpgCustomerTests') ? 'mirror_moon_feedback' : 'mirror_moon_engine'
             if(project.hasProperty('rpgRecipeRange'))property 'mirrorMoon.recipeRange',project.property('rpgRecipeRange')
-            workingDirectory project.file(project.hasProperty('rpgCustomerTests') ? 'run-gametest-customer' : project.hasProperty('rpgRecipeRange') ? 'run-gametest-'+project.property('rpgRecipeRange').replace(':','-') : 'run-gametest')
+            workingDirectory project.file(project.hasProperty('rpgPartyTests') ? 'run-gametest-party' : project.hasProperty('rpgEquipmentTests') ? 'run-gametest-equipment' : project.hasProperty('rpgPresetTests') ? 'run-gametest-presets' : project.hasProperty('rpgKungfuTests') ? 'run-gametest-kungfu' : project.hasProperty('rpgCustomerTests') ? 'run-gametest-customer' : project.hasProperty('rpgRecipeRange') ? 'run-gametest-'+project.property('rpgRecipeRange').replace(':','-') : 'run-gametest')
         }
     }
 }
@@ -57,18 +81,156 @@ mixin {
     add sourceSets.main, 'mirror_moon_engine.refmap.json'
     config 'mirror_moon_engine.mixins.json'
 }
+// The verified archive is tracked with Git LFS. Its assets are built into the mod, never installed separately.
+def jx3EmbeddedReference = new groovy.json.JsonSlurper().parse(file('handoff/jx3/embedded-ui-reference.json'))
+def jx3UiArchive = file(findProperty('jx3UiArchive') ?: jx3EmbeddedReference.archive)
+def jx3EmbeddedReceipt = layout.buildDirectory.file('generated/jx3/embedded-ui-validation.json')
+tasks.register('verifyJx3EmbeddedAssets') {
+    inputs.files(jx3UiArchive)
+    inputs.file('handoff/jx3/embedded-ui-reference.json')
+    outputs.file(jx3EmbeddedReceipt)
+    doLast {
+        if (!jx3UiArchive.isFile()) {
+            throw new GradleException('缺少模组内置UI构建素材：' + jx3UiArchive + '\n请按doc/JX3_UI_IMPORT.txt生成本地构建素材，或用-Pjx3UiArchive指定已校验的素材归档。发布必须是含UI的单个JAR。')
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        jx3UiArchive.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+        }
+        def hash = digest.digest().encodeHex().toString()
+        if (jx3UiArchive.length() != jx3EmbeddedReference.bytes || hash != jx3EmbeddedReference.sha256) {
+            throw new GradleException('内置UI素材与已校验清单不符；拒绝生成缺图或混版的发布JAR。')
+        }
+        def names = new HashSet<String>()
+        def archive = new java.util.zip.ZipFile(jx3UiArchive)
+        try {
+            archive.entries().each { entry ->
+                if (!names.add(entry.name) || entry.isDirectory() || entry.name.contains('..')
+                        || entry.name != 'pack.mcmeta' && entry.name != 'assets/minecraft/atlases/blocks.json'
+                        && !entry.name.matches('assets/mirror_moon_engine/[a-z0-9_./-]+')) {
+                    throw new GradleException('内置UI素材包含重复或无效路径：' + entry.name)
+                }
+            }
+            if (!names.contains('assets/mirror_moon_engine/ui/jx3_skin.json')) {
+                throw new GradleException('内置UI素材缺少原界面清单。')
+            }
+            def atlasEntry = archive.getEntry('assets/minecraft/atlases/blocks.json')
+            if (atlasEntry != null) {
+                def atlas = new groovy.json.JsonSlurper().parse(archive.getInputStream(atlasEntry))
+                if (!(atlas.sources instanceof List) || atlas.sources.isEmpty() || atlas.sources.size() > 32768
+                        || atlas.sources.any { source ->
+                            source.keySet() != ['type', 'resource'] as Set || source.type != 'minecraft:single'
+                            || !(source.resource instanceof String) || !source.resource.matches('mirror_moon_engine:gui/jx3/[a-f0-9]{64}')
+                            || !names.contains('assets/' + source.resource.replace(':', '/textures/') + '.png')
+                        }) throw new GradleException('内置原装备物品图集必须只引用已包含的原图标。')
+            }
+        } finally {
+            archive.close()
+        }
+        def receipt = jx3EmbeddedReceipt.get().asFile
+        receipt.parentFile.mkdirs()
+        receipt.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                format: 1, archiveSHA256: hash, assetEntries: names.size() - 1,
+                installation: 'embedded-in-mod-jar', externalResourcePackRequired: false])) + '\n'
+    }
+}
 processResources {
+    dependsOn 'verifyJx3EmbeddedAssets'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(zipTree(jx3UiArchive)) { include 'assets/**' }
     inputs.property 'version', project.version
     filesMatching('META-INF/mods.toml') { expand 'version': project.version }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
 test {
     useJUnitPlatform()
+    inputs.property 'jx3MaterialResources', providers.environmentVariable('JX3_MATERIAL_RESOURCES').orElse('')
+    inputs.property 'jx3EquipmentArtifact', providers.environmentVariable('JX3_EQUIPMENT_ARTIFACT').orElse('')
+    if (providers.environmentVariable('JX3_EQUIPMENT_ARTIFACT').isPresent()) {
+        inputs.file(providers.environmentVariable('JX3_EQUIPMENT_ARTIFACT').get())
+    }
     // Restoring ignored original fixtures must invalidate previous skipped tests.
     inputs.files(fileTree('examples/acceptance') { include 'jx3-original-*.mesh' })
 }
 jar {
-    exclude '**/ExpansionValidation*', '**/Jx3BackpackValidation*', '**/Jx3SkillValidation*', '**/Jx3PartyValidation*'
+    exclude '**/Jx3LifeShortcutValidation*'
+    exclude '**/Jx3FacingVariantsValidation*'
+    exclude '**/Jx3CraftIntroValidation*'
+    exclude '**/Jx3CraftingValidation*'
+    exclude '**/Jx3ActionGridValidation*'
+    exclude '**/Jx3ActionDockValidation*'
+    exclude '**/Jx3ActionLayoutValidation*'
+    exclude '**/Jx3PersonalBankValidation*', '**/Jx3ContainerValidation*'
+    exclude '**/Jx3BankWindowValidation*'
+    exclude '**/Jx3BankGroupValidation*'
+    exclude '**/Jx3BackpackGroupValidation*'
+    exclude '**/Jx3BackpackMaxValidation*'
+    exclude '**/Jx3FontDensityValidation*'
+    exclude '**/Jx3UnitHudValidation*'
+    exclude '**/Jx3DamageShieldValidation*'
+    exclude '**/Jx3BuffValidation*'
+    exclude '**/Jx3BuffSettingsValidation*'
+    exclude '**/Jx3RecipeValidation*'
+    exclude '**/Jx3RecipeBookValidation*'
+    exclude '**/Jx3ScreenLayerValidation*'
+    exclude '**/Jx3DesktopValidation*'
+    exclude '**/Jx3DesktopMapValidation*'
+    exclude '**/Jx3DesktopSkillDragValidation*'
+    exclude '**/Jx3DesktopBankValidation*'
+    exclude '**/Jx3DesktopShopValidation*'
+    exclude '**/Jx3DesktopRefiningValidation*'
+    exclude '**/Jx3PartyReadyValidation*'
+    exclude '**/Jx3PartyAuthorityValidation*'
+    exclude '**/Jx3TeamMarkValidation*'
+    exclude '**/Jx3WorldMarkValidation*'
+    exclude '**/Jx3MapFlagValidation*'
+    exclude '**/Jx3MapGuideValidation*'
+    exclude '**/Jx3MapMarkerValidation*'
+    exclude '**/Jx3TargetPortraitValidation*'
+    exclude '**/Jx3CharacterBoxValidation*'
+    exclude '**/Jx3ActionBoxValidation*'
+    exclude '**/Jx3Oct18FeedbackValidation*'
+    exclude '**/Jx3CompactPartyValidation*'
+    exclude '**/Jx3TooltipValidation*'
+    exclude '**/Jx3TooltipStayValidation*'
+    exclude '**/Jx3PixelUiValidation*'
+    exclude '**/Jx3ChatValidation*', '**/Jx3ChatNetworkValidation*'
+    exclude '**/Jx3MartialValidation*'
+    exclude '**/Jx3AssistantValidation*'
+    exclude '**/Jx3AssistantPlaybackValidation*'
+    exclude '**/Jx3CastBarValidation*'
+    exclude '**/Jx3SkillGuideValidation*'
+    exclude '**/Jx3TalentApplyValidation*'
+    exclude '**/Jx3TalentPlanValidation*'
+    exclude '**/Jx3EmbeddedValidation*'
+    exclude '**/Jx3FeedbackValidation*'
+    exclude '**/Jx3WindowFeedbackValidation*'
+    exclude '**/Jx3QixueValidation*'
+    exclude '**/Jx3MixedNetworkValidation*'
+    exclude '**/Jx3ShopValidation*'
+    exclude '**/Jx3ShopNetworkValidation*'
+    exclude '**/Jx3MerchantValidation*'
+    exclude '**/Jx3ItemIconValidation*'
+    exclude '**/Jx3KungfuValidation*', '**/Jx3KungfuNetworkValidation*', '**/Jx3PartyNetworkValidation*'
+    exclude '**/Jx3MainbarValidation*'
+    exclude '**/Jx3PresetValidation*'
+    exclude '**/Jx3NativeEquipmentValidation*'
+    exclude '**/Jx3StoneValidation*'
+    exclude '**/Jx3RefiningValidation*'
+    exclude '**/Jx3RefiningActionValidation*'
+    exclude '**/Jx3ItemMenuValidation*'
+    exclude '**/PartyGameTests*', 'data/mirror_moon_party/**'
+    exclude '**/KungfuGameTests*'
+    exclude '**/TalentRecommendationGameTests*'
+    exclude '**/HeartTalentPlanGameTests*'
+    exclude '**/TalentFeeGameTests*'
+    exclude 'data/mirror_moon_kungfu/**'
+    exclude '**/CombatPresetGameTests*', 'data/mirror_moon_presets/**'
+    exclude '**/NativeEquipmentGameTests*', '**/RefiningGameTests*', 'data/mirror_moon_equipment/**'
+    exclude '**/Jx3BookValidation*'
+    exclude '**/Jx3BagStorageValidation*', '**/ExpansionValidation*', '**/Jx3BackpackValidation*', '**/Jx3SkillValidation*', '**/Jx3PartyValidation*', '**/Jx3ActionBarValidation*', '**/Jx3NetworkValidation*', '**/Jx3MapValidation*', '**/Jx3TargetValidation*'
     exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*', '**/FeedbackValidation*', '**/CustomerFeedbackValidation*', '**/FollowupFeedbackValidation*', '**/FeedbackRecorder*', '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*', '**/FormPreviewCapture*', 'data/mirror_moon_engine/structures/test_arena.nbt', '**/structures/flight_arena.nbt'
     manifest { attributes('MixinConfigs': 'mirror_moon_engine.mixins.json', 'Implementation-Version': project.version) }
     from(files('LICENSE.cdnperspective', 'COPYING', 'COPYING.LESSER')) {
@@ -76,6 +238,47 @@ jar {
     }
     finalizedBy 'reobfJar'
 }
+tasks.register('verifyJx3EmbeddedJar') {
+    dependsOn 'reobfJar', 'verifyJx3EmbeddedAssets'
+    inputs.file(tasks.named('jar').flatMap { it.archiveFile })
+    inputs.files(jx3UiArchive)
+    outputs.file(layout.buildDirectory.file('reports/jx3/embedded-jar.json'))
+    doLast {
+        def release = tasks.named('jar').get().archiveFile.get().asFile
+        def expected = new java.util.zip.ZipFile(jx3UiArchive)
+        def actual = new java.util.zip.ZipFile(release)
+        int assets = 0
+        try {
+            expected.entries().each { entry ->
+                if (entry.name.startsWith('assets/')) {
+                    def embedded = actual.getEntry(entry.name)
+                    if (embedded == null || embedded.size != entry.size
+                            || !java.util.Arrays.equals(expected.getInputStream(entry).withCloseable { it.readAllBytes() },
+                                                       actual.getInputStream(embedded).withCloseable { it.readAllBytes() })) {
+                        throw new GradleException('发布JAR缺少或改变内置UI资源：' + entry.name)
+                    }
+                    assets++
+                }
+            }
+            if (actual.entries().any { it.name.endsWith('.zip') }) {
+                throw new GradleException('UI必须作为模组资源直接加载，不能夹带未加载的ZIP。')
+            }
+            if (actual.entries().any { it.name.startsWith('com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3')
+                    && it.name.contains('Validation') && it.name.endsWith('.class') }) {
+                throw new GradleException('客户端回归驱动必须只包含在验证JAR中。')
+            }
+        } finally {
+            expected.close()
+            actual.close()
+        }
+        def report = layout.buildDirectory.file('reports/jx3/embedded-jar.json').get().asFile
+        report.parentFile.mkdirs()
+        report.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                modVersion: project.version, jar: release.name, embeddedAssets: assets,
+                allAssetBytesMatchVerifiedArchive: true, externalResourcePackRequired: false])) + '\n'
+    }
+}
+tasks.named('build') { dependsOn 'verifyJx3EmbeddedJar' }
 publishing { publications { mavenJava(MavenPublication) { from components.java } } }
 
 // An opt-in production verification build includes the disposable native driver.
@@ -90,7 +293,7 @@ if(project.hasProperty('rpgProductionValidation')) {
     }
     tasks.register('prepareJx3ProductionDrivers', Copy) {
         from('src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client') {
-            include 'Jx3BackpackValidation.java', 'Jx3SkillValidation.java', 'Jx3PartyValidation.java'
+            include 'Jx3BackpackValidation.java', 'Jx3SkillValidation.java', 'Jx3PartyValidation.java', 'Jx3ActionBarValidation.java', 'Jx3MapValidation.java'
             filter { String line ->
                 line.replace('package com.ultimate_kevin.mirror_moon_engine.rpg.client;',
                     'package com.ultimate_kevin.mirror_moon_engine.validation;\nimport com.ultimate_kevin.mirror_moon_engine.rpg.client.*;')
@@ -102,12 +305,23 @@ if(project.hasProperty('rpgProductionValidation')) {
     tasks.named('compileProductionValidationJava') { dependsOn 'prepareJx3ProductionDrivers' }
     tasks.register('feedbackFixtureJar', Jar) {
         from sourceSets.main.output
-        from sourceSets.productionValidation.output
+        // Embedded UI drivers use their original package so they can inspect package-private UI geometry.
+        if (!project.hasProperty('rpgEmbeddedProductionValidation')) from sourceSets.productionValidation.output
         archiveBaseName='mirror_moon_validation'
-        exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*',
+        exclude '**/AuthoringGameTests*', '**/RpgGameTests*', '**/MovementGameTests*', '**/CustomerFeedbackGameTests*', '**/KungfuGameTests*',
                 '**/WorkshopPreviewCapture*', '**/WorkshopVideoCapture*',
                 'data/mirror_moon_engine/structures/test_arena.nbt', '**/structures/flight_arena.nbt'
+        exclude 'data/mirror_moon_kungfu/**'
+        exclude '**/TalentRecommendationGameTests*'
+        exclude '**/HeartTalentPlanGameTests*'
+        exclude '**/TalentFeeGameTests*'
+        exclude '**/CombatPresetGameTests*', 'data/mirror_moon_presets/**'
+        exclude '**/PartyGameTests*', 'data/mirror_moon_party/**'
+        exclude '**/NativeEquipmentGameTests*', '**/RefiningGameTests*', 'data/mirror_moon_equipment/**'
         manifest { attributes('MixinConfigs':'mirror_moon_engine.mixins.json', 'Implementation-Version':project.version) }
+        from(files('LICENSE.cdnperspective', 'COPYING', 'COPYING.LESSER')) {
+            rename { "${it}_${project.base.archivesName.get()}" }
+        }
         finalizedBy 'reobfFeedbackFixtureJar'
     }
     reobf { feedbackFixtureJar {} }

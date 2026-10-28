@@ -1,0 +1,63 @@
+{
+  "version": "2.3.75",
+  "protocol": 56,
+  "release": "handoff/releases/mirror_moon_engine-2.3.75-ui-crafting-desktop-20261020.jar",
+  "bytes": 143951784,
+  "sha256": "4e3c3182789648f4aeb75967fafcea78ddd444d6580c52bdf70c171279e44b98",
+  "source": "handoff/jx3/crafting-source.json",
+  "nativeEvidence": "build/ui-port/crafting-desktop-native-evidence/receipt.json",
+  "artifactAudit": "build/ui-port/crafting-desktop-artifact-audit.json",
+  "fixtureSha256": "0e0a3dee42e2998c85d5cd8e371c61f6a1864e1fa6cf6b064b85567b305e7954",
+  "productionClasses": 949,
+  "assetsAndData": 37439,
+  "assetsUnchangedFrom": "2.3.74",
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "focusedJUnit": {
+    "tests": 7,
+    "failures": 0,
+    "runs": 1
+  },
+  "nativeAcceptedRuns": 1,
+  "screenshotsReviewed": [
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui2.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui4-ui125.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-category-scroll.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-craft-closed-peers-retained.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-distant-workstation-peers-retained.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-make-all-complete.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-planks-gui2.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-no-space.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-remainder-success.png",
+    "build/ui-port/crafting-desktop-native-evidence/nativeCrafting/screenshots/jx3-crafting-shared-windows.png"
+  ],
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T01:48:09.110481+08:00",
+  "limits": [
+    "Minecraft recipe categories in original tabs, not original profession progression or collapsed groups",
+    "Original default cooking illustration retained; original success effects and profession art dispatch remain",
+    "Furnace and other processing menus, party loot distribution and other main UI work remain",
+    "Controlled native callbacks; no physical input/IME, Windows or external TCP acceptance"
+  ],
+  "previousNativeRun": {
+    "functional": "PASS",
+    "visual": "rejected: material icon enlargement and text occlusion",
+    "evidence": "build/ui-port/crafting-desktop-native-before-icon-fix/receipt.json",
+    "fix": "Jx3CraftingScreen object icon sizing and text Z; no repeated JUnit"
+  },
+  "sourceFiles": {
+    "rpg/client/Jx3CraftingScreen.java": "b8cbbee5cce1e50c2f593776289cc87383e20c949d360ba3f05b72428c9331b6",
+    "rpg/client/Jx3DesktopScreen.java": "10e2b8de63dd1cc27a4d62b61b3f23a0e4a2faa7ebc6b5f40d6efa8ab15f3520",
+    "rpg/runtime/RpgCraftingMenu.java": "82c0b94f81e37019c35bc0df81a506b8d2e219a4286d62b2634059b168e5e7f9",
+    "rpg/runtime/RpgDesktopMenu.java": "2b07afb09bd54a7b49cdc72976f448b19c574baaea3786c014072289b763d89d",
+    "rpg/runtime/RpgRefining.java": "7f9d18abd2f9f51a17a76b3a71bd8f4155d9bd26cd0729cecfb1d82f48cecf20",
+    "rpg/model/Jx3CraftAllocation.java": "4fccd1f333dea4dc13100cf9a091f8e80aa03f98550c82d3b8d64c08505aff3f",
+    "rpg/model/Jx3MenuButtons.java": "99e4acf963cb5dda23c52e41b8ac7cce278e65e68e6ae4764d27c67a2a02022c",
+    "rpg/network/RpgNetwork.java": "71234a146e99c18217de7d28ce2cd12364c146192987ec5d346c96a405468dbe",
+    "ClientInit.java": "d40c163dd01d53abd9f503625af4576bf3c3e29021bb716e2d2e17d3b4f42951",
+    "rpg/client/Jx3CraftingValidation.java": "b82968d1e97ebe0321f8a8f72f21632a5310a334666e828ee3dfbc4d3c3e80e2"
+  }
+}

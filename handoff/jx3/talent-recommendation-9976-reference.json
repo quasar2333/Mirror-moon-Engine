@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 39,
+  "developmentOnly": true,
+  "status": "explicitly-linked-guide-recommendation-scoped-accepted",
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141400870,
+    "sha256": "0b1feb82cd47d894c115d12c9ef7a23361971c30cb89564e998a10eed81d0490"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-talent-confirm-v67-staging.zip",
+    "sha256": "729d9ac420c81cc061b1860f0e497be4dd1c360d4fbbeba4912fadbd8f9e2436",
+    "bytes": 129058012,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "junit": {
+    "tests": 589,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/talent-apply52-source-checks.log"
+  },
+  "serverChecks": [
+    {
+      "log": "build/ui-port/talent-apply52-server-build.log",
+      "passed": 9
+    },
+    {
+      "log": "build/ui-port/talent-apply52-baseline-1-80-server.log",
+      "passed": 188
+    },
+    {
+      "log": "build/ui-port/talent-apply52-baseline-81-100-server.log",
+      "passed": 128
+    },
+    {
+      "log": "build/ui-port/talent-apply52-presets-server.log",
+      "passed": 7
+    }
+  ],
+  "nativeReceipt": "build/ui-port/talent-apply52-native-evidence/receipt.json",
+  "nativeScreenshots": {
+    "nativeTalentApply": 7,
+    "nativeSkillGuide": 11,
+    "nativeFeedback": 90
+  },
+  "byteAudit": "build/ui-port/ui52-talent-apply-byte-audit.json",
+  "visualReview": "build/ui-port/talent-apply52-native-evidence/visual-review.json",
+  "reviewedScreenshots": 6,
+  "implemented": [
+    "Source one-click talent recommendation confirmation and persistent automatic shortcut-replacement checkbox.",
+    "Single authoritative all-pool prepare/commit: active-heart/plan/selection/definition/price guards; aggregate existing learning cost and consumed unlock states; mixed selected-slot preservation.",
+    "Only old selected talent slots are replaced across128slots; item shortcuts and unrelated skills remain. Current plan is persisted.",
+    "Actual packet39, correlated result, existing authored custom-skill execution/cooldown, cancel and stale confirmation behavior.",
+    "MessageBox blocks underlying controls but permits outside background camera gestures and movement.",
+    "Shared martial/action-bar/drag icon rendering can resolve already embedded original guide icon frames."
+  ],
+  "sourceBasis": {
+    "sourceFiles": [
+      "UI/Config/Default/SkillIntroduce.lua",
+      "UI/Config/Default/MessageBox.lua",
+      "UI/Config/Default/MessageBox/MessageBox.ini",
+      "UI/String/String.lua"
+    ],
+    "sourceProvenanceInPack": "assets/mirror_moon_engine/ui/jx3_talent_confirm_sources.json",
+    "originalLuaExecuted": false,
+    "originalGameStarted": false
+  },
+  "limits": [
+    "Explicit authored originalSkillId linkage is required; presentation IDs never grant unknown skills. Full native skill metadata/mapping across every school is not complete.",
+    "Costs use the existing authored skill backend: learning first rank is charged; already learned switching is free. Original native server cost formulas are not claimed.",
+    "Plan preview/enable/heart-specific semantics, recipes, monitor/Hand/native layout lifecycle and remaining majorUI remain unfinished.",
+    "Physical input/IME/current externalTCP and full native glass/font/rich/DPI fidelity are not accepted."
+  ],
+  "initialFailures": [
+    "First broad baseline incorrectly used all100recipes in one world and exceeded unchanged256library capacity. Failed log/world retained; documented1:80 and81:100partitions passed in fresh owned worlds.",
+    "First native pass exposed missing guide-atlas fallback in the action bar. Receipt/images retained at build/ui-port/talent-apply52-before-guide-icon-routing-native-evidence; final three modes ran on corrected production runtime."
+  ],
+  "modelsParked": true,
+  "installation": "embedded-in-mod-jar",
+  "fullUiComplete": false,
+  "qqSent": false
+}

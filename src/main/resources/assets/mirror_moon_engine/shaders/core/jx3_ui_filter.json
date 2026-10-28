@@ -1,0 +1,10 @@
+{
+  "vertex": "mirror_moon_engine:jx3_ui_filter",
+  "fragment": "mirror_moon_engine:jx3_ui_filter",
+  "samplers": [{"name": "Sampler0"}],
+  "attributes": ["Position", "UV0"],
+  "uniforms": [
+    {"name": "Taps", "type": "float", "count": 64, "values": [0.0]},
+    {"name": "TapCount", "type": "int", "count": 1, "values": [15]}
+  ]
+}

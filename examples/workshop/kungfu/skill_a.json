@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "example:heart_skill_a",
+  "name": "自定义心法招式A",
+  "description": "使用现有技能引擎的伤害/治疗示例；仅在所属心法启用时可释放。",
+  "ui": {
+    "schoolId": 1,
+    "mountKungfuId": 10026,
+    "kungfuId": 10017,
+    "iconId": 633
+  },
+  "kungfu": {
+    "required": "example:heart_a"
+  },
+  "targetMode": "ENEMY",
+  "cooldownTicks": 40,
+  "effects": [
+    {
+      "type": "DAMAGE",
+      "recipient": "TARGETS",
+      "amount": 4,
+      "coefficient": 0,
+      "canCrit": false
+    }
+  ]
+}

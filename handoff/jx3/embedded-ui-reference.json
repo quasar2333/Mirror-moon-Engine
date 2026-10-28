@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "archive": "local-jx3/jx3-ui-9976-craft-intro-v93-staging.zip",
+  "sha256": "55c52963a39b04bdd8ca7681e84ff904f4425244b60ac3a200a1af3ef62ee877",
+  "bytes": 138042896,
+  "clientVersion": "1.5.0.9976",
+  "installation": "embedded-in-mod-jar",
+  "containsOriginalFileBytes": true
+}

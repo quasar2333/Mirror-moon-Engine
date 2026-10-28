@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-19",
+  "scope": "Original ordinary multi-charge action box and rank-adjusted recovery display; includes previous Oct18 feedback and compact party changes",
+  "version": "2.3.52",
+  "protocol": 40,
+  "file": "handoff/releases/mirror_moon_engine-2.3.52-ui-charge-20261019.jar",
+  "sha256": "a86e7a450416712a0555a6091533f5171c21da983045f5bc8ee545b4a2c89249",
+  "bytes": 141662481,
+  "embeddedResources": true,
+  "unitTests": 728,
+  "unitFailures": 0,
+  "nativeReceipt": "build/ui-port/charge-accepted-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/charge-accepted-native-evidence/visual-review.json",
+  "artifactAudit": "build/ui-port/charge-artifact-audit.json",
+  "fullUiMigrationComplete": false,
+  "sentToQQ": true,
+  "qqDelivery": {
+    "recipient": "春一大盆",
+    "status": "verified-sent",
+    "attemptedAt": "2026-10-19T16:16:36.707692+08:00",
+    "observed": "QQ attachment confirmation displayed exact charge JAR, 135.1 MB and 发送给 春一大盆. Send action returned user-changed-app; later main QQ window active and no exact new file card verified. Do not resend blindly; inspect recipient history first.",
+    "priorConfirmedRelease": "handoff/jx3/compact-party-release.json",
+    "verifiedAt": "2026-10-19T16:22:11.165506+08:00",
+    "observedFileCard": "16:19 mirror_moon_engine-2.3.52-ui-charge-20261019.jar 135.10 MB 已发送",
+    "updateInstructionsSent": false,
+    "recipientDownloadVerified": false,
+    "furtherSending": "User explicitly cancelled further QQ sends and asked to continue development; do not send subsequent builds/messages."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version": "2.3.72",
+  "protocol": 54,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.72-ui-action-grid-20261020.jar",
+  "bytes": 142549617,
+  "sha256": "d471272448e3bfcbccc9c71f63c4e99b747d5dfc7ee1e1ee0bec815852669d6d",
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/action-grid-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-action-grid-v86-staging.zip",
+    "sha256": "82ef2d95d6d365e6bc2ff2cee7dcf356fc198a93a500f92b37e9e8c9b415a2fa",
+    "bytes": 129723676,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceReference": "handoff/jx3/action-grid-source.json",
+  "qqSent": false,
+  "fullUiComplete": false,
+  "validation": "4 focused JUnit checks once, including all256 valid count/line shapes and saved preference migration. One accepted nativeActionGrid flow after correcting the fixture initial close-packet ordering; production unchanged after the first build, no repeated unit/full suite. Five frame-matched screenshots reviewed. Controlled callbacks do not prove physical hardware/IME behavior.",
+  "remaining": [
+    "top-edge docking",
+    "original PSS origin/direction/trail/completion effects and unverified shader parameters",
+    "left-edge guide/party overlap and remaining major UI/business flows",
+    "physical hardware/customer Windows/external TCP acceptance"
+  ],
+  "productionClasses": 943,
+  "embeddedAssetsAndData": 37427,
+  "newAssets": [
+    "assets/mirror_moon_engine/ui/source_layouts/546eededb5f6a48ab0e3873301586771fe0428d1a55386187d0593b7b137e8ed.lua"
+  ],
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBarDragging.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$2.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$3.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$4.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen$5.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSettingsScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/HudLayout.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ActionBarGrid.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3CustomBarSettings.class"
+  ],
+  "removedProductionClasses": [],
+  "allProductionClassesMatchNativeFixture": true,
+  "existingTexturesAndFontsUnchanged": true,
+  "validationClassesInRelease": 0,
+  "serverAndNetworkByteIdenticalTo2371": true,
+  "rejectedNativeRuns": [
+    {
+      "receipt": "build/ui-port/action-grid-native-rejected-fixture-close/receipt.json",
+      "reason": "Fixture opened settings immediately after server preparation; delayed close-container synchronization closed it before first control. Moved fixture opening after synchronization, no production changes."
+    }
+  ]
+}

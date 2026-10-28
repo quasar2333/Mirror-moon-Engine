@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "sourceEvidence": "build/ui-port/backpack-max52-source-evidence.json",
+  "sourceTests": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/backpack-max52-source-tests-final.log"
+  },
+  "javaTests": {
+    "tests": 687,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/backpack-max52-build-final.log"
+  },
+  "runtime": {
+    "path": "build/ui-port/backpack-max52-native-evidence/development-runtime.jar",
+    "bytes": 141593628,
+    "sha256": "aa7a3d8a462fb1c2202093b1e75b593c94028a20cd11299274774f276278c7ce"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-backpack-max-v71-staging.zip",
+    "sha256": "ae17c2984c413e7c647dd5a4e492c4b63122f33e95c80f44e484935bbe6b68d0",
+    "bytes": 129061125,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "native": {
+    "screenshots": 157,
+    "modes": {
+      "nativeBagMax": {
+        "receipt": "build/ui-port/backpack-max52-boundary-native-evidence/receipt.json",
+        "screenshots": 15
+      },
+      "nativeBagGroups": {
+        "receipt": "build/ui-port/backpack-max52-native-evidence/receipt.json",
+        "screenshots": 32
+      },
+      "nativeFeedback": {
+        "receipt": "build/ui-port/backpack-max52-native-evidence/receipt.json",
+        "screenshots": 98
+      },
+      "nativeBoxes": {
+        "receipt": "build/ui-port/backpack-max52-native-evidence/receipt.json",
+        "screenshots": 12
+      }
+    },
+    "initialMax13ShotsSuperseded": true
+  },
+  "review": "build/ui-port/backpack-max52-native-evidence/visual-review.json",
+  "audits": [
+    "build/ui-port/backpack-max52-native-evidence/class-resource-audit.json",
+    "build/ui-port/backpack-max52-boundary-fixture-audit.json"
+  ],
+  "restoration": {
+    "ownedWorldByteExact": true,
+    "preferencesByteExact": true,
+    "childrenExitedBeforeRestoration": true,
+    "liveOwnedJvms": 0
+  },
+  "remaining": [
+    "Outer frame odd-source-pixel projection and full DPI/scaling/font fidelity",
+    "Original bMini small window and full scrolling masks/units/thumb",
+    "Currency rich text,Hand/CicleBox,glass and remaining major UI/gameplay bindings",
+    "Physical input/IME and current external TCP acceptance"
+  ]
+}

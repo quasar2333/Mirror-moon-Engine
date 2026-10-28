@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "scoped-bank-group-source-geometry-and-capacity-overtext-regression-passed",
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141570764,
+    "sha256": "33546864bc11c076f952733a8b35bd93e64e776a6e85b6bd30dee23b50f389bb"
+  },
+  "fixtureSha256": "6de09d88aa94948dd04ba42f490fcd44937192e91f23e176add53044e3650573",
+  "embeddedArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-bank-groups-v69-staging.zip",
+    "sha256": "334d43990aeb95a75400a96852ed4f30c46a35a9bd0aa916942bdf71196fb23a",
+    "bytes": 129059571,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceEvidence": [
+    "build/ui-port/bank-group52-source-evidence.json",
+    "build/ui-port/bank-group52-native-overtext-evidence.json"
+  ],
+  "junit": {
+    "tests": 675,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceTests": 9,
+  "buildLog": "build/ui-port/bank-group52-overtext-build.log",
+  "sourceTestLog": "build/ui-port/bank-group52-overtext-source-tests.log",
+  "nativeReceipt": "build/ui-port/bank-group52-overtext-native-evidence/receipt.json",
+  "native": {
+    "nativeBankGroups": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 22,
+      "result": "PASS\nReal bank baseline; original BIG_BANK/BANK_FIXED,35px bank body/closed height,25px caption, source header image types and63/64/67/68 arrows; fractional cell/item/count/Box poses and native outside/inside pickup with full-NBT64 diamonds; actual collapse/reopen, compact40+5 flow, clipped partial-cell input, GUI2/4 UI1/1.25 and real resize; original item source metadata, wallet and existing custom loadout conserved. Full KGUI scrolling units/masks, currency rich text and complete UI acceptance remain pending.\n"
+    },
+    "nativeBoxes": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 12,
+      "result": "PASS\nOriginal inventory Box20/BagBox22 states and disabled vanilla hover; native left pickup/held mouse leave/release, actual quick-craft distribution with original pressed targets and suppressed white fill,64-book conservation, source bag/base icons, modal suppression, GUI2/4 UI1/1.25 held resize and real server close return. Original artwork reused; complete Hand/CicleBox/cooldown and all UI fidelity remain pending.\n"
+    },
+    "nativeShop": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 19,
+      "result": "PASS\nProtocol 40; actual NPC interaction/opening packets, original NewShop small770x625 and ItemBuySure art, 20-cell4x5 paging, real60+32 bag. Normal mouse callbacks bought one and submitted batch3; copper1000->997->988, stock5->1; repair35; sale and partial timed buyback preserve exact NBT; expiry does not refund; auto junk sale5 and persisted auto repair8 on reopen; Chinese character callbacks, GUI2/4 draft preservation, movement/camera; native11-type selectors, faceted options, inclusive/multiple ranges,21-values->7buckets, score/item-level intersection, read/skill/collection filters and clears; quantity step1->3->6->7, typed9999->7/0->1/empty edit/cancel, limit7; exact purchase7/copper958->916, over-limit rejected; live character/stock NBT. Batch-entry helper bypasses physical Shift only. Catalog/metadata/prices are authored test adapters, not original game item/progression/economy data. Physical hardware and TCP shop transactions are not claimed by this single-client run.\n"
+    },
+    "nativeFeedback": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 98,
+      "result": "PASS\nBuilt-in resources; original font glyph bounds/oversample, full actual backpack storage/scale/save, martial/target setup and custom skill actions, October14 movement/search/drag/map-opacity/180-degree feedback, window camera/capture/focus loss, and layout single-render/draft/save/cancel passed. This focused run does not prove full UI, physical keyboard/mouse/IME or external TCP acceptance.\n"
+    },
+    "nativeContainer": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 6,
+      "result": "PASS\nProtocol 40 actual chest open/menu/content/data packets; original bank and bag screens; right-click withdrawal/deposit through original callbacks; extra bag and cursor transfers; 73 diamond conservation; original stacking button; real player/block NBT; native opener recheck/stopOpen; close cursor returns to RPG bag; existing shortcut consumes actual extra-bag apple. Native Shift QUICK_MOVE dispatch opens original split dialog at GUI2/4, exact external split7/merge restores64 without changing the worn hand; cancel/Shift-right do not withdraw; occupied cursor and changed source reject stale operations. Real bag Shift dispatch uses the same original dialog. Direct slot dispatch does not exercise physical key state. Full fidelity and remaining production flows are pending.\n"
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 111,
+      "result": "PASS\nActual C character Strengthen entry, original window/menu32, equipment selection and real bag material selection, source quote, GUI2/4 original confirmation/cancel, actual33 success20to19 with exact copper/vigor/training and slot1 progress, preserved2000otherstones, rejected old33 replay, movement/server ticks, camera capture/release, header drag and old authored heal10to13. Expanded128 numeric edit/clamp, plus/minus/zero/delete, multi-source grouping, GUI4to2 retention, typing guard and real wheel to the fourth level-sorted row passed. Normal12/Cangjian13 selector remains read-only, shared light/heavy progress5 and independently rendered left2/right6 ring tooltip additions. Original AutoSelectDiamond minimum-cost mixed plan replaces an existing100percent draft; level6 expanded plan, one-option insufficient/empty notices, source Chinese numerals/trade suffix, level/binding grouping across different item IDs and group delete verified. Rich-text confirmation rendered. Exact full bag/worn NBT, progress and resource conservation checked throughout automatic-fill phases. Controlled callbacks. Actual34 extraction, old-season quality preview, original silhouettes/captions, cancellation and orange five-second delay (including blocked early Enter), exact returned bound stack merge/overflow, exact fees, cleared light/heavy progress and rejected replay, GUI2/4 switching passed. Actual35 ordinary socket tab, two-hole therapy preview, confirmation/cancel/right-click removal, shared three-hole material source, GUI4to2 draft retention, exact one/three unit consumption with native enchant6223/quality43900 and single revision, actual synchronized therapy+288/tooltips, Cangjian light/heavy sharing and stale replay rejection passed. Original SmallBag custom owned/example rows, name search/typing guard, actual source selection, drag between holes, drag-out cancellation, bag-to-hole drag with constant cursor extent, resize closure/draft retention, refine material picker and original numeric accept/cancel also passed. Parent bag search focus release, movement with picker open, search typing guard,30 distinct owned stacks, wheel-to-base-cell29/fixed-address1474 and original scrollbar thumb drag also passed. Colored stone original icon/name/three direct attributes and source conditions, real Chinese bag search/strengthening category, source stack bounds, no ordinary-refine reservation and full-NBT conservation in GUI2/4 also passed. Actual36 colored mounting with source confirmation/cancel and single-unit consumption, actual37 worn weapon binding and38 held weapon binding, two saved plans and six-row binding pane, original four-choice miniature picker,118therapy on the existing stats backend, inactive physical-sword gray attributes, held-icon extent/drag-out cancel, miniature-open movement, stale36/37 rejection and GUI2/4 passed. Original weapon right-click menu, Escape/outside cancellation without click-through, popup-open movement, GUI2/4 resize closure, actual menu deletion and stale-menu revision rejection, source selected-plan animation and one-shot mounting burst also passed. Native drag-release and click-pick38 weapon binding return the exact source weapon once, preserve empty-plan selection, work across GUI4to2 while held, and allow normal pickup/return cancellation. Original bag WndEdit parent geometry and vertical centering, ten-character Chinese limit and native horizontal scrolling, source selection painting/native deletion, focused movement guard and source-control focus release, and GUI2/4 Chinese search also passed. Search selection state is injected through the native editor, not hardware Ctrl+A. Original Box in-use loop from jx3_box.xml follows only the current saved mini choice, has no stale marker after disable, switches/restores1and2 with actual118therapy changes, and coexists with movement/GUI2/4. Source hover/pressed/disabled artwork and mouse-up selection/outside-release cancellation also passed. Original actor/auto-size/glass/layout details, full native hand routing, legacy specific-color conditions, colored upgrades/enchant tabs, socket score, fee/vigor lifecycle, physical hardware and external TCP remain pending.\n"
+    },
+    "nativeTipStay": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 25,
+      "result": "PASS\nProtocol 40 native bank/item/image/deferred/skill baseline; original Skill.lua400px normal width, ShiftStay and hidden share footer; real keyboard/mouse callbacks hold existing custom skill, prevent replacement and covered skill selection, reach all long-description lines by scrolling, retain/reflow snapshot in GUI4 and across original window owners, release only after both Shift keys, preserve captured mouse release, and clear on focus loss; actual HUD skill stay, world press/release routing and hidden-HUD cleanup. Shared skill text uses rank-adjusted values and configured resource names. Item source/copy/preview eligibility, glossary/linked tips, unsupported legacy screens, exact engine CorrectPos/wheel units and physical input remain pending. Normal ImageType10 background now uses verified source cuts and alpha212.\n"
+    }
+  },
+  "screenshots": 293,
+  "manuallyViewedSelectedSamples": 14,
+  "visualReview": "build/ui-port/bank-group52-overtext-native-evidence/visual-review.json",
+  "nativeStages": 11,
+  "recordedCellPoses": 989,
+  "maxSourceCellPoseError": 0.0,
+  "classResourceAudit": "build/ui-port/bank-group52-overtext-native-evidence/class-resource-audit.json",
+  "productionClasses": 833,
+  "resources": 37378,
+  "backendClassesUnchanged": 444,
+  "selectedFontTextClassesUnchanged": 37,
+  "originalImageFontFilesUnchanged": 12789,
+  "noNativeValidationDriversInProduction": true,
+  "restoration": {
+    "nativeChildrenExitedBeforeRestoration": true,
+    "ownedWorldRestoredByteExact": true,
+    "restoredPreferencesByteExact": true
+  },
+  "negativeBatches": [
+    "build/ui-port/bank-group52-native-evidence",
+    "build/ui-port/bank-group52-counters-native-evidence"
+  ],
+  "forgeHistoricalTestsNotRerun": 337,
+  "physicalHardwareValidated": false,
+  "externalTcpValidated": false,
+  "originalGameStartedThisStage": false,
+  "originalLuaExecutedThisStage": false,
+  "scopeLimits": [
+    "Full native scrolling units,AlphaShap masks and currency rich text",
+    "Backpack group geometry,42px backgrounds,half-pixel poses and capacity text",
+    "Held press outside clipped viewport needs a separate regression; current native test checks outside-click item conservation",
+    "All Hand/CicleBox,FontScale232/233,rich text,DPI,scaling and glass",
+    "Remaining major UI and gameplay bindings,physical keyboard/mouse/IME and external TCP acceptance"
+  ],
+  "nextSourceEvidence": "build/ui-port/backpack-group52-next-source-evidence.json"
+}

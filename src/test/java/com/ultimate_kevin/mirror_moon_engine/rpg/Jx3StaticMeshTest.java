@@ -9,6 +9,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class Jx3StaticMeshTest {
+    @Test void curvedProjectionSubdivisionKeepsTheOriginalTextureDomainAndValidTopology() throws Exception {
+        var source=Jx3StaticMesh.read(original("direction-arrow"));var derived=source.subdivide(2);
+        assertEquals(source.triangleCount()*4,derived.triangleCount());
+        for(int i=0;i<derived.triangleCount()*3;i++)assertTrue(derived.index(i)>=0&&derived.index(i)<derived.vertexCount());
+        for(int i=0;i<derived.vertexCount();i++) {
+            assertTrue(derived.vertex(i).u()>=0&&derived.vertex(i).u()<=1);
+            assertTrue(derived.vertex(i).v()>=0&&derived.vertex(i).v()<=1);
+        }
+    }
     @org.junit.jupiter.api.BeforeEach void requireLocallyExtractedOriginalFixtures() {
         org.junit.jupiter.api.Assumptions.assumeTrue(
                 java.util.List.of("direction-arrow", "cone60", "cone90").stream().allMatch(name ->

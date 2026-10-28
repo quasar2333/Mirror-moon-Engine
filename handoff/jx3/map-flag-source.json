@@ -1,0 +1,2173 @@
+{
+  "mapping": {
+    "clientVersion": "1.5.0.9976",
+    "sprites": {
+      "map_flag_editor/image_glassmorphism": {
+        "source": "UI/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          316,
+          35,
+          48,
+          48
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 6,
+        "originalSection": "Image_Glassmorphism",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "map_flag_editor/image_bg01": {
+        "source": "UI/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          442,
+          0,
+          228,
+          468
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 3,
+        "originalSection": "Image_Bg01",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "map_flag_editor/image_bg01_ornament": {
+        "source": "UI/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          0,
+          588,
+          145,
+          74
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 19,
+        "originalSection": "Image_Bg01_Ornament",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "map_flag_editor/image_tmtitlebg": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          240,
+          27,
+          8,
+          23
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 21,
+        "originalSection": "Image_TMTitleBg",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/image_bg02": {
+        "source": "UI/Image/JYPlay/HousePVP.Tga",
+        "rect": [
+          430,
+          517,
+          74,
+          37
+        ],
+        "originalAtlas": "ui/Image/JYPlay/HousePVP.UITex",
+        "originalFrame": 58,
+        "originalSection": "Image_Bg02",
+        "originalLogicalTexture": "UI/Image/JYPlay/HousePVP.Tga"
+      },
+      "map_flag_editor/image_bg03": {
+        "source": "UI/Image/JYPlay/HousePVP.Tga",
+        "rect": [
+          0,
+          547,
+          104,
+          27
+        ],
+        "originalAtlas": "ui/Image/JYPlay/HousePVP.UITex",
+        "originalFrame": 55,
+        "originalSection": "Image_Bg03",
+        "originalLogicalTexture": "UI/Image/JYPlay/HousePVP.Tga"
+      },
+      "map_flag_editor/image_bg04": {
+        "source": "UI/Image/JYPlay/HousePVP.Tga",
+        "rect": [
+          106,
+          547,
+          53,
+          27
+        ],
+        "originalAtlas": "ui/Image/JYPlay/HousePVP.UITex",
+        "originalFrame": 56,
+        "originalSection": "Image_Bg04",
+        "originalLogicalTexture": "UI/Image/JYPlay/HousePVP.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 19,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_normalmark_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_NormalMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 19,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_teammark_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_TeamMark",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/image_ebg": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 0,
+        "originalSection": "Image_EBg",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Common.Tga"
+      },
+      "map_flag_editor/image_flag1": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          442,
+          27,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 11,
+        "originalSection": "Image_Flag1",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag2": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          382,
+          27,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 5,
+        "originalSection": "Image_Flag2",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag3": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          412,
+          27,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 6,
+        "originalSection": "Image_Flag3",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag4": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          352,
+          27,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 7,
+        "originalSection": "Image_Flag4",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag5": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          288,
+          22,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 9,
+        "originalSection": "Image_Flag5",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag6": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          258,
+          22,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 10,
+        "originalSection": "Image_Flag6",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag1_l_bg": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          313,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 91,
+        "originalSection": "Image_Flag1_L_Bg",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag2_l_bg": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          313,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 91,
+        "originalSection": "Image_Flag2_L_Bg",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag3_l_bg": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          313,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 91,
+        "originalSection": "Image_Flag3_L_Bg",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag4_l_bg": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          313,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 91,
+        "originalSection": "Image_Flag4_L_Bg",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag5_l_bg": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          313,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 91,
+        "originalSection": "Image_Flag5_L_Bg",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag1_l": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          163,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 85,
+        "originalSection": "Image_Flag1_L",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag2_l": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          193,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 87,
+        "originalSection": "Image_Flag2_L",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag3_l": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          223,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 88,
+        "originalSection": "Image_Flag3_L",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag4_l": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          253,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 89,
+        "originalSection": "Image_Flag4_L",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_flag5_l": {
+        "source": "UI/Image/Common/Money.Tga",
+        "rect": [
+          512,
+          283,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/Common/Money.UITex",
+        "originalFrame": 90,
+        "originalSection": "Image_Flag5_L",
+        "originalLogicalTexture": "UI/Image/Common/Money.Tga"
+      },
+      "map_flag_editor/image_leveltitlebg": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          186,
+          111,
+          202,
+          25
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 31,
+        "originalSection": "Image_LevelTitleBg",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Common.Tga"
+      },
+      "map_flag_editor/image_help": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          422,
+          182,
+          24,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 92,
+        "originalSection": "Image_Help",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/image_leveltitlebg_02": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          186,
+          111,
+          202,
+          25
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 31,
+        "originalSection": "Image_LevelTitleBg_02",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Common.Tga"
+      },
+      "map_flag_editor/image_help_2": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          422,
+          182,
+          24,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 92,
+        "originalSection": "Image_Help_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/checkbox_1": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_1_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_1_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_1_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_1_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_1_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_2_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_3_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_4_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_5_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_6_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_6",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/btn_send": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Send",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_send_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          0,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 0,
+        "originalSection": "Btn_Send",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_send_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          26,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 1,
+        "originalSection": "Btn_Send",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_send_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          52,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 2,
+        "originalSection": "Btn_Send",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_send_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          78,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 3,
+        "originalSection": "Btn_Send",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Save",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          276,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 100,
+        "originalSection": "Btn_Save",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          302,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 101,
+        "originalSection": "Btn_Save",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          328,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 102,
+        "originalSection": "Btn_Save",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          78,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 3,
+        "originalSection": "Btn_Save",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Del",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          0,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 0,
+        "originalSection": "Btn_Del",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          26,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 1,
+        "originalSection": "Btn_Del",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          52,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 2,
+        "originalSection": "Btn_Del",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          78,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 3,
+        "originalSection": "Btn_Del",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/checkbox_l1": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l1_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l1_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l1_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l1_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l1_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l2_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L2",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l3_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L3",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l4_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L4",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_l5_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_L5",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/btn_delete_l_normal": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 12,
+        "originalSection": "Btn_Delete_L",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_l_hover": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 13,
+        "originalSection": "Btn_Delete_L",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_l_pressed": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 14,
+        "originalSection": "Btn_Delete_L",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_l_disabled": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 15,
+        "originalSection": "Btn_Delete_L",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_normal": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 12,
+        "originalSection": "Btn_Delete",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_hover": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 13,
+        "originalSection": "Btn_Delete",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_pressed": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 14,
+        "originalSection": "Btn_Delete",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_disabled": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 15,
+        "originalSection": "Btn_Delete",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/image_ebg_t": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 0,
+        "originalSection": "Image_EBg_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Common.Tga"
+      },
+      "map_flag_editor/image_flag_t": {
+        "source": "UI/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          476,
+          196,
+          28,
+          28
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 114,
+        "originalSection": "Image_Flag_T",
+        "originalLogicalTexture": "UI/Image/UICommon/RaidTotal.Tga"
+      },
+      "map_flag_editor/imagenew_tips": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          422,
+          182,
+          24,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 92,
+        "originalSection": "ImageNew_Tips",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/image_leveltitlebg_1": {
+        "source": "UI/Image/UItimate/UICommon/Common.Tga",
+        "rect": [
+          186,
+          111,
+          202,
+          25
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Common.UITex",
+        "originalFrame": 31,
+        "originalSection": "Image_LevelTitleBg_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Common.Tga"
+      },
+      "map_flag_editor/image_help_1": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          422,
+          182,
+          24,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 92,
+        "originalSection": "Image_Help_1",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/checkbox_t": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_t_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_t_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_t_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_t_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          432,
+          40,
+          40
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 62,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/checkbox_t_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "map_flag_editor/btn_save_t": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Save_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_t_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          276,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 100,
+        "originalSection": "Btn_Save_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_t_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          302,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 101,
+        "originalSection": "Btn_Save_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_t_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          328,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 102,
+        "originalSection": "Btn_Save_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_save_t_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          78,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 3,
+        "originalSection": "Btn_Save_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_t": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Del_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_t_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          0,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 0,
+        "originalSection": "Btn_Del_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_t_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          26,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 1,
+        "originalSection": "Btn_Del_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_t_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          52,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 2,
+        "originalSection": "Btn_Del_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_del_t_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          78,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 3,
+        "originalSection": "Btn_Del_T",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_delete_t_normal": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 12,
+        "originalSection": "Btn_Delete_T",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_t_hover": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          0,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 13,
+        "originalSection": "Btn_Delete_T",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_t_pressed": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          457,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 14,
+        "originalSection": "Btn_Delete_T",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_delete_t_disabled": {
+        "source": "UI/Image/Coinshop/yirong2.tga",
+        "rect": [
+          476,
+          22,
+          17,
+          20
+        ],
+        "originalAtlas": "ui/Image/Coinshop/yirong2.UITex",
+        "originalFrame": 15,
+        "originalSection": "Btn_Delete_T",
+        "originalLogicalTexture": "UI/Image/Coinshop/yirong2.Tga"
+      },
+      "map_flag_editor/btn_close": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          0,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 0,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_close_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          363,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 35,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_close_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_close_pressed": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          427,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 37,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flag_editor/btn_close_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          459,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 38,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "UI/Image/UItimate/UICommon/Button.Tga"
+      },
+      "map_flags/gather": {
+        "source": "UI/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          441,
+          231,
+          56,
+          56
+        ],
+        "originalAtlas": "UI/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 115
+      }
+    },
+    "layouts": [
+      "UI/Config/Default/MiddleMapFlagEditor.ini",
+      "UI/Image/Coinshop/yirong2.UITex",
+      "UI/Image/Common/Money.UITex",
+      "UI/Image/JYPlay/HousePVP.UITex",
+      "UI/Image/UICommon/RaidTotal.UITex",
+      "UI/Image/UItimate/UICommon/Button.UITex",
+      "UI/Image/UItimate/UICommon/Button4.UITex",
+      "UI/Image/UItimate/UICommon/Common.UITex",
+      "UI/Image/UItimate/UICommon/PanelBg.UITex",
+      "UI/Config/Default/MiddleMapFlagEditor.lua"
+    ],
+    "backpackLayoutSource": "UI/Config/Default/MiddleMapFlagEditor.ini",
+    "layoutSha256": "e2a9bce730c6ffdb6e13e93ebcb6e5ff146408dbf564b431c405c869bf671cea",
+    "unresolvedOptionalReferences": []
+  },
+  "strings": {
+    "STR_NORMALMARK": "普通标记",
+    "STR_TEAMMARK": "团队标记",
+    "STR_LINSHITITLE": "临时",
+    "STR_CHANGTITLE": "常驻",
+    "STR_E_TUANDUI": "团队",
+    "STR_CZBJSM": "<text>text=\"常驻标记追踪规则\\n\" font=65 </text><text>text=\"1.当侠士选择共享某常驻标记，队友的中地图会自动生成该常驻标记图标。\\n2.可批量删除本中地图中所有常驻标记点。\"</text>",
+    "STR_MAIL_DELETE": "删除",
+    "STR_SEND": "共享",
+    "STR_SAVE": "保存",
+    "STR_MAP_MYSTATE": "标记注释",
+    "MIDDLEMAP_NEW_FLAG": "常驻标记点",
+    "MIDDLEMAP_NEW_TEAM_FLAG": "团队集结标记点",
+    "STR_TEAM_MARK_LEADER_ONLY": "只有团长方能使用。",
+    "STR_DELETE_MAP_MARK_CONFIRM": "请确认是否删除当前地图所有的<D0>标记",
+    "STR_MAP_MARK_SYNC": "已将该标记共享给所有队友"
+  },
+  "rootStrings": {
+    "source": "UI/String/String.lua",
+    "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+    "bytes": 910010,
+    "luaExecuted": false,
+    "fields": {
+      "MIDDLEMAP_NEW_FLAG": "常驻标记点",
+      "MIDDLEMAP_NEW_TEAM_FLAG": "团队集结标记点",
+      "STR_TEAM_MARK_LEADER_ONLY": "只有团长方能使用。",
+      "STR_DELETE_MAP_MARK_CONFIRM": "请确认是否删除当前地图所有的<D0>标记",
+      "STR_MAP_MARK_SYNC": "已将该标记共享给所有队友"
+    },
+    "instructionRanges": {
+      "MIDDLEMAP_NEW_FLAG": [
+        7344,
+        7346
+      ],
+      "MIDDLEMAP_NEW_TEAM_FLAG": [
+        7350,
+        7352
+      ],
+      "STR_TEAM_MARK_LEADER_ONLY": [
+        40955,
+        40957
+      ],
+      "STR_DELETE_MAP_MARK_CONFIRM": [
+        46245,
+        46247
+      ],
+      "STR_MAP_MARK_SYNC": [
+        46387,
+        46389
+      ]
+    }
+  },
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-world-mark-v81-staging.zip",
+    "sha256": "7f6d3ac96b2ea27f817448fa3c0754e185dd3f990be5a4d5c8b0b96d878e697a",
+    "bytes": 129449307,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "newArchive": "local-jx3/jx3-ui-9976-map-flags-v82-staging.zip",
+  "sourceFiles": {
+    "MiddleMapFlagEditor.ini": "e2a9bce730c6ffdb6e13e93ebcb6e5ff146408dbf564b431c405c869bf671cea",
+    "MiddleMapFlagEditor.lua": "74519ccb171368391c7e3ad80b3f8d125e745d21ea4c52c1e637ec3505366de9"
+  },
+  "validationScope": "MiddleMapFlagEditor pages, map sprites, personal flag persistence and team synchronization; original world particles/navigation are incomplete.",
+  "newAssetPaths": [
+    "assets/mirror_moon_engine/textures/gui/jx3/18363314573f7e9834ee63d7500091ff9ac4a6f086c7d386c10c448f349dbf99.png",
+    "assets/mirror_moon_engine/ui/source_layouts/74519ccb171368391c7e3ad80b3f8d125e745d21ea4c52c1e637ec3505366de9.lua",
+    "assets/mirror_moon_engine/ui/source_layouts/ae914093c56afd3ad0ce240af0ab576d26693648e44260bfe13c6ae50e5a877d.uitex",
+    "assets/mirror_moon_engine/ui/source_layouts/e2a9bce730c6ffdb6e13e93ebcb6e5ff146408dbf564b431c405c869bf671cea.ini"
+  ]
+}

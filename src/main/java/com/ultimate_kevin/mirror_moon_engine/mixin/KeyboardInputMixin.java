@@ -17,11 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyboardInput.class)
 public abstract class KeyboardInputMixin extends Input {
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void mirrorMoon$windowMovement(boolean slowDown, float slowDownFactor, CallbackInfo ci) {
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.update();
+    }
     @Inject(method = "tick", at = @At("TAIL"))
     private void mirrorMoon$movementAndFacing(boolean slowDown, float slowDownFactor, CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         if(com.ultimate_kevin.mirror_moon_engine.rpg.client.LightfootClient.pollShift())shiftKeyDown=false;
-        if (!Mod.canInteract(client) || client.player == null) {
+        if (client.player == null || !Mod.isCameraActive(client)
+                || !(Mod.canInteract(client) || com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.allows(client))) {
             return;
         }
 
@@ -30,6 +35,7 @@ public abstract class KeyboardInputMixin extends Input {
         // Mouse callbacks only move the camera; a single tick owns character rotation.
         if (Config.GSON.instance().controls() == ControlMode.TRADITIONAL) {
             Float steeringTarget = WorldMouseInput.steeringTarget(client.player.getYRot());
+            if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.steering())steeringTarget=Mod.yaw;
             if (steeringTarget != null) {
                 CharacterFacing.faceCamera(client.player, steeringTarget);
             }

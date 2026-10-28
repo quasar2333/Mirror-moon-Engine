@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "acceptedScope": "Original NPC fallback portrait selection/control/layer and axis-aligned image sampling stability",
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/target-portrait52-stable-native-evidence/development-runtime.jar",
+    "bytes": 141609427,
+    "sha256": "6f0b1f22266a8455e51eb026955a2e9b295fb123406acb7a1e871413bbacd583",
+    "classes": 853,
+    "resources": 37384
+  },
+  "fixtureSha256": "f9ffbb5be7395be99643dc3e4b76465aa6de53ff81ab8ea5bb396d57497726b1",
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-target-portraits-v72-staging.zip",
+    "sha256": "604fb7a545c41f66babe2030557f346a38e40fc6b71919350497b9e6785ce5cb",
+    "bytes": 129062257,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceProof": {
+    "clientVersion": "1.5.0.9976",
+    "originalLuaExecuted": false,
+    "speciesFrames": {
+      "NPC_HUMANOID": 47,
+      "NPC_BEAST": 50,
+      "NPC_MECHANICAL": 52,
+      "NPC_UNDEAD": 54,
+      "NPC_GHOST": 67,
+      "NPC_PLANT": 69,
+      "NPC_LEGENDARY": 60,
+      "NPC_CRITTER": 65,
+      "NPC_OTHER": 47,
+      "NPC_FELLOW_PET": 47
+    },
+    "unknownSpeciesFrame": 64,
+    "missingNpcFrame": 47,
+    "enemyOverride": {
+      "onlyWhenFrame": 47,
+      "frame": 57
+    },
+    "control": {
+      "._WndType": "Image",
+      "._Parent": "Handle_Target",
+      "Image": "",
+      "Frame": "50",
+      "PosType": "0",
+      "Left": "20",
+      "Top": "32",
+      "Alpha": "255",
+      "Width": "55",
+      "Height": "55",
+      "EventID": "259",
+      "LockShowAndHide": "1",
+      "ImagePercent": "1.000"
+    },
+    "alternatePortraitControl": {
+      "._WndType": "Image",
+      "._Parent": "Handle_Target",
+      "Image": "",
+      "Frame": "89",
+      "Left": "10",
+      "Top": "5",
+      "PosType": "0",
+      "Width": "75",
+      "Height": "84",
+      "Alpha": "255",
+      "TipRichText": "0",
+      "ImageType": "0",
+      "ImagePercent": "1.000",
+      "LockShowAndHide": "0"
+    },
+    "sourceChildOrder": [
+      "Image_Target",
+      "Image_NewTarget",
+      "Image_Health",
+      "Image_Mana",
+      "Handle_Name"
+    ],
+    "sources": [
+      {
+        "path": "UI/Image/TargetPanel/Target.UITex",
+        "sha256": "5b3665af0a23cae15b876f7ef1841802b3f81e72e3bb9e1a6f270c7ddc937ff0"
+      },
+      {
+        "path": "UI/Config/Default/Target12.ini",
+        "sha256": "595129d72f35d68d11908cd7e191375c7399ac596c2146d91aaef31b4f8af4fe"
+      },
+      {
+        "path": "UI/Config/Default/Target.lua",
+        "sha256": "2f6d9cc06ea58e84cb25e02004d86b4dd156f374c41cfc0d5163789a03416c60"
+      },
+      {
+        "path": "UI/Script/force.lua",
+        "sha256": "710614aaaee925bfc84ed958128eae88478a5fbdfc4c6c8b475d3793531e55a2"
+      }
+    ]
+  },
+  "sourceTrace": "build/ui-port/target-avatar52-source-trace.asm",
+  "originalLuaExecuted": false,
+  "officialGameStarted": false,
+  "correctedInterpretation": "GetTargetHandle returns the target entity,not a UI layout loader. NPC Image_Target/Image_NewTarget are in Target12. Player Handle_Avatar uses referenced TargetCommon.ini,not currently extracted.",
+  "javaTests": {
+    "tests": 703,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/target-portrait52-stable-build.log"
+  },
+  "sourceTests": {
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/target-portrait52-stable-source-tests.log"
+  },
+  "native": {
+    "receipt": "build/ui-port/target-portrait52-stable-native-evidence/receipt.json",
+    "modes": {
+      "nativeTargetPortrait": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 12
+      },
+      "nativeUnitHud": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 8
+      },
+      "nativeFeedback": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 98
+      },
+      "nativeBoxes": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 12
+      },
+      "nativeShop": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 19
+      },
+      "nativeBagMax": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 15
+      }
+    },
+    "screenshots": 164,
+    "portraitMetrics": "build/ui-port/target-portrait52-stable-native-evidence/nativeTargetPortrait/ui-port/target-portrait-native-metrics.json",
+    "portraitComparedPixels": 132464,
+    "portraitBadPixels": 0,
+    "maxPortraitChannelError": 0,
+    "scope": "One native client plus actual server NPCs;callbacks and framebuffer checks,not physical input/IME or external TCP"
+  },
+  "preservedFailure": {
+    "receipt": "build/ui-port/target-portrait52-native-evidence/receipt.json",
+    "failure": "nativeTargetPortrait: FAIL tick=135: java.lang.IllegalStateException: Original portrait frame/bounds/layer mismatch in beast-gui2: 50 pixels,max=161",
+    "restored": true,
+    "analysis": "build/ui-port/target-portrait52-native-evidence/nativeTargetPortrait/source-texel-boundary-analysis.json",
+    "productionChangedToFixActualSampling": true
+  },
+  "payloadAudit": "build/ui-port/target-portrait52-stable-native-evidence/payload-audit.json",
+  "visualReview": "build/ui-port/target-portrait52-stable-native-evidence/visual-review.json",
+  "independentRestoration": "build/ui-port/target-portrait52-stable-native-evidence/independent-restoration-check.json",
+  "remaining": [
+    "Player original miniature/avatar layout TargetCommon.ini and model-specific NPC portrait files;3D models remain parked",
+    "Full NPC definitions/camp relations,GetTargetUIName policy,cloud/shield/group states",
+    "Original KGUI complete texture filtering/color composition;FontScale232/233,rich text,parent/DPI and all window font/alignment/scaling",
+    "Currency rich images/Handle flow,Hand/CicleBox,bag lifecycle/acquisition and special containers",
+    "Original books/passives/unlocks,remaining martial/workshop/editor/vanilla UI and party/social/trade/quest/NPC/map business functions",
+    "Physical keyboard/mouse/IME,current external TCP,full visual/function acceptance and requested QQ delivery"
+  ]
+}

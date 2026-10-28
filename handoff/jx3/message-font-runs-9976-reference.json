@@ -1,0 +1,283 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T06:13:49.366270+08:00",
+  "developmentOnly": true,
+  "status": "Original MessageBox per-run schemes and geometry scoped verified; font raster/reload/full UI fidelity incomplete",
+  "originalMetadata": "build/ui-port/message-font52-native-evidence/original-font-and-message-metadata.json",
+  "originalMessageTexts": [
+    "SURE_STRING2",
+    "STR_EQUIPBOX_EXTRACT_CONFIRM",
+    "STR_EQUIPBOX_CONFIRM_MAX"
+  ],
+  "originalFontSchemes": [
+    0,
+    2,
+    18,
+    71,
+    196,
+    224
+  ],
+  "source": "Existing unchanged embedded original String.lua/Font.ini/MessageBox.ini; original scripts not executed.",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "archive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "externalResourcePackRequired": false
+  },
+  "junit": {
+    "tests": 654,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newTests": 5
+  },
+  "buildLog": "build/ui-port/message-font52-native-build.log",
+  "initialUnitFailure": {
+    "log": "build/ui-port/message-font52-build.log",
+    "diagnosis": "Legacy inline color/reset clears Style.font; normalize and restore original scheme before splitting. All654 tests rerun; no relaxed assertion."
+  },
+  "native": {
+    "receipt": "build/ui-port/message-font52-native-evidence/receipt.json",
+    "modes": {
+      "nativeTalentPlan": 11,
+      "nativeTalentApply": 14,
+      "refiningActions": 109
+    },
+    "screenshots": 134,
+    "reviewed": 6,
+    "visualReview": "build/ui-port/message-font52-native-evidence/visual-review.json",
+    "resourceReload": {
+      "fontCountStable": true,
+      "originalSchemesAndWidthsRetained": true,
+      "pixelComparison": {
+        "sameDimensions": true,
+        "opaqueStyleProbeRegion": [
+          100,
+          240,
+          2780,
+          440
+        ],
+        "comparedPixels": 536000,
+        "differentPixels": 11,
+        "beforeSha256": "7082fb98dcb6a7156a22aa1fcd3ec224df33da035bb06d8866daa5c389867429",
+        "afterSha256": "81ccddefe2a498a661ac0db00060ba3280e47463691db7e45babaf23a8144dbd",
+        "scope": "Only unchanged opaque mixed projection/outline text region; world and glass background excluded.",
+        "maximumChannelDelta": 104,
+        "changedForegroundMaskPixels": 5,
+        "sampleDifferences": [
+          {
+            "x": 1190,
+            "y": 311,
+            "before": [
+              115,
+              129,
+              136
+            ],
+            "after": [
+              101,
+              112,
+              118
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 312,
+            "before": [
+              213,
+              214,
+              215
+            ],
+            "after": [
+              224,
+              225,
+              225
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 313,
+            "before": [
+              213,
+              214,
+              215
+            ],
+            "after": [
+              224,
+              225,
+              225
+            ]
+          },
+          {
+            "x": 1310,
+            "y": 317,
+            "before": [
+              111,
+              120,
+              124
+            ],
+            "after": [
+              112,
+              120,
+              124
+            ]
+          },
+          {
+            "x": 1310,
+            "y": 318,
+            "before": [
+              111,
+              120,
+              124
+            ],
+            "after": [
+              112,
+              120,
+              124
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 329,
+            "before": [
+              116,
+              126,
+              131
+            ],
+            "after": [
+              133,
+              149,
+              157
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 330,
+            "before": [
+              168,
+              172,
+              174
+            ],
+            "after": [
+              133,
+              149,
+              157
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 335,
+            "before": [
+              110,
+              117,
+              121
+            ],
+            "after": [
+              203,
+              204,
+              205
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 336,
+            "before": [
+              133,
+              149,
+              157
+            ],
+            "after": [
+              237,
+              237,
+              237
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 337,
+            "before": [
+              133,
+              149,
+              157
+            ],
+            "after": [
+              237,
+              237,
+              237
+            ]
+          },
+          {
+            "x": 1190,
+            "y": 338,
+            "before": [
+              133,
+              149,
+              157
+            ],
+            "after": [
+              143,
+              149,
+              152
+            ]
+          }
+        ],
+        "acceptedAsByteExact": false
+      },
+      "byteExactPixelsAccepted": false
+    },
+    "clientsExited": true,
+    "nativeChildrenExitedBeforeRestoration": true,
+    "ownedWorldRestoredByteExact": true,
+    "preferencesRestoredByteExact": true,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false,
+    "fullWindowRegressionRerun": false
+  },
+  "runtime": {
+    "productionClasses": 811,
+    "assetAndDataFiles": 37374,
+    "allRuntimeBytesMatchFixture": true,
+    "allResourceBytesUnchanged": true,
+    "unchangedBackendClasses": 444,
+    "allBackendClassesUnchanged": true,
+    "changedEntries": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageDialog.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageText$Advance.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageText$Flow.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageText$Part.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageText$Row.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MessageText.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3RefiningScreen.class"
+    ],
+    "developmentRuntimeBytes": 141515819,
+    "developmentRuntimeSha256": "242cc27354dbeee0793ec74ada8ba12c2df6b47842243aa6a11ffd019afbd199",
+    "fixtureSha256": "e9736add8c519e95de4516174939fca4e5b415f45c8b44263ef79471eb3d54f9",
+    "externalResourcePackRequired": false,
+    "fullUiComplete": false,
+    "byteAudit": "build/ui-port/message-font52-native-evidence/byte-audit.json",
+    "evidenceCopy": "build/ui-port/message-font52-native-evidence/development-runtime.jar"
+  },
+  "serverTests": {
+    "rerunThisPhase": false,
+    "previousTests": 337,
+    "previousReceipt": "build/ui-port/talent-fees52-headless-verified-evidence/receipt.json",
+    "all444BackendClassesByteExact": true
+  },
+  "remaining": [
+    "Investigate resource-reload text raster difference: 11 pixels/536000, 5 changed foreground coverage points, max channel delta104. Compare glyph raster bytes, baked atlas coordinates and sampler state before attributing it to UV precision or hinting.",
+    "Complete FontScale/DPI/rich markup/batch order and all actual window font/alignment/scaling fidelity.",
+    "Full original point/choice-level, color and quest permission bindings.",
+    "Migrate legacy skill/qixue/mixed native drivers to numbered preview and enable; complete full-window regression.",
+    "Complete original font, alignment, scaling, glass and layout fidelity against actual reference images.",
+    "Finish remaining major backpack lifecycle, containers, party/social/trade/quest, vanilla/mod windows and related functions.",
+    "Verify physical keyboard/mouse, IME and current external TCP; finish remaining skill recipes/monitoring/macros/Hand coverage.",
+    "Models parked. Keep one embedded-resource JAR, original art/fonts, existing custom skills and optional target line. Deliver via QQ to 春一大盆 when the requested build is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

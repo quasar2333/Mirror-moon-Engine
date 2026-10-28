@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-19",
+  "scope": "Oct18 appearance feedback plus original compact party display",
+  "version": "2.3.52",
+  "protocol": 40,
+  "file": "handoff/releases/mirror_moon_engine-2.3.52-ui-party-20261019.jar",
+  "sha256": "784ca101eed633728a89ab1276c750501d63fd3e31491e7de4cd0393f6970385",
+  "bytes": 141644433,
+  "embeddedResources": true,
+  "unitTests": 721,
+  "unitFailures": 0,
+  "nativeReceipt": "build/ui-port/compact-party-accepted-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/compact-party-accepted-native-evidence/visual-review.json",
+  "artifactAudit": "build/ui-port/compact-party-artifact-audit.json",
+  "fullUiMigrationComplete": false,
+  "sentToQQ": true,
+  "qqDelivery": {
+    "recipient": "春一大盆",
+    "verifiedAt": "2026-10-19T15:10:43.466989+08:00",
+    "observedFileCard": "mirror_moon_engine-2.3.52-ui-party-20261019.jar 135.08 MB 已发送",
+    "updateInstructionsSent": true,
+    "verification": "QQ native accessibility state: file card marked 已发送; update message present in message list and composer cleared. Recipient download not verified."
+  }
+}

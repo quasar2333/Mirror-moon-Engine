@@ -11,26 +11,40 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import java.util.UUID;
 
-/** Original target-bracket bitmap attached to the actual selected entity.
- * The base bitmap is reused; the native PSS animation/terrain adapter is pending.
- */
+/** Original target art and verified two-layer size/mask profile on the actual selected entity. */
 public final class Jx3TargetMarkers {
     private static final String BRACKETS = "world/target_brackets";
     private static long renderedFrames;
     private static UUID renderedTarget;
+    private static UUID animatedTarget;
+    private static double selectedAt;
     private Jx3TargetMarkers() {}
 
     public static boolean ready() { return Jx3UiSkin.hudReady() && Jx3UiSkin.has(BRACKETS); }
     public static long renderedFrames() { return renderedFrames; }
     public static UUID renderedTarget() { return renderedTarget; }
 
-    public static void render(RenderLevelStageEvent event) {
-        renderedTarget = null;
-        var mc = Minecraft.getInstance();
-        if (!ready() || !RpgClient.ready || mc.level == null || mc.player == null || mc.options.hideGui
+    /** Rendering follows the same selected entity used by the existing skill packets. */
+    public static LivingEntity selectedTarget(Minecraft mc) {
+        if (!RpgClient.ready || mc.level == null || mc.player == null || mc.options.hideGui
                 || !(Mod.lockOnTarget instanceof LivingEntity target) || target == mc.player || !target.isAlive()
                 || target.isRemoved() || target.level() != mc.level || mc.level.getEntity(target.getId()) != target
-                || mc.player.distanceToSqr(target) >= 64 * 64) return;
+                || mc.player.distanceToSqr(target) >= 64 * 64) return null;
+        return target;
+    }
+
+    public static void render(RenderLevelStageEvent event) {
+        Jx3FacingRenderer.render(event);
+        renderedTarget = null;
+        var mc = Minecraft.getInstance();
+        var target = selectedTarget(mc);
+        if (!ready() || target == null) {animatedTarget=null;return;}
+        if (!(target instanceof net.minecraft.world.entity.player.Player ? HudSettings.get().targetMarkerPlayer : HudSettings.get().targetMarkerNpc)) {
+            animatedTarget = null;
+            return;
+        }
+        double time=mc.level.getGameTime()+event.getPartialTick();
+        if(!target.getUUID().equals(animatedTarget)){animatedTarget=target.getUUID();selectedAt=time;}
         var sprite = Jx3UiSkin.sprite(BRACKETS);
         var camera = event.getCamera();
         var pose = event.getPoseStack();
@@ -44,6 +58,10 @@ public final class Jx3TargetMarkers {
         pose.translate(x, y, z);
         pose.mulPose(camera.rotation());
         var buffers = mc.renderBuffers().bufferSource();
+        if(Jx3SelectionRenderer.ready()){
+            Jx3SelectionRenderer.draw(pose,buffers,sprite,half,(time-selectedAt)/20);
+            pose.popPose();renderedTarget=target.getUUID();renderedFrames++;return;
+        }
         // The entity-emissive shader still applies directional diffuse lighting.
         // A full-bright text quad keeps the source bitmap's colours independent
         // of the camera/light direction, while retaining normal world depth.

@@ -1,0 +1,60 @@
+{
+  "version": "2.3.80",
+  "protocol": 58,
+  "release": "handoff/releases/mirror_moon_engine-2.3.80-ui-facing-variants-20261020.jar",
+  "sha256": "d84411b26924adb4b7da0138928338863e4fa90239c16b0d131cf484cbcebcd9",
+  "bytes": 146403592,
+  "sourceAudit": "handoff/jx3/facing-variants-source-audit.json",
+  "artifactAudit": "build/ui-port/facing-variants-artifact-audit.json",
+  "nativeEvidence": "build/ui-port/facing-variants-native-evidence",
+  "visualReview": "build/ui-port/facing-variants-native-evidence/visual-review.json",
+  "unitResults": [
+    {
+      "name": "Jx3FacingProfileTest",
+      "tests": 7,
+      "skipped": 1
+    },
+    {
+      "name": "Jx3FacingVariantsTest",
+      "tests": 1,
+      "skipped": 0
+    },
+    {
+      "name": "Jx3FeedbackSettingsTest",
+      "tests": 3,
+      "skipped": 0
+    }
+  ],
+  "buildRuns": 3,
+  "nativeRuns": 2,
+  "unitFailureCorrected": "Original hollow PSS retains disabled Particle Size presets; reader now selects exactly one enabled module. Only the previously failing all-variant source check was rerun.",
+  "fullUnitSuiteRepeated": false,
+  "singleJarEmbeddedResources": true,
+  "productionMatchesInstalledFixture": true,
+  "worldAndPreferencesRestored": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T03:45:13.935779+08:00",
+  "limits": [
+    "Native FX glow/distortion/edge blur formulas and external playback scheduling remain incomplete",
+    "This focused run did not repeat custom-skill combat or unrelated UI workflows",
+    "Controlled screen callbacks; physical input/IME/Windows/external TCP not covered"
+  ],
+  "coreEvidence": "build/ui-port/facing-variants-native-core",
+  "nativeScope": "Full ten-variant core run, then only menu layering/clicks after screenshot review; original renderer and all resource bytes unchanged between runs.",
+  "changedSinceCoreNative": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen$2.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen$3.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen$4.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen$5.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3TargetFaceScreen.class"
+  ],
+  "coreReleaseSha256": "900cffa8e4708af9db3ef7323791c26106171225efa1740e478319b54ca8b3bb",
+  "productionClasses": 964,
+  "assetsAndData": 37533,
+  "newOriginalTextures": 9,
+  "newOriginalPSS": 7,
+  "rgbaPixelsPreserved": true,
+  "previousAssetsPreservedByteExact": true
+}

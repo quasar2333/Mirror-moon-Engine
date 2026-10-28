@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "sources": [
+    {
+      "path": "settings/item/EquipBoxStrengthInfo.tab",
+      "resource": "equip_box_strength.tab",
+      "sha256": "125dda76a797662c705926f0bab2e9489f81cb34c4107ffd381f4f345b93c26c",
+      "bytes": 265
+    },
+    {
+      "path": "settings/item/EquipBoxEnchantInfo.tab",
+      "resource": "equip_box_enchant.tab",
+      "sha256": "1ad6e341cde368e9347157ded8ec4e790c82c01a8212753de2c23754e778d85f",
+      "bytes": 390
+    },
+    {
+      "path": "settings/item/StrengthableAttrib.tab",
+      "resource": "strengthable_attrib.tab",
+      "sha256": "b0f6603c4bf7f6a837adafb6372eb1f08a34a1a33bbad0b305207c71e2f1d456",
+      "bytes": 1656
+    },
+    {
+      "path": "settings/GameWorldConstList.ini",
+      "resource": "game_world_constants.ini",
+      "sha256": "d0dcf5e6e59932d7295531d09ad82ab2cdf7dab5940e5e8463e46927c89df09b",
+      "bytes": 23694
+    },
+    {
+      "path": "UI/Scheme/Case/DiamondCost.txt",
+      "resource": "diamond_cost.txt",
+      "sha256": "fb64f2a5837d9aa6357a73e9a80052aec5041c69ac3dcee49b39911ba6513226",
+      "bytes": 102
+    },
+    {
+      "path": "settings/item/ValueToDiamond.tab",
+      "resource": "extraction_returns.tab",
+      "sha256": "0a75732d853a44b1c5b726c775af20280d758c65a5b74770ab8bcf6fe031ebd5",
+      "bytes": 12249
+    },
+    {
+      "path": "settings/item/Enchant.tab",
+      "resource": "socket_enchants.tab",
+      "sha256": "748a0645e68674689fe9b0c2245e9d733939c2ce000fd43c6afb65c6ab200e17",
+      "bytes": 2068814
+    },
+    {
+      "path": "settings/item/DiamondSlotAttrChange.tab",
+      "resource": "socket_attribute_changes.tab",
+      "sha256": "f0a2d33d0617825c67e2c327feaf83e12afa42b54b28e6cddcb646cfab7bcdc1",
+      "bytes": 7892
+    }
+  ],
+  "originalGameStarted": false,
+  "originalLuaExecuted": false
+}

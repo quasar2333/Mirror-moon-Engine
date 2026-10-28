@@ -15,16 +15,23 @@ import java.util.Locale;
 
 /** Emissive ribbons, ground telegraphs and billboard combat text. No client damage simulation. */
 public final class RpgWorldRenderer {
+    private static java.util.UUID renderedLineTarget;
+    private static long renderedLineFrames;
     private RpgWorldRenderer() {}
+    static java.util.UUID renderedLineTarget(){return renderedLineTarget;}
+    static long renderedLineFrames(){return renderedLineFrames;}
     public static void render(RenderLevelStageEvent event) {
+        renderedLineTarget=null;
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null)return;
         var pose=event.getPoseStack();var camera=event.getCamera();var origin=camera.getPosition();
         var buffers=mc.renderBuffers().bufferSource();var mesh=buffers.getBuffer(RenderType.lightning());
         pose.pushPose();pose.translate(-origin.x,-origin.y,-origin.z);
         double tick=mc.level.getGameTime()+event.getPartialTick();
-        if(RpgClient.ready&&HudSettings.get().targetLine&&Mod.lockOnTarget instanceof net.minecraft.world.entity.LivingEntity target&&target.isAlive()&&mc.player.distanceToSqr(target)<64*64){
-            var a=mc.player.position().add(0,.08,0);var b=target.position().add(0,.08,0);var delta=b.subtract(a);int color=mc.player.isAlliedTo(target)?0x8DEAC1:0xF1C786;
+        var target=Jx3TargetMarkers.selectedTarget(mc);
+        if(HudSettings.get().targetLine&&target!=null){
+            var a=feet(mc.player,event.getPartialTick());var b=feet(target,event.getPartialTick());var delta=b.subtract(a);int color=mc.player.isAlliedTo(target)?0x8DEAC1:0xF1C786;
             for(int i=0;i<20;i++){var start=a.add(delta.scale(i/20d));var end=a.add(delta.scale((i+.7)/20d));bar(pose,mesh,start.x,start.y,start.z,end.x,end.y,end.z,.016,color,.56f);}
+            renderedLineTarget=target.getUUID();renderedLineFrames++;
             if(!Jx3TargetMarkers.ready()){pose.pushPose();pose.translate(b.x,b.y,b.z);ring(pose,mesh,Math.max(.45,target.getBbWidth()*.8),0,.025,0,color,.85f);pose.popPose();}
         }
         int budget=24;
@@ -88,6 +95,9 @@ public final class RpgWorldRenderer {
             pose.popPose();
         }
         buffers.endBatch();pose.popPose();
+    }
+    private static Vec3 feet(net.minecraft.world.entity.LivingEntity entity,float partialTick){
+        return new Vec3(Mth.lerp(partialTick,entity.xOld,entity.getX()),Mth.lerp(partialTick,entity.yOld,entity.getY())+.08,Mth.lerp(partialTick,entity.zOld,entity.getZ()));
     }
     private static void ring(PoseStack p,VertexConsumer v,double r,double y,double width,double phase,int color,float alpha){arc(p,v,r,y,width,phase,Math.PI*2,color,alpha);}
     private static void arc(PoseStack p,VertexConsumer v,double r,double y,double width,double phase,double length,int color,float alpha) {

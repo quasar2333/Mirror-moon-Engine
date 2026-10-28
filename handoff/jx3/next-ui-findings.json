@@ -1,0 +1,17 @@
+{
+  "finding": "recipe_book texture is present in the release JAR but absent from the runtime blocks atlas",
+  "source": "src/main/resources/assets/mirror_moon_engine/models/item/recipe_book.json",
+  "texture": "mirror_moon_engine:gui/jx3/fdd118ecfbffb45b0962462186b0fbbbbbed711e8fe635cdc009ddbf455b4e24",
+  "expectedPath": "assets/mirror_moon_engine/textures/gui/jx3/fdd118ecfbffb45b0962462186b0fbbbbbed711e8fe635cdc009ddbf455b4e24.png",
+  "existsIn2373": true,
+  "similarPackPaths": [
+    "assets/mirror_moon_engine/textures/gui/jx3/fdd118ecfbffb45b0962462186b0fbbbbbed711e8fe635cdc009ddbf455b4e24.png"
+  ],
+  "log": "build/ui-port/action-dock-native-evidence/nativeActionDock/native.log",
+  "scope": "Native model loader explicitly reports missing sprite in minecraft:textures/atlas/blocks.png, while the matching PNG exists in the same JAR. Inspect atlas stitching and original item frame before changing art; absent source file is ruled out.",
+  "status": "resolved",
+  "resolvedIn": "2.3.74",
+  "fix": "Append the existing original recipe icon to the embedded blocks atlas; preserve the original 11262 entries.",
+  "nativeVerification": "Installed item model resolves the expected original sprite; old Missing textures model warning absent.",
+  "release": "handoff/jx3/crafting-release.json"
+}

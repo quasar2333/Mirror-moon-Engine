@@ -1,0 +1,109 @@
+{
+  "originalSources": {
+    "UI/Config/Default/PopupMenuPanel/PopupMenuPanel.ini": {
+      "sha256": "d4502d3346f5e00e020c5a009da0b47eda106a0a4b2fe3dfa57b1f055a677ea8",
+      "bytes": 9218,
+      "embedded": true
+    },
+    "KGUIX64.dll": {
+      "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+      "readOnly": true,
+      "backgroundColorLoad": "0x1800d05f2..0x1800d0723",
+      "missingSelectionColorZero": "0x1800d0609/0x1800d0610 -> 0x1800d06e7",
+      "explicitAlphaOverride": "0x1800d070a..0x1800d0723",
+      "fontColorNotInherited": true
+    },
+    "UI/Script/PopupMenu.lua": {
+      "sha256": "90ded1bf47dc148ca147a320e3b3c7c8047e9d58ae87efafb2a4fd1e68d9f23e",
+      "bytes": 12218,
+      "originalLuaExecuted": false
+    },
+    "UI/Config/Default/PopupMenuPanel.lua": {
+      "sha256": "864cbc9eca492bc4438f8bbd6d3612d7ab911047e4e4170c114c51753fb61e3e",
+      "bytes": 61289,
+      "originalLuaExecuted": false
+    }
+  },
+  "runtime": {
+    "path": "build/ui-port/popup52-common-role-native-evidence/development-runtime.jar",
+    "bytes": 125873991,
+    "sha256": "b6b9a3806718df36a391cad0eb941a8f457b1b658cba1f4a7ad27fbff06f3716"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v49-box-state-staging.zip",
+    "sha256": "45799b86c4f8af8fb0536f55223619d74b60cbe33b6c863c0791292f5980e1e7",
+    "bytes": 113740721,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "heightSourceEvidence": "build/ui-port/ui52-common-popup-height-source.json",
+  "rules": {
+    "heightMarginsSourcePixels": {
+      "above": 20,
+      "below": 30
+    },
+    "outerPaddingSourcePixels": 20,
+    "itemHeightSourcePixels": 24,
+    "dividerHeightSourcePixels": 17,
+    "stepLengthSourcePixels": 10,
+    "pageSteps": 8,
+    "stableCompleteEntryIndices": true,
+    "childIndependentScrolling": true,
+    "allRowElementsShareOffsetAndClip": true
+  },
+  "headerIconCase": {
+    "sprite": "role/force_3",
+    "original": {
+      "source": "UI/Image/TargetPanel/Target.Tga",
+      "rect": [
+        439,
+        58,
+        56,
+        56
+      ],
+      "originalAtlas": "UI/Image/TargetPanel/Target.UITex",
+      "originalFrame": 62,
+      "originalSection": "ForceUI:3",
+      "originalLogicalTexture": "UI/Image/TargetPanel/Target.Tga"
+    },
+    "matchesActualPartyMenuRoleOverride": true
+  },
+  "defaultIconGap": {
+    "sprite": "popup/image_icon",
+    "inRuntimePack": false,
+    "reason": "Existing popup import whitelist excludes Image_Icon. Original frame is not empty.",
+    "originalAtlas": "UI/Image/Minimap/Minimap.UITex",
+    "originalFrame": 2,
+    "originalRect": [
+      212,
+      0,
+      18,
+      18
+    ],
+    "remaining": true
+  },
+  "scope": {
+    "sharedPopupScrollVerified": true,
+    "allOriginalPopupStatesComplete": false,
+    "allOriginalHandleAndScrollComplete": false,
+    "fullOriginalUiComplete": false,
+    "physicalHardwareOrImeValidated": false,
+    "currentExternalTcpValidated": false
+  },
+  "firstFixtureFailure": "build/ui-port/popup52-common-scroll-native-evidence/receipt.json",
+  "runnerRecovery": {
+    "originalFailure": "nativeContainer missing fresh result",
+    "originalReceipt": "receipt-runner-name-failure.json",
+    "correctResultName": "jx3-bank-client-result.txt",
+    "resultMtime": 1792208752.9655607,
+    "containerStart": 1792208717.940331,
+    "nativeExitZeroAssertionPassedBeforeFilenameFailure": true
+  },
+  "audit": "build/ui-port/ui52-common-popup-byte-audit.json",
+  "receipt": "build/ui-port/popup52-common-role-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/popup52-common-role-native-evidence/visual-review.json",
+  "modelsParked": true,
+  "qqSent": false
+}

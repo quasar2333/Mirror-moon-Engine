@@ -1,0 +1,12 @@
+{
+  "source": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/NewShop.ini",
+  "sha256": "1bf9e452a74c7b24267e7fb55566c0078521c0caeff0f6e85fe7b3a7e7514b13",
+  "frame": "NewShop",
+  "parent": "Normal",
+  "viewMutexKey": "",
+  "isCustomDragable": 1,
+  "dragAreaWidth": 773,
+  "dragAreaHeight": 60,
+  "anchor": "LEFTCENTER,LEFTCENTER,10,-20",
+  "adaptation": "Independent original small shop frame and shared server backpack; authored catalogs and vanilla offers remain adapters, not original JX3 economy."
+}

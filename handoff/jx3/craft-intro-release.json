@@ -1,0 +1,44 @@
+{
+  "version": "2.3.81",
+  "protocol": 58,
+  "release": "handoff/releases/mirror_moon_engine-2.3.81-ui-craft-intro-20261028.jar",
+  "sha256": "91b9f67103dfeee4437f1d87c1c771f218551df0965e07a9b1b20f6d29580fc9",
+  "bytes": 150952881,
+  "sourceAudit": "handoff/jx3/craft-intro-source-audit.json",
+  "artifactAudit": "build/ui-port/craft-intro-artifact-audit.json",
+  "nativeEvidence": "build/ui-port/craft-intro-native-evidence",
+  "unitResults": [
+    {
+      "name": "Jx3CraftGuideTest",
+      "tests": 2,
+      "skipped": 0
+    },
+    {
+      "name": "Jx3GuideTextTest",
+      "tests": 6,
+      "skipped": 0
+    }
+  ],
+  "nativeRuns": 3,
+  "buildRuns": 3,
+  "initialNativeFailure": "Original overview help widget has zero width/height; source24px normal-state art now supplies its restored entry bounds",
+  "failedEvidence": "build/ui-port/craft-intro-native-zero-entry-failure",
+  "rejectedVisualEvidence": "build/ui-port/craft-intro-native-clip-rejected",
+  "visualCorrection": "Use transformed canvas scissor for both content clips; capture current framebuffer before the next interaction",
+  "fullUnitSuiteRepeated": false,
+  "singleJarEmbeddedResources": true,
+  "productionMatchesInstalledFixture": true,
+  "worldAndPreferencesRestored": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-28T19:11:26.865645+08:00",
+  "limits": [
+    "Introduction pages are read-only original descriptions, not implemented gathering/proficiency/energy or original recipe rules",
+    "Controlled native callbacks; physical input/IME, Windows and external TCP not verified",
+    "Focused normal-window input gating, not a repeated movement/combat regression"
+  ],
+  "productionClasses": 969,
+  "assetsAndData": 37573,
+  "rgbaPixelsPreserved": true,
+  "previousAssetsPreservedByteExact": true
+}

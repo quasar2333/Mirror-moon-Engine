@@ -1,0 +1,81 @@
+{
+  "version": "2.3.70",
+  "protocol": 54,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.70-ui-guide-motion-20261020.jar",
+  "bytes": 142535735,
+  "sha256": "ed72329352f705009785c9a51fc0b7fbdbe9bd5e8de68d801331a30ca54802f1",
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/guide-motion-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-guide-motion-v84-staging.zip",
+    "sha256": "1c881505fb69fde57e90af888dd242d634410ff3c119c0f16a162b7c1eda66a6",
+    "bytes": 129721685,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceReference": "handoff/jx3/guide-motion-source.json",
+  "qqSent": false,
+  "fullUiComplete": false,
+  "validation": "5 focused original Tween/GuideTimeline tests and one nativeMapGuide workflow; six screenshots reviewed. No full suite. Fixed-time rendered keyframes do not prove the original engine timing/interpolation implementation.",
+  "remaining": [
+    "original PSS origin/direction/trail/completion effects and unverified shader parameters",
+    "remaining major UI and business flows",
+    "physical hardware/customer Windows/external TCP acceptance"
+  ],
+  "productionClasses": 939,
+  "embeddedAssetsAndData": 37426,
+  "newAssets": [
+    "assets/mirror_moon_engine/textures/gui/jx3/3eac02bbbb9b91721164e06ea5cf5f8b0934069dad1db1da2e4afaa8681c0484.png",
+    "assets/mirror_moon_engine/ui/source_layouts/a4c57483fbbf7c882fe957908793d01b75fedf8754d2ccf427a5199b87be3a17.uitex"
+  ],
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MapGuide.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3MiddleMapScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PopupMenu$Entry.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PopupMenu$RowStyle.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3PopupMenu.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSkin$1.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3UiSkin.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3GuideTimeline.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3Tween$Clip.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3Tween$Sample.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3Tween$Track.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3Tween.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition$Animation$Frame.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition$Animation.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition$OriginalFont.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition$RuntimeDefault.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition$Sprite.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/UiSkinDefinition.class"
+  ],
+  "removedProductionClasses": [],
+  "allProductionClassesMatchNativeFixture": true,
+  "existingTexturesAndFontsUnchanged": true,
+  "validationClassesInRelease": 0,
+  "serverAndNetworkByteIdenticalTo2369": true,
+  "nativeArtifactCapture": {
+    "reason": "The copied runner retained 2.3.69 in archive-only filenames. The launcher independently selected and ran 2.3.70 from gradle.properties. Production code/artifacts were not changed during or after the native run.",
+    "launcherEvidence": "Starting isolated production Forge with mirror_moon_validation-2.3.70.jar",
+    "originalArchiveHashes": {
+      "development-runtime.jar": "80030c7321e462eb3b982187d07ed85e714681b77f86464098c78d9e99a42c86",
+      "installed-fixture.jar": "1b9c5f6f235da5f766736810ed5ef96e85b574d3370fe5ad060d4c14ac7f9106"
+    },
+    "nativeInstalledBytesHashedBeforeLaunch": false,
+    "correctedFiles": [
+      {
+        "source": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/libs/mirror_moon_engine-2.3.70.jar",
+        "sha256": "ed72329352f705009785c9a51fc0b7fbdbe9bd5e8de68d801331a30ca54802f1",
+        "sourceModifiedAt": "2026-10-19T23:59:02.290660+08:00",
+        "recoveredAfterRun": true
+      },
+      {
+        "source": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/libs/mirror_moon_validation-2.3.70.jar",
+        "sha256": "89783b9e257de3fff35a0b320fc82bf589684ffeedd25d0ff090e4caa7f85899",
+        "sourceModifiedAt": "2026-10-19T23:59:15.228755+08:00",
+        "recoveredAfterRun": true
+      }
+    ]
+  },
+  "nativeEvidenceLimit": "Native launcher selected 2.3.70 and its new validation board ran. Archive copies initially used 2.3.69 names; recovered unchanged 2.3.70 build inputs after the run. No installed-file digest was captured before restoration; source mtimes, launcher version and original mistaken copies are retained."
+}

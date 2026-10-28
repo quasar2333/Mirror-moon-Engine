@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "updatedAt": "2026-10-17T20:06:58.579487+08:00",
+  "version": "2.3.52 development only",
+  "scope": "Original caption Span controls, measurement, centering and glyph/outline layout",
+  "source": "build/ui-port/ui52-caption-span-source.json",
+  "byteAudit": "build/ui-port/ui52-caption-span-byte-audit.json",
+  "runtime": {
+    "path": "build/ui-port/caption52-span-native-evidence/development-runtime.jar",
+    "bytes": 134074165,
+    "sha256": "8a2936338374a1a6fa4dd6d8e91648e51b5aceaed5fea855cd613651a959568a"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-caption-v58-staging.zip",
+    "sha256": "6bcadeeedd01d55862fcf47541ec78a6a8b8c182b08df26620c62b5af3a63743",
+    "bytes": 121867272,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "focusedTests": {
+    "junit": {
+      "tests": 547,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "source": 3,
+    "nativeScreenshots": 90,
+    "reviewed": 6
+  },
+  "nativeReceipt": "build/ui-port/caption52-span-native-evidence/receipt.json",
+  "fullUiComplete": false,
+  "physicalOrImeAcceptance": false,
+  "currentExternalTcpAcceptance": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "next": "UI only. Finish original head-top presets and proven distance/LOD/fade/HP behavior, and continue remaining backpack, martial/talent, party/chat and other major windows/business flows against original references. Keep mixed fonts, remaining popup/Hand/AutoSize/CorrectPos fidelity, physical keyboard/mouse/IME and current externalTCP acceptance in scope. Character/equipment3D parked; one embedded-resource mod; skills/optional line retained;52 unsent."
+}

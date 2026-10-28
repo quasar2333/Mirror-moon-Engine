@@ -8,6 +8,7 @@ import java.util.*;
 final class Combatant {
     LivingEntity entity;
     CombatStats stats;
+    RpgEquipmentStats equipmentStats;
     final Map<String,Double> resources;
     final SkillClock clock=new SkillClock();
     final Map<String,Buff> buffs=new LinkedHashMap<>();
@@ -19,7 +20,7 @@ final class Combatant {
         long lastTap=-100,lastKeep=-100,lastJump=-100,lastSprint=-100,lastBranch=-100;
         final Set<String> sprintBuffs=new HashSet<>();
     }
-    long lastLearn=-100,lastInventory=-100,lastRequest=-100, lastLibrary=-100, lastPublish=-100;
+    long lastLearn=-100,lastInventory=-100,lastRequest=-100, lastLibrary=-100, lastPublish=-100,lastMapPing=-100,lastKungfuBar=-100,lastPresets=-100;
     Combatant(LivingEntity entity,CombatStats stats,Map<String,Double> resources) {
         this.entity=entity;this.stats=stats;this.resources=resources;
     }
@@ -28,6 +29,8 @@ final class Combatant {
     boolean controlled() { return has(SkillDefinition.EffectType.STUN)||has(SkillDefinition.EffectType.KNOCKDOWN); }
     static final class Buff {
         String key,name; SkillDefinition.Effect effect;
+        String skill="",icon=""; int iconId;
+        boolean sourcePlayer;
         UUID source; long expires,nextPulse; int stacks=1,pulseInterval;
         double value; CombatStats sourceStats;
         Vec3 anchor;

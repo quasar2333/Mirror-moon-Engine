@@ -29,6 +29,7 @@ public final class SkillLibrary extends SimpleJsonResourceReloadListener {
                 if(!entry.getKey().toString().equals(skill.id)) throw new IllegalArgumentException("文件路径和技能标识不一致："+entry.getKey());
                 next.put(skill.id,skill);
             }
+            validateKungfus(next.values());
             dataPack=Collections.unmodifiableMap(next);
             RpgServer.reloadIfRunning();
         } catch(Exception ex) { LogUtils.getLogger().error("Skill reload rejected; retaining previous library",ex); }
@@ -59,6 +60,7 @@ public final class SkillLibrary extends SimpleJsonResourceReloadListener {
             }
         }
         if(next.size()>256) throw new IOException("技能库最多 256 项");
+        validateKungfus(next.values());
         skills.clear(); skills.putAll(next);
         deleted.clear();deleted.putAll(removed);revisions.putAll(removed);
         skills.keySet().forEach(id->revisions.merge(id,1,Integer::sum));
@@ -71,6 +73,7 @@ public final class SkillLibrary extends SimpleJsonResourceReloadListener {
         SkillDefinition checked=SkillCodec.copy(skill);
         if(revision(checked.id)!=expectedRevision) throw new IllegalArgumentException("服务器已有较新版本，请重新载入后发布");
         if(!skills.containsKey(checked.id)&&skills.size()>=256) throw new IllegalArgumentException("技能库已满");
+        var nextKungfus=new ArrayList<>(skills.values());nextKungfus.removeIf(s->s.id.equals(checked.id));nextKungfus.add(checked);validateKungfus(nextKungfus);
         Path destination=path(checked.id); Files.createDirectories(destination.getParent());
         Path temp=Files.createTempFile(destination.getParent(),".skill-",".tmp");
         try {
@@ -101,6 +104,10 @@ public final class SkillLibrary extends SimpleJsonResourceReloadListener {
         return revision;
     }
     private static boolean validId(String id) {return id.matches("[a-z0-9_]{1,32}:[a-z0-9_/]{1,64}")&&!id.endsWith("/")&&!id.contains(":/")&&!id.contains("//");}
+    private static void validateKungfus(Collection<SkillDefinition> values){
+        var identities=new HashSet<String>();
+        for(var skill:values)if(skill.kungfu.heart()&&!identities.add(skill.ui.schoolId+":"+skill.kungfu.mountId))throw new IllegalArgumentException("同一门派心法只能有一份启用定义");
+    }
     private static void writeAtomic(Path destination,String json) throws IOException {
         Files.createDirectories(destination.getParent());Path temp=Files.createTempFile(destination.getParent(),".skill-",".tmp");
         try {

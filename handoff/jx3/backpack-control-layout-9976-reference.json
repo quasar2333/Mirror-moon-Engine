@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T08:35:33.494421+08:00",
+  "developmentOnly": true,
+  "status": "Backpack original plain-control geometry and callback scopes verified; full UI remains incomplete",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "sourceEvidence": "build/ui-port/bag-controls52-source-evidence.json",
+  "staticSourceFunctions": {
+    "textAutoSize": "0x18011f2c0",
+    "setStretchAnchor": "0x1801bdcb0",
+    "containerFormat": "0x180128180",
+    "horizontalContainer": "0x1801284f0",
+    "checkboxSetSize": "0x180126950"
+  },
+  "sharedSourcePixelFloorChanged": false,
+  "archive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "externalResourcePackRequired": false
+  },
+  "buildLog": "build/ui-port/bag-controls52-fractional-footer-build.log",
+  "junit": {
+    "tests": 664,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "newTests": 7
+  },
+  "native": {
+    "receipt": "build/ui-port/bag-controls52-native-evidence/receipt.json",
+    "modes": {
+      "nativeFeedback": 98,
+      "nativeBank": 8,
+      "nativeContainer": 6,
+      "nativeShop": 15,
+      "refiningActions": 109
+    },
+    "screenshots": 236,
+    "reviewed": 9,
+    "visualReview": "build/ui-port/bag-controls52-native-evidence/visual-review.json",
+    "actualControlPaintMetrics": "build/ui-port/bag-controls52-native-evidence/nativeFeedback/ui-port/backpack-control-native-metrics.json",
+    "metricsStages": 8,
+    "uiScales": [
+      0.75,
+      1.25
+    ],
+    "guiScales": [
+      2,
+      4
+    ],
+    "allClientsExited": true,
+    "ownedWorldAndPreferencesRestoredByteExact": true,
+    "physicalHardwareAndImeAccepted": false,
+    "externalTcpAccepted": false,
+    "fixtureLanguage": "en_us"
+  },
+  "runtime": {
+    "productionClasses": 822,
+    "assetAndDataFiles": 37377,
+    "allRuntimeBytesMatchFixture": true,
+    "allResourceBytesUnchanged": true,
+    "unchangedBackendClasses": 444,
+    "allBackendClassesUnchanged": true,
+    "allExistingFontClassesUnchanged": true,
+    "unchangedFontClasses": 28,
+    "excludedValidationClasses": true,
+    "changedEntries": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen$1.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen$2.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen$3.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackTextLayout.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Layout.class"
+    ],
+    "addedEntries": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen$4.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3BackpackScreen$ControlPaint.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ControlLayout$Box.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ControlLayout$Control.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ControlLayout$Flow.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ControlLayout.class"
+    ],
+    "removedEntries": [],
+    "developmentRuntimeBytes": 141540882,
+    "developmentRuntimeSha256": "66a7f5c49094268f4fc24a47ea33f79e58b847d2ead35bcf708c21d52fecd171",
+    "fixtureSha256": "93b6b0d3933e107bce4a1bab40fa758a6eb7265362eeb6fb3a932ce0d900eef6",
+    "externalResourcePackRequired": false,
+    "fullUiComplete": false,
+    "byteAudit": "build/ui-port/bag-controls52-native-evidence/byte-audit.json",
+    "evidenceCopy": "build/ui-port/bag-controls52-native-evidence/development-runtime.jar"
+  },
+  "serverTests": {
+    "rerunThisPhase": false,
+    "previousTests": 337,
+    "previousReceipt": "build/ui-port/talent-fees52-headless-verified-evidence/receipt.json",
+    "all444BackendClassesByteExact": true
+  },
+  "remaining": [
+    "Extend original Text/template positioning and state rules to the bank and merchant panes themselves; finish remaining backpack controls and exact currency rich-image flow.",
+    "Audit remaining vanilla slot-hover/box/Hand drawing and replace with verified original states/assets where still active.",
+    "Use a zh_cn native profile for complete original Chinese item-name/reference visuals; this isolated run used en_us. Keep normal player preferences intact.",
+    "Complete independent FontScale232/233, DPI, rich markup/batch order, all-window font/alignment/scaling and glass fidelity.",
+    "Finish major backpack acquisition/lifecycle, special containers, party/social/trade/quest and remaining vanilla/mod UI and business flows.",
+    "Complete original talent point/choice-level/color/quest bindings, skill recipes/monitoring/macros and remaining original skill mappings.",
+    "Migrate remaining legacy skill/qixue/mixed native drivers; verify full-window behavior, actual keyboard/mouse/IME and current external TCP.",
+    "Models stay parked, preserve original resources inside one mod JAR, existing custom skills and optional target line. Deliver via QQ to 春一大盆 when the requested build is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-19",
+  "scope": "October18 customer UI feedback",
+  "version": "2.3.52",
+  "protocol": 40,
+  "file": "handoff/releases/mirror_moon_engine-2.3.52-ui-feedback-20261019.jar",
+  "sha256": "74025d4d56217e9072765012a207f3407690e285739e3f41a24c1ca09a53f2d7",
+  "bytes": 141634645,
+  "embeddedResources": true,
+  "unitTests": 716,
+  "unitFailures": 0,
+  "shaderPrograms": 16,
+  "shaderFailures": 0,
+  "nativeReceipt": "build/ui-port/feedback-oct18-final-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/feedback-oct18-final-native-evidence/visual-review.json",
+  "artifactAudit": "build/ui-port/feedback-oct18/artifact-audit-final.json",
+  "fullUiMigrationComplete": false,
+  "sentToQQByThisTurn": false
+}

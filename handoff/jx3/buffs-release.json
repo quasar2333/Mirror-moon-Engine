@@ -1,0 +1,27 @@
+{
+  "artifact": "handoff/releases/mirror_moon_engine-2.3.52-ui-buffs-20261019.jar",
+  "sha256": "2d7c9e3816470a64e28e45abd9f11dcb1ccfe8a0aa9672ce63c1fd1c60916ae5",
+  "bytes": 141715179,
+  "version": "2.3.52",
+  "protocol": 40,
+  "addedMessage": 42,
+  "resourcesEmbedded": true,
+  "externalResourcePackRequired": false,
+  "nativeReceipt": "build/ui-port/buffs-interaction-native-evidence/receipt.json",
+  "screenshots": 9,
+  "visuallyReviewed": 3,
+  "tests": {
+    "layoutBatchFullSuite": 739,
+    "latestTargetedTests": 8,
+    "originalSourceChecks": 3,
+    "failures": 0,
+    "errors": 0
+  },
+  "priorLayoutAndShieldReceipt": "build/ui-port/buffs-layout-native-evidence/receipt.json",
+  "audit": "build/ui-port/buffs-artifact-audit.json",
+  "fullGoalComplete": false,
+  "sentToQQ": false,
+  "furtherSending": "User explicitly cancelled QQ sending. Do not send.",
+  "developmentPreference": "Prioritize development in coherent batches; only necessary targeted checks until batch validation. Do not repeatedly run full tests for small edits.",
+  "remaining": "Full original Buff controls, icon mapping, focus/tooltip, remaining major UI and Windows/physical input/TCP."
+}

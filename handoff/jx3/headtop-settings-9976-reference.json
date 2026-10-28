@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "developmentOnly": true,
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/headtop52-default-visual-native-evidence/development-runtime.jar",
+    "bytes": 134050039,
+    "sha256": "365f034abd4b4966e1da080043298470e39a81a0412fa26c7c6089bef57a3912"
+  },
+  "fixture": {
+    "path": "build/ui-port/headtop52-default-visual-native-evidence/installed-fixture.jar",
+    "sha256": "6eea2ab8a613005654ebff15127d99a05589b9f2e0aeda01129336a720e113e9"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-headtop-v56-staging.zip",
+    "sha256": "7ae8f3f5c2448b52c4e1dab5820132f0ed74da35e9b50ae50887bc830a391830",
+    "bytes": 121859960,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": "build/ui-port/ui52-headtop-source.json",
+  "audit": "build/ui-port/ui52-headtop-final-byte-audit.json",
+  "fixtureAudit": "build/ui-port/ui52-headtop-visual-fixture-byte-audit.json",
+  "nativeReceipts": [
+    "build/ui-port/headtop52-final-native-evidence/receipt.json",
+    "build/ui-port/headtop52-default-visual-native-evidence/receipt.json"
+  ],
+  "nativeModes": {
+    "nativeText": {
+      "evidence": "build/ui-port/headtop52-final-native-evidence/nativeText",
+      "screenshots": 22
+    },
+    "nativeFeedback": {
+      "evidence": "build/ui-port/headtop52-default-visual-native-evidence/nativeFeedback",
+      "screenshots": 75
+    }
+  },
+  "visualReview": "build/ui-port/headtop52-default-visual-native-evidence/visual-review.json",
+  "reviewedScreenshots": 8,
+  "junit": {
+    "tests": 538,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeCaptionFontReload": {
+    "before": 48,
+    "oldOwned": 3,
+    "after": 47,
+    "newOwned": 2
+  },
+  "nativeStandardFontReload": {
+    "liveFontsBefore": 45,
+    "liveFontsAfter": 45,
+    "actualUiLatinAdvance": 23.5
+  },
+  "scope": "Six source controls and actual per-size/per-outline caption fonts, default/draft/apply/cancel/persistence, track slicing, min/max/custom geometry, reload, selection/line/skill regression. Only these scoped changes accepted. Full original head-top page and full UI remain incomplete.",
+  "installation": "embedded-in-mod-jar",
+  "fullHeadTopSettingsComplete": false,
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

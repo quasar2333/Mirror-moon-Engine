@@ -36,6 +36,13 @@ public abstract class MouseMixin {
     @Unique private boolean mirrorMoon$dragCaptured;
     @Unique private boolean mirrorMoon$keepDragStartDelta;
 
+    @Inject(method="onPress",at=@At("HEAD"),cancellable=true)
+    private void mirrorMoon$partyOverlay(long window,int button,int action,int modifiers,CallbackInfo ci){
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3MapGuide.mouse(window,button,action)
+                ||com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3PartyUi.mouse(window,button,action)
+                ||com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3WorldMarkUi.mouse(window,button,action))ci.cancel();
+    }
+
     // Keep vanilla focus/lock bookkeeping. Only change the OS cursor mode.
     @Inject(method = "grabMouse", at = @At("TAIL"))
     private void synchronizePointerAfterLock(CallbackInfo ci) {
@@ -55,6 +62,7 @@ public abstract class MouseMixin {
 
     @Inject(method = "turnPlayer", at = @At("HEAD"))
     private void synchronizePointerWithCamera(CallbackInfo ci) {
+        com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.checkContext();
         if (Mod.canInteract(minecraft)) {
             WorldMouseInput.advanceTime();
         } else {
@@ -113,8 +121,9 @@ public abstract class MouseMixin {
         }
     }
 
-    @Inject(method = "onMove", at = @At("HEAD"))
+    @Inject(method = "onMove", at = @At("HEAD"), cancellable = true)
     private void measureGesture(long window, double newX, double newY, CallbackInfo ci) {
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenCamera.move(window,newX,newY)){ci.cancel();return;}
         if (window == minecraft.getWindow().getWindow() && Mod.canInteract(minecraft) && !ignoreFirstMove) {
             boolean wasDragging = Mod.isCameraControlHeld();
             WorldMouseInput.move(newX, newY);
@@ -138,9 +147,17 @@ public abstract class MouseMixin {
         }
     }
 
+    @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
+    private void mirrorMoonPartyScroll(long window,double horizontal,double vertical,CallbackInfo ci){
+        if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3PartyUi.scroll(window,vertical))ci.cancel();
+    }
+
     @Redirect(method = "onScroll", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Inventory;swapPaint(D)V"))
     private void zoomOrScroll(Inventory inventory, double amount) {
+        if (com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Tooltip.worldScroll(
+                xpos*minecraft.getWindow().getGuiScaledWidth()/minecraft.getWindow().getScreenWidth(),
+                ypos*minecraft.getWindow().getGuiScaledHeight()/minecraft.getWindow().getScreenHeight(),amount)) return;
         if(Mod.canInteract(minecraft)&&com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.ready
                 &&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3UiSkin.hudReady()
                 &&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ChatPane.scroll(
@@ -149,7 +166,7 @@ public abstract class MouseMixin {
         if (Mod.canInteract(minecraft) && Config.GSON.instance().scrollWheelZoom
                 && !minecraft.options.keyShift.isDown()) {
             Mod.zoom = Mth.clamp(Mod.zoom - (float) amount * 0.2F, 0.5F, 5.0F);
-        } else {
+        } else if (!com.ultimate_kevin.mirror_moon_engine.rpg.client.RpgClient.originalBackpackActive()) {
             inventory.swapPaint(amount);
         }
     }

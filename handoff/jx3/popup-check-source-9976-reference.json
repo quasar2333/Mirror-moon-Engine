@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-10-17T12:14:55.172927+08:00",
+  "clientVersion": "1.5.0.9976",
+  "originalSources": {
+    "UI/Config/Default/PopupMenuPanel/PopupMenuPanel.ini": {
+      "sha256": "d4502d3346f5e00e020c5a009da0b47eda106a0a4b2fe3dfa57b1f055a677ea8",
+      "bytes": 9218,
+      "embedded": true
+    },
+    "UI/Script/PopupMenu.lua": {
+      "sha256": "90ded1bf47dc148ca147a320e3b3c7c8047e9d58ae87efafb2a4fd1e68d9f23e",
+      "bytes": 12218,
+      "originalLuaExecuted": false
+    },
+    "UI/Config/Default/PopupMenuPanel.lua": {
+      "sha256": "864cbc9eca492bc4438f8bbd6d3612d7ab911047e4e4170c114c51753fb61e3e",
+      "bytes": 61289,
+      "originalLuaExecuted": false
+    }
+  },
+  "runtime": {
+    "path": "build/ui-port/popup52-check-source-native-evidence/development-runtime.jar",
+    "bytes": 125836402,
+    "sha256": "94962fa016a61365578509e3a3dec3a6bb81c7c73be5057988527488208ee5b7"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "addedSprites": [
+    "popup/image_color",
+    "popup/image_color_bg",
+    "popup/image_colorbg",
+    "popup/image_cover",
+    "popup/image_icon",
+    "popup/image_mcheck",
+    "popup/image_pushinfo"
+  ],
+  "addedAssetFiles": [],
+  "unresolved": [
+    {
+      "section": "Image_Select",
+      "resource": "ui/Image/UICommon/Yirong15.UITex",
+      "reason": "'ui/image/uicommon/yirong15.uitex'"
+    }
+  ],
+  "rules": {
+    "checkStyleSeparateFromCheckedState": true,
+    "uncheckedReservesIndicatorWidth": true,
+    "indicatorAdditionalSourcePixels": 4,
+    "CHECKSourceNode": "Image_Check",
+    "MULTISourceNode": "Image_MCheck",
+    "bothOriginalNodesUseSameFrame": true,
+    "defaultIconSource": "UI/Image/Minimap/Minimap.UITex",
+    "defaultIconFrame": 2,
+    "defaultIconRect": [
+      212,
+      0,
+      18,
+      18
+    ],
+    "dynamicCheckedPredicatePreservesMenu": true,
+    "legacyConstructorPreserved": true
+  },
+  "junit": {
+    "tests": 494,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 36,
+  "screenshots": 70,
+  "productionClassesMatchedFixture": 707,
+  "unchangedServerClassesVerified": 392,
+  "assetFilesTotal": 34493,
+  "assetFilesUnchanged": 34491,
+  "changedMetadataFiles": [
+    "assets/mirror_moon_engine/ui/jx3_provenance.json",
+    "assets/mirror_moon_engine/ui/jx3_skin.json"
+  ],
+  "audit": "build/ui-port/ui52-popup-check-byte-audit.json",
+  "receipt": "build/ui-port/popup52-check-source-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/popup52-check-source-native-evidence/visual-review.json",
+  "scope": {
+    "originalPopupCheckStatesVerified": true,
+    "allOriginalPopupStatesComplete": false,
+    "fullOriginalUiComplete": false,
+    "physicalHardwareOrImeValidated": false,
+    "currentExternalTcpValidated": false,
+    "modelsParked": true,
+    "qqSent": false
+  }
+}

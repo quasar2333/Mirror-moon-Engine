@@ -23,6 +23,34 @@ public final class Jx3StaticMesh {
     public Vertex vertex(int index) { return vertices.get(index); }
     public int index(int offset) { return indices[offset]; }
 
+    /** Interpolate retained source positions/UVs before a curved projection; no artwork is replaced. */
+    public Jx3StaticMesh subdivide(int steps) {
+        if (steps < 1 || steps > 32) throw invalid("模型细分数量无效");
+        var points = new ArrayList<Vertex>();
+        var faces = new ArrayList<Integer>();
+        for (int triangle = 0; triangle < triangleCount(); triangle++) {
+            var a = vertex(index(triangle * 3));
+            var b = vertex(index(triangle * 3 + 1));
+            var c = vertex(index(triangle * 3 + 2));
+            int[][] grid = new int[steps + 1][];
+            for (int i = 0; i <= steps; i++) {
+                grid[i] = new int[steps - i + 1];
+                for (int j = 0; j <= steps - i; j++) {
+                    float wb = i / (float) steps, wc = j / (float) steps, wa = 1 - wb - wc;
+                    grid[i][j] = points.size();
+                    points.add(new Vertex(a.x()*wa+b.x()*wb+c.x()*wc, a.y()*wa+b.y()*wb+c.y()*wc,
+                            a.z()*wa+b.z()*wb+c.z()*wc, a.u()*wa+b.u()*wb+c.u()*wc,
+                            a.v()*wa+b.v()*wb+c.v()*wc, a.w()*wa+b.w()*wb+c.w()*wc));
+                }
+            }
+            for (int i = 0; i < steps; i++) for (int j = 0; j < steps - i; j++) {
+                faces.add(grid[i][j]); faces.add(grid[i+1][j]); faces.add(grid[i][j+1]);
+                if (j < steps - i - 1) { faces.add(grid[i+1][j]); faces.add(grid[i+1][j+1]); faces.add(grid[i][j+1]); }
+            }
+        }
+        return new Jx3StaticMesh(points, faces.stream().mapToInt(Integer::intValue).toArray());
+    }
+
     public static Jx3StaticMesh read(byte[] original) {
         if (original.length < 276 || original.length > 4 * 1024 * 1024)
             throw invalid("模型大小无效");

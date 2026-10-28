@@ -40,7 +40,7 @@ public final class RpgInventoryScreen extends InventoryScreen {
 
     }
     private static void currency(GuiGraphics g,String icon,long value,String label,int x,int y,int color){if(Jx3UiSkin.draw(g,"currency/"+icon,x,y-1,10,10))text(g,Long.toString(value),x+12,y,color);else text(g,value+" "+label,x,y,color);}
-    @Override protected void slotClicked(Slot slot,int id,int button,ClickType type){if(slot!=null&&lock&&slot.container==minecraft.player.getInventory()&&slot.getContainerSlot()<36&&type==ClickType.PICKUP){send("lock",slot.getContainerSlot());return;}super.slotClicked(slot,id,split&&type==ClickType.PICKUP?1:button,type);}
+    @Override protected void slotClicked(Slot slot,int id,int button,ClickType type){if(slot!=null&&lock&&slot.container==minecraft.player.getInventory()&&slot.getContainerSlot()<36&&type==ClickType.PICKUP){send("lock",slot.getContainerSlot());return;}super.slotClicked(slot,id,split&&type==ClickType.PICKUP&&menu.getCarried().isEmpty()?1:button,type);}
     @Override protected boolean hasClickedOutside(double x,double y,int left,int top,int button){return !(x>=leftPos-7&&x<leftPos+183&&y>=topPos-56&&y<topPos+213)&&super.hasClickedOutside(x,y,left,top,button);}
     @Override public boolean keyPressed(int key,int scan,int mods){if(filter.isFocused()&&key!=org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE&&key!=org.lwjgl.glfw.GLFW.GLFW_KEY_TAB){if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER)filter.setFocused(false);else filter.keyPressed(key,scan,mods);return true;}return super.keyPressed(key,scan,mods);}
 }

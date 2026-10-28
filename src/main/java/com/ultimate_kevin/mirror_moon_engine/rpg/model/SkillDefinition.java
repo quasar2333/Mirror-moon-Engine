@@ -14,6 +14,9 @@ public final class SkillDefinition {
     public String category = "自创";
     public String icon = "";
     public int iconIndex = 0;
+    public SkillUi ui = new SkillUi();
+    public SkillKungfu kungfu = new SkillKungfu();
+    public List<SkillRecipe> recipes = new ArrayList<>();
     public Motion motion = new Motion();
     public Hitbox hitbox = new Hitbox();
     public CastMode castMode = CastMode.INSTANT;
@@ -63,6 +66,7 @@ public final class SkillDefinition {
     public enum GcdGroup { NORMAL, MOVEMENT, NONE }
     public enum Recipient { TARGETS, CASTER }
     public enum DamageKind { PHYSICAL, SPELL, FIXED }
+    public enum MagicSchool { GENERIC, SOLAR, NEUTRAL, LUNAR, POISON }
     public enum EffectType {
         DAMAGE, HEAL, DOT, HOT, SLOW, SPEED, STUN, KNOCKDOWN, KNOCKBACK,
         SILENCE, DISARM, SHIELD, INVULNERABLE, CONTROL_IMMUNITY, DASH, INTERRUPT,
@@ -112,6 +116,7 @@ public final class SkillDefinition {
         public EffectType type = EffectType.DAMAGE;
         public Recipient recipient = Recipient.TARGETS;
         public DamageKind damageKind = DamageKind.SPELL;
+        public MagicSchool magicSchool = MagicSchool.GENERIC;
         public int at = 0;
         public int duration = 0;
         public int interval = 20;
@@ -120,9 +125,12 @@ public final class SkillDefinition {
         public double coefficient = 0.5;
         public double fixedCoefficient = 0;
         public boolean canCrit = true;
+        public double criticalChanceBonus;
         public String key = "";
         public int maxStacks = 1;
         public boolean refreshDuration = true;
+        /** Beneficial persistent effects may be dismissed by their recipient; harmful effects never may. */
+        public boolean cancelable = true;
         public VisualShape visual = VisualShape.BURST;
         /** ON_HIT refers to an earlier DAMAGE/PROJECTILE event; -1 listens to every earlier hit. */
         public Trigger trigger = Trigger.TIMELINE;

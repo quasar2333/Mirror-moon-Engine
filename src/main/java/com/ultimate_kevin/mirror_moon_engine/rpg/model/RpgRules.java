@@ -6,6 +6,7 @@ import java.util.Map;
 /** Tunable examples where the design sheet defines relationships, but no coefficients. */
 public final class RpgRules {
     public static final int MAX_RESOURCES=5;
+    public static final long MAX_CULTIVATION=1_000_000_000L;
     public int[] hasteThresholds = {100, 200, 400, 700};
     public double constitutionToHealth = 1;
     public double strengthToAttack = 0.5;

@@ -1,0 +1,298 @@
+{
+  "checkedAt": "2026-10-17T12:39:33.250776+08:00",
+  "clientVersion": "1.5.0.9976",
+  "source": {
+    "sources": {
+      "UI/Config/Default/BigBagPanel.ini": {
+        "sha256": "e51caac77d1ddcf99533d01e4583607ced7682e8c09a99d7f28f251c57ab7b39",
+        "bytes": 53325,
+        "readOnly": true
+      },
+      "UI/Config/Default/BigBagPanel.lua": {
+        "sha256": "783d4030357ffe951e989ac3b290ff2d78a8371979c9ad9abd68f005b7dab2bb",
+        "bytes": 93670,
+        "readOnly": true
+      }
+    },
+    "prototype": {
+      "definition": "UpdateSize",
+      "firstLine": 515,
+      "lastLine": 714
+    },
+    "instructions": [
+      {
+        "pc": 265,
+        "opcode": 1,
+        "a": 10,
+        "b": 0,
+        "c": 59,
+        "constant": "Handle_Money"
+      },
+      {
+        "pc": 266,
+        "opcode": 28,
+        "a": 8,
+        "b": 3,
+        "c": 2
+      },
+      {
+        "pc": 267,
+        "opcode": 11,
+        "a": 9,
+        "b": 8,
+        "c": 264,
+        "method": "GetSize"
+      },
+      {
+        "pc": 268,
+        "opcode": 28,
+        "a": 9,
+        "b": 2,
+        "c": 3
+      },
+      {
+        "pc": 269,
+        "opcode": 7,
+        "a": 10,
+        "b": 0,
+        "c": 61,
+        "constant": "nH"
+      },
+      {
+        "pc": 270,
+        "opcode": 7,
+        "a": 9,
+        "b": 0,
+        "c": 60,
+        "constant": "nW"
+      },
+      {
+        "pc": 271,
+        "opcode": 11,
+        "a": 9,
+        "b": 8,
+        "c": 270,
+        "method": "SetRelPos"
+      },
+      {
+        "pc": 272,
+        "opcode": 5,
+        "a": 11,
+        "b": 0,
+        "c": 60,
+        "constant": "nW"
+      },
+      {
+        "pc": 273,
+        "opcode": 13,
+        "a": 11,
+        "b": 1,
+        "c": 11
+      },
+      {
+        "pc": 274,
+        "opcode": 13,
+        "a": 11,
+        "b": 11,
+        "c": 318,
+        "subtractConstant": 23.0
+      },
+      {
+        "pc": 275,
+        "opcode": 13,
+        "a": 12,
+        "b": 2,
+        "c": 268,
+        "subtractConstant": 40.0
+      },
+      {
+        "pc": 276,
+        "opcode": 28,
+        "a": 9,
+        "b": 4,
+        "c": 1
+      },
+      {
+        "pc": 298,
+        "opcode": 1,
+        "a": 12,
+        "b": 0,
+        "c": 67,
+        "constant": "Text_Title"
+      },
+      {
+        "pc": 299,
+        "opcode": 28,
+        "a": 10,
+        "b": 3,
+        "c": 2
+      },
+      {
+        "pc": 300,
+        "opcode": 11,
+        "a": 10,
+        "b": 10,
+        "c": 265,
+        "method": "SetSize"
+      },
+      {
+        "pc": 301,
+        "opcode": 0,
+        "a": 12,
+        "b": 1,
+        "c": 0
+      },
+      {
+        "pc": 302,
+        "opcode": 1,
+        "a": 13,
+        "b": 0,
+        "c": 68,
+        "constant": 33.0
+      },
+      {
+        "pc": 303,
+        "opcode": 28,
+        "a": 10,
+        "b": 4,
+        "c": 1
+      },
+      {
+        "pc": 304,
+        "opcode": 11,
+        "a": 10,
+        "b": 4,
+        "c": 258,
+        "method": "Lookup"
+      },
+      {
+        "pc": 305,
+        "opcode": 1,
+        "a": 12,
+        "b": 0,
+        "c": 69,
+        "constant": "Handle_Bg"
+      },
+      {
+        "pc": 306,
+        "opcode": 28,
+        "a": 10,
+        "b": 3,
+        "c": 2
+      },
+      {
+        "pc": 307,
+        "opcode": 11,
+        "a": 11,
+        "b": 10,
+        "c": 258,
+        "method": "Lookup"
+      },
+      {
+        "pc": 308,
+        "opcode": 1,
+        "a": 13,
+        "b": 0,
+        "c": 70,
+        "constant": "Image_Glassmorphism"
+      },
+      {
+        "pc": 309,
+        "opcode": 28,
+        "a": 11,
+        "b": 3,
+        "c": 2
+      }
+    ],
+    "sourceWidthRegister": 1,
+    "sourceHeightRegister": 2,
+    "titleHeight": 33,
+    "moneyRightMargin": 23,
+    "moneyBottomOffset": 40,
+    "moneyFixedChildExtent": 268,
+    "generalAutoSizeEngineClaimed": false,
+    "originalLuaExecuted": false
+  },
+  "runtime": {
+    "path": "build/ui-port/bag52-layout-front-native-evidence/development-runtime.jar",
+    "bytes": 125838419,
+    "sha256": "59157a34bc87c553a1621c2202867b119b26c27671731a90ca2e76006eec920c"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "junit": {
+    "tests": 497,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 30,
+  "screenshots": 87,
+  "productionClassesMatchedFixture": 708,
+  "unchangedServerClassesVerified": 392,
+  "unchangedEmbeddedUiAssets": 34493,
+  "unchangedAllRuntimeAssets": 34657,
+  "audit": "build/ui-port/ui52-bag-layout-front-byte-audit.json",
+  "firstRunReceipt": "build/ui-port/bag52-typography-native-evidence/receipt.json",
+  "finalFeedbackReceipt": "build/ui-port/bag52-layout-front-native-evidence/receipt.json",
+  "hostComparison": {
+    "receipt": "build/ui-port/bag52-typography-native-evidence/receipt.json",
+    "audit": "build/ui-port/ui52-bag-typography-byte-audit.json",
+    "productionChangesSinceHosts": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3HudLayoutScreen.class"
+    ],
+    "backpackAndHostCodeUnchanged": true,
+    "modes": {
+      "nativeBank": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 8,
+        "result": "PASS\nProtocol 38 actual ender-block opening/menu/data/item/button packets; original bank frame and independent search; cancel and five copper-priced expansion confirmations; six groups with actual equipped capacities; source/menu-checked bank split21 and cursor transfer; native Shift QUICK_MOVE dispatch at GUI2/4 opens the original number dialog, cancellation and Shift-right do not withdraw; physical key state is not claimed; right-click deposit/withdrawal and stacking preserved 73 tagged diamonds; actual player NBT, close cursor return and reload; real960x600 GUI4 containment; existing skill shortcut consumed actual backpack apple. Base bank capacity60 remains an adapter limit; original base icon374 uses the verified original animalstuff43 texture; physical input/full original fidelity are not claimed.\n"
+      },
+      "nativeContainer": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 6,
+        "result": "PASS\nProtocol 38 actual chest open/menu/content/data packets; original bank and bag screens; right-click withdrawal/deposit through original callbacks; extra bag and cursor transfers; 73 diamond conservation; original stacking button; real player/block NBT; native opener recheck/stopOpen; close cursor returns to RPG bag; existing shortcut consumes actual extra-bag apple. Native Shift QUICK_MOVE dispatch opens original split dialog at GUI2/4, exact external split7/merge restores64 without changing the worn hand; cancel/Shift-right do not withdraw; occupied cursor and changed source reject stale operations. Real bag Shift dispatch uses the same original dialog. Direct slot dispatch does not exercise physical key state. Full fidelity and remaining production flows are pending.\n"
+      },
+      "nativeShop": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 14,
+        "result": "PASS\nProtocol 38; actual NPC interaction/opening packets, original NewShop small770x625 and ItemBuySure art, 20-cell4x5 paging, real60+32 bag. Normal mouse callbacks bought one and submitted batch3; copper1000->997->988, stock5->1; repair35; sale and partial timed buyback preserve exact NBT; expiry does not refund; auto junk sale5 and persisted auto repair8 on reopen; Chinese character callbacks, GUI2/4 draft preservation, movement/camera; native11-type selectors, faceted options, inclusive/multiple ranges,21-values->7buckets, score/item-level intersection, read/skill/collection filters and clears; quantity step1->3->6->7, typed9999->7/0->1/empty edit/cancel, limit7; exact purchase7/copper958->916, over-limit rejected; live character/stock NBT. Batch-entry helper bypasses physical Shift only. Catalog/metadata/prices are authored test adapters, not original game item/progression/economy data. Physical hardware and TCP shop transactions are not claimed by this single-client run.\n"
+      }
+    }
+  },
+  "visualReview": "build/ui-port/bag52-layout-front-native-evidence/visual-review.json",
+  "rules": {
+    "titleAndGroupSourceOddHeightsRetained": true,
+    "sourceFontAndAlignmentUsed": true,
+    "moneyFixedChildrenRightExtent": 268,
+    "moneyRightMarginSourcePixels": 23,
+    "moneyBottomOffsetSourcePixels": 40,
+    "editorControlsAbovePortrait": true,
+    "draftRenderedOnce": true,
+    "draftConfirmAndCancelVerified": true
+  },
+  "scope": {
+    "originalFontsUnchanged": true,
+    "glyphSamplesVerified": 42,
+    "fontRasterOversample": 4,
+    "generalOriginalAutoSizeComplete": false,
+    "originalRichMoneyFlowComplete": false,
+    "fullOriginalUiComplete": false,
+    "physicalHardwareOrImeValidated": false,
+    "currentExternalTcpValidated": false,
+    "modelsParked": true,
+    "qqSent": false
+  },
+  "protocol": 38,
+  "restoredPreferencesByteExact": true
+}

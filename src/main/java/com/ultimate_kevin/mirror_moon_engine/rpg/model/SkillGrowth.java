@@ -10,6 +10,7 @@ public final class SkillGrowth {
     public double damagePerRank,healingPerRank,cooldownReductionPerRank;
     public String talentGroup="",talentLabel="";
     public int talentTier=1;
+    public int talentChoices=1;
     public SkillRequirements unlock=new SkillRequirements();
     public String talentKey(){return talentGroup.isEmpty()?"":talentGroup+(talentTier==1?"":":"+talentTier);}
     public int levelFor(int rank){return minimumLevel+Math.max(0,rank-1)*levelPerRank;}
@@ -22,6 +23,7 @@ public final class SkillGrowth {
         for(double v:new double[]{damagePerRank,healingPerRank,cooldownReductionPerRank})if(!Double.isFinite(v)||v<0||v>10)errors.add("每重增益应为 0–10");
         if(talentGroup==null||!talentGroup.matches("[a-z0-9_/-]{0,48}")||talentTier<1||talentTier>10)errors.add("奇穴组标识或层级无效");
         if(talentLabel==null||talentLabel.length()>48||talentLabel.codePoints().anyMatch(Character::isISOControl))errors.add("奇穴名称无效");
+        if(talentChoices!=1&&talentChoices!=3)errors.add("普通奇穴单选，混选奇穴选择三项");
         if(unlock==null)errors.add("缺少学习条件");else errors.addAll(unlock.validate("学习："));
         return errors;
     }

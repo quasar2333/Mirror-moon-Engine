@@ -1,0 +1,53 @@
+{
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-map-guide-v83-staging.zip",
+    "sha256": "0fd5ee2d9627ba86758828224c4802e98d52fa8852e6e75e980a04b689209fab",
+    "bytes": 129640496,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "spriteMapping": {
+    "clientVersion": "1.5.0.9976",
+    "sprites": {
+      "map_near_flags/background": {
+        "source": "UI/Image/Minimap/Minimap4.Tga",
+        "rect": [
+          0,
+          282,
+          259,
+          36
+        ],
+        "originalAtlas": "UI/Image/Minimap/Minimap4.UITex",
+        "originalFrame": 28
+      },
+      "map_near_flags/hover": {
+        "source": "UI/Image/Minimap/Minimap4.Tga",
+        "rect": [
+          0,
+          244,
+          247,
+          36
+        ],
+        "originalAtlas": "UI/Image/Minimap/Minimap4.UITex",
+        "originalFrame": 27
+      }
+    },
+    "layouts": [
+      "UI/Image/Minimap/Minimap4.UITex"
+    ]
+  },
+  "tweenSource": "UI/Animation/TrackingTip_Ani.ini",
+  "tweenSha256": "c1da51e432ad262cc7cc902ea170068fc29a60ff11b3dae2918509cc193670e2",
+  "newAssetPaths": [
+    "assets/mirror_moon_engine/textures/gui/jx3/3eac02bbbb9b91721164e06ea5cf5f8b0934069dad1db1da2e4afaa8681c0484.png",
+    "assets/mirror_moon_engine/ui/source_layouts/a4c57483fbbf7c882fe957908793d01b75fedf8754d2ccf427a5199b87be3a17.uitex"
+  ],
+  "luaExecuted": false,
+  "notes": [
+    "MiddleMap.lua L128 uses normal frame28 and hover27.",
+    "Current original PopupMenuPanel.ini does not declare Image_ItemBg although the Lua looks it up. Adapter uses the existing item row rectangle and image defaults for this background.",
+    "PSS files and dependencies were extracted for subsequent effect support; this batch does not synthesize their unverified shader behaviour."
+  ]
+}

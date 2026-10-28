@@ -1,0 +1,48 @@
+{
+  "version": "2.3.54",
+  "protocol": 42,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.54-ui-recipe-books-20261019.jar",
+  "bytes": 141796766,
+  "sha256": "d266c4431a80fe20899a4e58899074a429e5538cb68c0e2cb9ce3b43bd7dd9ae",
+  "tests": [
+    {
+      "name": "SkillRecipesTest",
+      "tests": 11,
+      "skipped": 0
+    },
+    {
+      "name": "SkillTooltipTextTest",
+      "tests": 2,
+      "skipped": 0
+    }
+  ],
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/recipe-books-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-recipes-v77-staging.zip",
+    "sha256": "19c16bf37cac9681fcd4410bfa3de8a0efeb72b58d89fd392e20f5ce4682d833",
+    "bytes": 129126474,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "qqSent": false,
+  "fullUiComplete": false,
+  "productionClasses": 895,
+  "embeddedAssetsAndData": 37404,
+  "preservedPreviousAssets": 37403,
+  "removedAssets": 0,
+  "addedAssetFiles": [
+    "assets/mirror_moon_engine/models/item/recipe_book.json"
+  ],
+  "validationClassesInRelease": 0,
+  "allProductionClassesMatchNativeFixture": true,
+  "knownUiLimitations": [
+    "背包遮住部分阅读条，窗口与HUD重叠层级仍待调整"
+  ],
+  "nativeScreenshotsReviewed": 4,
+  "nativeScopeLimitations": [
+    "Search screenshot captures state after clearing query; search typing/matching verified by native assertions.",
+    "Main-hand/item-shortcut entry points, separate TCP peers and physical hardware input not separately covered in this batch."
+  ]
+}

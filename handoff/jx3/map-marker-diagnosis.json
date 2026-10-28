@@ -1,0 +1,50 @@
+{
+  "finding": "Gray rectangle beneath the map arrow is the real deepslate/sandstone fixture platform, not an opaque marker background.",
+  "loadedSourceEqualsGpuRgba": true,
+  "loadedSourceEqualsEmbeddedAtlas": true,
+  "sourceTexture": "8ae15aacb238f9276ced1dc318a927c486df9942dbda80c7ad7cdf375e749070.png",
+  "atlasSize": [
+    736,
+    1004
+  ],
+  "frame": [
+    0,
+    231,
+    173,
+    138
+  ],
+  "pixels": [
+    {
+      "path": "ordinary",
+      "transparentPixels": 18183,
+      "changedTransparentPixels": 0,
+      "maxBlendError": 0
+    },
+    {
+      "path": "masked",
+      "transparentPixels": 18183,
+      "changedTransparentPixels": 0,
+      "maxBlendError": 1
+    }
+  ],
+  "textureEvidence": "build/ui-port/map-marker-probe-evidence/receipt.json",
+  "renderEvidence": "build/ui-port/map-marker-paths-evidence/receipt.json",
+  "worldSource": "src/main/java/com/ultimate_kevin/mirror_moon_engine/rpg/client/FormPreviewCapture.java",
+  "worldPlatform": {
+    "x": [
+      -9,
+      9
+    ],
+    "z": [
+      -4,
+      14
+    ],
+    "centerSandstoneX": [
+      -2,
+      2
+    ],
+    "other": "deepslate_tiles"
+  },
+  "textureOrRendererChanged": false,
+  "previousInterpretationCorrected": "doc/JX3_DESKTOP_MAP.md / 2.3.57 map marker gray patch"
+}

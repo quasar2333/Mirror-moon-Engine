@@ -26,6 +26,30 @@ public final class PlayerCastSettings {
         return preferences;
     }
     public static boolean quickGroundCast(String skillId){return get().quickGroundCast(skillId);}
+    static boolean autoReplaceTalents(boolean enabled){
+        try{
+            var updated=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(get()),CastPreferences.class);
+            updated.autoReplaceTalents=enabled;updated.validate();write(updated);preferences=updated;return true;
+        }catch(Exception error){RpgClient.notify("武学设置保存失败："+error.getMessage(),false);return false;}
+    }
+    static boolean teachingMonitor(boolean enabled){
+        try{
+            var updated=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(get()),CastPreferences.class);
+            updated.teachingMonitor=enabled;updated.validate();write(updated);preferences=updated;return true;
+        }catch(Exception error){RpgClient.notify("武学指导设置保存失败："+error.getMessage(),false);return false;}
+    }
+    static boolean assistantCustomized(String character,boolean enabled){
+        return updateAssistant(value->value.setCustomized(character,enabled));
+    }
+    static boolean assistantQueue(String profile,java.util.List<String> queue){
+        return updateAssistant(value->value.setQueue(profile,queue));
+    }
+    private static boolean updateAssistant(java.util.function.Consumer<com.ultimate_kevin.mirror_moon_engine.rpg.model.Jx3AssistantSettings> change){
+        try{
+            var updated=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(get()),CastPreferences.class);
+            change.accept(updated.assistant);updated.validate();write(updated);preferences=updated;return true;
+        }catch(Exception error){RpgClient.notify("武学助手配置保存失败："+error.getMessage(),false);return false;}
+    }
     public static boolean setQuickGroundCast(String skillId,boolean enabled){
         try{
             var updated=SkillCodec.GSON.fromJson(SkillCodec.GSON.toJson(get()),CastPreferences.class);

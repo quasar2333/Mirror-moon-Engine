@@ -1,0 +1,71 @@
+{
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "files": [
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/PopupMenuPanel.lua",
+      "sha256": "864cbc9eca492bc4438f8bbd6d3612d7ab911047e4e4170c114c51753fb61e3e",
+      "bytes": 61289
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RaidPanel.lua",
+      "sha256": "89aa853401d85096d12cfe1699634304031f69d2ba2ccba0ab512c461e5ff7f7",
+      "bytes": 93707
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/Teammate.lua",
+      "sha256": "7fc8d95a343aadd04e5155d2ede82fc2fd0b7da472a60376a244507fbc064715",
+      "bytes": 34415
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/RaidPanelItem.ini",
+      "sha256": "924d406952c10f76a3e393c86baadd44b68220b2c0389a67a4a6b4202be4cebe",
+      "bytes": 26817
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/Teammate.ini",
+      "sha256": "cddd4e943f562a7b1aa7576cb4cf0dca756fc34c62e49f96fa7087c0a7b429af",
+      "bytes": 66233
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/String/String.lua",
+      "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+      "bytes": 910010
+    }
+  ],
+  "stringExtraction": {
+    "source": "UI/String/String.lua",
+    "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+    "bytes": 910010,
+    "luaExecuted": false,
+    "fields": {
+      "STR_LEADER_OPTION_CHANGE_DISTRIBUTE_RIGHT": "移交分配权限",
+      "STR_LEADER_OPTION_TAKEBACK_DISTRIBUTE_RIGHT": "收回分配权限",
+      "STR_LEADER_OPTION_CHANGE_MARK_RIGHT": "移交标记权限",
+      "STR_LEADER_OPTION_TAKEBACK_MARK_RIGHT": "收回标记权限"
+    },
+    "instructionRanges": {
+      "STR_LEADER_OPTION_CHANGE_DISTRIBUTE_RIGHT": [
+        3389,
+        3391
+      ],
+      "STR_LEADER_OPTION_TAKEBACK_DISTRIBUTE_RIGHT": [
+        3392,
+        3394
+      ],
+      "STR_LEADER_OPTION_CHANGE_MARK_RIGHT": [
+        3401,
+        3403
+      ],
+      "STR_LEADER_OPTION_TAKEBACK_MARK_RIGHT": [
+        3404,
+        3406
+      ]
+    }
+  },
+  "semantics": {
+    "InsertTeammateLeaderMenu": "Lines 1473–1577: leader assigns/takes back DISTRIBUTE and MARK; takeback assigns client player ID, not empty. A non-leader holding the authority can pass that authority to another teammate. Leader branch disables offline targets.",
+    "UpdateMemberLFData": "RaidPanel 2263–2366 and Teammate 707–864: Image_Flag=LEADER, Image_Boss=DISTRIBUTE, Image_Mark=MARK; independent member-ID equality checks."
+  },
+  "adapter": "Minecraft server owns separate authority UUIDs, party/revision/membership guards, optional Version 1 saved fields and departure fallback. Original server SetAuthorityInfo implementation is not present; persistence, leader replacement and stale request rules are adapter behavior. No loot distribution or target marking gameplay is implemented by this authority-only batch."
+}

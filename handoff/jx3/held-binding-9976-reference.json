@@ -1,0 +1,65 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "scope": "Native bag-held weapon drag/click pickup to original binding row; atomic source return and plan0 binding; full original UI remains incomplete.",
+  "sources": [
+    {
+      "path": "UI/Script/Box.lua",
+      "bytes": 47665,
+      "sha256": "67d7d9e87674c44d8fb63105d2e3ed7f06c0d6ab28dfded70a0fa193ec921468"
+    },
+    {
+      "path": "UI/Config/Default/RefinePanel.lua",
+      "bytes": 105669,
+      "sha256": "c259dc6314931f484d9c145fbf25921be765e7eeeb87a5d662c7bab4a2c939cc"
+    },
+    {
+      "path": "UI/Config/Default/RefinePanel.ini",
+      "bytes": 106401,
+      "sha256": "2c90b71f9c0a32a70f68db4ee8fe10eb3c1767b49d58a5decfb19597c53064ab"
+    }
+  ],
+  "sourceBehavior": "Common Box Hand_Pick; RefinePanel OnItemLButtonDragEnd Box_Weapon -> Hand_Clear -> AppendWeapon; accepts real melee weapon, registers plan0, no material consumption.",
+  "implementationBoundary": "Minecraft server owns the real held item. Message38 preflights all inputs and atomically restores the source/clears the cursor/updates binding. Rejection leaves held item available for normal return. Not recovered original server code.",
+  "protocol": 38,
+  "newMessageId": 38,
+  "oldMessagesUnchanged": "0..37",
+  "savedDataFormatUnchanged": true,
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v48-colored-menu-animation-staging.zip",
+    "sha256": "feeab094db82ff862ef0d9008913a011710909973b7b72442f736ee7f416bda7",
+    "bytes": 113739241,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "runtime": {
+    "bytes": 125843193,
+    "sha256": "77f81536b8c2e9c4887be0677000f46f8155eee150b8782c705fdb204fcd5cea",
+    "pathAtBuild": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "archiveAvailability": "Historical path was reused; original archive not resolved by the current receipt index."
+  },
+  "artworkAndFontsUnchangedFromV48": true,
+  "modelsParked": true,
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "verifiedAt": "2026-10-17T08:42:33.921137+08:00",
+  "verified": {
+    "junit": {
+      "tests": 467,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "forge": 55,
+    "controlledNativeScreenshots": 95,
+    "unchangedSourcePythonTests": 38,
+    "unchangedSourcePythonLog": "build/ui-port/ui52-colored-menu-animation-source-tests.log",
+    "receipt": "build/ui-port/refining52-held-binding-native-evidence/receipt.json",
+    "byteAudit": "build/ui-port/ui52-held-binding-byte-audit.json"
+  },
+  "fullOriginalUiComplete": false,
+  "physicalHardwareValidated": false,
+  "externalTcpValidated": false,
+  "qqSent": false
+}

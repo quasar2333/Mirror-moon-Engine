@@ -1,0 +1,41 @@
+{
+  "binary": "client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+  "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+  "settingsReader": "0x1800cfea0",
+  "evidence": "build/ui-port/ui52-original-scrollbar-settings.asm",
+  "flagsField": "object+0x9f4",
+  "Type": {
+    "stringRVA": "0x5adb84",
+    "reference": "0x1800cfeec",
+    "mask": 1
+  },
+  "AutoHideSlideButton": {
+    "reference": "0x1800cff27",
+    "mask": 2
+  },
+  "AutoResizeSlideButton": {
+    "reference": "0x1800cff62",
+    "mask": 4
+  },
+  "StepCount": {
+    "reference": "0x1800cff9d",
+    "field": "object+0xa00"
+  },
+  "PageStepCount": {
+    "reference": "0x1800cfff7",
+    "field": "object+0x9fc"
+  },
+  "layoutHelpers": [
+    "0x18013b4f0",
+    "0x18013b440"
+  ],
+  "popupSource": "UI/Config/Default/PopupMenuPanel/PopupMenuPanel.ini",
+  "implemented": true,
+  "colorsAndPaintingVerified": true,
+  "next": "Extend WndScroll/Handle behavior to common original item/context menus and tooltip surfaces; continue fonts/layouts/CorrectPos/AutoSize and remaining major UI.",
+  "originalGameStarted": false,
+  "originalLuaExecuted": false,
+  "implementationScope": "Source10px step/page8 command-candidate group, partial rows and native keyboard bridge; other original scroll surfaces pending.",
+  "painting": "Original thumb Image empty/Frame -1; constructor image handle -1, skipped by button painter. No visible arrows or thumb texture declared.",
+  "reference": "handoff/jx3/pixel-scroll-9976-reference.json"
+}

@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "acceptedScope": "Character original44/34 equipment/ammo icon/control geometry,half pixels,original box states and stable carried-source size;source image Alpha/ImageType retained",
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/character-box52-feedback-native-evidence/development-runtime.jar",
+    "bytes": 141616589,
+    "sha256": "f61be6827407b15aca2fc5858c897870b1b4f5350293fe5bb2517b8d078d1d77",
+    "classes": 856,
+    "resources": 37384
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-target-portraits-v72-staging.zip",
+    "sha256": "604fb7a545c41f66babe2030557f346a38e40fc6b71919350497b9e6785ce5cb",
+    "bytes": 129062257,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceEvidence": "build/ui-port/character-box52-source-evidence.json",
+  "originalLuaExecuted": false,
+  "officialGameStarted": false,
+  "javaTests": {
+    "tests": 708,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/character-box52-feedback-build.log"
+  },
+  "sourceTests": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/character-box52-source-tests-final.log"
+  },
+  "native": {
+    "acceptedIndependentModes": {
+      "nativeCharacterBoxes": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 14,
+        "result": "PASS\nActual server menu29 uses original44/34 equipment/ammo controls at fractional origins;original pressed/hover/empty-hover and outside-edge hit/lifetimes verified. Actual carried ring22 and ammo17 sizes survive GUI2/4,UI1/1.25 and resize;server NBT/count/wallet/custom skill bindings preserved after return. Original over-text font15/right-bottom pinned separately. Native white equipment hover removed. Controlled callbacks and selected visual samples;physical input/IME,TCP,full Hand/durability/cooldown/Box states and fullUI remain pending.\n",
+        "receipt": "build/ui-port/character-box52-clean-native-evidence/receipt.json",
+        "runtimeSha256": "03470280b056e965055fbc7a8a2385e6888696856401e5a7d1cab4d001b53eb5",
+        "fixtureSha256": "d743d6adadca2807df1bcaf59bd637148474de04bf4e09e84a435cb448c14428"
+      },
+      "nativeEquipment": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 28,
+        "result": "PASS\nProtocol32 actual character menu29 through C, all14original table-backed item slots/art/name/durability, native right-click ring removal and bag right-use, four-set controls with exact NBT/wallet/skill preservation; independent original sums constitution1616/health1636, ring removal health1618 and exact restoration, base stats remain0, actual client/server attribute above1024, therapy25 plus derived spell184 heals13to222 through old custom skill; movement/background camera, GUI2/4 and original captions/value flows, details and fitted480x360window, old fixed custom skill readbar/heal10to13; source attribute groups/checkbox0,1,4,5, GUI2 uncheck main-list update/save, GUI4 reopen/recheck, normal scroll callback reaches last row, scoped GCD toggle and native scroll-thumb drag restore top, actual stats/gear/skills unchanged; original level/rating source gate, typed overcome11/24 and strain29 synchronize, ring removal drops magic overcome24to12/strain29to19; native external-overcome checkbox/save and1.9percent row verified; source equipment score8034/ring7975, badge/three-part tooltip atGUI2/4 and all original frames17to23 at actual scores0/1600/2560/3200/3522/4320/5440, followed by exact14slot/custom-binding/health restoration verified. Actual six-slot local avatar/menu/server equipment equality across every source score band and original full-gear/swap cases verified; detached client inventory preview bug corrected. Native refinement and gem systems remain pending. Controlled callbacks; physical keyboard/IME, remaining native combat coefficients, equipment score, unsupported modifiers/camp/identity/economy/ammo behavior not fully verified.\n",
+        "receipt": "build/ui-port/character-box52-clean-native-evidence/receipt.json",
+        "runtimeSha256": "03470280b056e965055fbc7a8a2385e6888696856401e5a7d1cab4d001b53eb5",
+        "fixtureSha256": "d743d6adadca2807df1bcaf59bd637148474de04bf4e09e84a435cb448c14428"
+      },
+      "nativeFeedback": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 98,
+        "result": "PASS\nBuilt-in resources; original font glyph bounds/oversample, full actual backpack storage/scale/save, martial/target setup and custom skill actions, October14 movement/search/drag/map-opacity/180-degree feedback, window camera/capture/focus loss, and layout single-render/draft/save/cancel passed. This focused run does not prove full UI, physical keyboard/mouse/IME or external TCP acceptance.\n",
+        "receipt": "build/ui-port/character-box52-feedback-native-evidence/receipt.json",
+        "runtimeSha256": "f61be6827407b15aca2fc5858c897870b1b4f5350293fe5bb2517b8d078d1d77",
+        "fixtureSha256": "82d87cae9ffa870bbb35dce16ffed27a63b797b0e992ad0807c29425bd1ed083"
+      },
+      "nativeBoxes": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 12,
+        "result": "PASS\nOriginal inventory Box20/BagBox22 states and disabled vanilla hover; native left pickup/held mouse leave/release, actual quick-craft distribution with original pressed targets and suppressed white fill,64-book conservation, source bag/base icons, modal suppression, GUI2/4 UI1/1.25 held resize and real server close return. Original artwork reused; complete Hand/CicleBox/cooldown and all UI fidelity remain pending.\n",
+        "receipt": "build/ui-port/character-box52-feedback-native-evidence/receipt.json",
+        "runtimeSha256": "f61be6827407b15aca2fc5858c897870b1b4f5350293fe5bb2517b8d078d1d77",
+        "fixtureSha256": "82d87cae9ffa870bbb35dce16ffed27a63b797b0e992ad0807c29425bd1ed083"
+      }
+    },
+    "screenshots": 152,
+    "characterMetrics": "build/ui-port/character-box52-clean-native-evidence/nativeCharacterBoxes/ui-port/character-box-native-metrics.json",
+    "sourceSizeHeldSamples": [
+      {
+        "phase": "ring-pressed",
+        "gui": 2,
+        "uiScale": 1.0,
+        "guiWidth": 44.0,
+        "guiHeight": 44.0
+      },
+      {
+        "phase": "ring-pressed-outside",
+        "gui": 2,
+        "uiScale": 1.0,
+        "guiWidth": 44.0,
+        "guiHeight": 44.0
+      },
+      {
+        "phase": "ring-held-release",
+        "gui": 2,
+        "uiScale": 1.0,
+        "guiWidth": 44.0,
+        "guiHeight": 44.0
+      },
+      {
+        "phase": "ring-held-gui4",
+        "gui": 4,
+        "uiScale": 1.0,
+        "guiWidth": 22.0,
+        "guiHeight": 22.0
+      },
+      {
+        "phase": "ring-held-ui125",
+        "gui": 4,
+        "uiScale": 1.25,
+        "guiWidth": 27.5,
+        "guiHeight": 27.5
+      },
+      {
+        "phase": "ammo-pressed-original17",
+        "gui": 4,
+        "uiScale": 1.25,
+        "guiWidth": 21.25,
+        "guiHeight": 21.25
+      },
+      {
+        "phase": "ammo-held-resize-original17",
+        "gui": 2,
+        "uiScale": 1.0,
+        "guiWidth": 34.0,
+        "guiHeight": 34.0
+      }
+    ],
+    "visiblePageDragSamples": [
+      {
+        "page": 5,
+        "previewIconWidth": 44,
+        "actualSource": 64,
+        "expectedIconWidth": 44.0,
+        "visibleSlot": 64,
+        "guiScale": 2,
+        "moved": true
+      },
+      {
+        "page": 5,
+        "previewIconWidth": 22,
+        "actualSource": 64,
+        "expectedIconWidth": 22.0,
+        "visibleSlot": 64,
+        "guiScale": 4,
+        "moved": true
+      }
+    ],
+    "scope": "One actual client and real server menu29/NBT transactions;controlled callbacks,not physical input/IME or external TCP"
+  },
+  "payloadAudit": "build/ui-port/character-box52-feedback-native-evidence/class-resource-audit.json",
+  "archiveMetadataDifferences": "build/ui-port/character-box52-feedback-native-evidence/archive-metadata-differences.json",
+  "acceptanceIdentity": "All production entry names/content hashes and role validation classes identical across two fixture archives;only857ZIP entry timestamps differ between runtime containers.Only named passed child modes from the earlier overall-failed receipt are accepted.",
+  "preservedFailures": [
+    {
+      "receipt": "build/ui-port/character-box52-native-evidence/receipt.json",
+      "failure": "nativeEquipment: FAIL tick=80: java.lang.IllegalStateException: Original native equipment score did not synchronize: {\"total\":8034,\"available\":false,\"base\":8034,\"strength\":0,\"mounts\":0,\"badgeFrame\":23}",
+      "entireRunAccepted": false,
+      "nativeChildrenExitedBeforeRestoration": true,
+      "worldRestored": true,
+      "preferencesRestored": true
+    },
+    {
+      "receipt": "build/ui-port/character-box52-clean-native-evidence/receipt.json",
+      "failure": "nativeFeedback: FAIL tick=3021: java.lang.IllegalStateException: Existing visible action bar skill missing",
+      "entireRunAccepted": false,
+      "nativeChildrenExitedBeforeRestoration": true,
+      "worldRestored": true,
+      "preferencesRestored": true
+    }
+  ],
+  "failureSourceAnalysis": "build/ui-port/character-box52-native-evidence/stale-equipment-preparation-analysis.json",
+  "fixtureCorrections": [
+    "Initialize refine/socket/colored state for declared unrefined/unsocketed native equipment baseline;original score assertions retained",
+    "Bind learned active original test skill on actual server-visible page before drag;original source/size assertions retained"
+  ],
+  "visualReview": "build/ui-port/character-box52-feedback-native-evidence/visual-review.json",
+  "independentRestoration": "build/ui-port/character-box52-feedback-native-evidence/independent-restoration-check.json",
+  "remaining": [
+    "Complete global Hand,Box/CicleBox flags,original durability warning/text/cooldown bindings and all role-page/variant behavior;current runtime checks cover14CangJian positions while17source controls are pinned.",
+    "Complete player avatar TargetCommon layout and model-specific portrait files without resuming separate3D model work;full target camp/label/cloud/shield/group policy.",
+    "Complete all window font/alignment/scaling,FontScale232/233,rich text,parent/DPI and original texture/color composition.",
+    "Complete currency rich images/Handle flow,bag lifecycle/acquisition/special containers and remaining original inventory/character business functions.",
+    "Complete books/passives/unlocks,remaining martial/workshop/editor/vanilla UI and party/social/trade/quest/NPC/map business functions using existing custom skills.",
+    "Complete physical keyboard/mouse/IME,current external TCP and full visual/function acceptance;keep single embedded-resource JAR and optional line,then requested QQ delivery."
+  ]
+}

@@ -122,6 +122,20 @@ public final class CursorTargeting {
         }
     }
 
+    /** Cursor ground ray also available behind a permitted nonmodal UI; no actions are dispatched. */
+    public static BlockHitResult groundAtCursor(Minecraft client,float tickDelta){
+        if(client.level==null||client.player==null||!Mod.isCameraActive(client))return null;
+        Camera camera=client.gameRenderer.getMainCamera();if(!camera.isInitialized())return null;
+        var window=client.getWindow();double aspect=(double)window.getWidth()/Math.max(1,window.getHeight());
+        double fov=((GameRendererAccessor)client.gameRenderer).callGetFov(camera,tickDelta,true);
+        var ray=TargetingMath.cursorRay(client.mouseHandler.xpos(),client.mouseHandler.ypos(),window.getScreenWidth(),window.getScreenHeight(),aspect,fov,
+                Config.GSON.instance().ortho?Ortho.getHalfHeight():0);
+        if(ray==null)return null;
+        Vector3d offset=camera.rotation().transform(ray.origin()),direction=camera.rotation().transform(ray.direction());
+        Vec3 start=camera.getPosition().add(offset.x,offset.y,offset.z);
+        return raycastBlocks(client,start,start.add(direction.x*MAX_PICK_DISTANCE,direction.y*MAX_PICK_DISTANCE,direction.z*MAX_PICK_DISTANCE));
+    }
+
     private static HitResult validateFromPlayer(Minecraft client, HitResult visible) {
         if (visible.getType() == HitResult.Type.MISS) {
             return visible;

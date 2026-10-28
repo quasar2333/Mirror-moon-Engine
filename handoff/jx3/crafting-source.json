@@ -1,0 +1,75 @@
+{
+  "version": "2.3.74",
+  "clientVersion": "1.5.0.9976",
+  "originalLuaExecuted": false,
+  "originalGameLaunched": false,
+  "sourceFiles": {
+    "UI/Config/Default/CraftPanel.ini": {
+      "bytes": 13342,
+      "sha256": "1ff8f2e35e54ce0551284e00e8c65d3210b93d3fcb5cf85e865a73ce0c9bdc55"
+    },
+    "UI/Config/Default/CraftPanel.lua": {
+      "bytes": 17859,
+      "sha256": "dc33fd663f0a5340de57aea0ebe9b7898cf0d2371a008228813e2a42c92241b4"
+    },
+    "UI/Config/Default/CraftManagePanelnew.ini": {
+      "bytes": 51944,
+      "sha256": "cb05657bcbe2f407154265a7b0ef4111400d8321a5082890cff390dbb95dc435"
+    },
+    "UI/Config/Default/CraftManagePanelnew.lua": {
+      "bytes": 60547,
+      "sha256": "077b4b7f3994aacb9681f403a42139f9663ef6cd495a8409ff1a80d5c2e5e464"
+    },
+    "UI/Image/UICommon/pengren.dds": {
+      "bytes": 279088,
+      "sha256": "8368adc8fcda450dbf17062c7e6023f70c56f582a4b4be3576605f3d9e989ed3"
+    }
+  },
+  "readReceipts": [
+    "build/ui-port/craft-source-flat-original/extraction-craft-source-paths.json",
+    "build/ui-port/craft-manage-flat-original/extraction-craft-manage-paths.json",
+    "build/ui-port/craft-art-flat-original/extraction-craft-art-paths.json",
+    "build/ui-port/craft-pixels-flat-original/extraction-craft-pixels-paths.json",
+    "build/ui-port/craft-stream-verified.json"
+  ],
+  "staticLua": [
+    "build/ui-port/craft-panel-decompiled.lua",
+    "build/ui-port/craft-manage-decompiled.lua"
+  ],
+  "referencePage": "https://gl.ali213.net/html/2017-12/210155.html",
+  "referenceImage": "https://img1.ali213.net/glpic/2017/12/28/584_2017122852813181.png",
+  "referenceLimit": "2017 real crafting screenshot inspected through browser; historical visual reference only. Current geometry, fonts and textures follow 9976 INI/assets.",
+  "originalBehavior": [
+    "CraftPanel opens CraftManagePanelnew for production professions",
+    "InitBG reads ReceipePanelBg using FromTextureFile",
+    "Original material rows multiply needed counts by selected quantity and show available/needed",
+    "Original controls include Edit_Search, Edit_Number, CheckBox_MakeAll and Btn_Make"
+  ],
+  "adapterBehavior": [
+    "Workstation holds native server validity but uses existing RPG bag storage",
+    "Minecraft recipe manager owns recipes; client sends bounded recipe identifiers, not item results",
+    "Original 770x500 window at half canvas scale, backpack beside it",
+    "At most 999 operations, 10 server ticks per operation; adapter limits, not recovered JX3 timing",
+    "Flat searchable recipe list; Minecraft quantity output rendered in original row",
+    "Use original default cooking backdrop; profession-specific background dispatch and profession level system not implemented"
+  ],
+  "scopeRemaining": [
+    "Profession/category tabs and hierarchical recipe groups",
+    "Scrollbar drag and source/learned-recipe filters",
+    "Exact ingredient-name/overtext cosmetics and original craft success effects",
+    "Furnace, smoker, blast furnace, stonecutter and other processing windows",
+    "Special/dynamic recipes without declared ingredient lists",
+    "Shared desktop multiwindow integration for the crafting panel"
+  ],
+  "recipeBookAtlasFix": {
+    "keepsExistingSprites": 11262,
+    "adds": 1,
+    "resource": "mirror_moon_engine:gui/jx3/fdd118ecfbffb45b0962462186b0fbbbbbed711e8fe635cdc009ddbf455b4e24"
+  },
+  "network": {
+    "protocol": 55,
+    "newPacketId": 49,
+    "oldPacketIdsUnchanged": true
+  },
+  "fullUiComplete": false
+}

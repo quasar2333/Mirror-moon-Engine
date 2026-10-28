@@ -9,8 +9,14 @@ import static com.ultimate_kevin.mirror_moon_engine.rpg.client.WorkshopTheme.*;
 /** Live equipment and derived attributes, with a readable actor portrait. */
 public final class CharacterScreen extends WorkshopScreen {
     public static net.minecraft.client.gui.screens.Screen create() {
-        return Jx3UiSkin.layout("character")!=null&&Jx3UiSkin.layout("charinfo")!=null&&Jx3UiSkin.layout("charinfomore")!=null
-                ?new Jx3CharacterScreen(net.minecraft.client.Minecraft.getInstance().player):new CharacterScreen();
+        if(Jx3UiSkin.layout("character")!=null&&Jx3UiSkin.layout("charinfo")!=null&&Jx3UiSkin.layout("charinfomore")!=null){
+            if(RpgClient.connected()){
+                com.ultimate_kevin.mirror_moon_engine.rpg.network.RpgNetwork.CHANNEL.sendToServer(new com.ultimate_kevin.mirror_moon_engine.rpg.network.RpgNetwork.OpenCharacter());
+                return null;
+            }
+            return new Jx3CharacterScreen(net.minecraft.client.Minecraft.getInstance().player);
+        }
+        return new CharacterScreen();
     }
     private boolean detail;
     public CharacterScreen(){super("镜月 · 角色");}

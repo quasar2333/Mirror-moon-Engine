@@ -1,0 +1,189 @@
+{
+  "checkedAt": "2026-10-17T13:02:40.233663+08:00",
+  "clientVersion": "1.5.0.9976",
+  "source": {
+    "sources": {
+      "UI/Config/Default/GetNumberPanel.ini": {
+        "sha256": "53aedbe72e746e0b895873755a943a668f4c493961155dba7a8586521c1296ff",
+        "bytes": 4740,
+        "readOnly": true
+      },
+      "UI/Config/Default/GetNumberPanel.lua": {
+        "sha256": "3468a7fcb2d192dcc681c54df4ffa89aff79c2144d9872adfa7a45e7a036c1c9",
+        "bytes": 5718,
+        "readOnly": true
+      },
+      "UI/Config/Default/ItemBuySure.ini": {
+        "sha256": "2c0cb5225393906a92a4a8f67014a3e957ca8ad15ab4eb4fbeff73fbdca8d3d7",
+        "bytes": 15774,
+        "readOnly": true
+      },
+      "UI/Config/Default/ItemBuySure.lua": {
+        "sha256": "518769b8a995de0eb30c6629169ae476da63cd8f2f6355813b25cd27a3cb7edb",
+        "bytes": 14881,
+        "readOnly": true
+      },
+      "UI/Config/Default/RefinePanel.ini": {
+        "sha256": "2c90b71f9c0a32a70f68db4ee8fe10eb3c1767b49d58a5decfb19597c53064ab",
+        "bytes": 106401,
+        "readOnly": true
+      },
+      "UI/Config/Default/CraftReaderPanel.ini": {
+        "sha256": "f173ce3f1ffbe0161df6033e15c47246cfec121c4f748497a135c89fed665c7a",
+        "bytes": 22866,
+        "readOnly": true
+      }
+    },
+    "originalLuaExecuted": false,
+    "originalFontsChanged": false,
+    "sourceLimits": {
+      "split": 6,
+      "purchase": 32,
+      "refining": 4
+    },
+    "baselineCompensationRemovedDesignPixels": 3,
+    "allOriginalWndEditDefaultsVerified": false,
+    "quantityArrowBranches": {
+      "Left": {
+        "equalityPc": 65,
+        "numericLoads": [
+          {
+            "pc": 72,
+            "value": -1.0
+          },
+          {
+            "pc": 74,
+            "value": 1.0
+          }
+        ]
+      },
+      "Right": {
+        "equalityPc": 77,
+        "numericLoads": [
+          {
+            "pc": 84,
+            "value": 1.0
+          },
+          {
+            "pc": 86,
+            "value": 1.0
+          }
+        ]
+      },
+      "Up": {
+        "equalityPc": 89,
+        "numericLoads": [
+          {
+            "pc": 96,
+            "value": 1.0
+          },
+          {
+            "pc": 98,
+            "value": 1.0
+          }
+        ]
+      },
+      "Down": {
+        "equalityPc": 101,
+        "numericLoads": [
+          {
+            "pc": 108,
+            "value": -1.0
+          },
+          {
+            "pc": 110,
+            "value": 1.0
+          },
+          {
+            "pc": 112,
+            "value": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "runtime": {
+    "path": "build/ui-port/numeric52-native-evidence/development-runtime.jar",
+    "bytes": 125832798,
+    "sha256": "6ba196058c121cc3fa7dfaccd3888af3763b8ddda29f266b20a1edf0bd5a87ac"
+  },
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v50-popup-source-staging.zip",
+    "sha256": "09c24360765a4ab14ec6567d45890017aefcc179bcdb85e59bd6ff455e5f5aca",
+    "bytes": 113701375,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "junit": {
+    "tests": 497,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 34,
+  "nativeModes": {
+    "nativeContainer": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 6
+    },
+    "nativeBank": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 8
+    },
+    "nativeShop": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 15
+    },
+    "nativeBook": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 5
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 109
+    }
+  },
+  "screenshots": 143,
+  "productionClassesMatchedFixture": 706,
+  "unchangedServerClassesVerified": 392,
+  "embeddedUiAssetsUnchanged": 34493,
+  "allRuntimeAssetsUnchanged": 34657,
+  "sharedEditorOnlyFinalFlagRemoved": true,
+  "removedDuplicateAnonymousClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3NumberDialog$2.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ShopPurchaseDialog$1.class"
+  ],
+  "audit": "build/ui-port/ui52-numeric-byte-audit.json",
+  "receipt": "build/ui-port/numeric52-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/numeric52-native-evidence/visual-review.json",
+  "rules": {
+    "originalNumericLimits": {
+      "split": 6,
+      "purchase": 32,
+      "refining": 4
+    },
+    "sourceQuantityArrowShortcuts": true,
+    "longPasteClampsWithoutIntegerOverflow": true,
+    "obsoleteThreePixelCompensationRemoved": true,
+    "sharedNativeEditingAndClip": true
+  },
+  "scope": {
+    "fullOriginalUiComplete": false,
+    "allOriginalWndEditDefaultsVerified": false,
+    "generalOriginalTextLayoutComplete": false,
+    "allReaderLayoutAndLinksVerified": false,
+    "physicalHardwareOrImeValidated": false,
+    "currentExternalTcpValidated": false,
+    "modelsParked": true,
+    "qqSent": false
+  },
+  "protocol": 38,
+  "restoredPreferencesByteExact": true
+}

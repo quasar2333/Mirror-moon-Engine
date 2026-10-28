@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "updatedAt": "2026-10-17T20:38:29.860940+08:00",
+  "version": "2.3.52 development only",
+  "scope": "Original NewSkillPanel cultivation region",
+  "source": "build/ui-port/ui52-martial-footer-source.json",
+  "byteAudit": "build/ui-port/ui52-martial-footer-byte-audit.json",
+  "runtime": {
+    "path": "build/ui-port/martial52-footer-native-evidence/development-runtime.jar",
+    "bytes": 134080510,
+    "sha256": "1828c2a3037e189dca3c768a5edb27ea1dd22882c8fae9eea35a17f9721dccfe"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-martial-footer-v60-staging.zip",
+    "sha256": "b693eb21ef8e4c93a904407b6d5682b241a6b225cadc380deb972e7d353dfdb3",
+    "bytes": 121869176,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "focusedTests": {
+    "junit": {
+      "tests": 551,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "source": 3,
+    "nativeScreenshots": 102,
+    "reviewedCultivationSamples": 6
+  },
+  "nativeReceipt": "build/ui-port/martial52-footer-native-evidence/receipt.json",
+  "visualReview": "build/ui-port/martial52-footer-native-evidence/visual-review.json",
+  "backendCap": 1000000000,
+  "backendBalanceChanged": false,
+  "fullUiComplete": false,
+  "physicalOrImeAcceptance": false,
+  "currentExternalTcpAcceptance": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "next": "UI only. Correct original martial button purposes and labels: Btn_skillGuild should open original guidance, Btn_SkillGrand original overview; current custom quick-cast/learning substitutions differ from original. Read ChangeQixueSet source popup semantics before altering plan behavior. Evidence: build/ui-port/ui52-martial-next-controls-source.json. Continue full backpack, martial/talent, party/chat and other major UI/business restoration, head-top presets/distance/LOD/fade/HP styles, font projection149/FontScale232-233/mixed text and native popup/Hand/AutoSize/CorrectPos fidelity. Full visual, physical input/IME and current externalTCP acceptance remain. Character/equipment3D parked; one embedded-resource mod; existing skills and optional line retained;52unsent."
+}

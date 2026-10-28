@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 38,
+  "developmentOnly": true,
+  "runtime": {
+    "path": "build/ui-port/font52-projection-native-evidence/development-runtime.jar",
+    "bytes": 135296626,
+    "sha256": "96f668692f8b8a87f465106f0c0dd27ce6ef804fe4d840a500cb6798c2e64fc3"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-projection-v64-staging.zip",
+    "sha256": "7328b7de319d51eb2ff62eef9b6074eac7c1d200b4e442609b6fd2b15317aa29",
+    "bytes": 123050499,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "nativeReceipt": "build/ui-port/font52-projection-native-evidence/receipt.json",
+  "nativeScreenshots": {
+    "nativeCastbar": 10,
+    "nativeText": 22,
+    "nativeFeedback": 90
+  },
+  "reviewedScreenshots": 9,
+  "visualReview": "build/ui-port/font52-projection-native-evidence/visual-review.json",
+  "byteAudit": "build/ui-port/ui52-font-projection-byte-audit.json",
+  "junit": {
+    "tests": 568,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "castbarV63": 4,
+    "projectionV64": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "installation": "embedded-in-mod-jar",
+  "physicalInputVerified": false,
+  "currentExternalTCPVerified": false,
+  "modelsParked": true,
+  "fullGoalComplete": false,
+  "qqSent": false,
+  "source": "build/ui-port/ui52-font-projection-source.json",
+  "pixelReview": "build/ui-port/ui52-font-projection-pixel-review.json",
+  "configuredSchemes": 149,
+  "effectiveSchemes": 121,
+  "outlineSuppressedSchemes": 28,
+  "scope": "Original projection on common2D canvas: source color/offset/order, fixed RGB with parent alpha, outline precedence. Full native font/DPI/batch/rich equivalence and remainingUI incomplete."
+}

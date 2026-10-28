@@ -5,6 +5,60 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UiSkinDefinitionTest {
+    @Test void fontBordersRetainLegacyDefaultsAndRejectMissingOrUnsafeProviders(){
+        var codec=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON;
+        var font=codec.fromJson("{\"face\":\"mirror_moon_engine:original\",\"height\":7.5}",UiSkinDefinition.OriginalFont.class);
+        var definition=skin();definition.fontSchemes.put("7",font);
+        assertEquals(0,font.borderSize);assertNull(font.borderFace);assertDoesNotThrow(definition::validate);
+        font.borderSize=2;assertThrows(IllegalArgumentException.class,definition::validate);
+        font.borderFace="mirror_moon_engine:original_border2";assertDoesNotThrow(definition::validate);
+        font.borderSize=5;assertThrows(IllegalArgumentException.class,definition::validate);font.borderSize=2;
+        font.borderFace="mirror_moon_engine:../border";assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+    @Test void originalVerticalFontMetadataSurvivesLoadingAndLegacyDefinitionsStayHorizontal(){
+        var codec=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON;
+        var old=codec.fromJson("{\"face\":\"mirror_moon_engine:legacy\",\"height\":7.5}",UiSkinDefinition.OriginalFont.class);
+        assertFalse(old.vertical);assertEquals(0,old.verticalAdvance);
+        var font=codec.fromJson("{\"face\":\"mirror_moon_engine:original\",\"height\":7.5,\"vertical\":true,\"verticalAdvance\":7.5,\"columnWidth\":8,\"lineHeight\":8.5,\"ascent\":6.73828125,\"baseline\":7}",UiSkinDefinition.OriginalFont.class);
+        var definition=skin();definition.fontSchemes.put("42",font);assertDoesNotThrow(definition::validate);
+        assertTrue(font.vertical);assertEquals(8,font.columnWidth);
+        assertEquals(8.5,font.lineHeight);assertEquals(7,font.baseline);
+        font.baseline=Float.NaN;assertThrows(IllegalArgumentException.class,definition::validate);font.baseline=7;
+        font.columnWidth=Float.NaN;assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+    @Test void originalDialogCaptionsFitWithinABoundedCombinedTable(){
+        var definition=skin();
+        for(int index=0;index<1024;index++)definition.originalTexts.put("STR_DIALOG_"+index,"原文");
+        assertDoesNotThrow(definition::validate);
+        definition.originalTexts.put("STR_OVER_LIMIT","原文");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+    }
+    @Test void originalLuaArrayTextKeysRetainCaseAndBoundedNumericIndices(){
+        var definition=skin();definition.originalTexts.put("tRaidMenuCheck.1","队伍一");definition.originalTexts.put("STR_ACCEPT","接受");
+        assertDoesNotThrow(definition::validate);
+        for(String key:java.util.List.of("tRaidMenuCheck.0","tRaidMenuCheck.-1","tRaidMenuCheck.1000","tRaidMenuCheck..1","../STR_ACCEPT","bad/key")){
+            definition.originalTexts.put(key,"无效");assertThrows(IllegalArgumentException.class,definition::validate,key);definition.originalTexts.remove(key);
+        }
+    }
+    @Test void actualEmbeddedSkinPassesRuntimeValidationWithOriginalTeamDialogAndStrings()throws Exception{
+        try(var stream=getClass().getResourceAsStream("/assets/mirror_moon_engine/ui/jx3_skin.json")){
+            assertNotNull(stream,"Production UI was not embedded on the test classpath");
+            var definition=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillCodec.GSON.fromJson(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8),UiSkinDefinition.class);
+            assertDoesNotThrow(definition::validate);assertEquals("队伍五",definition.originalTexts.get("tRaidMenuCheck.5"));assertTrue(definition.layouts.containsKey("message_box"));assertTrue(definition.sprites.containsKey("popup/image_child"));
+            assertTrue(definition.originalTexts.size()>256);assertEquals("普通标记",definition.originalTexts.get("STR_NORMALMARK"));assertTrue(definition.layouts.containsKey("map_flag_editor"));
+        }
+    }
+    @Test void itemAliasesAreOptionalAndRequireExactSafeIdsAndExistingSprites() {
+        var definition=skin();definition.validate();
+        definition.itemSprites.put("minecraft:apple","panel");definition.validate();
+        definition.itemSprites.put("minecraft:Apple","panel");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.itemSprites.remove("minecraft:Apple");definition.itemSprites.put("minecraft:../apple","panel");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.itemSprites.remove("minecraft:../apple");definition.itemSprites.put("minecraft:apple","missing");
+        assertThrows(IllegalArgumentException.class,definition::validate);
+        definition.itemSprites=null;assertThrows(IllegalArgumentException.class,definition::validate);
+    }
     @Test void runtimeDefaultsRequireAPreservedLuaAndVerifiedAnchorAndColorBounds() {
         var definition=skin();var value=new UiSkinDefinition.RuntimeDefault();
         value.source="mirror_moon_engine:ui/source_layouts/"+"a".repeat(64)+".lua";

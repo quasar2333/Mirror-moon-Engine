@@ -1,0 +1,1019 @@
+{
+  "skills": {
+    "source": "ui/Config/Default/WorldMark.lua",
+    "sha256": "51e815798a316143c0be99b039406f8c91195e5313fdd537c116b398b3ef74a9",
+    "luaExecuted": false,
+    "instructionRange": [
+      5,
+      17
+    ],
+    "marks": {
+      "1": 4871,
+      "2": 4872,
+      "3": 4873,
+      "4": 4874,
+      "5": 4875,
+      "6": 9313,
+      "7": 9314,
+      "8": 9315,
+      "9": 9316,
+      "10": 9317
+    },
+    "clearSkill": 4906,
+    "gatherSkill": 36064
+  },
+  "layoutSha256": "a6101c095dc4f3826072fa8d7a396ffedbf04eb652f4126cf78e6cfae131e85e",
+  "mapping": {
+    "clientVersion": "1.5.0.9976",
+    "sprites": {
+      "world_mark/image_glassmorphism": {
+        "source": "ui/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          316,
+          35,
+          48,
+          48
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 6,
+        "originalSection": "Image_Glassmorphism",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "world_mark/image_tmtitlebg": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          240,
+          27,
+          8,
+          23
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 21,
+        "originalSection": "Image_TMTitleBg",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/image_bg": {
+        "source": "ui/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          442,
+          0,
+          228,
+          468
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 3,
+        "originalSection": "Image_Bg",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "world_mark/image_bg_ornament": {
+        "source": "ui/Image/UItimate/UICommon/PanelBg.Tga",
+        "rect": [
+          0,
+          588,
+          145,
+          74
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/PanelBg.UITex",
+        "originalFrame": 19,
+        "originalSection": "Image_Bg_Ornament",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/PanelBg.Tga"
+      },
+      "world_mark/checkbox_worldmark": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_worldmark_normal": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_worldmark_hover": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 19,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_worldmark_checked": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_worldmark_checked_hover": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_worldmark_disabled": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_WorldMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark_normal": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark_hover": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 19,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark_checked": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark_checked_hover": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          78,
+          100,
+          76,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 20,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/checkbox_gathermark_disabled": {
+        "source": "ui/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          208,
+          27,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 14,
+        "originalSection": "CheckBox_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button4.Tga"
+      },
+      "world_mark/btn_1_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          0,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 62,
+        "originalSection": "Btn_1",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_1_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          38,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 63,
+        "originalSection": "Btn_1",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_1_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          38,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 63,
+        "originalSection": "Btn_1",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_1_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          0,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 62,
+        "originalSection": "Btn_1",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_2_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          114,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 68,
+        "originalSection": "Btn_2",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_2_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          152,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 69,
+        "originalSection": "Btn_2",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_2_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          152,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 69,
+        "originalSection": "Btn_2",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_2_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          114,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 68,
+        "originalSection": "Btn_2",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_3_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 71,
+        "originalSection": "Btn_3",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_3_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          266,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 72,
+        "originalSection": "Btn_3",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_3_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          266,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 72,
+        "originalSection": "Btn_3",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_3_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 71,
+        "originalSection": "Btn_3",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_4_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          342,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 74,
+        "originalSection": "Btn_4",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_4_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          380,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 75,
+        "originalSection": "Btn_4",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_4_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          380,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 75,
+        "originalSection": "Btn_4",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_4_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          342,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 74,
+        "originalSection": "Btn_4",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_5_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          456,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 65,
+        "originalSection": "Btn_5",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_5_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          0,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 66,
+        "originalSection": "Btn_5",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_5_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          0,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 66,
+        "originalSection": "Btn_5",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_5_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          456,
+          487,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 65,
+        "originalSection": "Btn_5",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_6_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          76,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 83,
+        "originalSection": "Btn_6",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_6_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          114,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_6",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_6_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          114,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 84,
+        "originalSection": "Btn_6",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_6_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          152,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 85,
+        "originalSection": "Btn_6",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_7_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          190,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 86,
+        "originalSection": "Btn_7",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_7_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 87,
+        "originalSection": "Btn_7",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_7_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 87,
+        "originalSection": "Btn_7",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_7_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          266,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 88,
+        "originalSection": "Btn_7",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_8_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          304,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 89,
+        "originalSection": "Btn_8",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_8_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          342,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 90,
+        "originalSection": "Btn_8",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_8_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          342,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 90,
+        "originalSection": "Btn_8",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_8_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          380,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 91,
+        "originalSection": "Btn_8",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_9_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          418,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 92,
+        "originalSection": "Btn_9",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_9_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          456,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 93,
+        "originalSection": "Btn_9",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_9_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          456,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 93,
+        "originalSection": "Btn_9",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_9_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          456,
+          525,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 93,
+        "originalSection": "Btn_9",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_10_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          38,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 95,
+        "originalSection": "Btn_10",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_10_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          76,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 96,
+        "originalSection": "Btn_10",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_10_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          76,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 96,
+        "originalSection": "Btn_10",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_10_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          114,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 97,
+        "originalSection": "Btn_10",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          152,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 131,
+        "originalSection": "Btn_Clear",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          190,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 132,
+        "originalSection": "Btn_Clear",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 133,
+        "originalSection": "Btn_Clear",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          266,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 137,
+        "originalSection": "Btn_Clear",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_gathermark_normal": {
+        "source": "ui/Image/UItimate/UICommon/RaidTotal.Tga",
+        "rect": [
+          441,
+          161,
+          33,
+          33
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/RaidTotal.UITex",
+        "originalFrame": 111,
+        "originalSection": "Btn_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_gathermark_hover": {
+        "source": "ui/Image/UItimate/UICommon/RaidTotal.Tga",
+        "rect": [
+          476,
+          161,
+          33,
+          33
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/RaidTotal.UITex",
+        "originalFrame": 112,
+        "originalSection": "Btn_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_gathermark_pressed": {
+        "source": "ui/Image/UItimate/UICommon/RaidTotal.Tga",
+        "rect": [
+          441,
+          196,
+          33,
+          33
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/RaidTotal.UITex",
+        "originalFrame": 113,
+        "originalSection": "Btn_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_gathermark_disabled": {
+        "source": "ui/Image/UItimate/UICommon/RaidTotal.Tga",
+        "rect": [
+          441,
+          196,
+          33,
+          33
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/RaidTotal.UITex",
+        "originalFrame": 113,
+        "originalSection": "Btn_GatherMark",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_gather_normal": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          152,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 131,
+        "originalSection": "Btn_Clear_Gather",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_gather_hover": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          190,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 132,
+        "originalSection": "Btn_Clear_Gather",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_gather_pressed": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          228,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 133,
+        "originalSection": "Btn_Clear_Gather",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_clear_gather_disabled": {
+        "source": "ui/Image/UICommon/RaidTotal.Tga",
+        "rect": [
+          266,
+          563,
+          36,
+          36
+        ],
+        "originalAtlas": "ui/Image/UICommon/RaidTotal.UITex",
+        "originalFrame": 137,
+        "originalSection": "Btn_Clear_Gather",
+        "originalLogicalTexture": "ui/Image/UICommon/RaidTotal.Tga"
+      },
+      "world_mark/btn_close": {
+        "source": "ui/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          0,
+          0,
+          44,
+          24
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 0,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button.Tga"
+      },
+      "world_mark/btn_close_normal": {
+        "source": "ui/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          363,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 35,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button.Tga"
+      },
+      "world_mark/btn_close_hover": {
+        "source": "ui/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          395,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 36,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button.Tga"
+      },
+      "world_mark/btn_close_pressed": {
+        "source": "ui/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          427,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 37,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button.Tga"
+      },
+      "world_mark/btn_close_disabled": {
+        "source": "ui/Image/UItimate/UICommon/Button.Tga",
+        "rect": [
+          476,
+          459,
+          30,
+          30
+        ],
+        "originalAtlas": "ui/Image/UItimate/UICommon/Button.UITex",
+        "originalFrame": 38,
+        "originalSection": "Btn_Close",
+        "originalLogicalTexture": "ui/Image/UItimate/UICommon/Button.Tga"
+      }
+    },
+    "layouts": [
+      "ui/Config/Default/WorldMark.ini",
+      "ui/Image/UICommon/RaidTotal.UITex",
+      "ui/Image/UItimate/UICommon/Button.UITex",
+      "ui/Image/UItimate/UICommon/Button4.UITex",
+      "ui/Image/UItimate/UICommon/PanelBg.UITex",
+      "ui/Image/UItimate/UICommon/RaidTotal.UITex",
+      "ui/Config/Default/WorldMark.lua",
+      "UI/Scheme/Case/String.txt",
+      "UI/Scheme/Case/String_OtherPanel.txt"
+    ],
+    "backpackLayoutSource": "ui/Config/Default/WorldMark.ini",
+    "layoutSha256": "a6101c095dc4f3826072fa8d7a396ffedbf04eb652f4126cf78e6cfae131e85e",
+    "unresolvedOptionalReferences": []
+  },
+  "strings": {
+    "STR_CLEAR_WORLD_MARK": "清除世界标记",
+    "STR_RAID_WORLDMARK1": "<text>text=\"世界标记/集结标记\"font=65</text><text>text=\"\\\\\\n可在秘境场景中放置世界标记来标记位置；\\\\\\n可在任何场景中放置集结标记来集结队友。\"font=106</text>",
+    "STR_WORLDMARK": "世界标记",
+    "STR_GATHERMARK": "集结标记",
+    "STR_GATHERMARKMOVE": "清除集结标记",
+    "STR_WORLD_MARK": "只有在秘境中才能使用世界标记！"
+  },
+  "newAssetPaths": [
+    "assets/mirror_moon_engine/textures/gui/jx3/7fa466612e8350a4b1807ef64e5af65ce6735875c9e8d298388231624e0be48c.png",
+    "assets/mirror_moon_engine/ui/source_layouts/51e815798a316143c0be99b039406f8c91195e5313fdd537c116b398b3ef74a9.lua",
+    "assets/mirror_moon_engine/ui/source_layouts/9f4009cae559ce121c1becdea258e9a3aec7d4744ee69a04b9223e146feacd68.uitex",
+    "assets/mirror_moon_engine/ui/source_layouts/a6101c095dc4f3826072fa8d7a396ffedbf04eb652f4126cf78e6cfae131e85e.ini",
+    "assets/mirror_moon_engine/ui/source_layouts/b14975c645dfe416402c004afac87307cdd116a680bca28256148c70a4424958.txt"
+  ],
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-party-mark-v80-staging.zip",
+    "sha256": "681b7b285c44d00f0ca93194c1f1322d190c93894bf0d6c394cc9abca32b91db",
+    "bytes": 129267682,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "nativeBehavior": "WorldMark.ini has world/gather pages; ten original skill buttons, clear world, gather skill, clear gather; RaidPanel Btn_WorldMark is leader-gated. Original world marks are described for instances; gather marks for any map."
+}

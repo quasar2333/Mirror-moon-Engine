@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "developmentOnly": true,
+  "status": "native-plan-preview-and-enable-connected;full-UI-incomplete",
+  "updatedAt": "2026-10-18T02:31:53.808074+08:00",
+  "originalSources": [
+    "UI/Config/Default/NewSkillPanel.lua",
+    "UI/Config/Default/NewSkillPanel.ini",
+    "UI/Config/Default/MessageBox.ini",
+    "settings/skill/TenExtraPoint.tab",
+    "UI/Scheme/Case/MainKungfuInfo.tab"
+  ],
+  "rulesReference": "handoff/jx3/talent-plan-rules-9976-reference.json",
+  "implementation": {
+    "preview": "Number click requests a read-only server preview, without changing selection, wallet or saved books.",
+    "enable": "Separate source-label button opens the source fee text, yes/no and persistent auto-replace checkbox at the parent center.",
+    "perHeart": "Separate current number and saved selections, lazy legacy import, unknown-reference retention; actual heart activation restores its own current plan.",
+    "server": "Requote current/target fingerprints, versions, fee, skills, level, wallet and actor state before a single plan/loadout/wallet commit.",
+    "resources": "All original UI resources and five rule provenance/data files load inside one mod JAR.",
+    "protocol": {
+      "previousIdsPreserved": "0..39",
+      "newEnableMessage": 40,
+      "newPreviewMessage": 41,
+      "bothEndsMustUpdate": true
+    }
+  },
+  "junit": {
+    "tests": 618,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 11,
+    "log": "build/ui-port/talent-plan52-source-final-checks.log"
+  },
+  "forge": {
+    "requiredTests": 10,
+    "log": "build/ui-port/talent-plan52-ui-controller-test.log",
+    "newCoverage": "Real plan and heart controllers, A2/B5/A2 restoration, actual custom heal/cooldown, real SavedData roundtrip and UUID isolation."
+  },
+  "native": {
+    "receipt": "build/ui-port/talent-plan52-native-evidence/receipt.json",
+    "screenshots": 8,
+    "reviewed": 3,
+    "review": "build/ui-port/talent-plan52-native-evidence/visual-review.json",
+    "metrics": "build/ui-port/talent-plan52-native-evidence/nativeTalentPlan/ui-port/talent-plan-native-metrics.json",
+    "actualPackets": [
+      40,
+      41
+    ],
+    "physicalHardwareAccepted": false,
+    "externalTcpAccepted": false,
+    "fullWindowRegressionRerun": false,
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true
+  },
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "evidenceCopy": "build/ui-port/talent-plan52-native-evidence/development-runtime.jar",
+    "bytes": 141464429,
+    "sha256": "59cc81ff0a62ff6802de566b380e18f048e5c525154577e01f537b892a73212f",
+    "productionClasses": 790,
+    "resourceFiles": 37270,
+    "allRuntimeBytesMatchFixture": true,
+    "byteAudit": "build/ui-port/talent-plan52-native-evidence/byte-audit.json"
+  },
+  "remaining": [
+    "Unify original point fees across individual selection, mixed pools, recommendation, legacy packet15 and combined presets; the newly connected native plan operation does not complete these older routes.",
+    "Use per-heart plan books in combined preset APIs and migrate old skill/qixue/mixed native callback drivers to preview and enable at the original desktop level gate. Full window regression has not been rerun on protocol40.",
+    "Apply complete native point/choice level, color and quest conditions through accurate authored bindings; retain the existing custom skill authority.",
+    "Fix original MessageBox glass composition: screenshots still expose underlying skill labels. Complete fonts, layout, scaling, physical input/IME and current externalTCP acceptance.",
+    "Continue every remaining major backpack, party, chat, map, other vanilla/mod screens and related functionality in the original full UI goal. Models stay parked; send only after the full requested deliverable is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false,
+  "previousGoalTurnClassification": "no progress; status explanation and repeated read-only inspection only",
+  "currentGoalTurnClassification": "progress; authoritative UI/network/storage changes and native/controller evidence",
+  "initialCorrections": [
+    "Caught the checked bundled-resource IOException at runtime initialization; final build and all listed checks passed.",
+    "The first source-check invocation omitted required pack environment variables. The final explicitly configured eleven checks passed; the failed invocation log is preserved."
+  ]
+}

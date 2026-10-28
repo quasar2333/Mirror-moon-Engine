@@ -1,0 +1,108 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "scope": "Original weapon binding right-click popup, menu text vertical centering, plan selection loop and one-shot colored mount burst. Full original UI incomplete.",
+  "sources": [
+    {
+      "path": "UI/Config/Default/RefinePanel.ini",
+      "bytes": 106401,
+      "sha256": "2c90b71f9c0a32a70f68db4ee8fe10eb3c1767b49d58a5decfb19597c53064ab"
+    },
+    {
+      "path": "UI/Config/Default/RefinePanel.lua",
+      "bytes": 105669,
+      "sha256": "c259dc6314931f484d9c145fbf25921be765e7eeeb87a5d662c7bab4a2c939cc"
+    },
+    {
+      "path": "UI/Image/Common/Animate.Tga",
+      "bytes": 1122322,
+      "sha256": "55cc3cbf4adb8b655056f34e77f6b921cc02cd2e1a2c38b94a7c61a3b76443f1"
+    },
+    {
+      "path": "UI/Image/Common/Animate.UITex",
+      "bytes": 1596,
+      "sha256": "7d10ea1eebf4a3323801af8f3afaf5181a995845440e5abb9bfd9cb67a0c7647"
+    },
+    {
+      "path": "UI/Image/UICommon/FEPanel3.Tga",
+      "bytes": 861202,
+      "sha256": "8baeee1cf9671330b3ee521d85ef4e5ab6f6913f766bc232464da1720cc4e143"
+    },
+    {
+      "path": "UI/Image/UICommon/FEPanel3.UITex",
+      "bytes": 1856,
+      "sha256": "603e4d5eeae8e2a521baaefc66190f52ac40dd4831eae93102f51cecea9a5b63"
+    },
+    {
+      "path": "UI/Script/PopupMenu.lua",
+      "bytes": 12218,
+      "sha256": "90ded1bf47dc148ca147a320e3b3c7c8047e9d58ae87efafb2a4fd1e68d9f23e"
+    },
+    {
+      "path": "UI/String/String.lua",
+      "bytes": 910010,
+      "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8"
+    }
+  ],
+  "animationSources": {
+    "refine/animate_stonesel": {
+      "source": "UI/Config/Default/RefinePanel.ini",
+      "section": "Animate_StoneSel",
+      "group": 2,
+      "loopCount": -1,
+      "durationMillis": 900
+    },
+    "refine/animate_stonesel1": {
+      "source": "UI/Config/Default/RefinePanel.ini",
+      "section": "Animate_StoneSel1",
+      "group": 2,
+      "loopCount": -1,
+      "durationMillis": 900
+    },
+    "refine/animate_diamond": {
+      "source": "UI/Config/Default/RefinePanel.ini",
+      "section": "Animate_Diamond",
+      "group": 1,
+      "loopCount": 1,
+      "durationMillis": 975
+    }
+  },
+  "protocol": 37,
+  "messagesUnchanged": "0..37",
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "sourceServerRecovered": false,
+  "modelsParked": true,
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v48-colored-menu-animation-staging.zip",
+    "sha256": "feeab094db82ff862ef0d9008913a011710909973b7b72442f736ee7f416bda7",
+    "bytes": 113739241,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "runtime": {
+    "bytes": 125839300,
+    "sha256": "998cbfefcba3dbad75a051fd29e5f8d1510c3138980d9f809610b0d54ee31315",
+    "pathAtBuild": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "archiveAvailability": "Historical path was reused; original archive not resolved by the current receipt index."
+  },
+  "verifiedAt": "2026-10-17T08:29:43.925771+08:00",
+  "verified": {
+    "junit": {
+      "tests": 467,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "forge": 51,
+    "python": 38,
+    "controlledNativeScreenshots": 89,
+    "receipt": "build/ui-port/refining52-colored-menu-animation-native-evidence/receipt.json",
+    "byteAudit": "build/ui-port/ui52-colored-menu-animation-byte-audit.json"
+  },
+  "fullOriginalUiComplete": false,
+  "physicalHardwareValidated": false,
+  "externalTcpValidated": false,
+  "qqSent": false
+}

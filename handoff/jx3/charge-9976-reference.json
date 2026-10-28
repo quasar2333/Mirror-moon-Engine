@@ -1,0 +1,100 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "nativeBinary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+  "nativeSha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+  "method": "Static PE disassembly only; no original game or Lua execution",
+  "enum": {
+    "REVERSE_TIMER_SHOW": 15
+  },
+  "dispatch": {
+    "imageType15": "0x18020bb35",
+    "primitiveKind": 10,
+    "mode": 6,
+    "primitiveModeOffset": "0xe0",
+    "primitiveAngleOffset": "0xe4",
+    "primitivePercentOffset": "0xd0"
+  },
+  "nativeFunctions": {
+    "extentBox": "0x180103b50",
+    "imageTypeDispatch": "0x18020b8d0",
+    "fillTimer": "0x180200d20",
+    "polarSector": "0x1802011c0",
+    "rayIntersection": "0x180201010"
+  },
+  "nativeSemantics": {
+    "angleZero": "top midpoint",
+    "positiveAngle": "clockwise",
+    "mode6End": "start - progress * 2*pi",
+    "mode6Visible": "sector between end and start",
+    "startRadians": "pi*135/180 (Box.lua)",
+    "emptyAt0": true,
+    "fullAt1": true
+  },
+  "getterSourceSha256": "307cd71292f6fe46b6689daea327ca166f45a14c8276121258fd9b302db79f6b",
+  "boxLuaSha256": "67d7d9e87674c44d8fb63105d2e3ed7f06c0d6ab28dfded70a0fa193ec921468",
+  "sprites": {
+    "background": {
+      "atlas": "UI/Image/Common/Box.UITex",
+      "frame": 2,
+      "rect": [
+        0,
+        259,
+        52,
+        52
+      ]
+    },
+    "progress": {
+      "atlas": "UI/Image/Common/Box.UITex",
+      "frame": 15,
+      "rect": [
+        54,
+        259,
+        52,
+        52
+      ]
+    }
+  },
+  "limitations": [
+    "Regular multi-charge only; overdraft uses a separate original branch",
+    "Public article text cross-reference only; no recovered current-version gameplay screenshot"
+  ],
+  "embeddedArtifact": {
+    "archive": "local-jx3/jx3-ui-9976-runtime-charge-v74-staging.zip",
+    "sha256": "4f23cc1c013ddfb0cd404a0fdb5f742de66dab06f366521c7d68c61090cf9ab0",
+    "bytes": 129076800,
+    "addedSprites": [
+      "box/charge_background",
+      "box/charge_progress"
+    ],
+    "addedFiles": [
+      "assets/mirror_moon_engine/ui/source_layouts/307cd71292f6fe46b6689daea327ca166f45a14c8276121258fd9b302db79f6b.lua",
+      "assets/mirror_moon_engine/ui/source_layouts/67d7d9e87674c44d8fb63105d2e3ed7f06c0d6ab28dfded70a0fa193ec921468.lua"
+    ],
+    "unchangedOriginalPixelsFontsAndLayouts": true
+  },
+  "status": "native-charge-scope-accepted",
+  "fullGoalComplete": false,
+  "overdraftImplemented": false,
+  "protocol": 40,
+  "snapshotAdditions": [
+    "slots[].cooldownTotal",
+    "slots[].maxCharges"
+  ],
+  "nativeEvidence": "build/ui-port/charge-accepted-native-evidence",
+  "sentToQQ": true,
+  "validation": {
+    "unitTests": 728,
+    "unitFailures": 0,
+    "gpuSamples": 80,
+    "screenshots": 19,
+    "visuallyReviewed": 9,
+    "productionClassesMatchFixture": 865,
+    "nativeExit": 0,
+    "ownedWorldAndPreferencesRestoredByteExact": true,
+    "physicalInputAccepted": false,
+    "windowsAccepted": false,
+    "twoClientAccepted": false
+  },
+  "release": "handoff/jx3/charge-release.json",
+  "qqDeliveryStatus": "verified-sent; further QQ sending cancelled by user"
+}

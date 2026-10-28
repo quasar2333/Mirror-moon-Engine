@@ -34,7 +34,7 @@ public final class Jx3BackpackValidation {
     @net.minecraftforge.eventbus.api.SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void tooltip(net.minecraftforge.client.event.RenderTooltipEvent.Pre event) {
         if("jx3".equals(System.getProperty("mirrorMoon.forms"))&&event.getItemStack().is(Items.DIAMOND))
-            tooltipFontVerified=event.getFont()==Jx3UiSkin.backpackFont(Minecraft.getInstance().font);
+            tooltipFontVerified=event.getFont()==(Jx3UiSkin.has("tip/image_bg")?Jx3UiSkin.font(0):Jx3UiSkin.backpackFont(Minecraft.getInstance().font));
     }
     @net.minecraftforge.eventbus.api.SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void tooltipColors(net.minecraftforge.client.event.RenderTooltipEvent.Color event) {
@@ -48,7 +48,7 @@ public final class Jx3BackpackValidation {
         return (Jx3BackpackScreen)Minecraft.getInstance().screen;
     }
     private static EditBox search() {return screen().children().stream().filter(c->c instanceof EditBox).map(c->(EditBox)c).findFirst().orElseThrow();}
-    private static void click(double x,double y) {var s=screen();s.mouseClicked(x,y,0);s.mouseReleased(x,y,0);}
+    private static void click(double x,double y) {var s=screen();s.mouseClicked(s.screenCoordinate(x),s.screenCoordinate(y),0);s.mouseReleased(s.screenCoordinate(x),s.screenCoordinate(y),0);}
     private static void press(String label) {
         var button=screen().children().stream().filter(c->c instanceof Button b&&b.getMessage().getString().equals(label)).map(c->(Button)c).findFirst().orElseThrow();
         check(button.active,"Button disabled: "+label);click(button.getX()+button.getWidth()/2d,button.getY()+button.getHeight()/2d);
@@ -61,8 +61,8 @@ public final class Jx3BackpackValidation {
     private static void hover(int index) {
         var mc=Minecraft.getInstance();var s=screen();
         var item=s.getMenu().slots.stream().filter(v->v.container==mc.player.getInventory()&&v.getContainerSlot()==index).findFirst().orElseThrow();
-        double x=(s.getGuiLeft()+item.x+8)*mc.getWindow().getScreenWidth()/(double)mc.getWindow().getGuiScaledWidth();
-        double y=(s.getGuiTop()+item.y+8)*mc.getWindow().getScreenHeight()/(double)mc.getWindow().getGuiScaledHeight();
+        double x=s.screenCoordinate(s.getGuiLeft()+item.x+8)*mc.getWindow().getScreenWidth()/(double)mc.getWindow().getGuiScaledWidth();
+        double y=s.screenCoordinate(s.getGuiTop()+item.y+8)*mc.getWindow().getScreenHeight()/(double)mc.getWindow().getGuiScaledHeight();
         GLFW.glfwSetCursorPos(mc.getWindow().getWindow(),x,y);
         ((com.ultimate_kevin.mirror_moon_engine.mixin.MouseInputAccessor)mc.mouseHandler).mirrorMoon$onMove(mc.getWindow().getWindow(),x,y);
     }
@@ -77,7 +77,7 @@ public final class Jx3BackpackValidation {
     private static void equipmentClick(int slot) {
         var s=character();var item=s.getMenu().slots.get(slot);
         double x=s.getGuiLeft()+item.x+8,y=s.getGuiTop()+item.y+8;
-        s.mouseClicked(x,y,0);s.mouseReleased(x,y,0);
+        s.mouseClicked(s.screenCoordinate(x),s.screenCoordinate(y),0);s.mouseReleased(s.screenCoordinate(x),s.screenCoordinate(y),0);
     }
     private static void characterContained(){var s=character();check(s.getGuiLeft()>=0&&s.getGuiTop()>=0&&s.getGuiLeft()+s.getXSize()<=s.width&&s.getGuiTop()+s.getYSize()<=s.height,"Original character windows clipped after resize");}
 
@@ -137,7 +137,7 @@ public final class Jx3BackpackValidation {
         if(tick==240){check(screen().getMenu().getCarried().isEmpty()&&diamonds()==36,"Split placement failed conservation");press("整理");}
         if(tick==260){
             var s=screen();double x=s.getGuiLeft()+135,y=s.getGuiTop()+7;
-            check(s.mouseClicked(x,y,0),"Title drag did not start");s.mouseDragged(x-45,y+20,0,-45,20);s.mouseReleased(x-45,y+20,0);
+            check(s.mouseClicked(s.screenCoordinate(x),s.screenCoordinate(y),0),"Title drag did not start");s.mouseDragged(s.screenCoordinate(x-45),s.screenCoordinate(y+20),0,s.screenCoordinate(-45),s.screenCoordinate(20));s.mouseReleased(s.screenCoordinate(x-45),s.screenCoordinate(y+20),0);
             savedX=HudSettings.get().backpackX;savedY=HudSettings.get().backpackY;contained();shot.accept("jx3-backpack-dragged.png");
         }
         if(tick==280){
@@ -164,14 +164,17 @@ public final class Jx3BackpackValidation {
         if(tick==272){check(screen().getMenu().getCarried().getCount()==7&&diamonds()==29,"Requested seven did not reach the authoritative inventory transaction");}
         if(tick==275){press("拆分");for(int i=9;i<36;i++)if(mc.player.getInventory().getItem(i).isEmpty()){slot(i);break;}}
         if(tick==395){
+            HudSettings.get().actionBarPage=1;
             check(Jx3UiSkin.hudReady(),"Original HUD resources did not load");
             for(String id:java.util.List.of("13","17","18","22","325","327"))check(Jx3UiSkin.has("icon/"+id),"Original DDS skill icon was not loaded: "+id);
             var dummy=mc.level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,mc.player.getBoundingBox().inflate(30)).stream().filter(e->e.getName().getString().equals("试招木人")).findFirst().orElseThrow();
             com.ultimate_kevin.mirror_moon_engine.mod.Mod.lockOnTarget=dummy;
             com.ultimate_kevin.mirror_moon_engine.rpg.network.RpgNetwork.CHANNEL.sendToServer(new com.ultimate_kevin.mirror_moon_engine.rpg.network.RpgNetwork.Watch(dummy.getId(),-1));
             for(var part:java.util.List.of(com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.PRIMARY,com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.SECONDARY)) {
-                var r=Jx3Hud.rectangle(HudSettings.get(),part,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
-                for(int i=0;i<8;i++)check(RpgHud.slotAt(HudSettings.get(),r.x()+(i*24+12)*r.scale(),r.y()+12*r.scale(),mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight())==i+(part==com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.SECONDARY?8:0),"Original skill slot hit position did not match rendering");
+                for(int i=0;i<Jx3ActionBars.count();i++){
+                    var r=Jx3Hud.slotRectangle(HudSettings.get(),part,i,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
+                    check(RpgHud.slotAt(HudSettings.get(),r.x()+r.width()/2d,r.y()+r.height()/2d,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight())==i+Jx3ActionBars.offset(HudSettings.get(),part),"Original skill slot hit position did not match rendering");
+                }
             }
             mc.getToasts().clear();shot.accept("jx3-original-hud.png");
         }
@@ -181,9 +184,9 @@ public final class Jx3BackpackValidation {
                 if(skill!=null&&skill.targetMode!=com.ultimate_kevin.mirror_moon_engine.rpg.model.SkillDefinition.TargetMode.GROUND&&RpgHud.castReady(skill)&&RpgHud.hasCastResources(skill)){castSlot=i;break;}
             }
             check(castSlot>=0,"No actual equipped skill was ready for a HUD cast");
-            var part=castSlot<8?com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.PRIMARY:com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.SECONDARY;
-            var r=Jx3Hud.rectangle(HudSettings.get(),part,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
-            castX=r.x()+(castSlot%8*24+12)*r.scale();castY=r.y()+12*r.scale();
+            var part=com.ultimate_kevin.mirror_moon_engine.rpg.model.HudLayout.Part.PRIMARY;
+            var r=Jx3Hud.slotRectangle(HudSettings.get(),part,castSlot,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
+            castX=r.x()+r.width()/2d;castY=r.y()+r.height()/2d;
             GLFW.glfwSetCursorPos(mc.getWindow().getWindow(),castX*mc.getWindow().getScreenWidth()/mc.getWindow().getGuiScaledWidth(),castY*mc.getWindow().getScreenHeight()/mc.getWindow().getGuiScaledHeight());
         }
         if(tick==410){
@@ -208,7 +211,7 @@ public final class Jx3BackpackValidation {
         if(tick==460){
             check(serverInventoryVerified,"Authoritative server inventory did not conserve all 36 diamonds");
             check(suppressedOverlays.contains("minecraft:hotbar")&&suppressedOverlays.contains("minecraft:player_health")&&suppressedOverlays.contains("minecraft:food_level"),"Native HUD overlays were still rendered: "+suppressedOverlays);
-            Files.writeString(result(),"PASS\nOriginal resource pack; native inventory-opening hook; Chinese character input; search E; actually rendered original tooltip font/background; rapid border pickup/place without native collect-all; 960x600 and 1260x720/GUI-scale4; lock/sort/stack/split server acknowledgements; authoritative server conserved 36 diamonds; carried stack emptied; title drag; slot restoration; reopen position; disk settings; real currency; original HUD loaded; all 16 skill hit positions checked; actual native hotbar/health/food overlay events cancelled; game input callback skill click acknowledged by the server cast/cooldown.\nFull application restart persistence: "+(restartVerified?"PASS":"pending second run")+".\nStill pending: Windows physical mouse/IME composition, multiple clients, JX3 item double-click use/equip and original-game visual comparison.\n");
+            Files.writeString(result(),"PASS\nOriginal resource pack; native inventory-opening hook; Chinese character input; search E; actually rendered original tooltip font/background; rapid border pickup/place without native collect-all; 960x600 and 1260x720/GUI-scale4; lock/sort/stack/split server acknowledgements; authoritative server conserved 36 diamonds; carried stack emptied; title drag; slot restoration; reopen position; disk settings; real currency; original HUD loaded; all 32 visible skill hit positions checked; actual native hotbar/health/food overlay events cancelled; game input callback skill click acknowledged by the server cast/cooldown.\nFull application restart persistence: "+(restartVerified?"PASS":"pending second run")+".\nStill pending: Windows physical mouse/IME composition, multiple clients, JX3 item double-click use/equip and original-game visual comparison.\n");
             // The backpack checkpoint remains on disk even if the next stage fails.
         }
         if(tick==470){
@@ -230,12 +233,12 @@ public final class Jx3BackpackValidation {
         if(tick==610){check(character().getMenu().getCarried().isEmpty()&&mc.player.getMainHandItem().is(Items.IRON_SWORD),"Weapon return did not empty the carried stack");}
         if(tick==630){
             var s=character();var b=s.children().stream().filter(c->c instanceof Button button&&button.getMessage().getString().equals("详细")).map(c->(Button)c).findFirst().orElseThrow();
-            s.mouseClicked(b.getX()+3,b.getY()+3,0);s.mouseReleased(b.getX()+3,b.getY()+3,0);characterContained();
+            s.mouseClicked(s.screenCoordinate(b.getX()+3),s.screenCoordinate(b.getY()+3),0);s.mouseReleased(s.screenCoordinate(b.getX()+3),s.screenCoordinate(b.getY()+3),0);characterContained();
         }
         if(tick==650){shot.accept("jx3-character-details.png");}
         if(tick==655){GLFW.glfwSetWindowSize(mc.getWindow().getWindow(),960,600);}
         if(tick==670){characterContained();shot.accept("jx3-character-960x600.png");}
-        if(tick==675){var s=character();double x=s.getGuiLeft()+20,y=s.getGuiTop()+6;s.mouseClicked(x,y,0);s.mouseDragged(x+20,y+10,0,20,10);s.mouseReleased(x+20,y+10,0);}
+        if(tick==675){var s=character();double x=s.getGuiLeft()+20,y=s.getGuiTop()+6;s.mouseClicked(s.screenCoordinate(x),s.screenCoordinate(y),0);s.mouseDragged(s.screenCoordinate(x+20),s.screenCoordinate(y+10),0,s.screenCoordinate(20),s.screenCoordinate(10));s.mouseReleased(s.screenCoordinate(x+20),s.screenCoordinate(y+10),0);}
         if(tick==690){GLFW.glfwSetWindowSize(mc.getWindow().getWindow(),1260,720);mc.options.guiScale().set(4);mc.resizeDisplay();}
         if(tick==710){characterContained();shot.accept("jx3-character-1260x720-scale4.png");}
         if(tick==720){check(character().keyPressed(GLFW.GLFW_KEY_C,0,0)&&mc.screen==null,"Original character C close action failed");}

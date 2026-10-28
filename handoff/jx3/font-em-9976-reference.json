@@ -1,0 +1,263 @@
+{
+  "checkedAt": "2026-10-17T15:29:00.478279+08:00",
+  "clientVersion": "1.5.0.9976",
+  "runtime": {
+    "path": "build/ui-port/font52-em-native-evidence/development-runtime.jar",
+    "bytes": 125854525,
+    "sha256": "db8dd09274f040af2400734b55159bafe4bab1ae123c1ea4354c2973566e6315"
+  },
+  "fixtureSHA256": "341c539a2c6bf65352cf15ea5dc1a61cb02db7250d8d4cccbc3ec389703c7efb",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v52-font-em-staging.zip",
+    "sha256": "dd24b043ddd3160a455c5b8e50414ad48818cb8d8b974d7f301628a7e085c654",
+    "bytes": 113708076,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "checkedAt": "2026-10-17T15:14:58.646244+08:00",
+    "binary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+    "engineBinary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KG3DEngineDX11EX64.dll",
+    "minecraftJar": "/Users/quasar2333/Library/Caches/MirrorMoon/gradle-ui-port/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar",
+    "staticReadOnly": true,
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "normalization": "providerSize = sourceEmSize * (hheaAscent - hheaDescent) / unitsPerEm",
+    "nativeLineHeight": "ceil(sourceSize * (hheaAscent - hheaDescent + lineGap) / em) / 2",
+    "nativeBaseline": "ceil(sourceSize * hheaAscent / em) / 2",
+    "sourceFont18": {
+      "emSize": 7.5,
+      "providerSize": 8.4375,
+      "lineHeight": 8.5,
+      "ascent": 6.73828125,
+      "baseline": 7,
+      "cjkTripleAdvance": 22.5,
+      "verticalAdvance": 7.5,
+      "columnWidth": 8
+    },
+    "baselinePainting": "snap the target original baseline after full viewport transform; subtract STB ascent to obtain glyph origin",
+    "sourceFontListSizeLoader": "0x1801f5933",
+    "sourceFontLoadScale": "0x1801f544a",
+    "sourceNativeAscentCeil": "0x180b91098",
+    "sourceNativeAscentStore": "0x180b910a7",
+    "sourceNativeLineHeightCeil": "0x180b910ba",
+    "sourceNativeLineHeightStore": "0x180b910c9",
+    "evidence": {
+      "ui52-minecraft-ttf-provider-javap.txt": "ec7b07ca63e92e1edaece327a55919b09bf86540eb8f3e34ee6252dec325913e",
+      "ui52-minecraft-ttf-glyph-javap.txt": "19ea77e070661b6abcdefb40f5558e7b6294f53c0a73ec17c2b501e4efad2247",
+      "ui52-font-loader-xrefs.json": "47e2cac059ea8877ad0fc811dda7a7662c2713af58bcc7667441a6d1b7775200",
+      "ui52-font-kgui-loadfont.asm": "65b1eeb346d050fcbd9e1b1c06a07e7308fd56d638c2f7060aba0110bf00ce95",
+      "ui52-font-kgui-loadfontlist-full.asm": "d578749ea76c1451f7d65349a386f3232ec206ddcaeb62131043ef540dc1be48",
+      "ui52-font-dx11-init.asm": "55241efb2a9897b2d9a3e431333eb120773625e3411c2b430d8d407fd8c4b617",
+      "ui52-font-dx11-glyph.asm": "a629c3d552b039eb0afd39ea5d0b8037cc092f27424778cee1bc765e1b48089e"
+    },
+    "sourceFiles": {
+      "UI/Scheme/Elem/font.ini": "5da09a0a9ff267653a6910404f096b70de5cf52e2f29fe643a422c0a2c0489b2",
+      "UI/Scheme/Elem/fontlist.ini": "d63e25d0492c98c423be8f6830a5302e98b8f16e6f000f1f72567cf7772c71d6",
+      "UI/Font/fzht_GBK.ttf": "88bb8b847cddf8b562ccabf5296426f3b1f9f44c270aaecbf82ec8ff8986f38b",
+      "UI/Font/fzxk.ttf": "06445133093c0e7957846fe43cf348bf52c08fd980e6f7686f12ca59f26c3123",
+      "UI/Font/FangZhengKaiTi-GBK.ttf": "651e0e479ef15b6fa50125c6d79554ea59842c0cf29dff3e5dbdb78c87ff2a03",
+      "UI/Font/fzjz.ttf": "6fc656f209d24ceac2c4a3efa9cc3e86684c78b86edbb7da8eba74a8600d2c34"
+    },
+    "minecraftClasses": {
+      "com/mojang/blaze3d/font/TrueTypeGlyphProvider.class": "6b15974afd01ac53491c5cb4146116bdea9dfe8c79f3f51da53998ae66a19163",
+      "com/mojang/blaze3d/font/TrueTypeGlyphProvider$Glyph.class": "0222ac272f05200cd66d2876015335e391c9cfd5d23467c95d0ac278b6147933"
+    },
+    "scope": {
+      "sourceEmNormalization": true,
+      "separateEmLineAndBaseline": true,
+      "registeredOriginalFontBaselinePixelSnapping": true,
+      "controlForcedVerticalMetricsForOriginalVmtxFaces": true,
+      "exactNativeBitmapHinting": false,
+      "fullNativeFontBackendRoutingProven": false,
+      "fullRichShapingComplete": false,
+      "fullParentPointScaleDpiEquivalenceProven": false,
+      "nonVmtxVerticalSynthesisProven": false,
+      "fullOriginalUiComplete": false,
+      "originalSchemeFontScaleComplete": false,
+      "sourceBorderAndProjectionComplete": false
+    },
+    "binarySHA256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+    "engineBinarySHA256": "9b499b434259c3e0e88946ebe430edf18294d02a2a3fd6239be6825ad89eaa99",
+    "minecraftJarSHA256": "f71c9beb5ad11cb793a305eadccfbb3b4be1fbd6a689c84b860c2537d5323723",
+    "sourceStyleBoundary": {
+      "nondefaultFontScale": {
+        "232": 0.67,
+        "233": 0.72
+      },
+      "nonzeroBorderSizeSchemes": 83,
+      "nonzeroProjectionSizeSchemes": 149,
+      "implementedThisPhase": false
+    }
+  },
+  "junit": {
+    "tests": 529,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 78,
+  "nativeModes": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 17
+    },
+    "nativeFeedback": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 59
+    },
+    "nativeBook": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 5
+    },
+    "nativeTipStay": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 19
+    },
+    "nativeChat": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 42
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 109
+    }
+  },
+  "screenshots": 251,
+  "productionClassesMatchedFixture": 712,
+  "unchangedServerClassesVerified": 385,
+  "uiFormatAndTextGeometryClassesChanged": 7,
+  "lastUnchangedServerForgeChecks": 55,
+  "embeddedUiAssetsVerified": 34493,
+  "embeddedUiAssetsUnchanged": 34464,
+  "allRuntimeAssetsUnchanged": 34628,
+  "changedAssets": [
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_10_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_11_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_12_5.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_18_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_24_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_30_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_8_0.json",
+    "assets/mirror_moon_engine/font/jx3_06445133093c0e79_9_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_10_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_11_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_13_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_16_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_19_0.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_8_5.json",
+    "assets/mirror_moon_engine/font/jx3_651e0e479ef15b6f_9_0.json",
+    "assets/mirror_moon_engine/font/jx3_6fc656f209d24cea_11_0.json",
+    "assets/mirror_moon_engine/font/jx3_6fc656f209d24cea_7_5.json",
+    "assets/mirror_moon_engine/font/jx3_6fc656f209d24cea_9_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_10_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_11_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_12_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_16_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_6_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_7_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_7_5.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_8_0.json",
+    "assets/mirror_moon_engine/font/jx3_88bb8b847cddf8b5_9_0.json",
+    "assets/mirror_moon_engine/font/jx3_original_hei.json",
+    "assets/mirror_moon_engine/ui/jx3_skin.json"
+  ],
+  "originalFontArtLayoutAnimationBytesUnchanged": true,
+  "reviewedImages": [
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeText/screenshots/jx3-martial-tiance-original-backgrounds.png",
+      "sha256": "8434062e846e152aa9cfacdb6aac0b0ac4a2c2044f89958ed96f7fab0dc9f149",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeText/screenshots/jx3-text-vertical-scale125-gui4.png",
+      "sha256": "ad879b86c2c77139438cd21977214a08a7a41487f8397a0a82a946574c3cafef",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeFeedback/screenshots/jx3-pixel-scale-original-backpack.png",
+      "sha256": "16ba915c3907781263f638d01f9ca9b00853248d8914bcd000e606cd5051774e",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeFeedback/screenshots/jx3-layout-draft-single-gui4.png",
+      "sha256": "1b74069552dee5835b86feb5477de80d8c190a74363f3521374ea1da4c7fe314",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-scale4.png",
+      "sha256": "a6ebad8b50825926f15db79c871e8a9622bb1b67e4fd4e105316e15661de51a2",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeTipStay/screenshots/jx3-skill-tip-scroll-last-lines.png",
+      "sha256": "38e7797bc33497210cb3df4dfacba666413e7d8799dbd6ebd97b81ead391a8d5",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/nativeChat/screenshots/jx3-chat-popup-original-arguments-scale125-gui4.png",
+      "sha256": "ef36896b6942588378b84b487bdc557303ec33cb28160b024df6165e342b3c49",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/refiningActions/screenshots/jx3-refining-actions-selected-gui2.png",
+      "sha256": "e8ea35f1def69bc1fdabdb71ad9196915a38f0927af8d16c60663cb164a0284a",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/font52-em-native-evidence/refiningActions/screenshots/jx3-refining-actions-expanded128-gui4.png",
+      "sha256": "06da83f1142b7bc6825c6b86a5bdd75aa1c0f820431851e64be0708536a6c087",
+      "width": 2880,
+      "height": 1638
+    }
+  ],
+  "audit": "build/ui-port/ui52-font-em-byte-audit.json",
+  "receipt": "build/ui-port/font52-em-native-evidence/receipt.json",
+  "implementationScope": {
+    "sourceEmNormalization": true,
+    "separateEmLineAndBaseline": true,
+    "registeredOriginalFontBaselinePixelSnapping": true,
+    "controlForcedVerticalMetricsForOriginalVmtxFaces": true,
+    "exactNativeBitmapHinting": false,
+    "fullNativeFontBackendRoutingProven": false,
+    "fullRichShapingComplete": false,
+    "fullParentPointScaleDpiEquivalenceProven": false,
+    "nonVmtxVerticalSynthesisProven": false,
+    "fullOriginalUiComplete": false,
+    "originalSchemeFontScaleComplete": false,
+    "sourceBorderAndProjectionComplete": false
+  },
+  "styleBoundary": {
+    "nondefaultFontScale": {
+      "232": 0.67,
+      "233": 0.72
+    },
+    "nonzeroBorderSizeSchemes": 83,
+    "nonzeroProjectionSizeSchemes": 149,
+    "implementedThisPhase": false
+  },
+  "protocol": 38,
+  "restoredPreferencesByteExact": true,
+  "fullOriginalUiComplete": false,
+  "fullVisualAcceptance": false,
+  "physicalInputOrImeAcceptance": false,
+  "currentExternalTcpValidated": false,
+  "modelsParked": true,
+  "qqSent": false
+}

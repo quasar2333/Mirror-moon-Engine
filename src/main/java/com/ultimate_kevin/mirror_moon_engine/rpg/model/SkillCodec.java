@@ -79,6 +79,8 @@ public final class SkillCodec {
         text(e, "分类", s.category, 40, false);
         if(s.icon==null||!s.icon.isEmpty()&&!s.icon.matches("[a-f0-9]{64}"))e.add("图标资源编号无效");
         number(e,"内置图标",s.iconIndex,0,15);
+        if (s.ui == null || !s.ui.valid()) e.add("武学显示归属无效");
+        if (s.kungfu == null || !s.kungfu.valid(s)) e.add("心法定义或招式所属心法无效");
         motion(e,s.motion,"人物：");
         if(s.hitbox==null)e.add("缺少命中盒参数");
         else {
@@ -99,18 +101,22 @@ public final class SkillCodec {
         if(SkillDefinition.RIDING_BUFF.equals(s.requiresBuff)&&s.consumeRequiredBuff)e.add("骑乘状态由实际上下坐骑维护，不可消耗；请关闭消耗前置状态");
         if(s.castRequirements==null)e.add("缺少释放条件");else e.addAll(s.castRequirements.validate("释放："));
         if(s.growth==null)e.add("缺少招式成长配置");else e.addAll(s.growth.validate());
+        e.addAll(SkillRecipe.validate(s.recipes));
+        if(s.ui!=null&&s.growth!=null&&((s.ui.talentKind==SkillUi.TalentKind.MIXED)!=(s.growth.talentChoices==3)
+                ||s.growth.talentChoices==3&&s.growth.talentGroup.isEmpty()))e.add("混选显示必须对应同一三选奇穴池");
         if (s.costs == null || s.costs.size() > 4) e.add("资源消耗最多 4 项");
         else s.costs.forEach((k,v) -> { text(e,"资源名",k,32,false); if(v == null) e.add("资源数值缺失"); else number(e,"资源消耗",v,0,10000); });
         visual(e,s.visual,"表现：");
-        if (s.effects == null || s.effects.isEmpty() || s.effects.size() > 64) e.add("时间轴需要 1–64 个效果");
+        if (s.effects == null || s.effects.isEmpty() && (s.kungfu == null || !s.kungfu.heart()) || s.effects != null && s.effects.size() > 64) e.add("时间轴需要 1–64 个效果；心法定义使用空时间轴");
         else for (int i=0;i<s.effects.size();i++) {
             var fx = s.effects.get(i); String p = "效果 " + (i+1) + "：";
             if(fx == null) { e.add(p+"数据缺失"); continue; }
-            if(fx.type == null || fx.recipient == null || fx.damageKind == null || fx.visual == null || fx.trigger == null) e.add(p+"类型无效");
+            if(fx.type == null || fx.recipient == null || fx.damageKind == null || fx.magicSchool == null || fx.visual == null || fx.trigger == null) e.add(p+"类型无效");
             number(e,p+"时刻 / 触发延迟",fx.at,0,s.durationTicks-1); number(e,p+"持续",fx.duration,0,12000);
             number(e,p+"间隔",fx.interval,1,1200); number(e,p+"数值",fx.amount,-10000,100000);
             number(e,p+"重复时长",fx.repeatFor,0,s.durationTicks-fx.at);
             number(e,p+"属性系数",fx.coefficient,0,100); number(e,p+"固定系数",fx.fixedCoefficient,0,100);
+            number(e,p+"会心几率加成",fx.criticalChanceBonus,0,1);
             number(e,p+"层数",fx.maxStacks,1,32); text(e,p+"关联标识",fx.key,96,true);
             number(e,p+"命中扩散半径",fx.area,0,32);
             number(e,p+"模块来源起点",fx.sourceMin,0,i);

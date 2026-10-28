@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 38,
+  "developmentOnly": true,
+  "status": "standard-guide-viewing-scoped-accepted",
+  "runtime": {
+    "path": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "bytes": 141377183,
+    "sha256": "21214b650984d2e1a2a31f20dcfcddadb39f523a9b74325290e6c286f429c060"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-skill-guide-window-v66-staging.zip",
+    "sha256": "d6d3500071a5321afbb729ab03b4ae6b90f20a56e1e0264fb44d112c03b14036",
+    "bytes": 129057440,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "nativeEvidence": [
+    {
+      "receipt": "build/ui-port/skill-guide52-window-native-evidence/receipt.json",
+      "mode": "nativeSkillGuide",
+      "screenshots": 11
+    },
+    {
+      "receipt": "build/ui-port/skill-guide52-before-screenshot-spacing-native-evidence/receipt.json",
+      "mode": "nativeFeedback",
+      "screenshots": 90
+    }
+  ],
+  "junit": {
+    "tests": 578,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "originalTextFragmentsParsed": 4193,
+  "byteAudit": "build/ui-port/ui52-skill-guide-window-byte-audit.json",
+  "visualReview": "build/ui-port/skill-guide52-window-native-evidence/visual-review.json",
+  "reviewedScreenshots": 7,
+  "guideWindowImplemented": true,
+  "guideViewingAccepted": true,
+  "atomicRecommendationApplyImplemented": false,
+  "planConfirmationImplemented": false,
+  "recipesBusinessImplemented": false,
+  "sourceMask": {
+    "path": "ui/Image/UItimate/UIMask/MapMask3.tga",
+    "sha256": "2d97ba065e408e94437805ac81aa98e8c57c7e8c00e91589b20d26a67244dab5",
+    "width": 44,
+    "height": 44
+  },
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "installation": "embedded-in-mod-jar",
+  "modelsParked": true,
+  "physicalInputVerified": false,
+  "currentExternalTCPVerified": false,
+  "fullGoalComplete": false,
+  "qqSent": false
+}

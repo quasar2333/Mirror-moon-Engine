@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "id": "example:heart_b",
+  "name": "铁牢律",
+  "description": "心法启用配置示例；不是原游戏属性、解锁任务或被动效果。",
+  "ui": {
+    "schoolId": 1,
+    "mountKungfuId": 10062,
+    "iconId": 632
+  },
+  "kungfu": {
+    "mountId": 10062
+  },
+  "targetMode": "SELF",
+  "participatesInGcd": false,
+  "cooldownTicks": 100,
+  "effects": []
+}

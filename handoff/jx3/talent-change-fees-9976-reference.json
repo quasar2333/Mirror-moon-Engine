@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T05:09:31.598599+08:00",
+  "developmentOnly": true,
+  "status": "single/mixed/recommendation/legacy15 native change fees and original choice MessageBox scoped verified; full UI incomplete",
+  "originalTextSource": {
+    "source": "UI/String/String.lua",
+    "sha256": "b3eef69fe9f06d07f1e1acbf68c9ea452f1534dc0114c40672f2a905791da1e8",
+    "bytes": 910010,
+    "luaExecuted": false,
+    "fields": {
+      "NEW_SKILL_SELECT_TALENT": "切换<D0>效果，需要消耗<D1>修为，确定切换吗？",
+      "NEW_SKILL_SELECT_TALENT_NO_COST": "确定要将奇穴切换为<D0>吗？",
+      "NEW_MIX_SKILL_SELECT_TALENT": "切换混选奇穴，需要消耗<D0>修为，确定切换吗？",
+      "NEW_MIX_SKILL_SELECT_TALENT_NO_COST": "确定要切换混选奇穴吗？"
+    },
+    "instructionRanges": {
+      "NEW_SKILL_SELECT_TALENT": [
+        20785,
+        20787
+      ],
+      "NEW_SKILL_SELECT_TALENT_NO_COST": [
+        20788,
+        20790
+      ],
+      "NEW_MIX_SKILL_SELECT_TALENT": [
+        20791,
+        20793
+      ],
+      "NEW_MIX_SKILL_SELECT_TALENT_NO_COST": [
+        20794,
+        20796
+      ]
+    }
+  },
+  "originalRulesReference": "handoff/jx3/talent-plan-rules-9976-reference.json",
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "archive": {
+    "path": "local-jx3/jx3-ui-9976-runtime-talent-choices-v68-staging.zip",
+    "bytes": 129058663,
+    "sha256": "2813a4d7afdb025859f6b0cfd9bf78a0a3b27da26593993c3583b4a8d94bf698",
+    "externalResourcePackRequired": false
+  },
+  "junit": {
+    "tests": 649,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": {
+    "tests": 3,
+    "log": "build/ui-port/talent-fees52-source-tests.log"
+  },
+  "buildLog": "build/ui-port/talent-fees52-reopen-build.log",
+  "forge": {
+    "total": 337,
+    "cases": {
+      "kungfu": 13,
+      "presets": 8,
+      "baseline-1-80": 188,
+      "baseline-81-100": 128
+    },
+    "receipt": "build/ui-port/talent-fees52-headless-verified-evidence/receipt.json"
+  },
+  "native": {
+    "receipt": "build/ui-port/talent-fees52-native-verified-evidence/receipt.json",
+    "modes": {
+      "nativeTalentApply": 14,
+      "nativeTalentPlan": 8,
+      "nativePresets": 17
+    },
+    "reviewed": 7,
+    "visualReview": "build/ui-port/talent-fees52-native-verified-evidence/visual-review.json",
+    "clientsExited": true,
+    "preferencesRestoredByteExact": true,
+    "fullWindowRegressionRerun": false,
+    "physicalInputAccepted": false,
+    "externalTcpAccepted": false
+  },
+  "runtime": {
+    "productionClasses": 806,
+    "assetAndDataFiles": 37374,
+    "allRuntimeBytesMatchFixture": true,
+    "runtimeDifferences": [],
+    "assetDifferences": [
+      "assets/mirror_moon_engine/ui/jx3_skin.json",
+      "assets/mirror_moon_engine/ui/jx3_talent_choice_sources.json"
+    ],
+    "allPreviousArtFontAndShaderFilesUnchanged": true,
+    "unchangedArtFontShaderFiles": 12828,
+    "productionEntriesEqualPreviousNativeAttempt": true,
+    "developmentRuntimeBytes": 141507374,
+    "developmentRuntimeSha256": "f8a4c5360ada7aaeaf55967cd8155fd34a6c5042fb4382d308d58bd5700776e2",
+    "fixtureSha256": "81a261665f1af024036484cf5046391a7e035d87d77adf9d0e68dc8c28825a1a",
+    "externalResourcePackRequired": false,
+    "fullUiComplete": false,
+    "wholeJarShaDiffersButEntriesEqual": true,
+    "evidenceCopy": "build/ui-port/talent-fees52-native-verified-evidence/development-runtime.jar",
+    "byteAudit": "build/ui-port/talent-fees52-native-verified-evidence/byte-audit.json"
+  },
+  "diagnosticFailures": {
+    "headless": [
+      "build/ui-port/talent-fees52-headless-evidence/receipt.json",
+      "build/ui-port/talent-fees52-headless-final-evidence/receipt.json"
+    ],
+    "native": [
+      "build/ui-port/talent-fees52-native-evidence/receipt.json",
+      "build/ui-port/talent-fees52-native-final-evidence/receipt.json"
+    ],
+    "fixes": "Validation-only fixtures corrected for valid heart/pool/order, actual damage combat state, actual GUI paging and reopen after wallet change; final337 Forge and three native modes pass. Production decoded JAR entries unchanged during final native driver fixes."
+  },
+  "remaining": [
+    "Full original point/choice-level, color and quest permission bindings.",
+    "Migrate legacy skill/qixue/mixed native drivers to numbered preview and enable; complete full-window regression.",
+    "Complete original font, alignment, scaling, glass and layout fidelity against actual reference images.",
+    "Finish remaining major backpack lifecycle, containers, party/social/trade/quest, vanilla/mod windows and related functions.",
+    "Verify physical keyboard/mouse, IME and current external TCP; finish remaining skill recipes/monitoring/macros/Hand coverage.",
+    "Models parked. Keep one embedded-resource JAR, original art/fonts, existing custom skills and optional target line. Deliver via QQ to 春一大盆 when the requested build is ready."
+  ],
+  "modelsParked": true,
+  "fullUiComplete": false,
+  "qqSent": false
+}

@@ -1,0 +1,44 @@
+{
+  "version": "2.3.73",
+  "protocol": 54,
+  "artifact": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/handoff/releases/mirror_moon_engine-2.3.73-ui-action-dock-20261020.jar",
+  "bytes": 142552212,
+  "sha256": "e9888844a84023bcf4f5a69e47330402a19494e9a2b5eb04b9c65086905ebd2c",
+  "nativeEvidence": "/Users/quasar2333/.codex/worktrees/jx3-ui-macos/Mirror-moon-Engine/build/ui-port/action-dock-native-evidence/receipt.json",
+  "assetReference": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-action-grid-v86-staging.zip",
+    "sha256": "82ef2d95d6d365e6bc2ff2cee7dcf356fc198a93a500f92b37e9e8c9b415a2fa",
+    "bytes": 129723676,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "sourceReference": "handoff/jx3/action-dock-source.json",
+  "qqSent": false,
+  "fullUiComplete": false,
+  "validation": "7 focused JUnit checks once. Before first native launch, corrected fixture icon-gap assertion to account for display scale; rebuilt only fixture, no repeated tests. One nativeActionDock run passed and all6 frame-matched screenshots reviewed. Both original row orientations, editor draft/confirmation/cancel,32hits,top controls,real cross-row binding drag,GUI2/GUI4 UI1.25,and original gear-relative preset popup. Controlled callbacks do not prove physical hardware/IME behavior.",
+  "remaining": [
+    "native GetFrameAnchorEdge implementation/threshold and MainAreaTop/Bottom input masks",
+    "runtime recipe_book model missing texture warning found in this client log; inspect exact resource ID",
+    "remaining major UI/business flows, including original party loot distribution, processing windows, and left-edge guide/party overlap",
+    "original PSS effects and unverified native shader parameters",
+    "physical hardware/customer Windows/external TCP acceptance"
+  ],
+  "productionClasses": 943,
+  "embeddedAssetsAndData": 37427,
+  "allAssetsAndDataByteIdenticalTo2372": true,
+  "changedProductionClasses": [
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3KungfuBindingScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3KungfuPopupScreen.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3OriginalImage.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ActionBarGeometry.class",
+    "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3ImageSlices.class"
+  ],
+  "removedProductionClasses": [],
+  "allProductionClassesMatchNativeFixture": true,
+  "validationClassesInRelease": 0,
+  "serverAndNetworkByteIdenticalTo2372": true
+}

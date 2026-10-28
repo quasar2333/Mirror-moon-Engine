@@ -123,9 +123,13 @@ class OriginalMaterialReaderTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder)
             material = 'data/source/other/hd特效/材质/标准双层.jsondef'
-            texture = 'data/source/other/特效/贴图/qt_其他/x_选中角色位置提示3_1.dds'
+            # This checks PSS/definition preservation, independently of the
+            # separate missing-marker/CRN fixtures. Use actual available UI art.
+            texture = next(p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*')
+                           if p.is_file() and p.relative_to(ROOT).as_posix().casefold()
+                           == 'ui/image/uitimate/uicommon/panelbg.tga')
             mapping = {'clientVersion': 'actual-original-fixture',
-                       'sprites': {'world/target_brackets': {'source': texture}},
+                       'sprites': {'fixture/original_panel': {'source': texture}},
                        'layouts': [GOLD, material], 'particleSources': {'target/brackets': GOLD},
                        'materialDefinitionSources': {material: material}}
             pack = target / 'valid.zip'

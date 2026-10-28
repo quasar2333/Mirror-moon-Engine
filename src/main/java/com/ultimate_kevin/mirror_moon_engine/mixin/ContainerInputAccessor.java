@@ -8,4 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(AbstractContainerScreen.class)
 public interface ContainerInputAccessor {
     @Accessor("lastClickTime") void mirrorMoon$setLastClickTime(long time);
+    @Accessor("skipNextRelease") void mirrorMoon$setSkipNextRelease(boolean skip);
+    @Accessor("isQuickCrafting") void mirrorMoon$setQuickCrafting(boolean crafting);
+    @Accessor("isQuickCrafting") boolean mirrorMoon$isQuickCrafting();
 }

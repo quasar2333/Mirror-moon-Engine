@@ -1,0 +1,321 @@
+{
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-guide-motion-v84-staging.zip",
+    "sha256": "1c881505fb69fde57e90af888dd242d634410ff3c119c0f16a162b7c1eda66a6",
+    "bytes": 129721685,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "spriteMapping": {
+    "clientVersion": "1.5.0.9976",
+    "sprites": {
+      "actionbar/row_left": {
+        "source": "UI/Image/Minimap/Minimap.Tga",
+        "rect": [
+          208,
+          373,
+          2,
+          52
+        ],
+        "originalAtlas": "UI/Image/Minimap/Minimap.UITex",
+        "originalFrame": 145
+      },
+      "actionbar/row_right": {
+        "source": "UI/Image/Minimap/Minimap.Tga",
+        "rect": [
+          270,
+          373,
+          2,
+          52
+        ],
+        "originalAtlas": "UI/Image/Minimap/Minimap.UITex",
+        "originalFrame": 143
+      },
+      "settings/checkbox_showa1bg_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          88,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 4,
+        "originalSection": "CheckBox_ShowA1Bg"
+      },
+      "settings/checkbox_showa1bg_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          110,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 5,
+        "originalSection": "CheckBox_ShowA1Bg"
+      },
+      "settings/checkbox_showa1bg_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_ShowA1Bg"
+      },
+      "settings/checkbox_showa1bg_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          22,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 1,
+        "originalSection": "CheckBox_ShowA1Bg"
+      },
+      "settings/checkbox_showa1bg_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          154,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 7,
+        "originalSection": "CheckBox_ShowA1Bg"
+      },
+      "settings/checkbox_showa2bg_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          88,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 4,
+        "originalSection": "CheckBox_ShowA2Bg"
+      },
+      "settings/checkbox_showa2bg_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          110,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 5,
+        "originalSection": "CheckBox_ShowA2Bg"
+      },
+      "settings/checkbox_showa2bg_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_ShowA2Bg"
+      },
+      "settings/checkbox_showa2bg_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          22,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 1,
+        "originalSection": "CheckBox_ShowA2Bg"
+      },
+      "settings/checkbox_showa2bg_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          154,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 7,
+        "originalSection": "CheckBox_ShowA2Bg"
+      },
+      "settings/checkbox_showa3bg_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          88,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 4,
+        "originalSection": "CheckBox_ShowA3Bg"
+      },
+      "settings/checkbox_showa3bg_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          110,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 5,
+        "originalSection": "CheckBox_ShowA3Bg"
+      },
+      "settings/checkbox_showa3bg_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_ShowA3Bg"
+      },
+      "settings/checkbox_showa3bg_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          22,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 1,
+        "originalSection": "CheckBox_ShowA3Bg"
+      },
+      "settings/checkbox_showa3bg_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          154,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 7,
+        "originalSection": "CheckBox_ShowA3Bg"
+      },
+      "settings/checkbox_showa4bg_normal": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          88,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 4,
+        "originalSection": "CheckBox_ShowA4Bg"
+      },
+      "settings/checkbox_showa4bg_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          110,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 5,
+        "originalSection": "CheckBox_ShowA4Bg"
+      },
+      "settings/checkbox_showa4bg_checked": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 0,
+        "originalSection": "CheckBox_ShowA4Bg"
+      },
+      "settings/checkbox_showa4bg_checked_hover": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          22,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 1,
+        "originalSection": "CheckBox_ShowA4Bg"
+      },
+      "settings/checkbox_showa4bg_disabled": {
+        "source": "UI/Image/UItimate/UICommon/Button4.Tga",
+        "rect": [
+          154,
+          0,
+          20,
+          20
+        ],
+        "originalAtlas": "UI/Image/UItimate/UICommon/Button4.UITex",
+        "originalFrame": 7,
+        "originalSection": "CheckBox_ShowA4Bg"
+      }
+    },
+    "layouts": [
+      "UI/Image/Minimap/Minimap.UITex",
+      "UI/Image/UItimate/UICommon/Button4.UITex"
+    ]
+  },
+  "newAssetPaths": [],
+  "luaExecuted": false,
+  "sources": {
+    "UI/Config/Default/actionbar.lua": "a2fa30e8aec809ea8c13744d1410f5d4926a4044317ee9bc326244943b158e55",
+    "UI/Config/Default/MainBarPanel.lua": "9b5799ff3ad6e7e07f2f74bdfbeb90e8e5bb888f3733b14750fc06b21af6b695",
+    "UI/Config/Default/MainBarPanel.ini": "ae8cd306f43cba9259a9a19f6640fce3061a403a20945f45c6eefedaa6b7f25e",
+    "UI/Config/Default/UISetting.ini": "6b5fb709c54b54d386bcc37efd7a3d05e39b76dc642a9a2eaf67b35d3b1f77cc",
+    "UI/Config/Default/UISetting.lua": "f3581642e40d253b49f9a80c43da24dbb44491cd96d4a87ed555b751477600d6",
+    "UI/Config/Default/UISetting_ActionBar.lua": "546eededb5f6a48ab0e3873301586771fe0428d1a55386187d0593b7b137e8ed"
+  },
+  "notes": [
+    "Original ActionBar.Init adds two source pixels at both row ends, advances each column by46 and positions44px objects at3,2.",
+    "Rows1/2 anchor to MainBarPanel with x26 and bottom offsets-10/-58; main panel anchors12 source pixels above viewport bottom.",
+    "Original first four backgrounds default false; a carried object or open NewSkillPanel makes empty slots visible.",
+    "Box.xml declares no unconditional Normal/Empty frame. Existing saved detached positions remain intact; reset adopts original anchors.",
+    "Only the bottom-anchor branch is adapted in this batch."
+  ],
+  "settingsFlow": {
+    "parent": "WndContainer_ActionBar",
+    "ContainerType": 1,
+    "width": 530,
+    "orderedChildren": [
+      "CheckBox_AL",
+      "WndContainer_A1",
+      "WndContainer_A2",
+      "WndContainer_A3",
+      "WndContainer_A4",
+      "Wnd_tips"
+    ],
+    "resolvedTop": [
+      0,
+      36,
+      36,
+      140,
+      140,
+      360
+    ],
+    "reason": "Native first run exposed overlapping source-authoring Top=62 for A3/A4; horizontal container flow must run before widgets and labels are placed."
+  }
+}

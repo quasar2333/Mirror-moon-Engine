@@ -4,13 +4,31 @@
   "package": "com.ultimate_kevin.mirror_moon_engine.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "mirror_moon_engine.refmap.json",
-  "mixins": ["ServerMovementMixin", "TrainingMonsterMixin"],
+  "mixins": [
+    "NativeStackPersistenceMixin",
+    "NativeStackNetworkMixin",
+    "RpgHealthRangeMixin",
+    "ServerMovementMixin",
+    "TrainingMonsterMixin",
+    "PlayerBagPersistenceMixin",
+    "PlayerBagPickupMixin",
+    "ServerStorageMenuMixin",
+    "MerchantMenuAccessor",
+    "StorageOpenersMixin"
+  ],
   "client": [
     "ChatComponentAccessor",
     "ChatScreenAccessor",
+    "CommandSuggestionsAccessor",
+    "CommandSuggestionListAccessor",
     "FontAccessor",
+    "OriginalTrueTypeProviderMixin",
+    "OriginalFontTextureMixin",
+    "EditBoxSelectionAccessor",
+    "BookViewAccessor",
     "InventorySlotAccessor",
     "ContainerInputAccessor",
+    "OriginalContainerBoxMixin",
     "MouseInputAccessor",
     "CameraMixin",
     "ClientPlayerEntityMixin",
@@ -25,7 +43,14 @@
     "PlayerModelMixin",
     "HumanoidModelMixin",
     "NpcHumanoidModelMixin",
-    "SkeletonModelMixin"
+    "SkeletonModelMixin",
+    "SystemToastMixin",
+    "SystemToastIdAccessor",
+    "VanillaTutorialToastMixin",
+    "ClientTextTooltipAccessor",
+    "GuiGraphicsTooltipMixin",
+    "ScreenTooltipMixin",
+    "KeyboardInputAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

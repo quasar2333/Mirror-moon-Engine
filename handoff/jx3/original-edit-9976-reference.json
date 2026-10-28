@@ -1,0 +1,76 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "scope": "Original backpack/material search input paint, source height/alignment/font/selection/caret and native editing; full original UI incomplete.",
+  "sources": [
+    {
+      "path": "UI/Config/Default/BigBagPanel.ini",
+      "bytes": 53325,
+      "sha256": "e51caac77d1ddcf99533d01e4583607ced7682e8c09a99d7f28f251c57ab7b39"
+    },
+    {
+      "path": "UI/Config/Default/SmallBagPanel.ini",
+      "bytes": 12408,
+      "sha256": "dd78db5d1f4a9a2c19225c34bcb1fd4f9eeb428b2883ccf0b2a1fc7ff4fb3e96"
+    },
+    {
+      "path": "UI/filepath.txt",
+      "bytes": 1803,
+      "sha256": "81f486ea4ccba574192da3fdee54fdb7bbffb46ec9dbfe23bcdd57a35aa71de0"
+    }
+  ],
+  "sourceBackpackSearch": {
+    "x": 84,
+    "y": 8,
+    "width": 118,
+    "height": 18,
+    "contentVAlign": 1,
+    "font": 18,
+    "maximumLength": 10
+  },
+  "materialPlaceholderFontScheme": 107,
+  "protocol": 38,
+  "messagesUnchanged": "0..38",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v48-colored-menu-animation-staging.zip",
+    "sha256": "feeab094db82ff862ef0d9008913a011710909973b7b72442f736ee7f416bda7",
+    "bytes": 113739241,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "runtime": {
+    "bytes": 125846430,
+    "sha256": "b4d16232b5cd73e68d72f883877411df0ab5b832c3a3fb9b55dddd1aea51351a",
+    "pathAtBuild": "build/libs/mirror_moon_engine-2.3.52.jar",
+    "archiveAvailability": "Historical path was reused; original archive not resolved by the current receipt index."
+  },
+  "artworkAndFontsUnchangedFromV48": true,
+  "modelsParked": true,
+  "originalLuaExecuted": false,
+  "originalGameStarted": false,
+  "verifiedAt": "2026-10-17T09:01:10.795640+08:00",
+  "verified": {
+    "junit": {
+      "tests": 468,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "unchangedServerForgeTests": 55,
+    "unchangedServerModelNetworkClasses": 393,
+    "unchangedSourcePythonTests": 38,
+    "controlledNativeScreenshots": 100,
+    "receipt": "build/ui-port/refining52-original-edit-selection-native-evidence/receipt.json",
+    "byteAudit": "build/ui-port/ui52-original-edit-byte-audit.json"
+  },
+  "firstFunctional100": "build/ui-port/refining52-original-edit-native-evidence/receipt.json",
+  "firstVisualBoundary": "build/ui-port/refining52-original-edit-native-evidence/visual-boundary.json",
+  "selectionInjectedThroughNativeEditor": true,
+  "physicalHardwareValidated": false,
+  "externalTcpValidated": false,
+  "fullOriginalUiComplete": false,
+  "qqSent": false,
+  "boxInUseFinding": "build/ui-port/ui52-kgui-box-in-use-findings.json",
+  "boxConfigNext": "Read original UI/Config/jx3_box.xml located by UI/filepath.txt; no invented marker artwork."
+}

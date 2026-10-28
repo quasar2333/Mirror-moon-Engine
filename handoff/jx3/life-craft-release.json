@@ -1,0 +1,74 @@
+{
+  "version": "2.3.78",
+  "protocol": 57,
+  "release": "handoff/releases/mirror_moon_engine-2.3.78-ui-life-craft-20261020.jar",
+  "bytes": 145613090,
+  "sha256": "25807f558765a8d0064828c65be426f1dca855c24e1683a66086b34e26e44489",
+  "source": "handoff/jx3/life-craft-source.json",
+  "nativeEvidence": "build/ui-port/life-craft-native-evidence/receipt.json",
+  "artifactAudit": "build/ui-port/life-craft-artifact-audit.json",
+  "fixtureSha256": "ce777601319418efe39698be5f1e39847c43ab258a0465280b06fd9d5a376fd3",
+  "productionClasses": 961,
+  "assetsAndData": 37458,
+  "productionMatchesInstalledFixture": true,
+  "validationClassesInRelease": 0,
+  "pixelAudit": "build/ui-port/life-craft-pixel-audit.json",
+  "buildRuns": 1,
+  "junitRepeated": false,
+  "nativeRuns": 1,
+  "screenshotsReviewed": [
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-cake-gui4-ui125.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-distant-preview.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-manufactured.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-overview-dragged.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-overview-gui2.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-overview-gui4.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-life-table-removed.png",
+    "build/ui-port/life-craft-native-evidence/nativeCrafting/screenshots/jx3-crafting-planks-gui2.png"
+  ],
+  "nativeScreenshots": 27,
+  "worldAndPreferencesRestored": true,
+  "singleJarEmbeddedResources": true,
+  "qqSent": false,
+  "fullGoalComplete": false,
+  "updatedAt": "2026-10-20T02:40:10.366922+08:00",
+  "limits": [
+    "Minecraft workstation recipes routed into original manufacturing professions; not JX3 original recipe/progression/energy rules",
+    "Gathering/common life skills, progression/energy, icon quickbar dragging, success effects and other processing menus remain",
+    "Controlled native callbacks; not physical input/IME, Windows or external TCP acceptance"
+  ],
+  "visualReview": "build/ui-port/life-craft-native-evidence/visual-review.json",
+  "visuallyUsableScreenshots": [
+    "jx3-crafting-life-overview-gui4.png",
+    "jx3-crafting-life-distant-preview.png",
+    "jx3-crafting-life-manufactured.png",
+    "jx3-crafting-life-table-removed.png",
+    "jx3-crafting-life-overview-dragged.png",
+    "jx3-crafting-planks-gui2.png",
+    "jx3-crafting-cake-gui4-ui125.png"
+  ],
+  "captureLimitations": {
+    "jx3-crafting-life-overview-gui2.png": "Black capture immediately after GUI resize; inspected but excluded from visual evidence. GUI 2 overview evidence comes from jx3-crafting-life-overview-dragged.png."
+  },
+  "sourceFiles": {
+    "rpg/client/Jx3LifeCraftScreen.java": "4ca676922e23446418002ab2bb1690feedf3c2b0abe081ab6824d26255d767bc",
+    "rpg/client/Jx3LifeCraftCatalog.java": "222f0a016d0c3cca110ecf76da2cb68a38a860485a075e1893b78bcf87eabbc0",
+    "rpg/client/Jx3CraftingScreen.java": "eea3725b041512712b0d8cef1ef5a4e6edb976bff80b3f1e06767a2f5a9c9118",
+    "rpg/client/Jx3DesktopScreen.java": "144cc3ec04361b031e34b600145bc3c9f788a1985ba3cc7387be0f996d4a609c",
+    "rpg/runtime/RpgCraftingMenu.java": "52f427df01b49ed7f44933a2f546922b1f5000a356ec177673d338832cee7715",
+    "rpg/runtime/RpgServer.java": "0a8b84b0d4bc7d1d4a9f86329fca4e4e0431882971a948a920ee7032bc53fe22",
+    "rpg/network/RpgNetwork.java": "d9ab953c026070aa8aaa2b30ecc0e4265ac8abd73e73c560956a28b2f9412897",
+    "rpg/client/Jx3CraftingValidation.java": "ef7d3c796a38fa017caa7a25187d2665c50d9d708a17a47de29d117fc0e2439f"
+  },
+  "recipeCoverage": {
+    "total": 822,
+    "phase": "profession-coverage",
+    "counts": {
+      "4": 12,
+      "5": 116,
+      "6": 48,
+      "7": 9,
+      "15": 637
+    }
+  }
+}

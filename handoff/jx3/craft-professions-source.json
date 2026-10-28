@@ -1,0 +1,57 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "source": "UI/Scheme/Case/craft.txt",
+  "sourceSha256": "d66d97d639356a212795cf7882236e3420c0937bf8002ccb708e2edc8036bc85",
+  "professions": [
+    {
+      "id": 4,
+      "craftId": 4,
+      "name": "烹饪",
+      "theme": "craft/profession_4_theme",
+      "originalOrder": 3
+    },
+    {
+      "id": 5,
+      "craftId": 5,
+      "name": "缝纫",
+      "theme": "craft/profession_5_theme",
+      "originalOrder": 4
+    },
+    {
+      "id": 6,
+      "craftId": 6,
+      "name": "铸造",
+      "theme": "craft/profession_6_theme",
+      "originalOrder": 1
+    },
+    {
+      "id": 7,
+      "craftId": 7,
+      "name": "医术",
+      "theme": "craft/profession_7_theme",
+      "originalOrder": 2
+    },
+    {
+      "id": 15,
+      "craftId": 15,
+      "name": "梓匠",
+      "theme": "craft/profession_15_theme",
+      "originalOrder": 5
+    }
+  ],
+  "embeddedArchive": "local-jx3/jx3-ui-9976-craft-professions-v88-staging.zip",
+  "embeddedSha256": "3eb1a75fb1b7652baeb70b43a5e24998319372fc549a31c5661e9a65771d9223",
+  "streamReceipt": "build/ui-port/craft-profession-art-stream-verified.json",
+  "originalLuaExecuted": false,
+  "sourceCodeEvidence": [
+    "CraftManagePanelnew.InitCraftList",
+    "CraftManagePanelnew.InitBG",
+    "g_tTable.Craft"
+  ],
+  "reference": "https://jx3.xoyo.com/zl/new-shjy.html",
+  "referenceImage": "https://jx3.xoyo.com/assets/page/zl/assets/images/inside-new/shjy/pic6.png",
+  "referenceViewed": true,
+  "referenceLimit": "Historical official manufacturing screenshot. Current window geometry comes from downloaded 9976 INI, not this older frame.",
+  "adapter": "Existing Minecraft workstation recipes classified by output; does not implement JX3 profession levels, energy or original recipes.",
+  "fullGoalComplete": false
+}

@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/target-name52-party-native-evidence/development-runtime.jar",
+    "bytes": 141598232,
+    "sha256": "95bb79d0a0d0d6a3d8cd162f64edacd7059c2c4a19591f57e2507a6d4f06a1f5"
+  },
+  "fixtureSha256": "d75db0624e9f85a277071ab79add53d1e4810ba3a651888b93752c3a53a3f442",
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-backpack-max-v71-staging.zip",
+    "sha256": "ae17c2984c413e7c647dd5a4e492c4b63122f33e95c80f44e484935bbe6b68d0",
+    "bytes": 129061125,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "originalFiles": [
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/Target12.ini",
+      "bytes": 12548,
+      "sha256": "595129d72f35d68d11908cd7e191375c7399ac596c2146d91aaef31b4f8af4fe"
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Config/Default/Target.lua",
+      "bytes": 45705,
+      "sha256": "2f6d9cc06ea58e84cb25e02004d86b4dd156f374c41cfc0d5163789a03416c60"
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/extracted/UI/Script/force.lua",
+      "bytes": 4273,
+      "sha256": "710614aaaee925bfc84ed958128eae88478a5fbdfc4c6c8b475d3793531e55a2"
+    },
+    {
+      "path": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+      "bytes": 7056304,
+      "sha256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4"
+    }
+  ],
+  "originalLuaExecuted": false,
+  "officialGameStarted": false,
+  "sourceEvidence": "build/ui-port/target-name52-source-evidence.json",
+  "implemented": [
+    "Target Text_Target original187 face/border and implicit AutoSize in centered210x18 HandleType3 row;player16 retains190x17 ellipsis",
+    "Original GetForceFontColor RGB/priority via body-color override preserving face/border",
+    "Actual world team/hostility and authoritative party UUID snapshot select source colors;fake-ally/SM/camp predicates remain pending"
+  ],
+  "javaTests": {
+    "tests": 696,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/target-name52-build.log"
+  },
+  "sourceTests": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/target-name52-source-tests.log"
+  },
+  "native": {
+    "receipt": "build/ui-port/target-name52-party-native-evidence/receipt.json",
+    "modes": {
+      "nativeUnitHud": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 8
+      },
+      "nativeText": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 22
+      },
+      "nativeFeedback": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 98
+      },
+      "nativeBagMax": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 15
+      }
+    },
+    "screenshots": 143,
+    "metrics": "build/ui-port/target-name52-party-native-evidence/nativeUnitHud/ui-port/unit-hud-native-metrics.json",
+    "setup": "One native client plus server Villager/Zombie/FakePlayer and production party packet;not external TCP multiplayer",
+    "colors": "Same-frame direct-white reference measures existing shader transform;source palette pinned independently"
+  },
+  "preservedFailures": [
+    {
+      "receipt": "build/ui-port/target-name52-native-evidence/receipt.json",
+      "failure": "nativeUnitHud: FAIL tick=75: java.lang.IllegalStateException: Actual player name still renders with the parent default font/color",
+      "productionBytesUnchanged": true,
+      "nativeChildrenExitedBeforeRestoration": true,
+      "worldRestored": true,
+      "preferencesRestored": true
+    },
+    {
+      "receipt": "build/ui-port/target-name52-light-native-evidence/receipt.json",
+      "failure": "nativeUnitHud: FAIL tick=75: java.lang.IllegalStateException: Actual glyph lightmap is not16x16",
+      "productionBytesUnchanged": true,
+      "nativeChildrenExitedBeforeRestoration": true,
+      "worldRestored": true,
+      "preferencesRestored": true
+    },
+    {
+      "receipt": "build/ui-port/target-name52-calibrated-native-evidence/receipt.json",
+      "failure": "nativeUnitHud: FAIL tick=330: java.lang.IllegalStateException: Real server party snapshot did not arrive",
+      "productionBytesUnchanged": true,
+      "nativeChildrenExitedBeforeRestoration": true,
+      "worldRestored": true,
+      "preferencesRestored": true
+    }
+  ],
+  "negativeColorAnalysis": "build/ui-port/target-name52-negative-color-analysis.json",
+  "classResourceAudit": "build/ui-port/target-name52-party-native-evidence/class-resource-audit.json",
+  "visualReview": "build/ui-port/target-name52-party-native-evidence/visual-review.json",
+  "restoration": {
+    "nativeChildrenExitedBeforeRestoration": true,
+    "ownedWorldByteExact": true,
+    "preferencesByteExact": true,
+    "independentlyRehashedCurrentState": true,
+    "ownedJvms": 0
+  },
+  "remaining": [
+    "This accepted name-stage runtime predates the NPC Image_Target/Image_NewTarget portrait fix. Later source review confirms GetTargetHandle is the target entity, not a UI-layout handle. Player Handle_Avatar uses referenced, currently unextracted TargetCommon.ini;cloud/shield/group states and shared GetTargetUIName policy remain pending.",
+    "Original camp/fake-ally/SM predicates and final original GUI color composition/lighting equivalence",
+    "FontScale232/233,full rich markup,parent/DPI and per-window alignment/scaling;remaining major UI/business functions",
+    "Physical keyboard/mouse/IME and current external TCP;full migration acceptance and requested QQ delivery"
+  ]
+}

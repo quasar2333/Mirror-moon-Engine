@@ -12,8 +12,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(KeyboardHandler.class)
 public abstract class KeyboardMixin {
     @org.spongepowered.asm.mixin.injection.Inject(method="keyPress",at=@At("HEAD"),cancellable=true)
+    private void mirrorMoon$tipShift(long window,int key,int scan,int action,int modifiers,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
+        if(window==net.minecraft.client.Minecraft.getInstance().getWindow().getWindow()) {
+            com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.key(key,scan,action);
+            com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3Tooltip.key(key,action);
+            if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenMovement.ownsKey(key,scan))ci.cancel();
+            else if(com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3ScreenSkillInput.key(key,scan,action,modifiers))ci.cancel();
+        }
+    }
+    @org.spongepowered.asm.mixin.injection.Inject(method="keyPress",at=@At("HEAD"),cancellable=true)
     private void mirrorMoon$closeFloatingMenu(long window,int key,int scan,int action,int modifiers,org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci){
         var mc=net.minecraft.client.Minecraft.getInstance();
+        if(window==mc.getWindow().getWindow()&&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3PartyUi.key(key,action)){ci.cancel();return;}
+        if(window==mc.getWindow().getWindow()&&com.ultimate_kevin.mirror_moon_engine.rpg.client.Jx3WorldMarkUi.key(key,action)){ci.cancel();return;}
         if(window==mc.getWindow().getWindow()&&mc.screen==null&&action==GLFW.GLFW_PRESS&&key==GLFW.GLFW_KEY_ESCAPE
                 &&com.ultimate_kevin.mirror_moon_engine.client.TargetContextOverlay.open()){
             com.ultimate_kevin.mirror_moon_engine.client.TargetContextOverlay.close();ci.cancel();
@@ -38,7 +49,7 @@ public abstract class KeyboardMixin {
                 &&com.ultimate_kevin.mirror_moon_engine.rpg.client.HudSettings.get().numberKeys)return;
         if (action == GLFW.GLFW_REPEAT && KeyBindingAccessor.mirrorMoon$getKeyToBindings().getAll(input).stream()
                 .anyMatch(binding -> binding == ClientInit.primaryActionBinding || binding == ClientInit.useActionBinding || binding == ClientInit.toggleBinding
-                || binding == ClientInit.controlModeBinding || binding == ClientInit.lockOn || binding == ClientInit.cancelLock)) {
+                || binding == ClientInit.controlModeBinding || binding == ClientInit.lockOn || binding == ClientInit.cancelLock || binding == ClientInit.skillAssistant)) {
             // Keep the held state for mining, but OS text-repeat must not issue new attacks.
             return;
         }

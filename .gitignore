@@ -114,9 +114,11 @@ gradle-app.setting
 # Common working directory
 run/
 run-forge/
+run-jx3-peer/
 run-gametest/
 run-gametest-customer/
 run-gametest-*/
+logs/
 .worktrees/
 __pycache__/
 *.pyc
@@ -130,8 +132,10 @@ docs/superpowers/
 !gradle-wrapper.jar
 !examples/workshop/*.zip
 
-# Downloaded JX3 resources stay local; this branch publishes code/handoff only.
-local-jx3/
+# Track only the current verified UI build input with Git LFS; older inputs stay local.
+# processResources embeds its assets in the mod JAR, without a separate resource pack.
+local-jx3/*
+!local-jx3/jx3-ui-9976-craft-intro-v93-staging.zip
 examples/acceptance/jx3-original-*.mesh
 examples/acceptance/jx3-original-*.pss
 examples/acceptance/jx3-original-*.dds

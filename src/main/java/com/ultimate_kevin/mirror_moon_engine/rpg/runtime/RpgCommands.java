@@ -24,6 +24,18 @@ public final class RpgCommands {
         var root=Commands.literal("mirror").executes(ctx->{ctx.getSource().sendSuccess(()->Component.literal("镜月：F7 技能工坊，P 武学，1–8 施法，Shift+1–8 第二栏，Shift+U 自定义界面，X 取消运功，反引号切换目标。C 角色，E 背包。管理员：/mirror demo、encounter、stats、reward、role、money、reload。"),false);return 1;});
         root.then(Commands.literal("demo").executes(RpgCommands::placeDummy));
         root.then(Commands.literal("dummy").executes(RpgCommands::placeDummy));
+        root.then(RpgMapChat.command());
+        root.then(RpgRecipeBooks.command());
+        root.then(Commands.literal("shop").requires(s->s.hasPermission(2))
+                .then(Commands.literal("bind").then(Commands.argument("npc",EntityArgument.entity())
+                        .then(Commands.argument("id",net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                                .suggests((ctx,b)->SharedSuggestionProvider.suggest(RpgServer.get(ctx.getSource().getServer()).shops.ids(),b))
+                                .executes(ctx->{
+                                    var npc=EntityArgument.getEntity(ctx,"npc");var id=net.minecraft.commands.arguments.ResourceLocationArgument.getId(ctx,"id").toString();
+                                    if(!(npc instanceof LivingEntity)||npc instanceof net.minecraft.world.entity.player.Player||RpgServer.get(ctx.getSource().getServer()).shops.get(id)==null){ctx.getSource().sendFailure(Component.literal("需要有效NPC与已加载的商店"));return 0;}
+                                    npc.getTags().stream().filter(t->t.startsWith(RpgShops.TAG_PREFIX)).toList().forEach(npc::removeTag);
+                                    npc.addTag(RpgShops.TAG_PREFIX+id);ctx.getSource().sendSuccess(()->Component.literal("已绑定商店「"+id+"」"),false);return 1;
+                                })))));
         root.then(Commands.literal("encounter").requires(s->s.hasPermission(2)).executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();var level=p.serverLevel();var npc=EntityType.HUSK.create(level);if(npc==null)return 0;
             var pos=p.position().add(Vec3.directionFromRotation(0,p.getYRot()).scale(7));npc.moveTo(pos.x,pos.y,pos.z,p.getYRot()+180,0);
@@ -46,8 +58,8 @@ public final class RpgCommands {
         }));
         root.then(Commands.literal("reload").requires(s->s.hasPermission(2)).executes(ctx->{
             var server=RpgServer.get(ctx.getSource().getServer());
-            if(!server.reload()){ctx.getSource().sendFailure(Component.literal("技能重载失败，保留原技能库。请检查服务器日志中的文件与错误。"));return 0;}
-            ctx.getSource().sendSuccess(()->Component.literal("已重新读取世界技能；数据包请使用原版 /reload。数值规则在工坊中发布。"),false);return 1;
+            if(!server.reload()){ctx.getSource().sendFailure(Component.literal("技能或商店重载失败，请检查服务器日志中的文件与错误。"));return 0;}
+            ctx.getSource().sendSuccess(()->Component.literal("已重新读取世界技能与商店；数据包请使用原版 /reload。数值规则在工坊中发布。"),false);return 1;
         }));
         root.then(Commands.literal("stats").requires(s->s.hasPermission(2)).then(Commands.argument("players",EntityArgument.players())
             .then(Commands.argument("stat",StringArgumentType.word()).suggests((ctx,builder)->SharedSuggestionProvider.suggest(STATS,builder))

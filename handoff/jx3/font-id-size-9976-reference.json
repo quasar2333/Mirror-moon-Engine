@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52 development only",
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/font52-fontid-native-evidence/development-runtime.jar",
+    "bytes": 125854466,
+    "sha256": "ff4212e96021768e51901ac8886e54201f05a0993d74e8da425b67a0f2b58ec0"
+  },
+  "fixtureSHA256": "899c15b12fa8236517dc7a1fd7a6f814028f34c0bab82f5cb363509f184bbbec",
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v53-fontid-size-staging.zip",
+    "sha256": "ca5ad74b0e0a7baa30f12daeb30ad133cea71e42d17bd0c44d5a40769ee90c32",
+    "bytes": 113708017,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": "build/ui-port/ui52-fontid-source.json",
+  "sourceSHA256": "408e62240adec34715bd27269832bd8a801a9c280109a0556c3d6d4bad3f087b",
+  "packDelta": "build/ui-port/ui52-fontid-pack.json",
+  "audit": "build/ui-port/ui52-fontid-byte-audit.json",
+  "auditSHA256": "9abb61f63338da78ff7d3f1ec73a0728da4faee6818bd92b3258d25fc046ec8c",
+  "nativeReceipt": "build/ui-port/font52-fontid-native-evidence/receipt.json",
+  "nativeReceiptSHA256": "47cb84eccbb52cb4329c17c366fb3bfde35e883773df2296771f3c1b844e44f3",
+  "visualReview": "build/ui-port/font52-fontid-native-evidence/visual-review.json",
+  "visualReviewSHA256": "603fc5203b922a55c30092f89e5d0b977955d2de65c69e99b76b483b100bc6fa",
+  "correctedSchemeCount": 58,
+  "productionClassesUnchanged": 712,
+  "sourceTests": 81,
+  "junit": 529,
+  "screenshots": 253,
+  "reviewedScreenshots": 10,
+  "nextBackendExperiment": "build/ui-port/freetype-binding-read/standalone-probe-receipt.json",
+  "installation": "embedded-in-mod-jar",
+  "originalFontArtLayoutAnimationBytesUnchanged": true,
+  "accepted51Unchanged": true,
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

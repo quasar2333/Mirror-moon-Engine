@@ -1,4 +1,16 @@
+2026-10-18 快捷栏Box／冷却遮罩专项完成：原44px Box、46px推进、半像素位置及独立快捷键／数量／冷却模板，复用原CoolDown帧；物品与技能图标统一原尺寸并保留来源拖动大小，技能仍走既有服务器。716JUnit、10原资源检查与快捷栏10／窗口反馈98／物品格12张截图对应操作通过。861生产类／37384资源匹配夹具，旧444后端及全部资源保持；JVM退出后独立复核1334世界／9偏好文件恢复。整套UI未完成，模型暂停，52未发送；原时间字符串、特殊冷却、底板／主栏完整锚点等待续。见doc/JX3_ACTION_BOX_UI.md及handoff/jx3/action-box-9976-reference.json。
+
+2026-10-18 角色装备格阶段（开发2.3.52／协议40）：普通装备原44／弹药原34尺寸、半像素父链、原悬停／按下与完整命中范围，以及持物来源尺寸和重建缩放已接入；去掉角色原版白色遮罩、物品耐久短条／冷却装饰。708项JUnit、22项原资源检查和四组152张截图对应操作通过，查看8张。所有旧资源及444后端保持，资源仍内置单JAR，三维模型暂停。完整Hand／耐久警告／其余控件状态与全部UI、物理输入／IME／当前外部TCP仍未完成；52未发送。证据和两个旧测试准备失败的范围见doc/JX3_CHARACTER_BOX_UI.md及handoff/jx3/character-box-9976-reference.json。
+
+2026-10-18 目标NPC原头像与贴图采样阶段（开发2.3.52／协议40）：v72复用原图十种帧和原控件，恢复图片在名字之前的顺序，修复真实客户端中控件平移引起的一行采样偏移。703项JUnit、15项来源检查及六组164张截图对应操作通过；头像132464像素对照差异0。资源内置单JAR，三维模型暂停。完整UI／全部字体布局和功能／物理输入／IME／当前外部TCP仍未完成，52尚未发送。来源、负向和验收边界见doc/JX3_TARGET_PORTRAIT_UI.md及handoff/jx3/target-portrait-9976-reference.json。
+
 剑网三原UI资源导入（第08阶段记录，完整迁移进行中）
+
+2026-10-15当前实现、验证范围与缺失资源见doc/JX3_UI_RUNTIME.md。
+2.3.31已修正原字体基线/对齐/采样，默认100%并补偿高分屏；输入归档font-v18仅用于构建，运行时所有资源位于单模组JAR内部。
+当前运行窗口适配的重建入口为scripts/build_jx3_runtime_pack.py，新增421个字体方案、128个服务器快捷槽和原菜单/设置。
+2.3.40的本机构建输入v23包含243张原图、4764个切片、380份原资料；666份运行资源全部内置单模组JAR，不拆分安装。原物品显示别名由scripts/map_jx3_items.py通过实际Item.txt、icon.txt和UITex帧构建；当前30个明确别名不代表完整原物品/经济已经导入。
+以下第08阶段数字保留作为历史记录。当前正常重建须通过全部467份必需来源哈希校验；世界标记已补齐，不使用历史省略选项。两张版本不符的天策背景仍单独记录，未绕过完整性检查。
 
 当前状态
 已经从1.5.0.9976稳定快照提取原资源，直接使用原图片、字体、布局和图集。
@@ -59,12 +71,20 @@ effect/<负面状态类型小写>    状态图标，例如effect/stun
 world/target_brackets       选中实际世界目标时的原双括号图片
 world/direction_30 / _60 / _90 原方向纹理，当前仅已提取，范围适配未完成
 
-安装生成的原资源包
-将zip放入该Minecraft实例的resourcepacks文件夹，在游戏的资源包设置中
-启用。按F3+T重新加载资源。加载成功时日志记录原资源版本及切片数量。
-资源包读取位置：assets/mirror_moon_engine/ui/jx3_skin.json。
-来源记录：assets/mirror_moon_engine/ui/jx3_provenance.json。
-缺失或无效的资源包保留现有界面，并写入日志；这不能算原UI迁移通过。
+构建与安装（2026-10-14起为单JAR内置，原外置资源包安装方式废止）
+当前2.3.81的构建素材归档随源码通过Git LFS保存，不作为单独安装文件交付。
+新电脑安装Git LFS后，在仓库执行git lfs install、git lfs pull，取得清单指定的v93归档。
+历史归档和原游戏客户端下载目录继续留在本机，不加入仓库。
+handoff/jx3/embedded-ui-reference.json记录当前归档路径、大小和SHA256。
+Gradle的verifyJx3EmbeddedAssets先校验素材；processResources把其assets目录
+直接合并进模组；verifyJx3EmbeddedJar逐文件比对重混淆后的最终JAR。
+缺少素材、大小/哈希不符、发布JAR缺图或夹带未加载ZIP都会使构建失败。
+使用JDK17运行./gradlew test build；也可用-Pjx3UiArchive=<路径>指定相同哈希的归档。
+只安装build/libs/mirror_moon_engine-<版本>.jar到Forge实例mods目录即可。
+无需复制ZIP到resourcepacks或手动启用UI资源包；旧外置UI包应停用，避免覆盖内置新版。
+界面清单位于JAR的assets/mirror_moon_engine/ui/jx3_skin.json，
+来源记录位于assets/mirror_moon_engine/ui/jx3_provenance.json。
+原字体、贴图、模型、布局与表格由模组内置资源自动加载。
 
 当前复现映射
 examples/acceptance/jx3-ui-9976-dev13.json记录该阶段全部原文件路径与图块。

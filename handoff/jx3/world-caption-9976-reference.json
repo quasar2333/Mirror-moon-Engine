@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "modVersion": "2.3.52 development only",
+  "protocol": 38,
+  "runtime": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/development-runtime.jar",
+    "bytes": 134009097,
+    "sha256": "21a0ca6ee3a81595836021b9f2982612e12a8dd01debf639ed0ffb6a50484558"
+  },
+  "archivedRuntime": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/development-runtime.jar",
+    "bytes": 134009097,
+    "sha256": "21a0ca6ee3a81595836021b9f2982612e12a8dd01debf639ed0ffb6a50484558"
+  },
+  "fixture": {
+    "path": "build/libs/mirror_moon_validation-2.3.52.jar",
+    "bytes": 134575697,
+    "sha256": "541578f45c1d838564d89a872e732675f24e79759697f1f12fae48544c796bd4"
+  },
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v55-borders-staging.zip",
+    "sha256": "39ce687f128058e6b4fdcbc309683d820ef6a6a9f4bf772f66af3fc7a850c6c9",
+    "bytes": 121831207,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "path": "build/ui-port/ui52-world-caption-source.json",
+    "bytes": 2725,
+    "sha256": "271165f98993f2d39aa7fd0cbf45cd549e79fd0c9df444160e79eaa49990592a"
+  },
+  "audit": {
+    "path": "build/ui-port/ui52-world-caption-byte-audit.json",
+    "bytes": 3678,
+    "sha256": "a06c150a6215103dda679642567ebf0e63f51df7ab8f179ad6d57541d771e3b3"
+  },
+  "nativeReceipt": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/receipt.json",
+    "bytes": 2396,
+    "sha256": "5e3ea86a96cf6e6cd1c9e17d9c807e69aa0146b9a8b198836573afc25ab27fb1"
+  },
+  "visualReview": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/visual-review.json",
+    "bytes": 2943,
+    "sha256": "e47d81f78ca2f3e20865f2f941bedb07e1701077246f5b0811aa93feb786dd47"
+  },
+  "captionMetrics": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/nativeFeedback/ui-port/nameplate-native-metrics.json",
+    "bytes": 4764,
+    "sha256": "1876ddb41d0cf5ec4f18fb2778981f248f5ed85ebb3e85731b72d0cf75a6fa3a"
+  },
+  "hiddenMetrics": {
+    "path": "build/ui-port/world-caption52-hidden-fix-native-evidence/nativeFeedback/ui-port/nameplate-hidden-native-metrics.json",
+    "bytes": 102,
+    "sha256": "526a7edaa81d3d4e1835c1cd1eba17956fc1a76043b5d544d26c200058408314"
+  },
+  "junit": {
+    "tests": 535,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeScreenshots": 88,
+  "reviewedScreenshots": 7,
+  "actualVanillaNameTagDenialsWhileDisabled": 270,
+  "nativeFontReload": {
+    "liveFontsBefore": 45,
+    "liveFontsAfter": 45,
+    "actualUiLatinAdvance": 23.5
+  },
+  "scope": "World name outline, complete target identity and distance, reference-matched light/dark14px percent with source line/baseline alignment, and independent vanilla name-tag suppression. Original projection and full head-top settings/engine equivalence remain incomplete.",
+  "installation": "embedded-in-mod-jar",
+  "fullGoalComplete": false,
+  "modelsParked": true,
+  "qqSent": false
+}

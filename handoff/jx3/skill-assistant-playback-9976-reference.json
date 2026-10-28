@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "updatedAt": "2026-10-17T22:11:28.238718+08:00",
+  "version": "2.3.52 development only",
+  "scope": "Assistant ordinary custom-skill playback, HUD gear/input and source hidden image visibility",
+  "runtime": {
+    "path": "build/ui-port/assistant52-overlay-visible-native-evidence/development-runtime.jar",
+    "bytes": 134119194,
+    "sha256": "7ff5634fe5863f9ba12543de076a38932093232b4c380e69f967e574e476d4b4"
+  },
+  "source": "build/ui-port/ui52-assistant-playback-source.json",
+  "byteAudits": [
+    "build/ui-port/ui52-assistant-playback-byte-audit.json",
+    "build/ui-port/ui52-assistant-final-byte-audit.json"
+  ],
+  "embeddedPack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-assistant-playback-v62-staging.zip",
+    "sha256": "ad83a41ab8a5d37a57976b56cf2e95ee07c1a787f235b683a6993244d6fcb6a9",
+    "bytes": 121883160,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "junit": {
+    "tests": 561,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceTests": 4,
+  "nativeEvidence": [
+    {
+      "receipt": "build/ui-port/assistant52-playback-native-evidence/receipt.json",
+      "runtimeSHA256": "d584e85d6670931d5bddfcc984d9e42d37087c60b3fe82bfafebba458caeaee6",
+      "modes": {
+        "nativeAssistantPlayback": 10,
+        "nativeFeedback": 90
+      }
+    },
+    {
+      "receipt": "build/ui-port/assistant52-overlay-visible-native-evidence/receipt.json",
+      "runtimeSHA256": "7ff5634fe5863f9ba12543de076a38932093232b4c380e69f967e574e476d4b4",
+      "modes": {
+        "nativeAssistant": 13
+      }
+    }
+  ],
+  "evidenceRelationship": "All final classes/assets match preceding playback build except Jx3SkillAssistantPanel; only image() normalized instructions differ. All cast/input/profile/queue behavior unchanged.",
+  "visualReview": "build/ui-port/assistant52-overlay-visible-native-evidence/visual-review.json",
+  "defaultPriorityField": "Optional ui.autoPriority; missing excluded, zero included, descending. Legacy definitions remain usable through custom queues.",
+  "protocol": 38,
+  "additiveStateField": "tags, current player only; no new packet identifiers",
+  "automaticPlaybackImplemented": "ordinary custom skills; native macro/init/Append/hoard and exact native timing incomplete",
+  "fullUiComplete": false,
+  "physicalOrImeAcceptance": false,
+  "currentExternalTcpAcceptance": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "next": "UI only. Prioritize original castbar font/position/contrast on light sand, observed in nativeAssistantPlayback cast-bar screenshot; verify source FontScheme and rich/outline behavior. Then original 武学指导 and talent-plan popup; assistant native macro/init/Append/hoard/public-CD details, active-loadout refresh, Box icon masks, full Hand/window independence, rich tips, source map restrictions and active-heart native coverage remain. Continue all remaining major backpack/party/chat/menus and full visual/physical/IME/current externalTCP acceptance. Models parked; one embedded-resource mod; existing skills and optional line retained;52unsent."
+}

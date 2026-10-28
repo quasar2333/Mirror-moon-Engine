@@ -1,0 +1,264 @@
+{
+  "mappings": {
+    "tracking_tip": {
+      "clientVersion": "1.5.0.9976",
+      "sprites": {
+        "tracking_tip/image_normal": {
+          "source": "UI/Image/NewWorldMap/NewWorldMap_03.Tga",
+          "rect": [
+            126,
+            318,
+            388,
+            28
+          ],
+          "originalAtlas": "ui/Image/NewWorldMap/NewWorldMap_03.UITex",
+          "originalFrame": 11,
+          "originalSection": "Image_Normal",
+          "originalLogicalTexture": "UI/Image/NewWorldMap/NewWorldMap_03.Tga"
+        },
+        "tracking_tip/image_hover": {
+          "source": "UI/Image/NewWorldMap/NewWorldMap_03.Tga",
+          "rect": [
+            126,
+            348,
+            388,
+            28
+          ],
+          "originalAtlas": "ui/Image/NewWorldMap/NewWorldMap_03.UITex",
+          "originalFrame": 12,
+          "originalSection": "Image_Hover",
+          "originalLogicalTexture": "UI/Image/NewWorldMap/NewWorldMap_03.Tga"
+        },
+        "tracking_tip/image_slected": {
+          "source": "UI/Image/NewWorldMap/NewWorldMap_03.Tga",
+          "rect": [
+            126,
+            378,
+            388,
+            28
+          ],
+          "originalAtlas": "ui/Image/NewWorldMap/NewWorldMap_03.UITex",
+          "originalFrame": 13,
+          "originalSection": "Image_Slected",
+          "originalLogicalTexture": "UI/Image/NewWorldMap/NewWorldMap_03.Tga"
+        },
+        "tracking_tip/image_kuaditu": {
+          "source": "UI/Image/NewWorldMap/NewWorldMap_03.Tga",
+          "rect": [
+            288,
+            46,
+            124,
+            36
+          ],
+          "originalAtlas": "ui/Image/NewWorldMap/NewWorldMap_03.UITex",
+          "originalFrame": 66,
+          "originalSection": "Image_KuaDiTu",
+          "originalLogicalTexture": "UI/Image/NewWorldMap/NewWorldMap_03.Tga"
+        },
+        "tracking_tip/btn_close": {
+          "source": "UI/Image/UICommon/CommonPanel.Tga",
+          "rect": [
+            192,
+            72,
+            117,
+            70
+          ],
+          "originalAtlas": "ui/Image/UICommon/CommonPanel.UITex",
+          "originalFrame": 0,
+          "originalSection": "Btn_Close",
+          "originalLogicalTexture": "UI/Image/UICommon/CommonPanel.Tga"
+        },
+        "tracking_tip/btn_close_normal": {
+          "source": "UI/Image/UICommon/CommonPanel.Tga",
+          "rect": [
+            493,
+            326,
+            30,
+            30
+          ],
+          "originalAtlas": "ui/Image/UICommon/CommonPanel.UITex",
+          "originalFrame": 62,
+          "originalSection": "Btn_Close",
+          "originalLogicalTexture": "UI/Image/UICommon/CommonPanel.Tga"
+        },
+        "tracking_tip/btn_close_hover": {
+          "source": "UI/Image/UICommon/CommonPanel.Tga",
+          "rect": [
+            461,
+            326,
+            30,
+            30
+          ],
+          "originalAtlas": "ui/Image/UICommon/CommonPanel.UITex",
+          "originalFrame": 63,
+          "originalSection": "Btn_Close",
+          "originalLogicalTexture": "UI/Image/UICommon/CommonPanel.Tga"
+        },
+        "tracking_tip/btn_close_pressed": {
+          "source": "UI/Image/UICommon/CommonPanel.Tga",
+          "rect": [
+            525,
+            326,
+            30,
+            30
+          ],
+          "originalAtlas": "ui/Image/UICommon/CommonPanel.UITex",
+          "originalFrame": 64,
+          "originalSection": "Btn_Close",
+          "originalLogicalTexture": "UI/Image/UICommon/CommonPanel.Tga"
+        },
+        "tracking_tip/btn_close_disabled": {
+          "source": "UI/Image/UICommon/CommonPanel.Tga",
+          "rect": [
+            557,
+            326,
+            30,
+            30
+          ],
+          "originalAtlas": "ui/Image/UICommon/CommonPanel.UITex",
+          "originalFrame": 61,
+          "originalSection": "Btn_Close",
+          "originalLogicalTexture": "UI/Image/UICommon/CommonPanel.Tga"
+        }
+      },
+      "layouts": [
+        "UI/Config/Default/TrackingTip.ini",
+        "UI/Image/NewWorldMap/NewWorldMap_03.UITex",
+        "UI/Image/UICommon/CommonPanel.UITex"
+      ],
+      "backpackLayoutSource": "UI/Config/Default/TrackingTip.ini",
+      "layoutSha256": "855fcc2205ca511db9980632b62dc95518244c80a5d70528d6a6ac1bf06ea69f",
+      "unresolvedOptionalReferences": []
+    },
+    "navigator": {
+      "clientVersion": "1.5.0.9976",
+      "sprites": {
+        "navigator/image_direction": {
+          "source": "UI/Image/UItimate/UICommon/Navigator.Tga",
+          "rect": [
+            0,
+            0,
+            95,
+            95
+          ],
+          "originalAtlas": "ui/Image/UItimate/UICommon/Navigator.UITex",
+          "originalFrame": 0,
+          "originalSection": "Image_Direction",
+          "originalLogicalTexture": "UI/Image/UItimate/UICommon/Navigator.Tga"
+        },
+        "navigator/image_origin_bg": {
+          "source": "UI/Image/UItimate/UICommon/Navigator.Tga",
+          "rect": [
+            97,
+            1,
+            94,
+            94
+          ],
+          "originalAtlas": "ui/Image/UItimate/UICommon/Navigator.UITex",
+          "originalFrame": 1,
+          "originalSection": "Image_Origin_Bg",
+          "originalLogicalTexture": "UI/Image/UItimate/UICommon/Navigator.Tga"
+        },
+        "navigator/image_origin": {
+          "source": "UI/Image/UItimate/UICommon/Navigator.Tga",
+          "rect": [
+            198,
+            34,
+            28,
+            28
+          ],
+          "originalAtlas": "ui/Image/UItimate/UICommon/Navigator.UITex",
+          "originalFrame": 3,
+          "originalSection": "Image_Origin",
+          "originalLogicalTexture": "UI/Image/UItimate/UICommon/Navigator.Tga"
+        }
+      },
+      "layouts": [
+        "UI/Config/Default/Navigator.ini",
+        "UI/Image/UItimate/UICommon/Navigator.UITex"
+      ],
+      "backpackLayoutSource": "UI/Config/Default/Navigator.ini",
+      "layoutSha256": "dca5d0785b4709d17aa543c61e24955c1296f8a51ab459593bfc6132f76bb55f",
+      "unresolvedOptionalReferences": []
+    }
+  },
+  "strings": {
+    "STR_LSBJSHUOM": "<text>text=\"临时标记追踪规则\\n\" font=65 </text><text>text=\"1.当侠士跟随路引抵达临时标记点后，中地图上对应标记图标将自动清除。\\n2.当侠士神行到其他地图或退出游戏，本中地图上所有的临时标记也将自动清除。\"</text>",
+    "STR_CZBJSM": "<text>text=\"常驻标记追踪规则\\n\" font=65 </text><text>text=\"1.当侠士选择共享某常驻标记，队友的中地图会自动生成该常驻标记图标。\\n2.可批量删除本中地图中所有常驻标记点。\"</text>",
+    "STR_TDBJTIP": "<text>text=\"团队标记追踪规则\\n\" font=65 </text><text>text=\"1.只有团长可添加团队标记。\\n2.团队标记默认被共享给团队成员。\\n3.当侠士退出团队，团队标记自动清除。\"</text>",
+    "STR_GONGXIANG": "共享该常驻标记给队友",
+    "STRING_QUXIAOZHUIZONG": "取消追踪",
+    "STRING_XUANZEMUBIAO": "选择追踪目标",
+    "STR_TRACK_FMT": "%d尺·<D0>"
+  },
+  "previousArchive": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-map-flags-v82-staging.zip",
+    "sha256": "8a4c602efb8726676d6ec501d8acf7f2e84d3e85cc3d47300414897ccaf3d8aa",
+    "bytes": 129610483,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "luaExecuted": false,
+  "newAssetPaths": [
+    "assets/mirror_moon_engine/textures/gui/jx3/eda423eb1773ffcea05c570d2ed400c8589e8e019a82a56c8c5e2906346c3a37.png",
+    "assets/mirror_moon_engine/ui/source_layouts/2792ee60e494b18be4019b974ea733049daf86fd26ea855db24fad4f06c2a7b2.lua",
+    "assets/mirror_moon_engine/ui/source_layouts/855fcc2205ca511db9980632b62dc95518244c80a5d70528d6a6ac1bf06ea69f.ini",
+    "assets/mirror_moon_engine/ui/source_layouts/c1da51e432ad262cc7cc902ea170068fc29a60ff11b3dae2918509cc193670e2.ini",
+    "assets/mirror_moon_engine/ui/source_layouts/dca5d0785b4709d17aa543c61e24955c1296f8a51ab459593bfc6132f76bb55f.ini",
+    "assets/mirror_moon_engine/ui/source_layouts/ea2ea45e1901cbbe4095612b3fa92fde35a3eedfd12a517da31f96905c384523.uitex",
+    "assets/mirror_moon_engine/ui/source_layouts/f09ee950f0b1df4c4e0eae12c385ed675de00cb80cc515a904d7f89fb8f7f6d2.txt",
+    "assets/mirror_moon_engine/ui/source_layouts/f54f7a48aa535dce6ce67677a184b825236d2713189cfb787a098da64aca3206.lua"
+  ],
+  "sources": [
+    {
+      "path": "UI/Scheme/Case/string_NewWorldMap.txt",
+      "sha256": "f09ee950f0b1df4c4e0eae12c385ed675de00cb80cc515a904d7f89fb8f7f6d2"
+    },
+    {
+      "path": "UI/Config/Default/TrackingTip.lua",
+      "sha256": "f54f7a48aa535dce6ce67677a184b825236d2713189cfb787a098da64aca3206"
+    },
+    {
+      "path": "UI/Config/Default/Navigator.lua",
+      "sha256": "2792ee60e494b18be4019b974ea733049daf86fd26ea855db24fad4f06c2a7b2"
+    },
+    {
+      "path": "UI/Config/Default/Navigator.ini",
+      "sha256": "dca5d0785b4709d17aa543c61e24955c1296f8a51ab459593bfc6132f76bb55f"
+    },
+    {
+      "path": "UI/Config/Default/TrackingTip.ini",
+      "sha256": "855fcc2205ca511db9980632b62dc95518244c80a5d70528d6a6ac1bf06ea69f"
+    },
+    {
+      "path": "UI/Animation/TrackingTip_Ani.ini",
+      "sha256": "c1da51e432ad262cc7cc902ea170068fc29a60ff11b3dae2918509cc193670e2"
+    },
+    {
+      "path": "UI/Image/UICommon/CommonPanel.Tga",
+      "sha256": "1eec0f2a8b8fa0307b82cafe4e2de772a3f0cb3c6047cf58b09d9085bc2a22c1"
+    },
+    {
+      "path": "UI/Image/UICommon/CommonPanel.UITex",
+      "sha256": "5daaa0fdc072837627dcaa78b653f206f22b23d73784f8e93eca48e9e8a5543b"
+    },
+    {
+      "path": "UI/Image/NewWorldMap/NewWorldMap_03.UITex",
+      "sha256": "bc9c3eaa8b094500066978a9ffec4effa73abf165388b9461a65ded4befeb5db"
+    },
+    {
+      "path": "UI/Image/NewWorldMap/NewWorldMap_03.Tga",
+      "sha256": "9e4117f4ff94724b76db800e1ec3d74c122311d04e77e4281259a0a724cf1b6a"
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Navigator.Tga",
+      "sha256": "0ec8f8efe8c0e97df3d67a9eced2912a2315ec79afb9f06a4ef6987aaaea543f"
+    },
+    {
+      "path": "UI/Image/UItimate/UICommon/Navigator.UITex",
+      "sha256": "ea2ea45e1901cbbe4095612b3fa92fde35a3eedfd12a517da31f96905c384523"
+    }
+  ]
+}

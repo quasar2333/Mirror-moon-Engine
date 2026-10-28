@@ -1,0 +1,199 @@
+{
+  "checkedAt": "2026-10-17T14:59:01.204362+08:00",
+  "clientVersion": "1.5.0.9976",
+  "runtime": {
+    "path": "build/ui-port/text52-vertical-native-evidence/development-runtime.jar",
+    "bytes": 125852689,
+    "sha256": "d4a99422838ec4b7534dd3779b876a1dd51c70313860dd5bf48954e4fbdbbe95"
+  },
+  "fixtureSHA256": "6d818d429a053a5990b2ba0fe30b67ef4a0b993d68ea3d5c06b1eb1ba68e63ca",
+  "pack": {
+    "format": 1,
+    "archive": "local-jx3/jx3-ui-9976-runtime-font-v51-font-direction-staging.zip",
+    "sha256": "a63d95f2496c2fea8a6695bf2b96bba1a03d511d308e7cc97e044eef3b0eb6e5",
+    "bytes": 113706960,
+    "clientVersion": "1.5.0.9976",
+    "installation": "embedded-in-mod-jar",
+    "containsOriginalFileBytes": true
+  },
+  "source": {
+    "checkedAt": "2026-10-17T14:50:20.098997+08:00",
+    "binary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KGUIX64.dll",
+    "engineBinary": "/Users/quasar2333/Library/Application Support/MirrorMoon/JX3/1.5.0.9976/client-read/bin/zhcn_hd/bin64/KG3DEngineDX11EX64.dll",
+    "staticReadOnly": true,
+    "originalGameStarted": false,
+    "originalLuaExecuted": false,
+    "sourceFontVerticalSchemes": 24,
+    "sourceVerticalFaces": 3,
+    "verticalAdvanceRatio": 1,
+    "font42": {
+      "verticalAdvance": 7.5,
+      "columnWidth": 8,
+      "sourceWidth": 22,
+      "sourceHeight": 92
+    },
+    "sourceFontVerticalMetadataPreserved": true,
+    "sourceControlOrFontDirection": true,
+    "verticalFlowEntry": "0x180120fc0",
+    "singleLineFittingLimit": "Source single-line API receives control Width even when vertical; multiline receives Height.",
+    "defaultColumns": "Right to left",
+    "leftToRightSourceOffset": "VertLtoR first column retains the original extra column-width offset.",
+    "sourceGlyphLoadFlags": {
+      "horizontal": "0x10204",
+      "vertical": "0x10214",
+      "branch": "0x180b916ed",
+      "load": "0x180b91708",
+      "verticalAdvanceStore": "0x180b9176d"
+    },
+    "fontSizeSetup": {
+      "scaleConstant": 64,
+      "scaleAt": "0x180b9104a",
+      "setterCall": "0x180b91066",
+      "maximumAdvanceCeil": "0x180b910dc"
+    },
+    "evidence": {
+      "ui52-font-glyph-xrefs.json": "787250d6df962ff18c9d947b342e45676d25422bafd7f50da8e4840f0bcc3243",
+      "ui52-font-dx11-init.asm": "55241efb2a9897b2d9a3e431333eb120773625e3411c2b430d8d407fd8c4b617",
+      "ui52-font-dx11-glyph.asm": "a629c3d552b039eb0afd39ea5d0b8037cc092f27424778cee1bc765e1b48089e",
+      "ui52-font-dx11-loadglyph.asm": "3b1f970594231e54e8e8d25f59d905b6b1f025325c621aa8747f1caaa0128203",
+      "ui52-kgui-text-line-vertical-dispatch.asm": "738103de330a740d037b21ba0839ade05318ae9b9dc6421f9e9473c3d3de85c7",
+      "ui52-kgui-text-multiline-vertical.asm": "acccb5fa5692e4e8f315c72d5924546b59b26a9fa2873c4e055999925eaf45a3",
+      "ui52-kgui-text-line-height.asm": "6409396f2e952e4946f33f6310db7006e26b7569629a2ea2b903702d09d3bfe2",
+      "ui52-font-dx11-text-extent.asm": "113f7a244ca19e5ac80eec8e3772e9aa2c9e3bb56d5dc2aa466e690577793b0d"
+    },
+    "sourceFiles": {
+      "UI/Scheme/Elem/font.ini": "5da09a0a9ff267653a6910404f096b70de5cf52e2f29fe643a422c0a2c0489b2",
+      "UI/Scheme/Elem/fontlist.ini": "d63e25d0492c98c423be8f6830a5302e98b8f16e6f000f1f72567cf7772c71d6",
+      "UI/Font/fzht_GBK.ttf": "88bb8b847cddf8b562ccabf5296426f3b1f9f44c270aaecbf82ec8ff8986f38b",
+      "UI/Font/fzxk.ttf": "06445133093c0e7957846fe43cf348bf52c08fd980e6f7686f12ca59f26c3123",
+      "UI/Font/FangZhengKaiTi-GBK.ttf": "651e0e479ef15b6fa50125c6d79554ea59842c0cf29dff3e5dbdb78c87ff2a03",
+      "UI/Config/Default/NewSkillPanel.ini": "5506e99419479b1fa628427540a27671119d3940c213592fd64b78dddb76330d",
+      "UI/Scheme/Case/String.txt": "4973622c12638013272931ca4468a9b44b2d16e4e95aba07a3a9ca1c7e7ca94f"
+    },
+    "scope": {
+      "inheritedVerticalDispatch": true,
+      "uniformOriginalVmtxMetrics": true,
+      "sourceMaximumColumnWidth": true,
+      "uprightVerticalGlyphPainting": true,
+      "verticalSingleAndMulticolumn": true,
+      "sourceLeftToRightBranchOffset": true,
+      "fullNativeGlyphBitmapEquivalence": false,
+      "fullParentPointScaleDpiEquivalenceProven": false,
+      "fullNativeFontBackendRoutingProven": false,
+      "fullRichShapingComplete": false,
+      "generalAutoSizeHandleComplete": false,
+      "fullOriginalUiComplete": false
+    },
+    "binarySHA256": "226c347df8cd49db7b3e5a76ed5233257e9c0eb9ad0a09643328207cdc4b86d4",
+    "engineBinarySHA256": "9b499b434259c3e0e88946ebe430edf18294d02a2a3fd6239be6825ad89eaa99"
+  },
+  "junit": {
+    "tests": 527,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sourceChecks": 72,
+  "nativeModes": {
+    "nativeText": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 17
+    },
+    "nativeBook": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 5
+    },
+    "refiningActions": {
+      "accepted": true,
+      "nativeExit": 0,
+      "screenshots": 109
+    }
+  },
+  "screenshots": 131,
+  "productionClassesMatchedFixture": 712,
+  "unchangedServerClassesVerified": 386,
+  "uiFormatClassesIntentionallyChanged": 6,
+  "lastUnchangedServerForgeChecks": 55,
+  "embeddedUiAssetsVerified": 34493,
+  "embeddedUiAssetsUnchanged": 34492,
+  "changedAssets": [
+    "assets/mirror_moon_engine/ui/jx3_skin.json"
+  ],
+  "allRuntimeAssetsUnchanged": 34656,
+  "reviewedImages": [
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/nativeText/screenshots/jx3-text-vertical-scale075-gui2.png",
+      "sha256": "170c0dcd1ec8cb1e7a7baf2fec377b9be4bdceea51ef31d6125516dd94ec48cf",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/nativeText/screenshots/jx3-text-vertical-scale125-gui4.png",
+      "sha256": "d02f9acc4f355885ea29cd2461ae145b59252ce02faf0595e0e1509c96b062b5",
+      "width": 2520,
+      "height": 1440
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/nativeText/screenshots/jx3-martial-tiance-original-backgrounds.png",
+      "sha256": "fd78b0a7a14ef14fd6bfca69fd9754e2402cad8bf97df13128390a15f476ca98",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-first.png",
+      "sha256": "98fcffb94b97d395a262cf8825563bbf1c337842685ca1d642be8b1755a01c3a",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/nativeBook/screenshots/jx3-backpack-original-book-scale4.png",
+      "sha256": "19dd2f3cd8babd2e9d02b3b9d15bf98f57d1a084ffe55e6ab10b431b952698c1",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/refiningActions/screenshots/jx3-refining-actions-selected-gui2.png",
+      "sha256": "60c54492c5ef68bbb43737f7bef6548e9df89f80146ea5c715a66e54e75b5596",
+      "width": 2880,
+      "height": 1638
+    },
+    {
+      "path": "build/ui-port/text52-vertical-native-evidence/refiningActions/screenshots/jx3-refining-actions-expanded128-gui4.png",
+      "sha256": "57a83af71d1c1818fbb662b5430d4e523fd78ff044fe1afd7e216504783e4fef",
+      "width": 2880,
+      "height": 1638
+    }
+  ],
+  "originalReference": {
+    "kind": "User-provided original JX3 martial UI screenshot",
+    "fileName": "746f06752bf45881ce664819a72e5ee6.png",
+    "sha256": "141a83e4fbf4956c5969bbaef458f300323320568019e3a5e283a36153a0f23f",
+    "reviewed": true
+  },
+  "audit": "build/ui-port/ui52-text-vertical-byte-audit.json",
+  "receipt": "build/ui-port/text52-vertical-native-evidence/receipt.json",
+  "implementationScope": {
+    "inheritedVerticalDispatch": true,
+    "uniformOriginalVmtxMetrics": true,
+    "sourceMaximumColumnWidth": true,
+    "uprightVerticalGlyphPainting": true,
+    "verticalSingleAndMulticolumn": true,
+    "sourceLeftToRightBranchOffset": true,
+    "fullNativeGlyphBitmapEquivalence": false,
+    "fullParentPointScaleDpiEquivalenceProven": false,
+    "fullNativeFontBackendRoutingProven": false,
+    "fullRichShapingComplete": false,
+    "generalAutoSizeHandleComplete": false,
+    "fullOriginalUiComplete": false
+  },
+  "protocol": 38,
+  "restoredPreferencesByteExact": true,
+  "fullOriginalUiComplete": false,
+  "fullVisualAcceptance": false,
+  "physicalInputOrImeAcceptance": false,
+  "currentExternalTcpValidated": false,
+  "modelsParked": true,
+  "qqSent": false
+}

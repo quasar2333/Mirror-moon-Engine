@@ -14,10 +14,12 @@ public final class SkillLearning {
         if(c.cultivation<s.growth.costFor(next))return "需要修为 "+s.growth.costFor(next);
         return s.growth.unlock.failure(context);
     }
-    public static boolean active(PlayerProgress.Character c,SkillDefinition s){return s.growth.talentGroup.isEmpty()||s.id.equals(c.talents.get(s.growth.talentKey()));}
+    public static boolean active(PlayerProgress.Character c,SkillDefinition s){return (s.kungfu.heart()?s.id.equals(c.activeKungfu):s.kungfu.required.isEmpty()||s.kungfu.required.equals(c.activeKungfu))&&TalentSelections.active(c.talents,s);}
     public static String castFailure(PlayerProgress.Character c,SkillDefinition s){
+        if(s.kungfu.heart())return "请在武学界面启用此心法";
         if(rank(c,s)==0)return "尚未学习「"+s.name+"」";
         if(c.stats.level<s.growth.minimumLevel)return "需要角色等级 "+s.growth.minimumLevel;
+        if(!s.kungfu.required.isEmpty()&&!s.kungfu.required.equals(c.activeKungfu))return "请先启用所属心法";
         return active(c,s)?"":"请先启用此奇穴";
     }
 }

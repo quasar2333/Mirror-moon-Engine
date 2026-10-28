@@ -1,0 +1,439 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "selectionTableSHA256": "ea5ce56a8ca1affa97e562404aa1c60db62f48adb3b78e7dbbdade0f3a607acf",
+  "particles": [
+    {
+      "path": "data/source/other/HD特效/其他/Pss/J_角色箭头面向_135°.pss",
+      "sha256": "3bed0ab70cc9ffbbb3dc2a4ba368cc26cbfaa8fccf947d0e4791e98ed27e68fa",
+      "bytes": 22619,
+      "editorLayers": 4,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            100.0,
+            200.0,
+            250.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/HD特效/其他/Pss/J_角色箭头面向_180°.pss",
+      "sha256": "30ddee2be786c0acf158bdd4ac49f4245b222bb3d3957a19fa3c53508755f96a",
+      "bytes": 22927,
+      "editorLayers": 4,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            147.5,
+            200.0,
+            295.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/j_角色箭头面向空_30.pss",
+      "sha256": "7ab51ccc4d5bdad710576bf50b70f145e88c4be3a1b1d39d71b829010355561d",
+      "bytes": 25464,
+      "editorLayers": 5,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 3,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 3,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 3,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 3,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/j_角色箭头面向空_60.pss",
+      "sha256": "e38275604dade3a3bfceccb5cf125381b1f0ae8665df1e3e29c372feac66e6b0",
+      "bytes": 23322,
+      "editorLayers": 4,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 0,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/j_角色箭头面向空_90.pss",
+      "sha256": "6dee6e53e81c6dea082e26aee9cde9a00776d1544d73ef0843202dd782a497b3",
+      "bytes": 25676,
+      "editorLayers": 5,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 4,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 4,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 4,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        },
+        {
+          "disabledPresets": 4,
+          "dimensions": [
+            210.0,
+            200.0,
+            210.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/j_角色箭头面向空_135.pss",
+      "sha256": "d5761c7a3e76c61ceee57bb5b521caaff14953f1059fe569cec794c39de20ceb",
+      "bytes": 23664,
+      "editorLayers": 4,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 2,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 2,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 2,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        },
+        {
+          "disabledPresets": 2,
+          "dimensions": [
+            273.0,
+            200.0,
+            273.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "data/source/other/hd特效/其他/pss/j_角色箭头面向空_180.pss",
+      "sha256": "19e8383935c15c38494582afc4f152662affafda561dd1449164d37b1724829f",
+      "bytes": 23529,
+      "editorLayers": 4,
+      "activeLayers": 4,
+      "compiledMaterials": 4,
+      "compiledEmitters": 4,
+      "activeSizePresets": [
+        {
+          "disabledPresets": 1,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 1,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 1,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        },
+        {
+          "disabledPresets": 1,
+          "dimensions": [
+            295.0,
+            200.0,
+            295.0
+          ]
+        }
+      ]
+    }
+  ],
+  "streamFiles": [
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头02_135.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.4737/999/000.dat",
+      "rangeStart": 2805760,
+      "rangeBytes": 36864,
+      "bytes": 56054,
+      "sha256": "fe4bdf3313f00b5fbde3b13735634a47d2449ba8388aae26e86e048baf92bf09",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 1212,
+      "contentVersion": 1212,
+      "contentVersionTag": "1.0.0.4737",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头02_180.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.2323/999/000.dat",
+      "rangeStart": 17697280,
+      "rangeBytes": 1536,
+      "bytes": 1522,
+      "sha256": "d4c1000a9d5f6b81e545473920718403d7e7f00699eee8b08e0c551daeca0a8b",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 412,
+      "contentVersion": 412,
+      "contentVersionTag": "1.0.0.2323",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头空01_60.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3202/999/000.dat",
+      "rangeStart": 41182464,
+      "rangeBytes": 31232,
+      "bytes": 49852,
+      "sha256": "541defa7ce178fdb9a8a468015dfc7c68e2cafd23615008b69898227458a796f",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 685,
+      "contentVersion": 685,
+      "contentVersionTag": "1.0.0.3202",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头空02_135.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.4737/999/000.dat",
+      "rangeStart": 2766848,
+      "rangeBytes": 38912,
+      "bytes": 57820,
+      "sha256": "e9ae5c9aa2cdcdd679efb3105d1fb9d7f5b875b75a9b507bcb9bfea4faadb66f",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 1212,
+      "contentVersion": 1212,
+      "contentVersionTag": "1.0.0.4737",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头空02_180.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3202/999/000.dat",
+      "rangeStart": 41429248,
+      "rangeBytes": 35072,
+      "bytes": 54985,
+      "sha256": "822f3fa792802a1dc4b3401d7225526d20fe939cd4cc234572fd0a7542d27663",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 685,
+      "contentVersion": 685,
+      "contentVersionTag": "1.0.0.3202",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头空02_30.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3202/999/000.dat",
+      "rangeStart": 41464320,
+      "rangeBytes": 24576,
+      "bytes": 43591,
+      "sha256": "e3fd0f113104741b794f0fdfd305f287c2a3b650d74326aee5727a7b73be4d5f",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 685,
+      "contentVersion": 685,
+      "contentVersionTag": "1.0.0.3202",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头空02_90.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.3202/999/000.dat",
+      "rangeStart": 41725184,
+      "rangeBytes": 48896,
+      "bytes": 67757,
+      "sha256": "5549b0fb49753e2d8ec04eca60b3fac4147c990df4ef12b81abbe855bfe90dc0",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 685,
+      "contentVersion": 685,
+      "contentVersionTag": "1.0.0.3202",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头花纹_135.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.8375/999/000.dat",
+      "rangeStart": 1167872,
+      "rangeBytes": 16640,
+      "bytes": 18090,
+      "sha256": "6773f423c69ee220f43c66db75171be886cd549aa8cca17dc072f7d2e7b8a53a",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2546,
+      "contentVersion": 2546,
+      "contentVersionTag": "1.0.0.8375",
+      "contentMD5Verified": true
+    },
+    {
+      "path": "data/source/other/特效/贴图/qt_其他/j_角色箭头花纹_180.dds",
+      "url": "https://jx3v4qq-miniupdate.xoyocdn.com/jx3hd_v4_mini/zhcn_hd/1.0.0.8375/999/000.dat",
+      "rangeStart": 1274624,
+      "rangeBytes": 39424,
+      "bytes": 47913,
+      "sha256": "21f1d9bb2720d4556d1872320707e775d0352cafe70e4e9a06fcaeb24ed74564",
+      "recordCRCVerified": true,
+      "headerCRCVerified": true,
+      "containerVersion": 2546,
+      "contentVersion": 2546,
+      "contentVersionTag": "1.0.0.8375",
+      "contentMD5Verified": true
+    }
+  ],
+  "sourceArtUnmodified": true,
+  "originalGameExecuted": false,
+  "originalLuaExecuted": false,
+  "nativeFxTimingComplete": false
+}

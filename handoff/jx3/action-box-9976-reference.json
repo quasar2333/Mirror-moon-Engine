@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "clientVersion": "1.5.0.9976",
+  "developmentVersion": "2.3.52",
+  "protocol": 40,
+  "updatedAt": "2026-10-18T18:15:30.500506+08:00",
+  "acceptedScope": "Original44px action-box geometry/46px advance, source key/count/cooldown text templates and image timer, existing server skill clocks, pointer states and stable item drag size",
+  "fullUiComplete": false,
+  "modelsParked": true,
+  "qqSent": false,
+  "runtime": {
+    "path": "build/ui-port/action-box52-resource-native-evidence/development-runtime.jar",
+    "bytes": 141625832,
+    "sha256": "d0071e96a9baed07d46dbc6b4d38756ac725a5c236f916116f0fc53f6a2f4eec"
+  },
+  "fixture": {
+    "path": "build/ui-port/action-box52-resource-native-evidence/installed-fixture.jar",
+    "bytes": 142393972,
+    "sha256": "2df87e43f0145ad30660473ddd0280135da20d3f8af768495b6ac6c42c15e2ed"
+  },
+  "embeddedResources": "all inside the one mod JAR; existingv72 pack unchanged",
+  "sourceEvidence": "build/ui-port/action-box52-source-evidence.json",
+  "originalCodeExecuted": false,
+  "originalGameStarted": false,
+  "javaTests": {
+    "tests": 716,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/action-box52-resource-build.log"
+  },
+  "sourceTests": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "build/ui-port/action-box52-source-tests.log"
+  },
+  "native": {
+    "receipt": "build/ui-port/action-box52-resource-native-evidence/receipt.json",
+    "modes": {
+      "nativeActionBoxes": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 10,
+        "result": "PASS\nOriginal44px action Box/46px advance, font15 keys/counts and23/235 cooldown template; original frame6 clockwise-revealed timer verified by40 independent quadrant pixels at GUI2/4 UI1/1.25. Real page5 server skill cooldown/GCD/resource disable, pressed/leave/release, equal item/skill size and actual item shortcut drag preserve stack/wallet/custom skill binding. Original time-string provider, complete Box flags, keyboard-pressed visuals and fullUI remain pending. Controlled callbacks; physical hardware/IME/TCP not accepted.\n"
+      },
+      "nativeFeedback": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 98,
+        "result": "PASS\nBuilt-in resources; original font glyph bounds/oversample, full actual backpack storage/scale/save, martial/target setup and custom skill actions, October14 movement/search/drag/map-opacity/180-degree feedback, window camera/capture/focus loss, and layout single-render/draft/save/cancel passed. This focused run does not prove full UI, physical keyboard/mouse/IME or external TCP acceptance.\n"
+      },
+      "nativeBoxes": {
+        "accepted": true,
+        "nativeExit": 0,
+        "screenshots": 12,
+        "result": "PASS\nOriginal inventory Box20/BagBox22 states and disabled vanilla hover; native left pickup/held mouse leave/release, actual quick-craft distribution with original pressed targets and suppressed white fill,64-book conservation, source bag/base icons, modal suppression, GUI2/4 UI1/1.25 held resize and real server close return. Original artwork reused; complete Hand/CicleBox/cooldown and all UI fidelity remain pending.\n"
+      }
+    },
+    "totalScreenshots": 120,
+    "reviewedImages": 7,
+    "pixelSamples": 40,
+    "restoration": {
+      "ownedJvms": [],
+      "attempts": {
+        "action-box52-native-evidence": {
+          "worldFiles": 1334,
+          "preferenceFiles": 9,
+          "worldByteExact": true,
+          "preferencesByteExact": true
+        },
+        "action-box52-resource-native-evidence": {
+          "worldFiles": 1334,
+          "preferenceFiles": 9,
+          "worldByteExact": true,
+          "preferencesByteExact": true
+        }
+      }
+    }
+  },
+  "productionAudit": {
+    "classes": 861,
+    "resources": 37384,
+    "allPreviousResourcesUnchanged": true,
+    "previousBackendClasses": 444,
+    "allPreviousBackendClassesUnchanged": true,
+    "allProductionClassesMatchFixture": true,
+    "newClasses": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBoxLayout.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud$ActionPaint.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3TimerGeometry$Point.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3TimerGeometry$Triangle.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/model/Jx3TimerGeometry.class"
+    ],
+    "changedClasses": [
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBarDragging.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3ActionBars.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3Hud.class",
+      "com/ultimate_kevin/mirror_moon_engine/rpg/client/Jx3OriginalImage.class"
+    ],
+    "validationDriversExcluded": true
+  },
+  "preservedFailure": {
+    "receipt": "build/ui-port/action-box52-native-evidence/receipt.json",
+    "reason": "Fixture trainingReset fills energy to maximum; the supposed insufficient-resource skill required exactly that maximum. Changed only fixture cost to maximum+1; original assertion and production behavior unchanged. Failed-run screenshot is zero bytes and is not visual evidence.",
+    "productionPayloadSameAfterFixtureCorrection": true
+  },
+  "pending": [
+    "Original time-string provider/rounding and full hour/minute formatting",
+    "Full recharge/overdraft/specialGCD/UITestCast flags and keyboard pressed visual",
+    "Original slot background source width46,height48 and complete mainbar root anchors remain to audit; current background is24x24design",
+    "Main heart cooldown and remaining Box/Hand/CicleBox states",
+    "All remaining majorUI functions/fonts/layout fidelity; physical keyboard/mouse/IME/current externalTCP acceptance"
+  ]
+}

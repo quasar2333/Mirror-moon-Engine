@@ -1,0 +1,24 @@
+{
+  "clientVersion": "1.5.0.9976",
+  "updatedAt": "2026-10-20T02:33:20.214569+08:00",
+  "originalLuaExecuted": false,
+  "sourceFiles": {
+    "UI/Config/Default/CraftPanel.ini": "1ff8f2e35e54ce0551284e00e8c65d3210b93d3fcb5cf85e865a73ce0c9bdc55",
+    "UI/Config/Default/CraftPanel.lua": "dc33fd663f0a5340de57aea0ebe9b7898cf0d2371a008228813e2a42c92241b4",
+    "UI/Scheme/Case/craft.txt": "d66d97d639356a212795cf7882236e3420c0937bf8002ccb708e2edc8036bc85",
+    "UI/Image/UICommon/NewCraft1.UITex": "9ce49bceadc9055e2b1797d9d910d8fe0ab8c807fc6fe084d4a0a66f8a44b5e6",
+    "UI/Image/UICommon/NewCraft2.UITex": "95f98271c4b47e16e1d20687c551a7ad96036fe7eb1dd9c35b0d6187be3cfb56",
+    "UI/Image/UICommon/NewCraft3.UITex": "26d4e22723d80ae24f1fbf86dd77595226fce2436048f9aef7451c6638a50eea",
+    "UI/Image/UICommon/newCraft5.UITex": "97a4f63f13d941ffbaeefe43e0e087041c0cd7650c9f4688435d5efecf71edee",
+    "UI/Image/UICommon/HorsePanel3.UITex": "b0ae15d96831b92c593fd6774c1cf909f5df9c054a3257471f5ccb5a3e484ea7"
+  },
+  "readReceipt": "build/ui-port/life-craft-flat-original/extraction-life-craft-paths.json",
+  "streamReceipt": "build/ui-port/life-craft-stream-verified.json",
+  "pixelAudit": "build/ui-port/life-craft-pixel-audit.json",
+  "staticLua": "build/ui-port/craft-panel-decompiled.lua",
+  "reference": "https://jx3.xoyo.com/zl/new-shjy.html",
+  "referenceScreenshot": "https://jx3.xoyo.com/assets/page/zl/assets/images/inside-new/shjy/pic2.png",
+  "referenceViewed": true,
+  "referenceNotes": "Official historical screenshot: three horizontal rows, profession icons, gathering to manufacturing arrows; current 9976 INI/table defines present artwork and entries. Official guide specifies I key and proximity to tools for actual manufacture.",
+  "scope": "Original overview and manufacturing navigation; Minecraft recipes remain an adapter. Gathering/common operations, progression, energy and original recipe backend remain incomplete."
+}
